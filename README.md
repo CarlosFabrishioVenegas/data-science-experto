@@ -8,6 +8,7 @@ Repositorio de estudio de Fabrishio · Ciencia de Datos: 14 ámbitos, de matemá
 |---|---|
 | `practica.ipynb` | Notebook de práctica del tema |
 | `informe-notebooklm.md` | Informe generado en NotebookLM a partir de las fuentes |
+| `teoria-notebooklm.html` | Teoría del tema como página web, generada en NotebookLM |
 | `resumen-claude.md` | Resumen de 4 a 5 páginas redactado con Claude |
 | `infografia-notebooklm.png` | Infografía hecha en NotebookLM |
 | `infografia-claude.png` | Infografía hecha con Claude |
