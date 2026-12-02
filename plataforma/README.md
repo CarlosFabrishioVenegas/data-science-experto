@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v13 · Teoría interactiva en HTML: el prompt pide simulaciones, calculadora, desarrollo paso a paso, cuestionario y al menos 8 comprobaciones automáticas; la plataforma ejecuta la página aislada, muestra sus errores de JavaScript y sus comprobaciones, y Claude audita la lógica y puede devolverla corregida, con opción de deshacer.
 - v12 · Cuarto prompt de NotebookLM por tema: la teoría como página HTML autocontenida, que se pega en la plataforma, se lee en la pestaña Leer y se descarga o sube como teoria-notebooklm.html.
 - v11 · Laboratorios a pedido: Claude escribe un experimento a partir de una frase, la plataforma lo prueba aislado en un worker con cada control en sus extremos, pide correcciones si falla y lo guarda en el ámbito elegido. Corrige las barras de 15 experimentos que se veían recortadas.
 - v10 · Guía de hiperparámetros (Venegas, 2026) integrada: 96 fichas navegables y enlazadas a los experimentos; hiperparámetros interactivos en árbol, Random Forest, k vecinos, k-means, red neuronal, modelos lineales, SVM y convolución; experimentos nuevos de XGBoost, LightGBM, AdaBoost, regresión logística, PCA, redes recurrentes y Transformer.
