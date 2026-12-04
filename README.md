@@ -37,6 +37,27 @@ El orden y los nombres siguen los 14 cuadernos de NotebookLM.
 | 13 | [Ingeniería de Software y MLOps](13-ingenieria-de-software-y-mlops/) | 9 | [10](13-ingenieria-de-software-y-mlops/fuentes.md) |
 | 14 | [Agentes de IA](14-agentes-de-ia/) | 8 | [16](14-agentes-de-ia/fuentes.md) |
 
+## Colores por ámbito
+
+La plataforma y la teoría en HTML de cada tema usan el mismo color por ámbito: acento, versión oscura para textos y botones, y versión clara para fondos.
+
+| N.º | Ámbito | Acento | Texto | Fondo |
+|---|---|---|---|---|
+| 01 | Matemáticas y Análisis | `#0a84ff` | `#06498c` | `#e2f0ff` |
+| 02 | Probabilidad | `#5e5ce6` | `#34337f` | `#ecebfc` |
+| 03 | Estadística e Inferencia | `#bf5af2` | `#693285` | `#f7ebfd` |
+| 04 | Inferencia Causal | `#ff375f` | `#8c1e34` | `#ffe7ec` |
+| 05 | Métodos Bayesianos | `#ff453a` | `#8c2620` | `#ffe9e7` |
+| 06 | Ciencia de Datos y Preprocesamiento | `#ff9f0a` | `#8c5706` | `#fff3e2` |
+| 07 | Aprendizaje Automático | `#e6b800` | `#7f6500` | `#fcf6e0` |
+| 08 | Aprendizaje Profundo | `#30d158` | `#1a7330` | `#e6f9eb` |
+| 09 | Series de Tiempo y Forecasting | `#2bb8a8` | `#18655c` | `#e6f6f5` |
+| 10 | Cálculo Estocástico y Procesos | `#40c8e0` | `#236e7b` | `#e8f8fb` |
+| 11 | Visualización de Datos y Storytelling | `#3aa0e8` | `#205880` | `#e7f4fc` |
+| 12 | Aplicaciones Especializadas | `#ac8e68` | `#5f4e39` | `#f5f1ed` |
+| 13 | Ingeniería de Software y MLOps | `#7d7aff` | `#45438c` | `#efefff` |
+| 14 | Agentes de IA | `#ff6482` | `#8c3748` | `#ffecf0` |
+
 ## Cómo se usa
 
 1. Estudia el tema en la plataforma y genera el informe en NotebookLM.

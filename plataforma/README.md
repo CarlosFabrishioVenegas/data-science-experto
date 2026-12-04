@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v15 · Diseño único para la teoría en HTML de todos los cuadernos, con el color de cada ámbito en hexadecimal: el prompt trae la hoja de estilo y la estructura obligatorias, y la plataforma aplica el mismo diseño al mostrar y descargar, incluso a páginas ya hechas. El h1 siempre muestra el título del tema.
 - v14 · La teoría en HTML lleva explícitamente el título del tema: el prompt lo exige en el <title> y el <h1>, la plataforma lo asegura al mostrarla y descargarla, y el archivo se llama como la carpeta del tema.
 - v13 · Teoría interactiva en HTML: el prompt pide simulaciones, calculadora, desarrollo paso a paso, cuestionario y al menos 8 comprobaciones automáticas; la plataforma ejecuta la página aislada, muestra sus errores de JavaScript y sus comprobaciones, y Claude audita la lógica y puede devolverla corregida, con opción de deshacer.
 - v12 · Cuarto prompt de NotebookLM por tema: la teoría como página HTML autocontenida, que se pega en la plataforma, se lee en la pestaña Leer y se descarga o sube como teoria-notebooklm.html.
