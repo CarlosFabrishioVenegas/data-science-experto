@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v16 · Carga de archivos: la teoría .html y el informe .md o .txt de NotebookLM se pueden cargar desde el dispositivo, además de pegarlos. El resumen y la lección unen el material del cuaderno (informe y teoría HTML), la guía de hiperparámetros cuando aplica y la investigación propia de Claude, marcando correcciones y el origen de cada parte.
 - v15 · Diseño único para la teoría en HTML de todos los cuadernos, con el color de cada ámbito en hexadecimal: el prompt trae la hoja de estilo y la estructura obligatorias, y la plataforma aplica el mismo diseño al mostrar y descargar, incluso a páginas ya hechas. El h1 siempre muestra el título del tema.
 - v14 · La teoría en HTML lleva explícitamente el título del tema: el prompt lo exige en el <title> y el <h1>, la plataforma lo asegura al mostrarla y descargarla, y el archivo se llama como la carpeta del tema.
 - v13 · Teoría interactiva en HTML: el prompt pide simulaciones, calculadora, desarrollo paso a paso, cuestionario y al menos 8 comprobaciones automáticas; la plataforma ejecuta la página aislada, muestra sus errores de JavaScript y sus comprobaciones, y Claude audita la lógica y puede devolverla corregida, con opción de deshacer.
