@@ -304,6 +304,10 @@ ol.tips{padding-left:20px}
 iframe.nbhtml{width:100%;min-height:420px;border:0;border-radius:14px;background:#fff;display:block}
 .nbrev{background:var(--surface);margin-top:12px}
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label.btn{cursor:pointer}label.btn:focus-within{outline:3px solid color-mix(in srgb,var(--fill) 55%,transparent)}
+.mk{display:inline;border-radius:6px;padding:1px 6px;font-size:.9em;font-weight:600}
+.mk-vac{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}.mk-cor{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.mk-cc{background:var(--accent-soft);color:var(--accent)}.mk-ver,.mk-obs{background:var(--btn);color:var(--muted)}
+.reader blockquote{margin:0 0 14px;padding:12px 16px;border-left:5px solid var(--amb,var(--fill));background:var(--sunken);border-radius:10px}
 </style>
 </head>
 <body>
@@ -355,7 +359,7 @@ const slug=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[
 const clone=o=>JSON.parse(JSON.stringify(o));
 const words=s=>(s.trim().match(/\S+/g)||[]).length;
 function md(src){
-  const inl=s=>s.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>");
+  const inl=s=>s.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>").replace(/\[(vacío del cuaderno|corregido|conocimiento de Claude|verificar|tu observación aquí)((?::|\s)[^\]]*)?\]/gi,(m,k)=>'<span class="mk mk-'+({"vacío del cuaderno":"vac","corregido":"cor","conocimiento de claude":"cc","verificar":"ver","tu observación aquí":"obs"}[k.toLowerCase()])+'">'+m.slice(1,-1)+'</span>');
   let out="",list=null,code=false,para=[];
   const fp=()=>{if(para.length){out+="<p>"+inl(para.join(" "))+"</p>";para=[]}};
   const cl=()=>{if(list){out+="</"+list+">";list=null}};
@@ -366,10 +370,11 @@ function md(src){
     if((m=l.match(/^(#{1,4})\s+(.*)/))){fp();cl();const h=Math.min(m[1].length+1,5);out+="<h"+h+">"+inl(m[2])+"</h"+h+">"}
     else if((m=l.match(/^\s*[-*•]\s+(.*)/))){fp();if(list!=="ul"){cl();out+="<ul>";list="ul"}out+="<li>"+inl(m[1])+"</li>"}
     else if((m=l.match(/^\s*\d+[.)]\s+(.*)/))){fp();if(list!=="ol"){cl();out+="<ol>";list="ol"}out+="<li>"+inl(m[1])+"</li>"}
+    else if((m=l.match(/^&gt;\s?(.*)/))){fp();cl();out+="<blockquote>"+inl(m[1])+"</blockquote>"}
     else if(!l.trim()){fp();cl()}
     else{cl();para.push(l)}
   }
-  fp();cl();if(code)out+="</code></pre>";return out;
+  fp();cl();if(code)out+="</code></pre>";return out.replace(/<\/blockquote><blockquote>/g,"<br>");
 }
 
 /* ---------- estado ---------- */
@@ -449,7 +454,7 @@ function htmlText(p){const h=nbHtml(p);if(!h)return "";try{const d=new DOMParser
 function guiaCtx(t){const id=LABMAP[t.id],g=id&&GL[id]?GUIA[GL[id][0]]:null;if(!g)return "";
   return "\nGUÍA DE HIPERPARÁMETROS DE FABRISHIO (Venegas, 2026), capítulo «"+g.t+"». Es su investigación: úsala para todo lo que trate de hiperparámetros y respeta sus valores típicos:\n"+g.hp.map(x=>"- "+x.name+(x.code?" ("+x.code+")":"")+": "+[x.que,x.val&&"Valores típicos: "+x.val,x.alto&&"Si es muy alto: "+x.alto,x.bajo&&"Si es muy bajo: "+x.bajo,x.err&&"Error común: "+x.err].filter(Boolean).join(" ")).join("\n").slice(0,9000)+"\n"}
 function joinRule(t){const p=peek(t.id),has=!!(p.fuente.trim()||NBLEC[t.id]||htmlText(p));
-  return "\nCÓMO USAR LAS FUENTES: "+(has?"une dos bases. (a) El material de NotebookLM de arriba (informe y, si está, la teoría en HTML), que sale de los libros del cuaderno de Fabrishio. (b) Tu propia investigación: tu conocimiento técnico del tema y la literatura que conoces. Toma del cuaderno la estructura, los datos y los ejemplos; completa con tu investigación lo que falte (derivaciones, supuestos, casos borde, matices, aplicaciones). Si el material del cuaderno tiene un error o una imprecisión, corrígelo y márcalo con [corregido: explicación breve]; si las fuentes discrepan, dilo.":"no hay material de NotebookLM cargado para este tema, así que escribe desde tu propia investigación y dilo en una línea al inicio.")+
+  return "\nCÓMO USAR LAS FUENTES: "+(has?"une dos bases. (a) El material de NotebookLM de arriba (informe y, si está, la teoría en HTML), que sale de los libros del cuaderno de Fabrishio. (b) Tu propia investigación: tu conocimiento técnico del tema y la literatura que conoces.\nPRIMERO ENSEÑA EL CUADERNO: cada idea, definición, fórmula, ejemplo y dato importante del material de NotebookLM tiene que aparecer en tu texto, explicado para que se aprenda; no lo resumas hasta perderlo ni lo reemplaces por tu versión.\nDESPUÉS SEÑALA LOS VACÍOS: cuando el cuaderno no cubre algo que hace falta para entender el tema (un paso de una derivación, un supuesto, un caso borde, una definición, una aplicación), escribe en una línea aparte la marca [vacío del cuaderno: qué falta] y debajo complétalo con tu investigación. Si el cuaderno tiene un error o una imprecisión, corrígelo con la marca [corregido: qué decía y por qué no es así]; si las fuentes discrepan, dilo.\nAntes de la sección final agrega «## Vacíos del cuaderno», con la lista de vacíos que encontraste, y «## Pregunta a tu cuaderno», con un prompt listo para pegar en NotebookLM que le pida cubrir esos vacíos usando solo sus fuentes.":"no hay material de NotebookLM cargado para este tema, así que escribe desde tu propia investigación y dilo en una línea al inicio.")+
   " No inventes cifras, autores ni páginas: si citas literatura de tu conocimiento, que sea una referencia clásica de la que estés seguro, con autor y año, marcada [conocimiento de Claude]. Cierra con una sección «Cómo se construyó este documento»: dos o tres líneas que digan qué partes salen del cuaderno, cuáles de la guía de hiperparámetros y cuáles de tu investigación.\n"}
 function why(e){const c=e&&e.code;
   if(c==="none")return "Claude no está disponible en esta vista. Abre la plataforma desde claude.ai con tu sesión iniciada.";
@@ -561,7 +566,7 @@ function paneLinkedin(t,p){
     '<div class="grid2"><div class="box"><h3>Texto del post</h3><div class="row"><button class="btn p" data-act="genpost">'+(p.post.trim()?"Volver a generar":"Redactar post con Claude")+'</button><button class="btn" data-act="copy" data-from="f-post">Copiar</button></div>'+
     '<textarea id="f-post" data-f="post" rows="14" placeholder="Relato para LinkedIn">'+esc(p.post)+'</textarea><div class="msg" id="cnt-post">'+p.post.length+' de 3 000 caracteres</div>'+
     '<p class="hint">LinkedIn no permite publicar desde otra página. El botón copia el texto y abre el editor de LinkedIn para que pegues y adjuntes el PDF y la infografía.</p>'+
-    '<div class="row"><a class="btn p" data-act="copyopen" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Copiar y abrir LinkedIn</a></div></div>'+
+    '<div class="row"><a class="btn p" data-act="copyopen" href="'+esc(liUrl(p.post))+'" target="_blank" rel="noopener">Copiar y abrir LinkedIn</a></div></div>'+
     '<div class="box"><h3>Guion de infografía para tu plantilla de 13 láminas</h3><div class="row"><button class="btn" data-act="genguion">'+(p.guion.trim()?"Volver a generar":"Generar guion con Claude")+'</button><button class="btn" data-act="copy" data-from="f-guion">Copiar</button></div>'+
     '<textarea id="f-guion" data-f="guion" rows="9" placeholder="Título y puntos de cada lámina">'+esc(p.guion)+'</textarea>'+
     '<h3>Registro de publicación</h3><label class="l" for="f-pub">Fecha de publicación<input class="in" id="f-pub" data-f="pub" type="date" value="'+esc(p.pub)+'"></label>'+
@@ -610,7 +615,7 @@ function viewAjustes(){
     '<textarea id="imp-t" rows="9" placeholder="Un tema por línea" aria-label="Temas a cargar"></textarea>'+
     '<label class="row" for="imp-r"><input type="checkbox" id="imp-r"> Reemplazar el temario base de este ámbito</label>'+
     '<div class="row"><button class="btn p" data-act="import">Cargar temas</button><button class="btn" data-act="restore">Restaurar temario base del ámbito</button></div>'+
-    '<h2>Modelos de Claude</h2><p class="hint">Las lecciones y los resúmenes se escriben una vez y se guardan, así que conviene el modelo más capaz. El chat, la práctica, los gráficos y los posts son interactivos y conviene el más rápido.</p><label class="l" for="c-mLong">Lecciones y resúmenes'+'<select class="in" id="c-mLong" data-c="mLong">'+MODELS.map(m=>'<option value="'+m[0]+'"'+((S.cfg.mLong||"claude-opus-5-5")===m[0]?" selected":"")+'>'+m[1]+'</option>').join("")+'</select>'+'</label><label class="l" for="c-mFast">Chat, práctica, gráficos y posts'+'<select class="in" id="c-mFast" data-c="mFast">'+MODELS.map(m=>'<option value="'+m[0]+'"'+((S.cfg.mFast||"claude-sonnet-5-5")===m[0]?" selected":"")+'>'+m[1]+'</option>').join("")+'</select>'+'</label><h2>Respaldo</h2><p class="hint">Descarga todo tu avance (notas, resúmenes, posts y gráficos) en un archivo.</p><div class="row"><button class="btn" data-act="backup">Descargar respaldo</button></div><div class="msg" id="msg" role="status"></div></section></div></div>';
+    '<h2>Diagnóstico de esta vista</h2><p class="hint">Qué funciona aquí. Si en la app de Claude ves «No disponible» donde en el navegador dice «Disponible», envíame una captura de esta tabla.</p><div class="scroll" id="diag">'+hint("Revisando…")+'</div><h2>Modelos de Claude</h2><p class="hint">Las lecciones y los resúmenes se escriben una vez y se guardan, así que conviene el modelo más capaz. El chat, la práctica, los gráficos y los posts son interactivos y conviene el más rápido.</p><label class="l" for="c-mLong">Lecciones y resúmenes'+'<select class="in" id="c-mLong" data-c="mLong">'+MODELS.map(m=>'<option value="'+m[0]+'"'+((S.cfg.mLong||"claude-opus-5-5")===m[0]?" selected":"")+'>'+m[1]+'</option>').join("")+'</select>'+'</label><label class="l" for="c-mFast">Chat, práctica, gráficos y posts'+'<select class="in" id="c-mFast" data-c="mFast">'+MODELS.map(m=>'<option value="'+m[0]+'"'+((S.cfg.mFast||"claude-sonnet-5-5")===m[0]?" selected":"")+'>'+m[1]+'</option>').join("")+'</select>'+'</label><h2>Respaldo</h2><p class="hint">Descarga todo tu avance (notas, resúmenes, posts y gráficos) en un archivo.</p><div class="row"><button class="btn" data-act="backup">Descargar respaldo</button></div><div class="msg" id="msg" role="status"></div></section></div></div>';
 }
 
 /* ---------- inicio: ruta de estudio ---------- */
@@ -1768,6 +1773,16 @@ document.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.c
 document.addEventListener("pointermove",e=>{if(!drag)return;const sv=$("#lab-svg");if(!sv)return;const r=sv.getBoundingClientRect(),x=((e.clientX-r.left)/r.width*560-280)/34,y=(210-(e.clientY-r.top)/r.height*420)/34;
   LSt("vec")[drag]=[Math.max(-7.5,Math.min(7.5,Math.round(x*10)/10)),Math.max(-5.5,Math.min(5.5,Math.round(y*10)/10))];drawLab()});
 document.addEventListener("pointerup",()=>{drag=null});
+async function runDiag(){const el=$("#diag");if(!el)return;const ua=navigator.userAgent,app=/; wv\)|Claude/i.test(ua);
+  const wk=await new Promise(res=>{try{const w=new Worker(URL.createObjectURL(new Blob(["onmessage=e=>postMessage(e.data*2)"],{type:"text/javascript"})));const t=setTimeout(()=>{w.terminate();res(false)},3000);w.onmessage=e=>{clearTimeout(t);w.terminate();res(e.data===42)};w.onerror=()=>{clearTimeout(t);res(false)};w.postMessage(21)}catch(e){res(false)}});
+  const ok=(v,a,b)=>'<td class="num '+(v?"ok":"bad")+'">'+(v?a:b)+'</td>';
+  if(!$("#diag"))return;el.innerHTML='<table><tbody>'+
+   '<tr><td>Claude (chat, lecciones, resúmenes, laboratorios a pedido)</td>'+ok(!!ai,"Disponible","No disponible en esta vista")+'</tr>'+
+   '<tr><td>Guardado en tu cuenta</td>'+ok(cloud,"En tu cuenta","Solo en este dispositivo")+'</tr>'+
+   '<tr><td>Descargas de archivos</td>'+ok(!!dl,"Disponible","No disponible")+'</tr>'+
+   '<tr><td>Ejecución aislada (laboratorios a pedido)</td>'+ok(wk,"Disponible","No disponible")+'</tr>'+
+   '<tr><td>Lectura de archivos cargados</td>'+ok(typeof Blob!=="undefined"&&"text" in Blob.prototype,"Disponible","No disponible")+'</tr>'+
+   '<tr><td>Dónde se está abriendo</td><td class="num">'+(app?"App o vista integrada":"Navegador")+'</td></tr></tbody></table>'}
 function setTheme(v){document.documentElement.setAttribute("data-theme",v);try{localStorage.setItem("dse-theme",v)}catch(e){}const b=$("#theme");if(b)b.textContent=v==="dark"?"Modo claro":"Modo oscuro"}
 const themeNow=()=>document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
 
@@ -1777,6 +1792,7 @@ function render(){
   const r=route();
   document.querySelectorAll("[data-nav]").forEach(a=>a.setAttribute("aria-current",a.dataset.nav===r?"page":"false"));
   $("#app").innerHTML=r==="panel"?viewPanel():r==="ajustes"?viewAjustes():r==="inicio"?viewInicio():r==="laboratorio"?viewLab():r==="guia"?viewGuia():viewEstudio();
+  if(r==="ajustes")runDiag();
   if(r==="laboratorio")drawLab();
   if(r==="estudio"){
     paintNBR();
@@ -1842,8 +1858,9 @@ async function stream(field,prompt,tier){
 function genResumen(){const t=current(),p=peek(t.id);
   const repo=S.cfg.repo.replace(/\/+$/,"")+"/tree/"+(S.cfg.branch||"main")+"/"+folder(t);
   stream("resumen",REGLAS+"\n\n"+ctx(t)+guiaCtx(t)+joinRule(t)+"\nTAREA: escribe el resumen del tema para publicarlo como artículo de LinkedIn y como PDF de 4 a 5 páginas. Extensión: entre 2 000 y 2 400 palabras. Formato Markdown.\nEstructura: # título claro; una entradilla de tres líneas; ## Por qué importa; ## La idea central (intuición antes que fórmula); ## Cómo funciona (pasos y fórmulas en texto plano); ## En minería y cemento; ## En banca; ## Errores comunes; ## Cómo practicarlo (remite al notebook de práctica en "+repo+"); ## Cierre con una pregunta abierta al lector.\nEstilo: primera persona, frases cortas, lenguaje llano de ingeniero, sin emojis, sin frases hechas ni vocabulario grandilocuente. No inventes vivencias de Fabrishio: donde convenga una experiencia propia deja la marca [tu observación aquí]. Devuelve solo el documento.","complex")}
+function liUrl(s){return "https://www.linkedin.com/feed/?shareActive=true"+(s&&s.trim()?"&text="+encodeURIComponent(s.trim().slice(0,2900)):"")}
 function genPost(){const t=current(),p=peek(t.id);
-  stream("post",REGLAS+"\n\n"+ctx(t)+(p.resumen.trim()?"\nRESUMEN YA REDACTADO:\n"+p.resumen.slice(0,16000)+"\n":"")+"\nTAREA: escribe el post de LinkedIn que acompaña al resumen y a la infografía. Entre 180 y 260 palabras, texto plano sin Markdown. Abre con un gancho de una o dos líneas basado en una observación concreta del trabajo con datos; si necesitas una vivencia personal deja la marca [tu observación aquí] en vez de inventarla. Luego tres o cuatro ideas del tema en frases cortas, con una mención a industria (minería o cemento) y otra a banca. Indica que el PDF y el notebook están adjuntos o enlazados. Cierra con una pregunta abierta. Termina con 3 a 5 hashtags. Sin emojis y sin vocabulario típico de texto generado. Devuelve solo el post.","default")}
+  stream("post",REGLAS+"\n\n"+ctx(t)+(p.resumen.trim()?"\nRESUMEN YA REDACTADO:\n"+p.resumen.slice(0,16000)+"\n":"")+(p.leccion.trim()?"\nLECCIÓN QUE ESTUDIÓ:\n"+p.leccion.slice(0,8000)+"\n":"")+"\nTAREA: Fabrishio acaba de estudiar este tema; escribe el post de LinkedIn en el que cuenta lo que aprendió y que acompaña al resumen y a la infografía. Entre 180 y 260 palabras, texto plano sin Markdown. Abre con un gancho de una o dos líneas basado en una observación concreta del trabajo con datos; si necesitas una vivencia personal deja la marca [tu observación aquí] en vez de inventarla. Luego tres o cuatro ideas del tema en frases cortas, con una mención a industria (minería o cemento) y otra a banca. Indica que el PDF y el notebook están adjuntos o enlazados. Cierra con una pregunta abierta. Termina con 3 a 5 hashtags. Sin emojis y sin vocabulario típico de texto generado. Devuelve solo el post.","default")}
 function genGuion(){const t=current(),p=peek(t.id);
   stream("guion",REGLAS+"\n\n"+ctx(t)+(p.resumen.trim()?"\nRESUMEN YA REDACTADO:\n"+p.resumen.slice(0,16000)+"\n":"")+"\nTAREA: escribe el guion de una infografía de 13 láminas en formato 16:9 para la serie «Fabrishio · Ciencia de Datos». Láminas: 1 Portada; 2 Introducción; 3 a 9 desarrollo del tema (concepto, cómo funciona, pasos, comparaciones, riesgos técnicos); 10 Aplicaciones por industria con minería y banca destacadas; 11 Síntesis; 12 Conclusión; 13 Cierre. Por lámina: título de máximo 8 palabras y hasta 3 puntos de máximo 14 palabras. En la lámina 10 no inventes casos: escribe [caso real por verificar] donde haga falta buscar uno. Texto plano, una lámina por bloque.","default")}
 
@@ -1928,8 +1945,8 @@ function paneLeer(t,p){
     '<h3>Lecciones del ámbito</h3><p class="hint">'+(falta?"Faltan "+falta+" lecciones. Claude puede escribirlas una tras otra mientras lees; cada una consume de tu límite de uso.":"Todas las lecciones de este ámbito están escritas.")+'</p>'+(batch?'<div class="row"><button class="btn" data-act="batchstop">Detener</button></div>':falta?'<div class="row"><button class="btn" data-act="batch">Escribir las '+falta+' que faltan</button></div>':"")+'<details><summary>Ver las '+t.nsrc+' fuentes</summary><ul class="srcs">'+t.src.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul></details></aside>';
   const hb=nbBlock(t,p);
   if(!body)return '<div class="lgrid"><div class="lmain">'+hb+'<h2>Lección del tema</h2><p class="hint">Aquí se lee el tema completo sin salir de la plataforma. Claude escribe la lección (intuición, definición, desarrollo, ejemplo resuelto, código, industria y banca) y queda guardada. Si prefieres el texto de tus fuentes, trae el informe de NotebookLM y se mostrará aquí.</p><div class="row"><button class="btn p" data-act="genlec">Escribir la lección con Claude</button><button class="btn" data-act="tab" data-v="estudiar">Traer el informe de NotebookLM</button></div><article class="reader" id="live-leccion"></article></div>'+aside+'</div>';
-  return '<div class="lgrid"><div class="lmain">'+hb+'<div class="row" style="justify-content:space-between"><span class="pill">'+(own?"Lección escrita por Claude":stu?(NBLEC[t.id]?"Informe de tu NotebookLM, importado de Studio":"Lección escrita por Claude"):"Informe de NotebookLM")+" · "+Math.max(1,Math.round(words(body)/200))+' min de lectura</span><span class="row"><button class="btn s" data-act="genlec">'+(own?"Volver a escribir":"Escribir lección con Claude")+'</button><button class="btn s" data-act="copylec">Copiar</button></span></div>'+
-    '<article class="reader" id="live-leccion">'+md(body)+'</article><div class="row"><button class="btn p" data-act="st" data-v="2">Marcar como estudiado</button><button class="btn" data-act="tab" data-v="practicar">Ir a practicar</button><button class="btn" data-act="tab" data-v="consultar">Preguntar a Claude</button>'+(LABMAP[t.id]?'<button class="btn" data-act="labgo" data-v="'+LABMAP[t.id]+'">Abrir el laboratorio interactivo</button>':"")+'</div>'+
+  return '<div class="lgrid"><div class="lmain">'+hb+'<div class="row" style="justify-content:space-between"><span class="pill">'+(own?"Lección escrita por Claude":stu?(NBLEC[t.id]?"Informe de tu NotebookLM, importado de Studio":"Lección escrita por Claude"):"Informe de NotebookLM")+" · "+Math.max(1,Math.round(words(body)/200))+' min de lectura</span>'+((body.match(/\[vacío del cuaderno/gi)||[]).length?'<span class="pill pi">'+(body.match(/\[vacío del cuaderno/gi)||[]).length+((body.match(/\[vacío del cuaderno/gi)||[]).length===1?' vacío del cuaderno señalado':' vacíos del cuaderno señalados')+'</span>':"")+(/\[corregido/i.test(body)?'<span class="pill pe">'+(body.match(/\[corregido/gi)||[]).length+((body.match(/\[corregido/gi)||[]).length===1?' corrección':' correcciones')+'</span>':"")+'<span class="row"><button class="btn s" data-act="genlec">'+(own?"Volver a escribir":"Escribir lección con Claude")+'</button><button class="btn s" data-act="copylec">Copiar</button></span></div>'+
+    '<article class="reader" id="live-leccion">'+md(body)+'</article><div class="row"><button class="btn p" data-act="stpub">Terminé el tema: preparar mi post de LinkedIn</button><button class="btn" data-act="tab" data-v="practicar">Ir a practicar</button><button class="btn" data-act="tab" data-v="consultar">Preguntar a Claude</button>'+(LABMAP[t.id]?'<button class="btn" data-act="labgo" data-v="'+LABMAP[t.id]+'">Abrir el laboratorio interactivo</button>':"")+'</div>'+
     '<div class="box"><div class="row" style="justify-content:space-between"><h3>Curiosidades del tema</h3><button class="btn s" data-act="gencur">'+(p.curios.trim()?"Otras curiosidades":"Pedir curiosidades a Claude")+'</button></div><div class="reader" style="font-size:15.5px" id="live-curios">'+(p.curios.trim()?md(p.curios):"")+'</div></div></div>'+aside+'</div>';
 }
 function lecPrompt(t){
@@ -2023,6 +2040,7 @@ document.addEventListener("click",async e=>{
   else if(act==="go2"){location.hash="estudio"}
   else if(act==="goamb"){const ts=topicsOf(AMB.find(a=>a.id===b.dataset.a)),n=ts.find(x=>stage(x.id)<2)||ts[0];S.fa=n.an;UI={ci:0,flip:false,ans:{}};S.cfg.sel=n.id;S.cfg.tab="leer";S.cfg.open[b.dataset.a]=true;touch("cfg");location.hash="estudio";window.scrollTo(0,0)}
   else if(act==="tab"){S.cfg.tab=b.dataset.v;touch("cfg");render()}
+  else if(act==="stpub"){const p=T(t.id);p.st=2;S.cfg.tab="linkedin";touch(t.id);touch("cfg");render();window.scrollTo(0,0);confetti();if(!p.post.trim()){if(ai)genPost();else note("Tema marcado como estudiado. Para que Claude redacte el post, abre la plataforma donde Claude esté disponible; también puedes escribirlo tú.",true)}}
   else if(act==="st"){T(t.id).st=+b.dataset.v;touch(t.id);render();if(b.dataset.v==="2")confetti()}
   else if(act==="copy"){const el=document.getElementById(b.dataset.from);copyText(el.value!==undefined?el.value:el.textContent)}
   else if(act==="chatq")sendChat(b.dataset.q);
@@ -2097,7 +2115,7 @@ document.addEventListener("input",e=>{
   if(el.dataset.lab){const k=el.dataset.lab,s=LSt(LAB[L.lab]?L.lab:"log");s[k]=el.type==="checkbox"?+el.checked:el.tagName==="SELECT"?el.value:+el.value;drawLab();return}
   if(el.id==="q"){S.q=el.value;const pos=el.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(pos,pos);return}
   if(el.dataset.f){const t=current(),p=T(t.id),f=el.dataset.f;if(f==="html"&&el.value.length>150000){const c=$("#cnt-html");if(c){c.textContent="Supera 150 KB y no se guardará. Pide a NotebookLM una versión más corta.";c.classList.add("err")}return}p[f]=el.value;
-    if(f==="post"&&el.value.trim()&&!p.readyAt)p.readyAt=Date.now();
+    if(f==="post"){if(el.value.trim()&&!p.readyAt)p.readyAt=Date.now();const a=document.querySelector("[data-act=copyopen]");if(a)a.href=liUrl(el.value)}
     if(f==="fuente"&&p.st===0&&el.value.trim())p.st=1;
     touch(t.id);
     const c=$("#cnt-"+f);if(c)c.textContent=f==="html"?(c.classList.remove("err"),Math.round(el.value.length/1024)+" KB"):f==="post"?el.value.length+" de 3 000 caracteres":f==="resumen"?words(el.value)+" palabras · unas "+Math.round(words(el.value)/480*10)/10+" páginas":words(el.value)+" palabras";
