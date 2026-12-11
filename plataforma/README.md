@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v25 · Vuelve el prompt que funcionaba: «Crear un sitio web interactivo y dashboard explicativo…», en lenguaje natural (unos 2 200 caracteres), con las seis secciones de cero a experto y el color del ámbito. Los sitios de NotebookLM conservan su diseño propio; la plataforma solo les pone el color del ámbito y una franja con el título del tema. Botón de pantalla completa.
 - v24 · El prompt de la teoría HTML empieza con la orden de crear el archivo en Studio desde el chat (hasta 3 973 caracteres). La carga acepta también el archivo de texto si NotebookLM no genera .html.
 - v23 · El prompt de la teoría HTML se lanza desde Studio («Informes» → «Crea el tuyo») y mide entre 3 834 y 3 943 caracteres según el tema, con más detalle por nivel. Cada prompt indica en qué parte de Studio se pega.
 - v22 · Prompts de NotebookLM que caben en su cuadro de instrucciones: el de la teoría HTML pasa de unos 8 000 a menos de 2 900 caracteres (la plataforma aplica el diseño y el color del ámbito al mostrarlo o descargarlo). Los seis prompts siguen la misma ruta de cero a experto (niveles N0 a N5) y muestran cuántos caracteres tienen.
