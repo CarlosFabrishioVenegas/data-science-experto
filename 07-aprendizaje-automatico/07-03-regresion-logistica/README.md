@@ -7,7 +7,9 @@
 | [`practica.ipynb`](practica.ipynb) | Plantilla lista para resolver |
 | `informe-notebooklm.md` | Por subir |
 | `07-03-regresion-logistica.html` | Por subir: teoría interactiva con el título del tema |
-| `resumen-claude.md` | Por subir |
 | `infografia-notebooklm.png` | Por subir |
+| [`leccion-claude.md`](leccion-claude.md) | Subido |
 | `infografia-claude.png` | Por subir |
+| `resumen-claude.md` | Por subir |
+| `linkedin.html` | Por subir: documento completo del post de LinkedIn |
 | `graficos/` | Gráficos exportados desde la plataforma |

@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v33 · La infografía de NotebookLM se sube en la pestaña NotebookLM (paso 4) y, junto con la de Claude (guardada sola como PNG), aparece automáticamente en LinkedIn: vista previa con las dos imágenes, revisión de cada una, «Descargar ambas» y documento .html con ambas. Flujo del tema en 12 pasos con enlace a cada pestaña; el paso NotebookLM se completa con informe, HTML e infografía; el audio se marca ahí mismo. Repositorio con 8 archivos (se suman la lección y el documento de LinkedIn) y descargas con el nombre exacto de GitHub. «Quitar» la infografía pide un segundo toque.
 - v32 · La infografía de Claude no lleva ejemplos de industrias (ni minería, ni cemento, ni banca); en su lugar, cuándo conviene usar el método y cuándo no.
 - v31 · Infografía de Claude a nivel de especialista (supuestos, límites, trade-offs, cómo se evalúa), sin ejemplos de minería ni cemento, con una segunda pasada automática de revisión que corrige conceptos, recalcula gráficos y evita textos superpuestos; muestra qué se corrigió.
 - v30 · Infografía de Claude del tema (SVG vertical para LinkedIn, con la estructura de la teoría HTML y el color del ámbito) que une el informe y el HTML de NotebookLM con la investigación de Claude; se descarga en PNG o SVG. Los gráficos interactivos se basan en el material de NotebookLM. Documento completo para LinkedIn en .html con el post, ambas infografías, el resumen o la lección y los gráficos.

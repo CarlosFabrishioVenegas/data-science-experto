@@ -9,12 +9,16 @@ Repositorio de estudio de Fabrishio · Ciencia de Datos: 14 ámbitos, de matemá
 | `practica.ipynb` | Notebook de práctica del tema |
 | `informe-notebooklm.md` | Informe generado en NotebookLM a partir de las fuentes |
 | `NN-KK-tema.html` (mismo nombre que la carpeta del tema) | Teoría interactiva del tema, con el título del tema en la página (página web con simulaciones y comprobaciones), generada en NotebookLM y revisada con Claude |
-| `resumen-claude.md` | Resumen de 4 a 5 páginas redactado con Claude |
 | `infografia-notebooklm.png` | Infografía hecha en NotebookLM |
-| `infografia-claude.png` | Infografía hecha con Claude |
+| `leccion-claude.md` | Lección del tema reescrita y verificada por Claude a partir del informe |
+| `infografia-claude.png` | Infografía hecha con Claude a partir del informe, la teoría HTML y su investigación |
+| `resumen-claude.md` | Resumen de 4 a 5 páginas redactado con Claude |
+| `linkedin.html` | Documento completo del post de LinkedIn, con ambas infografías |
 | `graficos/` | Gráficos exportados desde la plataforma |
 
-Ruta de un tema: `NN-ambito/NN-KK-tema/`, por ejemplo `05-aprendizaje-automatico/05-05-random-forest/`.
+En la pestaña Repositorio de la plataforma, cada botón «Descargar» guarda el archivo con el nombre exacto de esta tabla.
+
+Ruta de un tema: `NN-ambito/NN-KK-tema/`, por ejemplo `07-aprendizaje-automatico/07-05-random-forest/`.
 
 ## Ámbitos
 
