@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v26 · El prompt de la teoría HTML vuelve al formato del ejemplo de Fabrishio (página en un bloque de código, interactivos, lógica verificable, contenido en orden y formato), con título explícito y el color de cada ámbito; entre 3 481 y 3 589 caracteres.
 - v25 · Vuelve el prompt que funcionaba: «Crear un sitio web interactivo y dashboard explicativo…», en lenguaje natural (unos 2 200 caracteres), con las seis secciones de cero a experto y el color del ámbito. Los sitios de NotebookLM conservan su diseño propio; la plataforma solo les pone el color del ámbito y una franja con el título del tema. Botón de pantalla completa.
 - v24 · El prompt de la teoría HTML empieza con la orden de crear el archivo en Studio desde el chat (hasta 3 973 caracteres). La carga acepta también el archivo de texto si NotebookLM no genera .html.
 - v23 · El prompt de la teoría HTML se lanza desde Studio («Informes» → «Crea el tuyo») y mide entre 3 834 y 3 943 caracteres según el tema, con más detalle por nivel. Cada prompt indica en qué parte de Studio se pega.
