@@ -4,7 +4,7 @@
 
 | Archivo | Estado |
 |---|---|
-| [`practica.ipynb`](practica.ipynb) | Plantilla lista para resolver |
+| [`practica.ipynb`](practica.ipynb) | Plantilla; se reemplaza por el proyecto resuelto que crea la plataforma (pestaña Repositorio) |
 | `informe-notebooklm.md` | Por subir |
 | `09-05-modelos-con-variables-exogenas.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |

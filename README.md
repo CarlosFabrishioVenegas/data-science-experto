@@ -6,7 +6,7 @@ Repositorio de estudio de Fabrishio · Ciencia de Datos: 14 ámbitos, de matemá
 
 | Archivo | Contenido |
 |---|---|
-| `practica.ipynb` | Notebook de práctica del tema |
+| `practica.ipynb` | Proyecto completo y resuelto del tema: cada sección con su título en Markdown, la explicación paso a paso en HTML y el código que la resuelve, verificado en Python; usa un dataset público de Kaggle cuando hay uno adecuado (con respaldo si Kaggle no está disponible) |
 | `informe-notebooklm.md` | Informe generado en NotebookLM a partir de las fuentes |
 | `NN-KK-tema.html` (mismo nombre que la carpeta del tema) | Teoría interactiva del tema, con el título del tema en la página (página web con simulaciones y comprobaciones), generada en NotebookLM y revisada con Claude |
 | `infografia-notebooklm.png` | Infografía hecha en NotebookLM; si Claude completó sus vacíos, la versión completa |
