@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v19 · Quinto prompt de NotebookLM por tema: resumen en audio para estudiar escuchando, con las indicaciones de formato, idioma y duración.
 - v18 · Modo investigación: el informe de NotebookLM ya no se muestra tal cual. Claude lo verifica, corrige, reescribe y formatea (se lanza solo al abrir el tema); el original queda plegado debajo. Las fórmulas en LaTeX se muestran con símbolos legibles y el lote de lecciones incluye los temas que solo tenían el informe sin revisar.
 - v17 · Al reescribir con Claude primero se enseña todo lo del cuaderno y se señalan sus vacíos y correcciones con marcas visibles, más un prompt para pedir a NotebookLM que los cubra. Botón final para terminar el tema y preparar el post de LinkedIn, con el texto ya cargado en el enlace. Tabla de diagnóstico de la vista en Ajustes.
 - v16 · Carga de archivos: la teoría .html y el informe .md o .txt de NotebookLM se pueden cargar desde el dispositivo, además de pegarlos. El resumen y la lección unen el material del cuaderno (informe y teoría HTML), la guía de hiperparámetros cuando aplica y la investigación propia de Claude, marcando correcciones y el origen de cada parte.
