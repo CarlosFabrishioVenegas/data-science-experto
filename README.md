@@ -9,10 +9,10 @@ Repositorio de estudio de Fabrishio · Ciencia de Datos: 14 ámbitos, de matemá
 | `practica.ipynb` | Notebook de práctica del tema |
 | `informe-notebooklm.md` | Informe generado en NotebookLM a partir de las fuentes |
 | `NN-KK-tema.html` (mismo nombre que la carpeta del tema) | Teoría interactiva del tema, con el título del tema en la página (página web con simulaciones y comprobaciones), generada en NotebookLM y revisada con Claude |
-| `infografia-notebooklm.png` | Infografía hecha en NotebookLM |
+| `infografia-notebooklm.png` | Infografía hecha en NotebookLM; si Claude completó sus vacíos, la versión completa |
 | `leccion-claude.md` | Lección del tema reescrita y verificada por Claude a partir del informe |
 | `infografia-claude.png` | Infografía hecha con Claude a partir del informe, la teoría HTML y su investigación |
-| `resumen-claude.md` | Resumen de 4 a 5 páginas redactado con Claude |
+| `resumen-claude.md` | Artículo para el equipo (4 a 5 páginas) redactado con Claude, con referencias |
 | `linkedin.html` | Documento completo del post de LinkedIn, con ambas infografías |
 | `graficos/` | Gráficos exportados desde la plataforma |
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data Science Experto</title>
-<meta name="claude:search" content="Plataforma personal para estudiar ciencia de datos tema a tema en 14 ámbitos, desde matemáticas hasta agentes de IA. En cada tema se cargan el informe, la teoría interactiva y la infografía de NotebookLM, se lee una lección revisada por Claude, se practica con tarjetas y quiz, se generan gráficos e infografías y se prepara un post de LinkedIn. Diseño limpio con modo claro y oscuro, un color por ámbito y una barra lateral con la malla de temas. Es a la vez tablero de estudio, plan de aprendizaje y gestor de contenido para LinkedIn y GitHub.">
+<meta name="claude:search" content="Plataforma personal para estudiar ciencia de datos tema a tema en 14 ámbitos, desde matemáticas hasta agentes de IA. En cada tema se cargan el informe, la teoría interactiva y la infografía de NotebookLM, Claude completa sus vacíos, escribe la lección, el artículo y la infografía, y revisa la coherencia y las citas de todo antes de publicar. Diseño limpio con modo claro y oscuro, un color por ámbito y una barra lateral con la malla de temas. Es tablero de estudio, plan de aprendizaje y gestor de contenido para LinkedIn y GitHub.">
 <style>
 /* Plan: lenguaje visual tipo Apple. Lienzo gris muy claro, tarjetas blancas de esquinas amplias sin bordes,
    tipografía del sistema con titulares grandes y apretados, un solo azul, controles en píldora, barra superior translúcida. */
@@ -328,6 +328,14 @@ iframe.nbhtml{width:100%;min-height:420px;border:0;border-radius:14px;background
 .lnk{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:0 0 0 4px;text-decoration:underline}h3.sub{font-size:15px;margin:10px 0 0;color:var(--muted)}
 @media(max-width:560px){.infobox{grid-template-columns:84px minmax(0,1fr)}.infothumb{width:84px}}
 .chk{display:flex;gap:10px;align-items:center;cursor:pointer;margin:6px 0 12px}.chk input{width:18px;height:18px;accent-color:var(--amb,var(--accent))}
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(10,14,30,.42);display:flex;justify-content:flex-end}
+.sheet-in{width:min(780px,100%);height:100%;overflow:auto;overscroll-behavior:contain;background:var(--surface);padding:20px 22px 48px;box-shadow:-12px 0 40px rgba(0,0,0,.25);display:grid;gap:12px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.sheet.light{justify-content:center}.sheet.light .sheet-in{width:min(920px,100%)}
+body.noscroll{overflow:hidden}
+.adot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0;background:#a1a1a6;flex:none}.adot.a-ok{background:#1f9d55}.adot.a-fix{background:#e08a00}.adot.a-old{background:#e08a00;opacity:.55}
+.pill.a-ok{background:rgba(31,157,85,.15)}.pill.a-fix{background:rgba(224,138,0,.16)}.pill.a-old,.pill.a-none{background:var(--sunken)}
+.fixbox{border-top:1px dashed var(--line);padding-top:10px;margin:-4px 0 12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+img.infothumb[data-act]{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -420,7 +428,7 @@ function md(src){src=String(src||"").split(/(```[\s\S]*?(?:```|$))/).map((s,i)=>
 
 
 /* ---------- estado ---------- */
-const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:""});
+const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:""});
 let S={cfg:{repo:"https://github.com/CarlosFabrishioVenegas/data-science-experto",branch:"main",nb:"",sel:"m01-t01",tab:"leer",custom:{},hideBase:{},open:{m01:true}},t:{},ul:{}};
 const vget=k=>k==="cfg"?S.cfg:k.startsWith("ul-")?S.ul[k]:S.t[k];
 const peek=id=>S.t[id]||DEF;
@@ -516,6 +524,13 @@ window.addEventListener("pagehide",()=>{if(dirty.size)flush()});
 /* ---------- Claude ---------- */
 let ai=null,dl=null,busy=false;
 const REGLAS="Eres el tutor de posgrado en ciencia de datos de Fabrishio, ingeniero industrial y científico de datos en banca, con experiencia previa en cemento y minería en Perú. Responde en español, directo y conciso. Cuando aporte, aterriza el concepto en dos contextos: industria (minería y cemento) y banca. Si hay material de NotebookLM, es la fuente principal: distingue lo que sale del material de lo que agregas tú. No inventes cifras, casos, anécdotas ni citas; si un dato necesita comprobarse, márcalo con [verificar]. Escribe las fórmulas en texto plano con símbolos Unicode, sin LaTeX.";
+const CITAS="\nCITAS Y ATRIBUCIÓN: atribuye cada afirmación importante. Lo que sale del material de NotebookLM se atribuye al cuaderno; nombra una fuente concreta del cuaderno solo si el informe la nombra para esa idea. Lo que agregas de tu investigación lleva una referencia clásica y verificable (autor, año y obra) solo si estás seguro de que existe; si no, se atribuye a la investigación con Claude, sin inventar referencia. Nunca inventes autores, años, títulos, páginas, enlaces ni cifras; un dato que no puedas respaldar va con [verificar].\n";
+const MILESTONE=/(^|[^\wáéíóúñ])(estudié|hoy estudié|aprendí|terminé|completé|acabo de (estudiar|terminar|aprender|completar)|mi avance|mi progreso|mi ruta de estudio)(?![\wáéíóúñ])/i;
+function srcTitles(t){return t.src.filter(s=>!/~\d|^\d+$/.test(s)).slice(0,40).join("; ")}
+function svgText(s){if(!s)return "";try{const d=new DOMParser().parseFromString(s,"image/svg+xml");return [...d.querySelectorAll("text")].map(x=>x.textContent.replace(/\s+/g," ").trim()).filter(Boolean).join("\n")}catch(e){return ""}}
+function pubRule(t){const p=peek(t.id),has=!!(p.fuente.trim()||NBLEC[t.id]||htmlText(p));
+  return "\nCÓMO USAR LAS FUENTES: "+(has?"une dos bases: el material de NotebookLM de arriba (informe y teoría en HTML, que salen de los libros del cuaderno) y tu propia investigación. Lleva al texto las ideas, fórmulas y datos importantes del cuaderno; lo que el cuaderno no cubre, complétalo con tu investigación directamente y sin marcas de vacío; corrige sus errores dentro de la explicación sin anunciarlo.":"todavía no hay material de NotebookLM: escribe desde tu investigación.")+CITAS+
+  "Cierra con «## Referencias»: (a) «Cuaderno de NotebookLM del ámbito "+t.an+"», con 2 a 4 títulos exactos de esta lista que por su título traten el tema, presentados como lecturas del cuaderno: "+srcTitles(t)+"; (b) las referencias de tu investigación que citaste, con autor, año y obra, solo si estás seguro de que existen; (c) una línea final: «Elaborado con el cuaderno de NotebookLM y la investigación con Claude».\n"}
 function ctx(t){const p0=peek(t.id),p={fuente:p0.fuente.trim()||(NBLEC[t.id]?LEC[t.id]:""),notas:(LEC[t.id]&&!NBLEC[t.id]?"LECCIÓN DE LA PLATAFORMA:\n"+LEC[t.id]+"\n":"")+p0.notas};
   return "TEMA: "+t.name+"\nÁMBITO "+t.an+": "+t.aName+"\n"+
     (p.fuente.trim()?"\nMATERIAL DE NOTEBOOKLM (fuente principal):\n\"\"\"\n"+p.fuente.slice(0,60000)+"\n\"\"\"\n":"\n(Todavía no hay informe de NotebookLM pegado para este tema.)\n")+
@@ -531,20 +546,36 @@ function why(e){const c=e&&e.code;
   if(c==="none")return "Claude no está disponible en esta vista. Abre la plataforma desde claude.ai con tu sesión iniciada.";
   if(c==="not_granted")return "No se dio permiso para consultar a Claude desde esta página.";
   if(c==="rate_limited")return "Se alcanzó el límite de consultas. Espera un momento y vuelve a intentar.";
+  if(c==="images_unavailable")return "Esta vista no puede enviar imágenes a Claude. Abre la plataforma desde claude.ai y acepta el permiso para imágenes.";
+  if(c==="image_rejected")return "Claude no aceptó la imagen. Prueba con un PNG o JPG más liviano.";
+  if(c==="prompt_too_large")return "El material del tema es demasiado largo para una sola consulta. Acorta el informe o la lección e intenta de nuevo.";
   return "No se pudo completar la consulta"+(e&&e.message?": "+e.message:".");}
 const MODELS=[["claude-opus-5-5","Opus 5.5"],["claude-sonnet-5-5","Sonnet 5.5"]];
 let lastModel="";
 async function ask(input,opt={}){
   if(!ai)throw {code:"none"};
   const long=opt.tier==="complex",model=long?(S.cfg.mLong||"claude-opus-5-5"):(S.cfg.mFast||"claude-sonnet-5-5");
-  const r=await ai(input,{onText:opt.onText,model,modelTier:long?"complex":"default",cache:false});
+  const o={onText:opt.onText,model,modelTier:long?"complex":"default",cache:false};if(opt.images&&opt.images.length)o.images=opt.images;
+  const r=await ai(input,o);
   lastModel=typeof r.modelApplied==="string"?r.modelApplied:model;
   return r;
 }
-function note(text,err){const el=$("#msg");if(el){el.textContent=text||"";el.classList.toggle("err",!!err)}}
+function note(text,err){for(const el of document.querySelectorAll("#msg,#msg2")){el.textContent=text||"";el.classList.toggle("err",!!err)}}
+async function imgCaps(){try{const l=ai&&typeof ai.limits==="function"?await ai.limits():null;return l&&l.images||null}catch(e){return null}}
+function loadImg(u){return new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j({message:"no pude leer la imagen"});i.src=u})}
+async function visionSet(src,max){const cap=await imgCaps();if(!cap||!src)return {imgs:[],W:0,H:0};
+  const bl=await imgBlob(src),u=URL.createObjectURL(bl);
+  try{const im=await loadImg(u),W=im.naturalWidth,H=im.naturalHeight,out=[],lim=Math.max(1,Math.min(max||4,cap.maxCount||1));
+    const cut=async(x,y,w,h)=>{const s=Math.min(1,Math.sqrt(1.15e6/(w*h))),c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));
+      const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,x,y,w,h,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,"image/jpeg",0.9));if(b)out.push(b)};
+    await cut(0,0,W,H);
+    const n=Math.min(lim-1,3,Math.ceil(W*H/1.15e6));
+    if(n>=2){const vert=H>=W,L=vert?H:W,ov=Math.round(L*0.04);for(let i=0;i<n;i++){const a=Math.max(0,Math.round(i*L/n-ov)),b=Math.min(L,Math.round((i+1)*L/n+ov));if(vert)await cut(0,a,W,b-a);else await cut(a,0,b-a,H)}}
+    return {imgs:out,W,H}}finally{URL.revokeObjectURL(u)}}
+function visionNote(n,what){return "IMÁGENES ADJUNTAS: la 1 es "+what+" completa, reducida"+(n>1?"; de la 2 a la "+n+" son franjas de esa misma imagen, en orden, a mayor resolución para leer bien el texto":"")+".\n"}
 async function guarded(fn){
   if(busy)return;busy=true;document.body.classList.add("busy");note("Claude está trabajando…");
-  try{await fn();note("")}catch(e){note(why(e),true)}
+  try{await fn();const el=$("#msg");if(!el||/…$/.test(el.textContent))note("")}catch(e){note(why(e),true)}
   busy=false;document.body.classList.remove("busy");
 }
 
@@ -590,17 +621,19 @@ function viewEstudio(){
     '<div class="head"><div class="hero"><div><span class="eyebrow">Ámbito '+pad(t.an)+" · "+esc(t.aName)+" · tema "+t.an+"."+t.k+'</span><h1>'+esc(t.name)+'</h1></div>'+
     '<div class="ring" title="'+nd+" de "+TABS.length+' pasos completados"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rb" cx="24" cy="24" r="20"/><circle class="rf" cx="24" cy="24" r="20" stroke-dasharray="'+(125.66*nd/TABS.length)+' 125.66"/></svg><b>'+nd+"/"+TABS.length+'</b></div></div>'+
     '<div class="row"><div class="seg" role="group" aria-label="Estado del tema">'+["Pendiente","En estudio","Estudiado"].map((l,i)=>'<button data-act="st" data-v="'+i+'" aria-pressed="'+(p.st===i)+'">'+l+'</button>').join("")+'</div>'+
-    (p.pub?'<span class="pill">Publicado el '+esc(p.pub)+'</span>':"")+'<span class="grow"></span>'+(prev?'<button class="btn s" data-act="sel" data-id="'+prev.id+'">Tema anterior</button>':"")+(next?'<button class="btn s" data-act="sel" data-id="'+next.id+'">Tema siguiente</button>':"")+'</div></div>'+
+    (p.pub?'<span class="pill">Publicado el '+esc(p.pub)+'</span>':"")+'<span class="grow"></span><button class="btn s abtn" data-act="sheetopen" title="Revisar coherencia, claridad y citas de todo el tema"><i class="adot a-'+auditState(t,p)+'"></i>Coherencia y citas</button>'+(prev?'<button class="btn s" data-act="sel" data-id="'+prev.id+'">Tema anterior</button>':"")+(next?'<button class="btn s" data-act="sel" data-id="'+next.id+'">Tema siguiente</button>':"")+'</div></div>'+
     '<div class="steps" role="tablist">'+TABS.map((x,i)=>'<button role="tab" data-act="tab" data-v="'+x[0]+'" aria-selected="'+(tab===x[0])+'" class="'+(isDone(x[0],p,t)?"done":"")+'"><span class="i">'+(isDone(x[0],p,t)?"✓":i+1)+'</span>'+x[1]+'</button>').join("")+'</div>'+
-    '<div class="pane">'+pane(t,p)+'<div class="msg" id="msg" role="status"></div></div></section></div></div>';
+    '<div class="pane">'+pane(t,p)+'<div class="msg" id="msg" role="status"></div></div></section></div></div>'+(SHEET==="audit"?auditSheet(t,p):SHEET==="img"&&LIGHT?lightbox():"");
 }
-function cumple(t,p){const r=p.ruta||{},raw=!!(p.fuente.trim()||NBLEC[t.id]);
+function cumple(t,p){const r=p.ruta||{},raw=!!(p.fuente.trim()||NBLEC[t.id]),as=auditState(t,p);
   const it=[[raw,"Informe de NotebookLM cargado","estudiar","NotebookLM"],[!!nbHtml(p),"Teoría interactiva HTML cargada","estudiar","NotebookLM"],[!!infoSrc(p),"Infografía de NotebookLM subida","estudiar","NotebookLM"],[!!r.audio,"Resumen en audio escuchado","estudiar","NotebookLM"],
-    [!!p.leccion.trim(),"Lección revisada por Claude","leer","Leer"],[!!p.htmlRev.trim(),"Lógica del HTML revisada por Claude","leer","Leer"],[p.best!=null,"Práctica hecha (tarjetas y quiz)","practicar","Practicar"],
-    [!!p.infoClaude,"Infografía de Claude generada","graficos","Gráficos"],[!!p.resumen.trim(),"Resumen de Claude","resumen","Resumen"],[!!p.post.trim(),"Post de LinkedIn redactado","linkedin","LinkedIn"],[!!p.pub,"Post publicado","linkedin","LinkedIn"],[FILES.every(f=>p.files[f[0]]),"Archivos subidos a GitHub","repo","Repositorio"]];
+    [!!p.leccion.trim(),"Lección revisada por Claude","leer","Leer"],[!!p.htmlRev.trim(),"Lógica del HTML revisada por Claude","leer","Leer"],[nbFixFresh(p),"Vacíos de la infografía de NotebookLM completados por Claude","estudiar","NotebookLM"],[p.best!=null,"Práctica hecha (tarjetas y quiz)","practicar","Practicar"],
+    [!!p.infoClaude,"Infografía de Claude generada","graficos","Gráficos"],[!!p.resumen.trim(),"Resumen de Claude","resumen","Resumen"],[!!p.post.trim(),"Post de LinkedIn redactado","linkedin","LinkedIn"],
+    [as==="ok","Coherencia, claridad y citas revisadas"+(as==="fix"?": hay piezas por corregir":as==="old"?": revisión desactualizada":""),"audit","Revisar"],
+    [!!p.pub,"Post publicado","linkedin","LinkedIn"],[FILES.every(f=>p.files[f[0]]),"Archivos subidos a GitHub","repo","Repositorio"]];
   const n=it.filter(x=>x[0]).length;
-  return '<div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Flujo del tema, paso a paso</h2><span class="pill">'+n+' de '+it.length+'</span></div><ul class="chk2">'+it.map(x=>'<li class="'+(x[0]?"ok":"no")+'">'+(x[0]?"✓ ":"• ")+esc(x[1])+' <button class="lnk" data-act="tab" data-v="'+x[2]+'">'+esc(x[3])+'</button></li>').join("")+'</ul></div>'}
-function paneEstudiar(t,p){
+  return '<div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Flujo del tema, paso a paso</h2><span class="pill">'+n+' de '+it.length+'</span></div><ul class="chk2">'+it.map(x=>'<li class="'+(x[0]?"ok":"no")+'">'+(x[0]?"✓ ":"• ")+esc(x[1])+' <button class="lnk" '+(x[2]==="audit"?'data-act="sheetopen"':'data-act="tab" data-v="'+x[2]+'"')+'>'+esc(x[3])+'</button></li>').join("")+'</ul></div>'}
+function paneEstudiar(t,p){ensurePngs(t.id);
   const nb=p.nb||t.nbUrl;
   return cumple(t,p)+'<div class="grid2"><div class="box"><h2>1. Pide el material a NotebookLM</h2><p class="hint">Seis prompts separados para este tema: informe, tarjetas, cuestionario, la teoría como página HTML interactiva, un resumen en audio para escuchar y una infografía en boceto con el estilo fijo de la serie. Cópialos en tu cuaderno, que ya tiene los libros cargados.</p>'+
     nbPrompts(t).map(x=>'<div><div class="row" style="justify-content:space-between"><h3>'+x[0]+'</h3><button class="btn s" data-act="copy" data-from="'+x[1]+'">Copiar</button></div>'+'<p class="hint">'+(x[3]?esc(x[3])+' ':'')+x[2].length.toLocaleString("es")+' caracteres (máximo 4 000).</p>'+'<pre id="'+x[1]+'">'+esc(x[2])+'</pre></div>').join("")+
@@ -632,7 +665,7 @@ function paneGraficos(t,p){
     p.charts.map((c,i)=>'<figure class="fig" style="margin:0"><h3>'+esc(c.titulo||c.pedido)+'</h3><div class="plot" id="plot-'+i+'"></div><p class="hint">'+esc(c.lectura||"")+'</p><div class="row"><button class="btn s" data-act="figpng" data-i="'+i+'">Guardar PNG para el repositorio</button><button class="btn s" data-act="figdel" data-i="'+i+'">Quitar</button></div></figure>').join("");
 }
 function paneResumen(t,p){
-  return '<div><h2>Resumen de 4 a 5 páginas</h2><p class="hint">Claude redacta entre 2 000 y 2 400 palabras a partir de tu informe de NotebookLM. Sirve como artículo de LinkedIn y como PDF adjunto. Revísalo antes de publicar: los puntos marcados con [verificar] necesitan fuente.</p></div>'+
+  return '<div><h2>Artículo para el equipo (4 a 5 páginas)</h2><p class="hint">Claude redacta entre 2 000 y 2 400 palabras con lo que encontró la investigación: tu informe de NotebookLM, la lección verificada y su propia investigación, con citas y una sección de referencias. Sirve como artículo de LinkedIn y como PDF para el equipo. Los puntos marcados con [verificar] necesitan fuente; usa «Coherencia y citas» antes de publicar.</p></div>'+
     '<div class="row"><button class="btn p" data-act="genres">'+(p.resumen.trim()?"Volver a generar":"Generar resumen con Claude")+'</button>'+
     '<button class="btn" data-act="copy" data-from="f-resumen">Copiar</button><button class="btn" data-act="dlmd">Descargar .md</button><button class="btn" data-act="dlhtml">Descargar versión imprimible</button>'+
     '<a class="btn" href="https://www.linkedin.com/article/new/" rel="noopener">Abrir editor de artículos de LinkedIn</a></div>'+
@@ -644,25 +677,29 @@ const fdate=d=>d.toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:
 const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 function queue(){return allTopics().filter(t=>{const p=peek(t.id);return p.post.trim()&&!p.pub}).sort((a,b)=>peek(a.id).readyAt-peek(b.id).readyAt)}
 function shrink(f,max,qq){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",qq))};im.onerror=()=>rej({message:"no se pudo leer la imagen"});im.src=u})}
-function genPostRev(){const t=current(),p=peek(t.id);
-  stream("postRev",REGLAS+"\n\n"+(p.leccion.trim()?"LECCIÓN QUE ESTUDIÓ:\n"+p.leccion.slice(0,9000)+"\n":ctx(t).slice(0,20000))+"\nPOST DE LINKEDIN A REVISAR:\n\"\"\"\n"+p.post+"\n\"\"\"\n"+(infoSrc(p)?"Lleva adjunta la infografía del tema hecha en NotebookLM.\n":"Todavía no tiene infografía adjunta.\n")+"TAREA: revisa el post como editor exigente de LinkedIn para un científico de datos. Formato Markdown:\n## Veredicto (una línea: listo para publicar o necesita cambios)\n## Exactitud técnica (cada afirmación mal o imprecisa frente a la lección, con la corrección)\n## Gancho y estructura (si las dos primeras líneas se entienden solas antes de «ver más», ritmo, longitud)\n## Claridad y tono (frases a cortar, jerga, vocabulario que suena a texto generado)\n## Cierre y hashtags\n## Relación con la infografía (qué debe decir el post para que la imagen se entienda)\n## Versión corregida\nCierra con la versión corregida completa dentro de un bloque ```text```, texto plano, entre 180 y 260 palabras, sin emojis, con pregunta final y 3 a 5 hashtags. No inventes vivencias: si hace falta una, deja [tu observación aquí].","default")}
+async function genPostRev(){if(busy)return;const t=current(),p=peek(t.id),list=postImgs(t,p);let imgs=[];
+  try{for(const x of list){const v=await visionSet(x[0],1);imgs.push(...v.imgs)}const cap=await imgCaps();if(cap&&imgs.length>cap.maxCount)imgs=imgs.slice(0,cap.maxCount)}catch(e){imgs=[]}
+  stream("postRev",REGLAS+"\n\n"+(p.leccion.trim()?"LECCIÓN VERIFICADA POR CLAUDE:\n"+p.leccion.slice(0,9000)+"\n":ctx(t).slice(0,20000))+CITAS+"\nTÍTULOS DE LAS FUENTES DEL CUADERNO DE ESTE ÁMBITO: "+srcTitles(t)+"\nPOST DE LINKEDIN A REVISAR:\n\"\"\"\n"+p.post+"\n\"\"\"\n"+
+   (imgs.length?"IMÁGENES ADJUNTAS: "+(imgs.length>1?"la 1 es la infografía del cuaderno de NotebookLM y la 2 la infografía de Claude; las dos van adjuntas al post.":"la infografía que va adjunta al post.")+"\n":list.length?"El post lleva "+list.length+" infografía(s) adjunta(s), pero en esta revisión no las puedes ver.\n":"Todavía no tiene infografías adjuntas.\n")+
+   "TAREA: revisa el post como editor exigente de contenido técnico en LinkedIn. El post debe compartir con la red y el equipo lo que encontró la investigación del tema, no contar un hito personal. Formato Markdown:\n## Veredicto (una línea: listo para publicar o necesita cambios)\n## Enfoque de contenido (¿aporta información útil de la investigación o suena a «estudié» o «terminé»?, qué cambiar)\n## Exactitud técnica (cada afirmación mal o imprecisa frente a la lección, con la corrección)\n## Coherencia con las infografías (si las ves: ¿dicen lo mismo que el post?, ¿qué debe decir el post para que se entiendan?)\n## Citas (¿la línea «Fuentes:» es correcta y verificable?, ¿algo atribuido a una fuente que no lo respalda?, ¿datos sin respaldo?)\n## Gancho, estructura y tono (las dos primeras líneas antes de «ver más», ritmo, longitud, frases a cortar, vocabulario que suena a texto generado)\n## Versión corregida\nCierra con la versión corregida completa dentro de un bloque ```text```, texto plano, entre 180 y 260 palabras, sin emojis, con la pregunta abierta, la línea «Fuentes:» y de 3 a 5 hashtags al final. No inventes vivencias: si hace falta una, deja [tu observación aquí].","default",imgs)}
 async function toData(u){if(!u||u.startsWith("data:"))return u;const bl=await (await fetch(u)).blob();return await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(bl)})}
 async function liDoc(t,fname){const p=peek(t.id),P=pal(t.an),body=p.resumen.trim()||p.leccion.trim();
   if(!body&&!p.post.trim())throw {message:"primero escribe la lección o el resumen del tema"};
-  const nb=await toData(infoSrc(p));let figs="";
+  const nb=await toData(nbPostSrc(p));let figs="";let bodyHtml=body?md(body):"",dek="";
+  {const m=bodyHtml.match(/^\s*<h([12])>([\s\S]*?)<\/h\1>/);if(m){dek=(new DOMParser().parseFromString(m[2],"text/html").body.textContent||"").trim();bodyHtml=bodyHtml.slice(m[0].length);if(dek.toLowerCase()===ttl(t).toLowerCase()||dek.toLowerCase()===t.name.toLowerCase())dek=""}}
   if(typeof Plotly!=="undefined")for(const c of p.charts.slice(0,4)){try{const d=document.createElement("div");d.style.cssText="position:fixed;left:-9999px;width:900px;height:520px";document.body.appendChild(d);
     await Plotly.newPlot(d,clone(c.fig.data||[]),{...clone(c.fig.layout||{}),width:900,height:520,paper_bgcolor:"#fff",plot_bgcolor:"#fff",font:{family:"Helvetica, Arial, sans-serif",color:"#1d1d1f"}},{staticPlot:true});
     const png=await Plotly.toImage(d,{format:"png",width:900,height:520,scale:2});Plotly.purge(d);d.remove();
     figs+='<figure><img src="'+png+'" alt="'+esc(c.titulo)+'"><figcaption><b>'+esc(c.titulo)+'.</b> '+esc(c.lectura||"")+'</figcaption></figure>'}catch(e){}}
-  const css=':root{--a:'+P.acc+';--ink:#0e1a3c}*{box-sizing:border-box}body{margin:0;background:#f4f5f8;color:#1d1d1f;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}main{max-width:860px;margin:0 auto;background:#fff;padding:0 0 48px}header{border-top:10px solid var(--a);padding:28px 32px 18px;background:'+P.soft+'}header small{font:600 13px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:'+P.ink+'}header h1{color:var(--ink);font-size:clamp(28px,5vw,42px);line-height:1.1;margin:.3em 0 .2em}section{padding:8px 32px}h2{color:var(--ink);border-bottom:3px solid var(--a);padding-bottom:6px;margin-top:36px}h3{color:'+P.ink+'}img,svg{max-width:100%;height:auto;display:block;margin:12px auto;border-radius:12px}figure{margin:20px 0}figcaption{font-size:15px;color:#5a6275}blockquote,.note{background:#f4f5f8;border-left:5px solid var(--a);padding:12px 16px;border-radius:10px;margin:0 0 16px}pre{background:#0e1a3c;color:#e8ecf5;padding:14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid #d9dce3;padding:6px 10px}.post{white-space:pre-wrap;background:#f4f5f8;border-radius:12px;padding:16px 20px}.mk{font-weight:600}.n-vac b,.n-acl b{display:block;font-size:12px;text-transform:uppercase;color:'+P.ink+'}footer{padding:24px 32px;color:#5a6275;font-size:14px;border-top:1px solid #e3e5ea;margin-top:32px}@media(max-width:600px){header,section,footer{padding-left:16px;padding-right:16px}}';
+  const css=':root{--a:'+P.acc+';--ink:#0e1a3c}*{box-sizing:border-box}body{margin:0;background:#f4f5f8;color:#1d1d1f;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}main{max-width:860px;margin:0 auto;background:#fff;padding:0 0 48px}header{border-top:10px solid var(--a);padding:28px 32px 18px;background:'+P.soft+'}header small{font:600 13px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:'+P.ink+'}header h1{color:var(--ink);font-size:clamp(28px,5vw,42px);line-height:1.1;margin:.3em 0 .2em}header .dek{font-size:20px;line-height:1.35;color:#3a3a3c;margin:.1em 0 .3em}section{padding:8px 32px}h2{color:var(--ink);border-bottom:3px solid var(--a);padding-bottom:6px;margin-top:36px}h3{color:'+P.ink+'}img,svg{max-width:100%;height:auto;display:block;margin:12px auto;border-radius:12px}figure{margin:20px 0}figcaption{font-size:15px;color:#5a6275}blockquote,.note{background:#f4f5f8;border-left:5px solid var(--a);padding:12px 16px;border-radius:10px;margin:0 0 16px}pre{background:#0e1a3c;color:#e8ecf5;padding:14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid #d9dce3;padding:6px 10px}.post{white-space:pre-wrap;background:#f4f5f8;border-radius:12px;padding:16px 20px}.mk{font-weight:600}.n-vac b,.n-acl b{display:block;font-size:12px;text-transform:uppercase;color:'+P.ink+'}footer{padding:24px 32px;color:#5a6275;font-size:14px;border-top:1px solid #e3e5ea;margin-top:32px}@media(max-width:600px){header,section,footer{padding-left:16px;padding-right:16px}}';
   const doc='<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(ttl(t))+' · Fabrishio · Ciencia de Datos</title><style>'+css+'</style></head><body><main>'+
-    '<header><small>Fabrishio · Ciencia de Datos · Ámbito '+pad(t.an)+' · '+esc(t.aName)+'</small><h1>'+esc(ttl(t))+'</h1></header>'+
+    '<header><small>Investigación para el equipo · Fabrishio · Ciencia de Datos · Ámbito '+pad(t.an)+' · '+esc(t.aName)+'</small><h1>'+esc(ttl(t))+'</h1>'+(dek?'<p class="dek">'+esc(dek)+'</p>':'')+'</header>'+
     (p.post.trim()?'<section><div class="post">'+esc(p.post.trim())+'</div></section>':"")+
-    (nb?'<section><h2>Infografía de NotebookLM</h2><img src="'+nb+'" alt="Infografía de NotebookLM sobre '+esc(t.name)+'"></section>':"")+
+    (nb?'<section><h2>Infografía de NotebookLM'+(nbUsesFix(p)?' (con los vacíos completados por Claude)':'')+'</h2><img src="'+nb+'" alt="Infografía de NotebookLM sobre '+esc(t.name)+'">'+(nbUsesFix(p)&&p.infoNbFixRev?'<details><summary>Qué completó y corrigió Claude</summary>'+md(p.infoNbFixRev)+'</details>':'')+'</section>':"")+
     (p.infoClaude?'<section><h2>Infografía de Claude</h2>'+cleanSvg(p.infoClaude)+'</section>':"")+
-    (body?'<section>'+md(body).replace(/<h2>/,'<h2>').replace(/^<h2>[^<]*<\/h2>/,"")+'</section>':"")+
+    (bodyHtml?'<section>'+bodyHtml+'</section>':"")+
     (figs?'<section><h2>Gráficos del tema</h2>'+figs+'</section>':"")+
-    '<footer>Elaborado por Fabrishio a partir de su cuaderno de NotebookLM ('+t.nsrc+' fuentes) y de la investigación de Claude. Fuentes del cuaderno: '+esc(t.src.slice(0,12).join("; "))+(t.src.length>12?"; …":"")+'.</footer></main></body></html>';
+    '<footer>'+(auditState(t,p)==="ok"?'Revisado por coherencia, claridad y citas el '+esc(new Date(p.auditAt).toLocaleDateString("es-PE"))+'. ':'')+'Elaborado por Fabrishio a partir de su cuaderno de NotebookLM ('+t.nsrc+' fuentes) y de la investigación de Claude. Fuentes del cuaderno: '+esc(t.src.slice(0,12).join("; "))+(t.src.length>12?"; …":"")+'.</footer></main></body></html>';
   await save(fname||"linkedin-"+pad(t.an)+"-"+pad(t.k)+"-"+slug(t.name)+".html",doc)}
 function infoSrc(p){return p.info?"/_blob/"+p.info:p.infoData||""}
 function srcBlob(src){if(src.startsWith("data:")){const c=src.indexOf(","),head=src.slice(5,c),body=src.slice(c+1),type=head.split(";")[0]||"application/octet-stream";
@@ -673,24 +710,39 @@ async function toPng(bl){const u=URL.createObjectURL(bl);try{const im=await new 
 function hashStr(s){let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return (x>>>0).toString(36)+"-"+s.length}
 function infoClSrc(p){if(!p.infoClaude)return "";if(p.infoClaudeImg&&p.infoClaudeImgOf===hashStr(p.infoClaude))return "/_blob/"+p.infoClaudeImg;
   const sv=cleanSvg(p.infoClaude);return sv?"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv):""}
-function postImgs(t,p){const a=[];const n=infoSrc(p),c=infoClSrc(p);if(n)a.push([n,"Infografía de NotebookLM sobre "+t.name]);if(c)a.push([c,"Infografía de Claude sobre "+t.name]);return a}
+function nbKey(p){return p.info?"a:"+p.info:p.infoData?"d:"+hashStr(p.infoData):""}
+function nbFixFresh(p){return !!(p.infoNbFix&&p.infoNbFixFrom&&p.infoNbFixFrom===nbKey(p))}
+function nbFixSrc(p){if(!nbFixFresh(p))return "";if(p.infoNbFixImg&&p.infoNbFixImgOf===hashStr(p.infoNbFix))return "/_blob/"+p.infoNbFixImg;const sv=cleanSvg(p.infoNbFix);return sv?"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv):""}
+function nbUsesFix(p){return nbFixFresh(p)&&p.infoNbUse!=="orig"}
+function nbPostSrc(p){return nbUsesFix(p)?nbFixSrc(p):infoSrc(p)}
+function postImgs(t,p){const a=[];const n=nbPostSrc(p),c=infoClSrc(p);if(n)a.push([n,(nbUsesFix(p)?"Infografía de NotebookLM completada por Claude sobre ":"Infografía de NotebookLM sobre ")+t.name]);if(c)a.push([c,"Infografía de Claude sobre "+t.name]);return a}
 const PNGJOB=new Set();
-async function ensureClaudePng(id,dropOld){const p=peek(id);if(!p.infoClaude||PNGJOB.has(id))return;const hv=hashStr(p.infoClaude);
-  if(p.infoClaudeImg&&p.infoClaudeImgOf===hv)return;const as=await use("assets");if(!as)return;PNGJOB.add(id);
-  try{const sv=cleanSvg(p.infoClaude);if(!sv)return;const bl=await svgPng(sv,2);
-    const r=await as.upload(new File([bl],"infografia-claude.png",{type:"image/png"}));
-    const q=T(id);if(hashStr(q.infoClaude)!==hv)return;const old=q.infoClaudeImg;q.infoClaudeImg=r.id;q.infoClaudeImgOf=hv;touch(id);
+async function ensurePng(id,f,dropOld){const p=peek(id),k=id+":"+f;if(!p[f]||PNGJOB.has(k))return;const hv=hashStr(p[f]);
+  if(p[f+"Img"]&&p[f+"ImgOf"]===hv)return;const as=await use("assets");if(!as)return;PNGJOB.add(k);
+  try{const sv=cleanSvg(p[f]);if(!sv)return;const bl=await svgPng(sv,2);
+    const r=await as.upload(new File([bl],(f==="infoClaude"?"infografia-claude":"infografia-notebooklm-completa")+".png",{type:"image/png"}));
+    const q=T(id);if(hashStr(q[f])!==hv)return;const old=q[f+"Img"];q[f+"Img"]=r.id;q[f+"ImgOf"]=hv;touch(id);
     if(dropOld&&old&&old!==r.id){try{await as.delete(old)}catch(e){}}
-    if(current().id===id&&/linkedin|graficos|repo/.test(S.cfg.tab)){const a=document.activeElement;if(!a||!/TEXTAREA|INPUT/.test(a.tagName))render()}}
-  catch(e){}finally{PNGJOB.delete(id)}}
+    if(!busy&&current().id===id&&/linkedin|graficos|repo|estudiar/.test(S.cfg.tab)){const a=document.activeElement;if(!a||!/TEXTAREA|INPUT/.test(a.tagName))render()}}
+  catch(e){}finally{PNGJOB.delete(k)}}
+function ensureClaudePng(id,dropOld){return ensurePng(id,"infoClaude",dropOld)}
+function ensurePngs(id){setTimeout(()=>{ensurePng(id,"infoClaude");if(nbFixFresh(peek(id)))ensurePng(id,"infoNbFix")},50)}
 async function imgBlob(src){if(src.startsWith("data:image/svg")){return await svgPng(decodeURIComponent(src.slice(src.indexOf(",")+1)),2)}return await srcBlob(src)}
 function nbInfoBox(t,p,ctxTab){const img=infoSrc(p);
-  return '<div class="infobox">'+(img?'<img class="infothumb" src="'+esc(img)+'" alt="Infografía de NotebookLM sobre '+esc(t.name)+'">':'<div class="infothumb empty">Sin infografía de NotebookLM</div>')+
+  return '<div class="infobox">'+(img?'<img class="infothumb" data-act="big" src="'+esc(img)+'" alt="Infografía de NotebookLM sobre '+esc(t.name)+'">':'<div class="infothumb empty">Sin infografía de NotebookLM</div>')+
     '<div><div class="row"><label class="btn '+(img?"s":"p")+'" for="f-infofile">'+(img?"Cambiar":"Subir infografía")+'</label><input type="file" id="f-infofile" accept="image/png,image/jpeg,image/webp" class="vh">'+
     (img?'<button class="btn s" data-act="dlinfo">Descargar</button><button class="btn s" data-act="infodel">Quitar</button>':"")+'</div>'+
-    '<p class="hint">'+(img?"Guardada con el tema. Aparece sola en la pestaña LinkedIn, en la vista previa y en el documento.":ctxTab==="linkedin"?"Genérala en NotebookLM con el prompt «Infografía», descárgala y súbela aquí o en la pestaña NotebookLM.":"Genérala en Studio con el prompt «Infografía» de arriba, descárgala como PNG y súbela aquí. Aparecerá sola en la pestaña LinkedIn.")+'</p></div></div>'}
+    '<p class="hint">'+(img?"Guardada con el tema. Aparece sola en la pestaña LinkedIn, en la vista previa y en el documento.":ctxTab==="linkedin"?"Genérala en NotebookLM con el prompt «Infografía», descárgala y súbela aquí o en la pestaña NotebookLM.":"Genérala en Studio con el prompt «Infografía» de arriba, descárgala como PNG y súbela aquí. Aparecerá sola en la pestaña LinkedIn.")+'</p></div></div>'+(img?nbFixBox(t,p):"")}
+function nbFixBox(t,p){const fr=nbFixFresh(p),src=nbFixSrc(p),stale=p.infoNbFix&&!fr,use=p.infoNbUse||"fix";
+  if(!fr)return '<div class="fixbox"><div class="row"><button class="btn p" data-act="nbfixinfo">Completar vacíos con Claude</button></div><p class="hint">'+(stale?"Cambiaste la infografía: vuelve a completarla. ":"")+'En un clic y en modo investigación, Claude lee la infografía, encuentra lo que falta o está mal, lo investiga y la redibuja completa con el estilo de la serie.</p></div>';
+  return '<div class="fixbox"><h3 class="sub">Versión completa por Claude</h3><div class="infobox">'+(src?'<img class="infothumb" data-act="big" src="'+esc(src)+'" alt="Infografía de NotebookLM completada por Claude sobre '+esc(t.name)+'">':'<div class="infothumb empty">Versión completa</div>')+
+    '<div><div class="seg" role="group" aria-label="Versión que va a LinkedIn">'+[["fix","Usar la completa"],["orig","Usar la original"]].map(x=>'<button data-act="nbuse" data-v="'+x[0]+'" aria-pressed="'+(use===x[0])+'">'+x[1]+'</button>').join("")+'</div>'+
+    '<div class="row"><button class="btn s" data-act="dlnbfix">Descargar PNG</button>'+(p.infoNbFixAdd?'<button class="btn s" data-act="copyadd">Copiar complemento para NotebookLM</button>':"")+'<button class="btn s" data-act="nbfixinfo">Rehacer</button>'+(UNDO[t.id+":infoNb"]?'<button class="btn s" data-act="undo" data-v="infoNb">Deshacer</button>':"")+'</div>'+
+    '<p class="hint">'+(use==="fix"?"Esta versión es la que va al post, al documento y al repositorio.":"Al post va la original de NotebookLM.")+'</p></div></div>'+
+    (p.infoNbFixRev?'<details><summary>Qué completó y corrigió Claude</summary><div class="reader" style="font-size:15px">'+md(p.infoNbFixRev)+'</div></details>':"")+
+    (p.infoNbFixAdd?'<details><summary>Complemento para agregar al cuaderno</summary><p class="hint">Pégalo en NotebookLM con «Agregar fuente → Texto copiado» para que los próximos informes, audios e infografías ya no tengan estos vacíos.</p><div class="reader" style="font-size:15px">'+md(p.infoNbFixAdd)+'</div></details>':"")+'</div>'}
 function clInfoBox(t,p){const img=infoClSrc(p);
-  return '<div class="infobox">'+(img?'<img class="infothumb" src="'+esc(img)+'" alt="Infografía de Claude sobre '+esc(t.name)+'">':'<div class="infothumb empty">Sin infografía de Claude</div>')+
+  return '<div class="infobox">'+(img?'<img class="infothumb" data-act="big" src="'+esc(img)+'" alt="Infografía de Claude sobre '+esc(t.name)+'">':'<div class="infothumb empty">Sin infografía de Claude</div>')+
     '<div><div class="row">'+(img?'<button class="btn s" data-act="infopng">Descargar PNG</button><button class="btn s" data-act="tab" data-v="graficos">Ver en Gráficos</button>':'<button class="btn p" data-act="geninfo">Generar ahora</button>')+'</div>'+
     '<p class="hint">'+(img?(p.infoClaudeImg&&p.infoClaudeImgOf===hashStr(p.infoClaude)?"PNG guardado con el tema; aparece solo en la vista previa y en el documento.":"Se está guardando como PNG con el tema."):"Claude la arma con el informe, la teoría HTML de NotebookLM y su investigación. Al generarla aparece sola aquí.")+'</p></div></div>'}
 function liPreview(t,p,full,imgs){imgs=imgs||postImgs(t,p);const txt=p.post.trim(),lines=txt.split("\n"),cut=!full&&(txt.length>210||lines.length>3);
@@ -707,17 +759,19 @@ function postChecks(p){const s=p.post.trim(),w=s?s.split(/\s+/).length:0,tags=(s
     [w>=150&&w<=300,"Entre 150 y 300 palabras ("+w+")"],
     [first.length>0&&first.length<=150,"Gancho corto: la primera línea se lee completa antes de «ver más»"],
     [tags>=3&&tags<=5,"De 3 a 5 hashtags ("+tags+")"],
-    [/\?$/.test(body),"Termina con una pregunta abierta"],
+    [/\?$/.test(body.replace(/\n\s*fuentes?:[^\n]*$/i,"").trim()),"Cierra con una pregunta abierta (antes de «Fuentes:»)"],
+    [s.length>0&&!MILESTONE.test(s),"Enfoque de contenido: comparte hallazgos, no un hito personal («estudié», «terminé»…)"],
+    [/(^|\n)\s*fuentes?:/i.test(s),"Dice de dónde sale el contenido (línea «Fuentes:»)"],
     [s.length>0&&!/\[(tu observación aquí|verificar)/i.test(s),"Sin marcas pendientes ([tu observación aquí] o [verificar])"],
-    [!!infoSrc(p),"Infografía de NotebookLM adjunta"],[!!p.infoClaude,"Infografía de Claude adjunta"]];
+    [!!nbPostSrc(p),nbUsesFix(p)?"Infografía de NotebookLM adjunta (versión completa por Claude)":"Infografía de NotebookLM adjunta"],[!!p.infoClaude,"Infografía de Claude adjunta"]];
   return '<ul class="chk2">'+c.map(x=>'<li class="'+(x[0]?"ok":"no")+'">'+(x[0]?"✓ ":"• ")+esc(x[1])+'</li>').join("")+'</ul>'}
-function paneLinkedin(t,p){setTimeout(()=>ensureClaudePng(t.id),50);
+function paneLinkedin(t,p){ensurePngs(t.id);
   const qi=queue().findIndex(x=>x.id===t.id),sl=slots(Math.max(qi+1,1)),img=infoSrc(p);
-  return '<div><h2>Publicación en LinkedIn</h2><p class="hint">Publicas martes y viernes. '+(p.pub?"Este tema ya está publicado.":qi>=0?"Según tu cola, a este tema le toca el "+fdate(sl[qi])+".":"Cuando el texto esté listo, este tema entra a la cola de publicación.")+'</p></div>'+
+  return '<div><h2>Publicación en LinkedIn</h2><p class="hint">El post comparte con tu red y tu equipo lo que encontró la investigación del tema: hallazgos, cómo aplicarlos y de dónde salen. Publicas martes y viernes. '+(p.pub?"Este tema ya está publicado.":qi>=0?"Según tu cola, a este tema le toca el "+fdate(sl[qi])+".":"Cuando el texto esté listo, este tema entra a la cola de publicación.")+'</p></div>'+
     '<div class="grid2"><div class="box"><h3>1. Texto del post</h3><div class="row"><button class="btn p" data-act="genpost">'+(p.post.trim()?"Volver a generar":"Redactar post con Claude")+'</button><button class="btn" data-act="revpost"'+(p.post.trim()?"":" disabled")+'>Revisar el post con Claude</button><button class="btn" data-act="copy" data-from="f-post">Copiar</button></div>'+
     '<textarea id="f-post" data-f="post" rows="14" placeholder="Relato para LinkedIn">'+esc(p.post)+'</textarea><div class="msg" id="cnt-post">'+p.post.length+' de 3 000 caracteres</div>'+
     '<h3>2. Infografías del post</h3><p class="hint">Se cargan solas desde las pestañas NotebookLM y Gráficos. LinkedIn las muestra lado a lado.</p>'+
-    '<h3 class="sub">De NotebookLM</h3>'+nbInfoBox(t,p,"linkedin")+'<h3 class="sub">De Claude</h3>'+clInfoBox(t,p)+
+    '<h3 class="sub">De NotebookLM'+(nbUsesFix(p)?" · versión completa por Claude":"")+'</h3>'+nbInfoBox(t,p,"linkedin")+'<h3 class="sub">De Claude</h3>'+clInfoBox(t,p)+
     (postImgs(t,p).length?'<div class="row"><button class="btn" data-act="dlboth">Descargar '+(postImgs(t,p).length>1?"ambas":"la infografía")+' para adjuntar</button></div>':"")+
     '<h3>3. Revisión antes de publicar</h3>'+postChecks(p)+
     '<div class="reader" style="font-size:15px" id="live-postRev">'+(p.postRev.trim()?md(p.postRev):"")+'</div>'+(/```/.test(p.postRev)?'<div class="row"><button class="btn" data-act="postfix">Usar la versión corregida</button></div>':"")+
@@ -731,7 +785,7 @@ function paneLinkedin(t,p){setTimeout(()=>ensureClaudePng(t.id),50);
     '<textarea id="f-guion" data-f="guion" rows="9" placeholder="Título y puntos de cada lámina">'+esc(p.guion)+'</textarea></details></div></div>';
 }
 const FILES=[["nb","Notebook de práctica","practica.ipynb"],["inf","Informe de NotebookLM","informe-notebooklm.md"],["htm","Teoría HTML de NotebookLM","teoria.html"],["ig1","Infografía de NotebookLM","infografia-notebooklm.png"],["lec","Lección de Claude","leccion-claude.md"],["ig2","Infografía de Claude","infografia-claude.png"],["res","Resumen de Claude","resumen-claude.md"],["doc","Documento para LinkedIn","linkedin.html"]];
-function paneRepo(t,p){setTimeout(()=>ensureClaudePng(t.id),50);
+function paneRepo(t,p){ensurePngs(t.id);
   const repo=S.cfg.repo.replace(/\/+$/,""),br=S.cfg.branch||"main",f=folder(t);
   const gh=repo.match(/github\.com\/([^/]+\/[^/]+)/);
   return '<div><h2>Archivos de este tema en GitHub</h2><p class="hint">Carpeta del tema: <code>'+esc(f)+'</code>. Cada «Descargar» guarda el archivo con el nombre exacto que va en GitHub: súbelo tal cual y marca la casilla. Los gráficos del paso 3 van en la subcarpeta <code>graficos</code>.</p></div>'+
@@ -1952,6 +2006,7 @@ function route(){const h=location.hash.slice(1);return ["inicio","estudio","labo
 function render(){
   const r=route();
   document.querySelectorAll("[data-nav]").forEach(a=>a.setAttribute("aria-current",a.dataset.nav===r?"page":"false"));
+  if(r!=="estudio"){SHEET="";LIGHT=""}document.body.classList.toggle("noscroll",!!SHEET);
   $("#app").innerHTML=r==="panel"?viewPanel():r==="ajustes"?viewAjustes():r==="inicio"?viewInicio():r==="laboratorio"?viewLab():r==="guia"?viewGuia():viewEstudio();
   if(r==="ajustes")runDiag();
   if(r==="laboratorio")drawLab();
@@ -2002,13 +2057,14 @@ function svgPng(svg,scale){return new Promise((res,rej)=>{const vb=(svg.match(/v
   const w=wh[2]||1080,hh=wh[3]||1350,im=new Image(),u=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));
   im.onload=()=>{const c=document.createElement("canvas");c.width=w*scale;c.height=hh*scale;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej({message:"no se pudo crear el PNG"}),"image/png")};
   im.onerror=()=>rej({message:"no se pudo dibujar la infografía"});im.src=u})}
-async function makeInfoClaude(){const t=current(),P=pal(t.an);
-  await guarded(async()=>{const p0=peek(t.id);
+async function makeInfoClaude(){const t=current();await guarded(async()=>{if(peek(t.id).infoClaude)UNDO[t.id+":infoClaude"]=snap(peek(t.id),["infoClaude","infoRev"]);await infoClaudeCore(t,"");render();await ensurePng(t.id,"infoClaude",true);render();note("Infografía de Claude lista. Ya aparece en la pestaña LinkedIn.")})}
+async function infoClaudeCore(t,extra){const P=pal(t.an);
+  {const p0=peek(t.id);
     const prompt=REGLAS+"\n\n"+ctx(t)+guiaCtx(t)+(p0.leccion.trim()?"\nLECCIÓN REVISADA POR CLAUDE:\n"+p0.leccion.slice(0,14000)+"\n":"")+
     "\nTAREA: diseña la infografía del tema «"+ttl(t)+"» como un único SVG. Une tres bases: el informe de NotebookLM, la teoría en HTML de NotebookLM (sigue su orden de secciones) y tu investigación. El objetivo es que, con solo mirarla, se entienda el tema completo de cero a experto.\n"+
     "FORMATO: devuelve SOLO el código <svg>…</svg>, sin texto antes ni después. viewBox=\"0 0 1080 1350\" (vertical, para LinkedIn), fondo blanco, fuente font-family=\"Helvetica, Arial, sans-serif\", sin imágenes externas, sin scripts, sin foreignObject. Color de acento "+P.acc+", tinta oscura #0e1a3c, fondo de recuadros "+P.soft+", texto secundario #5a6275. Texto mínimo 18 px; nada se sale de los bordes ni se superpone: calcula posiciones y corta líneas con <tspan> (máximo unos 46 caracteres por línea a 20 px).\n"+
     "ESTRUCTURA FIJA, de arriba abajo: 1) cabecera: «Fabrishio · Ciencia de Datos · Ámbito "+pad(t.an)+"» pequeño y el título grande. 2) La idea en una frase. 3) Un diagrama preciso del mecanismo (flujo con flechas o esquema). 4) Un gráfico cuantitativo dibujado con coordenadas calculadas por ti a partir de la fórmula real del tema, con ejes rotulados y escala correcta; escribe la fórmula en texto Unicode y qué es cada término. 5) Hiperparámetros o decisiones clave y su efecto. 6) Errores comunes y conceptos que se suelen malinterpretar. 7) Cómo se evalúa o valida en la práctica (métricas y criterio de decisión) y cuándo conviene usarlo y cuándo no, con su alternativa. 8) Tres ideas para recordar y, al pie, «Fuentes: cuaderno de NotebookLM + investigación de Claude».\n"+
-    "NIVEL: especialista. Incluye lo que distingue a un experto: supuestos, límites, compromisos entre opciones (trade-offs) y cómo se evalúa. No pongas ejemplos de industrias ni casos de negocio (ni minería, ni cemento, ni banca): solo el concepto.\nPRECISIÓN: cada número, fórmula y forma de curva debe ser correcta; si un dato no está en las fuentes y no estás seguro, no lo pongas.";
+    "NIVEL: especialista. Incluye lo que distingue a un experto: supuestos, límites, compromisos entre opciones (trade-offs) y cómo se evalúa. No pongas ejemplos de industrias ni casos de negocio (ni minería, ni cemento, ni banca): solo el concepto.\nPRECISIÓN: cada número, fórmula y forma de curva debe ser correcta; si un dato no está en las fuentes y no estás seguro, no lo pongas."+(extra?"\nCORRECCIONES DE LA REVISIÓN DE COHERENCIA QUE DEBES APLICAR (lo que dice sobre la infografía de Claude y sobre las contradicciones con las otras piezas):\n"+extra.slice(0,8000):"");
     const r=await ask(prompt,{tier:"complex"});let sv=cleanSvg(r.text);
     if(!sv)throw {message:"Claude no devolvió una infografía válida. Intenta de nuevo"};
     note("Primera versión lista. Claude la está revisando como especialista…");
@@ -2016,7 +2072,95 @@ async function makeInfoClaude(){const t=current(),P=pal(t.an);
       const sv2=cleanSvg(rv.text),nt=(rv.text.split(/<svg/i)[0].match(/NOTAS:([\s\S]*)/i)||[])[1];
       if(sv2&&sv2.length<180000){sv=sv2;const q=T(t.id);q.infoRev=(nt||"").replace(/```[a-z]*/gi,"").trim().slice(0,1500)}}catch(e){}
     if(sv.length>180000)throw {message:"la infografía salió demasiado pesada. Intenta de nuevo"};
-    const q=T(t.id);q.infoClaude=sv;if(q.st===0)q.st=1;touch(t.id);render();await ensureClaudePng(t.id,true);note("Infografía de Claude lista. Ya aparece en la pestaña LinkedIn.")})}
+    const q=T(t.id);q.infoClaude=sv;if(q.st===0)q.st=1;touch(t.id)}}
+function nbDims(W,H){if(!W||!H)return [1080,1350];const land=W>H*1.05,w=land?1600:1080;let h=Math.round(w*H/W);h=Math.max(Math.round(w*0.56),Math.min(Math.round(w*1.8),h));return [w,h]}
+function sketchRules(P,w,h){return "FORMATO: devuelve el código <svg>…</svg> con viewBox=\""+"0 0 "+w+" "+h+"\" (la misma proporción que la original), sin imágenes externas, sin scripts y sin foreignObject.\nESTILO DE LA SERIE, en boceto como la original: fondo de papel color hueso #f6f1e4 con una cuadrícula tenue (un <pattern> de 30 px con líneas #e3dac8 de 1 px); tinta #2d2d2d con trazos redondeados; recuadros, flechas, llamadas e iconos simples con aspecto dibujado a mano aplicando filter=\"url(#rough)\" solo a las formas, nunca al texto, con este filtro en <defs>: <filter id=\"rough\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" seed=\"7\"/><feDisplacementMap in=\"SourceGraphic\" scale=\"3\"/></filter>. Letra: font-family=\"'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',sans-serif\", cuerpo de 20 a 22 px y títulos de 30 a 44 px; esa letra es ancha, así que corta las líneas con <tspan> a unos 38 caracteres por línea a 20 px (menos si la letra es más grande) y deja 40 px de margen. Un solo color de acento "+P.acc+" para títulos, flechas clave y resaltados; sin degradados, sombras, fotos ni 3D. Nada se superpone ni se sale del viewBox y ningún texto mide menos de 18 px.\n"}
+async function nbFixCore(t,extra){const p0=peek(t.id),P=pal(t.an),src=infoSrc(p0);if(!src)throw {message:"primero sube la infografía de NotebookLM"};
+  const v=await visionSet(src,4);if(!v.imgs.length)throw {code:"images_unavailable"};
+  const [w,h]=nbDims(v.W,v.H),lec=p0.leccion.trim(),gaps=(lec.match(/\[vac[ií]o del cuaderno:[^\]]*\]/gi)||[]).join("\n");
+  note("Claude está leyendo la infografía y buscando sus vacíos…");
+  const prompt=REGLAS+"\n\n"+ctx(t).slice(0,70000)+guiaCtx(t)+(lec?"\nLECCIÓN VERIFICADA POR CLAUDE (úsala para completar):\n"+lec.slice(0,14000)+"\n":"")+(gaps?"\nVACÍOS DEL CUADERNO YA DETECTADOS EN LA LECCIÓN:\n"+gaps+"\n":"")+INV+CITAS+(extra?"\nCORRECCIONES DE LA REVISIÓN DE COHERENCIA QUE DEBES APLICAR (lo que dice sobre la infografía de NotebookLM y sobre las contradicciones con las otras piezas):\n"+extra.slice(0,8000)+"\n":"")+
+    "\n"+visionNote(v.imgs.length,"la infografía que NotebookLM hizo de este tema")+
+    "\nTAREA, en modo investigación y en un solo paso: (1) lee la infografía completa, sección por sección; (2) encuentra sus vacíos y errores: partes de la estructura de la serie que faltan o quedaron incompletas, frases como «las fuentes no cubren…», espacios vacíos, conceptos esenciales para dominar el tema a nivel experto que no aparecen, fórmulas o términos mal escritos, texto ilegible o con faltas, gráficos sin ejes rotulados o que no corresponden; (3) subsana cada vacío y cada error con tu investigación, verificando cada dato; (4) dibuja la infografía completa tal como debería ser.\n"+
+    "ESTRUCTURA DE LA SERIE, de arriba abajo: 1) cabecera: «Fabrishio · Ciencia de Datos · Ámbito "+pad(t.an)+"» pequeño y el título «"+ttl(t)+"» grande; 2) la idea en una frase, en un recuadro; 3) intuición: un dibujo o analogía; 4) cómo funciona: pasos numerados con flechas y la fórmula principal en texto Unicode, con una nota por término; 5) un gráfico dibujado a mano del comportamiento clave, con coordenadas calculadas con la fórmula real y ejes rotulados; 6) supuestos e hiperparámetros con su efecto; 7) errores comunes con una señal de advertencia; 8) aplicación: si la original trae viñetas de aplicación, consérvalas corregidas; si faltan, no inventes casos de industrias: pon «Cuándo conviene y cuándo no», con su alternativa; 9) pie con tres ideas para recordar y, en pequeño, «Fuentes: cuaderno de NotebookLM + investigación de Claude».\n"+
+    "CONSERVA todo lo que la original tiene bien, con su misma redacción y su mismo orden; cambia solo lo que falta o está mal. En la imagen no pongas marcas de «corregido», «vacío» ni «agregado»: debe verse como la infografía terminada.\n"+sketchRules(P,w,h)+
+    "RESPUESTA, en este orden: «VACÍOS:» y una línea por cada vacío o error encontrado, con la forma «qué faltaba o estaba mal → cómo quedó (fuente: cuaderno, o investigación de Claude con su referencia si la hay)»; luego «COMPLEMENTO:» con el contenido completo y verificado de cada vacío, en Markdown, un apartado ### por vacío de 2 a 5 frases, listo para agregarlo al cuaderno de NotebookLM como fuente; y al final el SVG completo.";
+  const r=await ask(prompt,{tier:"complex",images:v.imgs});let sv=cleanSvg(r.text);if(!sv)throw {message:"Claude no devolvió la infografía completa. Intenta de nuevo"};
+  const pre=r.text.split(/<svg/i)[0].replace(/```[a-z]*/gi,"");
+  const vac=((pre.match(/VAC[IÍ]OS:([\s\S]*?)(COMPLEMENTO:|$)/i)||[])[1]||"").trim(),add=((pre.match(/COMPLEMENTO:([\s\S]*)$/i)||[])[1]||"").trim();
+  note("Versión completa lista. Claude la está revisando contra la original…");let rev="";
+  try{const rv=await ask(REGLAS+"\n\n"+ctx(t).slice(0,30000)+"\n"+visionNote(v.imgs.length,"la infografía ORIGINAL de NotebookLM")+"VACÍOS QUE SE COMPLETARON:\n"+vac.slice(0,4000)+"\nVERSIÓN COMPLETA A REVISAR (SVG):\n"+sv+"\n\nTAREA: revísala como especialista en el tema y como diseñador. Comprueba: (a) conserva todo lo correcto de la original y no se perdió nada; (b) cada vacío quedó completado con contenido correcto y preciso; (c) recalcula las coordenadas del gráfico con la fórmula real; (d) ningún texto se superpone ni se sale del viewBox 0 0 "+w+" "+h+" y ninguno mide menos de 18 px; (e) mantiene el estilo de boceto de la serie y no tiene marcas de «corregido» ni «vacío». Responde primero con «NOTAS:» y hasta 6 líneas que digan qué ajustaste, y después el SVG corregido completo, con las mismas reglas de formato.",{tier:"complex",images:v.imgs});
+    const sv2=cleanSvg(rv.text);rev=((rv.text.split(/<svg/i)[0].match(/NOTAS:([\s\S]*)/i)||[])[1]||"").replace(/```[a-z]*/gi,"").trim();if(sv2&&sv2.length<160000)sv=sv2}catch(e){if(e&&e.code==="cancelled")throw e}
+  if(sv.length>160000)throw {message:"la infografía salió demasiado pesada. Intenta de nuevo"};
+  const q=T(t.id);q.infoNbFix=sv;q.infoNbFixFrom=nbKey(q);q.infoNbFixRev=((vac?"**Qué faltaba o estaba mal y cómo quedó**\n\n"+vac:"")+(rev?"\n\n**Qué ajustó la revisión**\n\n"+rev:"")).trim().slice(0,6000);q.infoNbFixAdd=add.slice(0,12000);if(!q.infoNbUse)q.infoNbUse="fix";touch(t.id)}
+async function makeNbFix(){const t=current();await guarded(async()=>{const q0=peek(t.id);if(q0.infoNbFix)UNDO[t.id+":infoNb"]=snap(q0,NBF);
+  await nbFixCore(t,"");render();await ensurePng(t.id,"infoNbFix",true);render();note("Infografía de NotebookLM completada. Esta versión va al post de LinkedIn.")})}
+let SHEET="",LIGHT="";const UNDO={};
+const NBF=["infoNbFix","infoNbFixRev","infoNbFixAdd","infoNbFixFrom"];
+function snap(p,fs){const o={};for(const f of fs)o[f]=p[f];return o}
+const PIEZAS=["leccion","html","infoNb","infoClaude","resumen","post","practica"];
+const FIXTXT={leccion:["la lección","complex"],resumen:["el resumen","complex"],post:["el post de LinkedIn","default"]};
+const UNDOLBL={leccion:"la lección",resumen:"el resumen",post:"el post",infoClaude:"la infografía de Claude",infoNb:"la infografía completa"};
+function auditHash(t,p){return hashStr([p.fuente,nbHtml(p),p.leccion,p.resumen,p.post,p.infoClaude,nbKey(p),nbUsesFix(p)?p.infoNbFix:"",JSON.stringify(p.cards||[]),JSON.stringify(p.quiz||[])].join("\u0001"))}
+function auditState(t,p){if(!p.audit)return "none";if(p.auditOf!==auditHash(t,p))return "old";return p.auditFix?"fix":"ok"}
+function auditPrompt(t,p,n){const parts=[];const add=(k,v,max)=>{v=String(v||"").trim();if(v)parts.push("\n=== "+k+" ===\n"+v.slice(0,max))};
+  add("INFORME DE NOTEBOOKLM (material en bruto del cuaderno)",p.fuente.trim()||(NBLEC[t.id]?LEC[t.id]:""),30000);
+  add("TEORÍA INTERACTIVA EN HTML DE NOTEBOOKLM (texto extraído)",htmlText(p),14000);
+  add("LECCIÓN DE CLAUDE",p.leccion,26000);
+  if(n)parts.push("\n=== INFOGRAFÍA DE NOTEBOOKLM ===\n"+visionNote(n,"la infografía original de NotebookLM"));
+  if(nbFixFresh(p))add("VERSIÓN COMPLETADA POR CLAUDE DE LA INFOGRAFÍA DE NOTEBOOKLM (texto en orden)"+(nbUsesFix(p)?"; es la que se publica":"; no se publica"),svgText(p.infoNbFix)+"\n\nQué se completó:\n"+p.infoNbFixRev,9000);
+  add("INFOGRAFÍA DE CLAUDE (texto en orden)",svgText(p.infoClaude),6000);
+  add("ARTÍCULO O RESUMEN DE CLAUDE",p.resumen,22000);
+  add("POST DE LINKEDIN",p.post,4000);
+  add("TARJETAS Y QUIZ",(p.cards||[]).map(c=>"Tarjeta: "+c.p+" → "+c.r).join("\n")+"\n"+(p.quiz||[]).map(q=>"Pregunta: "+q.p+" | correcta: "+(q.o||[])[q.c]+" | "+(q.e||"")).join("\n"),8000);
+  add("GRÁFICOS",(p.charts||[]).map(c=>c.titulo+": "+c.lectura).join("\n"),3000);
+  return REGLAS+CITAS+"\nTEMA: "+t.name+" (ámbito "+t.an+": "+t.aName+")\nTÍTULOS DE LAS FUENTES DEL CUADERNO DE ESTE ÁMBITO (solo títulos): "+srcTitles(t)+"\n"+parts.join("\n")+
+  "\n\nTAREA: haz la revisión final de TODO el material del tema, como revisor senior antes de compartirlo con el equipo y publicarlo. Revisa tres cosas.\n(1) COHERENCIA: que todas las piezas digan lo mismo sobre definiciones, notación, fórmulas, valores, recomendaciones y conclusiones. Señala cada contradicción entre piezas y di cuál es la versión correcta.\n(2) SE ENTIENDE CORRECTAMENTE: exactitud técnica y claridad para un científico de datos del equipo: frases ambiguas, saltos sin explicar, términos sin definir, simplificaciones que inducen a error, fórmulas o gráficos que se leen mal.\n(3) CITAS: que cada afirmación importante esté atribuida (cuaderno o investigación de Claude); que ningún autor, año, título, página o cifra sea inventado o dudoso; que los títulos del cuaderno que se citan existan en la lista de arriba; que no queden marcas [verificar] o [tu observación aquí]; que el formato de las citas sea consistente.\nNo pidas piezas que faltan: si una no existe, dilo en una línea. Sé concreto: cita el fragmento exacto (máximo 15 palabras) y di la corrección. No repitas el material.\n"+
+  "FORMATO, en Markdown:\n## Veredicto\nUna línea que empiece con «Listo para compartir», «Ajustes menores» o «Necesita correcciones», y una frase de por qué.\n## Coherencia entre piezas\nUna tabla | Punto | Qué dice cada pieza | Lo correcto |, o «Sin contradicciones».\n## Se entiende correctamente\nUn apartado ### por pieza revisada (Lección, Teoría HTML, Infografía de NotebookLM, Infografía de Claude, Artículo, Post, Práctica), con sus observaciones o «Sin observaciones».\n## Citas y atribución\n## Qué corregir primero\nLista priorizada, máximo 7.\nÚltima línea, sola: «PIEZAS A CORREGIR: » y las claves separadas por comas, tomadas de esta lista: leccion, html, infoNb, infoClaude, resumen, post, practica; o «ninguna»."}
+async function runAudit(){const t=current();
+  await guarded(async()=>{const p=peek(t.id);
+    if(![p.leccion,p.resumen,p.post,p.infoClaude,infoSrc(p),nbHtml(p),p.fuente].some(x=>x&&String(x).trim()))throw {message:"todavía no hay material del tema para revisar"};
+    let imgs=[];if(infoSrc(p)){try{imgs=(await visionSet(infoSrc(p),3)).imgs}catch(e){imgs=[]}}
+    const hv=auditHash(t,p),live=()=>$("#live-audit");if(live())live().innerHTML='<p class="hint">Claude está leyendo todo el material del tema…</p>';
+    const strip=s=>s.replace(/^\s*\**PIEZAS A CORREGIR:.*$/gim,"").trim();
+    const r=await ask(auditPrompt(t,p,imgs.length),{tier:"complex",images:imgs,onText:({text})=>{const el=live();if(el)el.innerHTML=md(strip(text))}});
+    const m=r.text.match(/PIEZAS A CORREGIR:\**\s*([^\n]*)/i);
+    const keys=m?m[1].split(/[,;\s]+/).map(s=>s.replace(/[^a-z]/gi,"").toLowerCase()).map(k=>PIEZAS.find(x=>x.toLowerCase()===k)).filter(Boolean):[];
+    const q=T(t.id);q.audit=strip(r.text).slice(0,40000);q.auditAt=new Date().toISOString();q.auditOf=hv;q.auditFix=[...new Set(keys)].join(",");touch(t.id);render();
+    note(r.truncated?"La revisión se cortó antes de terminar. Vuelve a revisar.":keys.length?"Revisión lista: hay "+keys.length+" pieza(s) por corregir.":"Revisión lista: todo coherente y bien citado.",!!r.truncated)})}
+async function fixTextCore(t,k){const p=peek(t.id),cur=String(p[k]||"");if(!cur.trim())return false;const [name,tier]=FIXTXT[k];
+  note("Claude está corrigiendo "+name+"…");
+  const r=await ask(REGLAS+"\n\n"+ctx(t).slice(0,50000)+CITAS+"\nTÍTULOS DE LAS FUENTES DEL CUADERNO: "+srcTitles(t)+"\nREVISIÓN DE COHERENCIA Y CITAS DE TODO EL TEMA:\n"+p.audit.slice(0,20000)+"\n\n"+name.toUpperCase()+" ACTUAL:\n\"\"\"\n"+cur+"\n\"\"\"\n\nTAREA: corrige "+name+" aplicando las observaciones de la revisión que le corresponden: contradicciones con las otras piezas (usa la versión correcta), errores técnicos, frases que no se entienden y citas o atribuciones mal hechas. Conserva la estructura, la extensión, el formato y el estilo; no cambies lo que está bien; no agregues marcas de corrección ni comentarios. "+(k==="post"?"Mantén el enfoque de contenido para la red y el equipo (no un hito personal), la pregunta abierta, la línea «Fuentes:» y de 3 a 5 hashtags; texto plano. ":"")+"Devuelve solo "+name+" corregido, completo.",{tier});
+  let txt=r.text.trim();if(k==="post")txt=txt.replace(/^```[a-z]*\n?/i,"").replace(/\n?```$/,"").trim();if(!txt)throw {message:"Claude no devolvió "+name};
+  if(r.truncated)throw {message:"la corrección de "+name+" se cortó; no la apliqué"};
+  UNDO[t.id+":"+k]=snap(p,[k]);const q=T(t.id);q[k]=txt;touch(t.id);return true}
+function fixable(p){return (p.auditFix||"").split(",").filter(k=>FIXTXT[k]?String(p[k]||"").trim():k==="infoClaude"?!!p.infoClaude:k==="infoNb"?!!infoSrc(p):false)}
+async function fixPieces(keys){const t=current();if(!keys.length)return;
+  await guarded(async()=>{const done=[];
+    for(const k of keys){const p=peek(t.id);
+      if(FIXTXT[k]){if(await fixTextCore(t,k))done.push(FIXTXT[k][0])}
+      else if(k==="infoClaude"&&p.infoClaude){UNDO[t.id+":infoClaude"]=snap(p,["infoClaude","infoRev"]);await infoClaudeCore(t,p.audit);await ensurePng(t.id,"infoClaude",true);done.push("la infografía de Claude")}
+      else if(k==="infoNb"&&infoSrc(p)){if(p.infoNbFix)UNDO[t.id+":infoNb"]=snap(p,NBF);await nbFixCore(t,p.audit);await ensurePng(t.id,"infoNbFix",true);done.push("la infografía de NotebookLM")}
+      render()}
+    note(done.length?"Listo: corregí "+done.join(", ")+". Vuelve a revisar para confirmar que todo quedó coherente.":"No había piezas que corregir.")})}
+function fixBtn(k,p){const L={leccion:"Corregir la lección",resumen:"Corregir el resumen",post:"Corregir el post",infoClaude:"Rehacer la infografía de Claude",infoNb:"Corregir la infografía de NotebookLM",html:"Revisar la teoría HTML en Leer",practica:"Rehacer la práctica"};
+  if(!L[k])return "";if(FIXTXT[k]&&!String(p[k]||"").trim())return "";if(k==="infoClaude"&&!p.infoClaude)return "";if(k==="infoNb"&&!infoSrc(p))return "";
+  return '<button class="btn s" '+(FIXTXT[k]||k==="infoClaude"||k==="infoNb"?'data-act="fix" data-v="'+k+'"':k==="html"?'data-act="fixhtml"':'data-act="fixprac"')+'>'+L[k]+'</button>'}
+function auditSheet(t,p){const st=auditState(t,p),fix=(p.auditFix||"").split(",").filter(Boolean),fx=fixable(p);
+  const have=[[!!(p.fuente.trim()||NBLEC[t.id]),"Informe de NotebookLM"],[!!nbHtml(p),"Teoría interactiva HTML"],[!!p.leccion.trim(),"Lección de Claude"],[!!infoSrc(p),"Infografía de NotebookLM"+(nbFixFresh(p)?" y su versión completa":"")],[!!p.infoClaude,"Infografía de Claude"],[!!p.resumen.trim(),"Artículo o resumen"],[!!p.post.trim(),"Post de LinkedIn"],[!!(p.cards||[]).length,"Tarjetas y quiz"]];
+  const when=p.auditAt?new Date(p.auditAt).toLocaleString("es-PE",{dateStyle:"medium",timeStyle:"short"}):"";
+  const lbl={ok:"Todo coherente y bien citado",fix:"Hay piezas por corregir",old:"Cambiaste piezas después de esta revisión: vuelve a revisar",none:"Todavía no se revisó"}[st];
+  const undo=Object.keys(UNDO).filter(k=>k.startsWith(t.id+":")&&UNDO[k]).map(k=>k.slice(t.id.length+1));
+  return '<div class="sheet" data-act="sheetbg"><div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sheet-h">'+
+    '<div class="row" style="justify-content:space-between"><h2 id="sheet-h" style="margin:0">Coherencia, claridad y citas</h2><button class="btn s" data-act="sheetclose">Cerrar</button></div>'+
+    '<p class="hint">Claude revisa todo el tema a la vez: que las piezas digan lo mismo, que cada explicación se entienda bien y que cada afirmación esté atribuida a su fuente, sin referencias inventadas. También mira la infografía de NotebookLM.</p>'+
+    '<ul class="chk2">'+have.map(x=>'<li class="'+(x[0]?"ok":"no")+'">'+(x[0]?"✓ ":"• ")+esc(x[1])+'</li>').join("")+'</ul>'+
+    '<div class="row"><button class="btn p" data-act="audit">'+(p.audit?"Volver a revisar todo":"Revisar todo ahora")+'</button><span class="pill a-'+st+'"><i class="adot a-'+st+'"></i>'+esc(lbl)+'</span>'+(when?'<span class="hint">Última revisión: '+esc(when)+'</span>':"")+'</div>'+
+    (fix.length&&st==="fix"?'<div class="box"><h3 style="margin:0">Corregir con Claude</h3><div class="row">'+fix.map(k=>fixBtn(k,p)).join("")+(fx.length>1?'<button class="btn p" data-act="fixall">Corregir todo</button>':"")+'</div><p class="hint">Cada corrección usa esta revisión y conserva lo que ya está bien. Después vuelve a revisar para confirmar.</p></div>':"")+
+    (undo.length?'<div class="row">'+undo.map(k=>'<button class="btn s" data-act="undo" data-v="'+esc(k)+'">Deshacer '+esc(UNDOLBL[k]||k)+'</button>').join("")+'</div>':"")+
+    '<div class="msg" id="msg2" role="status"></div>'+
+    '<div class="reader" style="font-size:15px" id="live-audit">'+(p.audit?md(p.audit):"")+'</div></div></div>'}
+function lightbox(){return '<div class="sheet light" data-act="sheetbg"><div class="sheet-in" role="dialog" aria-modal="true" aria-label="Infografía ampliada"><div class="row" style="justify-content:flex-end"><button class="btn s" data-act="sheetclose">Cerrar</button></div><img src="'+esc(LIGHT)+'" alt="Infografía ampliada" style="width:100%;height:auto;border-radius:12px;background:#fff"></div></div>'}
 async function makeFig(text){
   const t=current(),p=T(t.id);text=text.trim();if(!text)return;
   await guarded(async()=>{
@@ -2030,11 +2174,11 @@ async function makeFig(text){
     if(p.st===0)p.st=1;touch(t.id);render();
   });
 }
-async function stream(field,prompt,tier){
+async function stream(field,prompt,tier,images){
   const t=current(),p=T(t.id);
   await guarded(async()=>{
     const ta=$("#f-"+field),live=$("#live-"+field);
-    const r=await ask(prompt,{tier,onText:({text})=>{if(ta)ta.value=text;if(live)live.innerHTML=md(text)}});
+    const r=await ask(prompt,{tier,images,onText:({text})=>{if(ta)ta.value=text;if(live)live.innerHTML=md(text)}});
     const q=T(t.id);q[field]=r.text.trim();
     if(field==="post"&&!q.readyAt)q.readyAt=Date.now();
     touch(t.id);render();
@@ -2043,10 +2187,13 @@ async function stream(field,prompt,tier){
 }
 function genResumen(){const t=current(),p=peek(t.id);
   const repo=S.cfg.repo.replace(/\/+$/,"")+"/tree/"+(S.cfg.branch||"main")+"/"+folder(t);
-  stream("resumen",REGLAS+"\n\n"+ctx(t)+guiaCtx(t)+joinRule(t)+"\nTAREA: escribe el resumen del tema para publicarlo como artículo de LinkedIn y como PDF de 4 a 5 páginas. Extensión: entre 2 000 y 2 400 palabras. Formato Markdown.\nEstructura: # título claro; una entradilla de tres líneas; ## Por qué importa; ## La idea central (intuición antes que fórmula); ## Cómo funciona (pasos y fórmulas en texto plano); ## En minería y cemento; ## En banca; ## Errores comunes; ## Cómo practicarlo (remite al notebook de práctica en "+repo+"); ## Cierre con una pregunta abierta al lector.\nEstilo: primera persona, frases cortas, lenguaje llano de ingeniero, sin emojis, sin frases hechas ni vocabulario grandilocuente. No inventes vivencias de Fabrishio: donde convenga una experiencia propia deja la marca [tu observación aquí]. Devuelve solo el documento.","complex")}
+  stream("resumen",REGLAS+"\n\n"+ctx(t)+guiaCtx(t)+(p.leccion.trim()?"\nLECCIÓN VERIFICADA POR CLAUDE (base técnica):\n"+p.leccion.slice(0,16000)+"\n":"")+pubRule(t)+"\nTAREA: escribe el artículo del tema para compartir con el equipo y publicarlo en LinkedIn y como PDF de 4 a 5 páginas. Es un informe de divulgación técnica con lo que encontró la investigación (el cuaderno de NotebookLM más la investigación con Claude), no un diario de estudio: no cuentes que Fabrishio estudió o terminó el tema. Extensión: entre 2 000 y 2 400 palabras. Formato Markdown.\nEstructura: # un título que diga la idea o el hallazgo principal; una entradilla de tres líneas con lo esencial para el equipo; ## Por qué importa; ## La idea central (intuición antes que fórmula); ## Cómo funciona (pasos y fórmulas en texto plano); ## Lo que encontramos (hallazgos clave, supuestos y límites que conviene conocer); ## En minería y cemento; ## En banca; ## Errores comunes; ## Recomendaciones para el equipo; ## Cómo practicarlo (remite al notebook de práctica en "+repo+"); una pregunta abierta al lector; ## Referencias.\nEstilo: primera persona del plural para la investigación («revisamos», «encontramos»), frases cortas, lenguaje llano de ingeniero, sin emojis, sin frases hechas ni vocabulario grandilocuente. No inventes vivencias, experimentos ni resultados propios: donde convenga una experiencia propia deja la marca [tu observación aquí]. Devuelve solo el documento.","complex")}
 function liUrl(s){return "https://www.linkedin.com/feed/?shareActive=true"+(s&&s.trim()?"&text="+encodeURIComponent(s.trim().slice(0,2900)):"")}
 function genPost(){const t=current(),p=peek(t.id);
-  stream("post",REGLAS+"\n\n"+ctx(t)+(p.resumen.trim()?"\nRESUMEN YA REDACTADO:\n"+p.resumen.slice(0,16000)+"\n":"")+(p.leccion.trim()?"\nLECCIÓN QUE ESTUDIÓ:\n"+p.leccion.slice(0,8000)+"\n":"")+"\nTAREA: Fabrishio acaba de estudiar este tema; escribe el post de LinkedIn en el que cuenta lo que aprendió y que acompaña al resumen y a la infografía. Entre 180 y 260 palabras, texto plano sin Markdown. Abre con un gancho de una o dos líneas basado en una observación concreta del trabajo con datos; si necesitas una vivencia personal deja la marca [tu observación aquí] en vez de inventarla. Luego tres o cuatro ideas del tema en frases cortas, con una mención a industria (minería o cemento) y otra a banca. Indica que el PDF y el notebook están adjuntos o enlazados. Cierra con una pregunta abierta. Termina con 3 a 5 hashtags. Sin emojis y sin vocabulario típico de texto generado. Devuelve solo el post.","default")}
+  stream("post",REGLAS+"\n\n"+ctx(t)+(p.resumen.trim()?"\nARTÍCULO YA REDACTADO:\n"+p.resumen.slice(0,16000)+"\n":"")+(p.leccion.trim()?"\nLECCIÓN VERIFICADA POR CLAUDE:\n"+p.leccion.slice(0,8000)+"\n":"")+(nbUsesFix(p)&&p.infoNbFixRev?"\nLO QUE CLAUDE COMPLETÓ EN LA INFOGRAFÍA DE NOTEBOOKLM:\n"+p.infoNbFixRev.slice(0,3000)+"\n":"")+CITAS+"\nTÍTULOS DE LAS FUENTES DEL CUADERNO DE ESTE ÁMBITO: "+srcTitles(t)+"\n"+
+  "\nTAREA: escribe un post de LinkedIn de creación de contenido técnico. Fabrishio comparte con su red y con su equipo lo que encontró la investigación de este tema (su cuaderno de NotebookLM y la investigación con Claude), para que quien lo lea entienda algo útil y pueda aplicarlo. No es un hito personal: no digas que estudió, terminó o aprendió el tema, ni hables de su avance, su ruta o su semana; el protagonista es el tema y lo que encontramos. Voz: primera persona del plural para la investigación («revisamos», «encontramos»), sin inventar experimentos, proyectos ni resultados propios.\n"+
+  "Estructura: 1) un gancho de una o dos líneas con un hallazgo concreto, una idea que contradice una intuición común o un error frecuente que la investigación aclara; 2) en una o dos frases, qué problema resuelve el tema y por qué le importa a un equipo de datos; 3) tres o cuatro hallazgos, cada uno en su línea, empezando con «→», con la idea y su consecuencia práctica; 4) una recomendación accionable para el equipo; 5) una línea que presente las dos infografías adjuntas (la del cuaderno y la de nuestra investigación) y diga que el notebook de práctica está en el repositorio, con el enlace en el primer comentario; 6) una pregunta abierta para el equipo o la red; 7) una línea «Fuentes: …» que diga de dónde sale el contenido sin inventar nada: el cuaderno de NotebookLM del ámbito ("+t.nsrc+" fuentes) y la investigación con Claude; si nombras una obra, que sea un título exacto de la lista de arriba que por su título trate este tema o una referencia clásica de la que estés seguro, con autor y año; 8) de 3 a 5 hashtags.\n"+
+  "Extensión: entre 180 y 260 palabras. Texto plano sin Markdown (sin asteriscos ni almohadillas salvo en los hashtags), sin emojis y sin vocabulario típico de texto generado. Si hace falta una vivencia o un dato propio, deja [tu observación aquí] en vez de inventarlo. Devuelve solo el post.","default")}
 function genGuion(){const t=current(),p=peek(t.id);
   stream("guion",REGLAS+"\n\n"+ctx(t)+(p.resumen.trim()?"\nRESUMEN YA REDACTADO:\n"+p.resumen.slice(0,16000)+"\n":"")+"\nTAREA: escribe el guion de una infografía de 13 láminas en formato 16:9 para la serie «Fabrishio · Ciencia de Datos». Láminas: 1 Portada; 2 Introducción; 3 a 9 desarrollo del tema (concepto, cómo funciona, pasos, comparaciones, riesgos técnicos); 10 Aplicaciones por industria con minería y banca destacadas; 11 Síntesis; 12 Conclusión; 13 Cierre. Por lámina: título de máximo 8 palabras y hasta 3 puntos de máximo 14 palabras. En la lámina 10 no inventes casos: escribe [caso real por verificar] donde haga falta buscar uno. Texto plano, una lámina por bloque.","default")}
 
@@ -2239,14 +2386,28 @@ document.addEventListener("click",async e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const act=b.dataset.act,t=current();
   if(act==="copyopen"){copyText(peek(t.id).post);return}
+  if(act==="sheetbg"){if(!e.target.closest(".sheet-in")){SHEET="";LIGHT="";render()}return}
   if(act==="ruta"){const p=T(t.id);p.ruta=Object.assign({},p.ruta||{},{[b.dataset.v]:b.checked});touch(t.id);const n=RUTA.filter(x=>p.ruta[x[0]]).length;const box=b.closest(".ruta"),pl=box&&box.querySelector(".pill");if(pl)pl.textContent=n+" de "+RUTA.length;else render();if(n===RUTA.length)confetti();return}
   e.preventDefault();
   if(act==="geninfo"){makeInfoClaude();return}
-  if(act==="dlboth"){guarded(async()=>{const q=peek(t.id),n=infoSrc(q);
-      if(n){const bl=await srcBlob(n);await save("infografia-notebooklm-"+slug(t.name)+(/png/.test(bl.type)?".png":/webp/.test(bl.type)?".webp":".jpg"),bl)}
+  if(act==="sheetopen"){SHEET="audit";render();const c=document.querySelector(".sheet [data-act=sheetclose]");if(c)c.focus();return}
+  if(act==="sheetclose"){SHEET="";LIGHT="";render();return}
+  if(act==="big"){LIGHT=b.getAttribute("src")||"";if(LIGHT){SHEET="img";render();const c=document.querySelector(".sheet [data-act=sheetclose]");if(c)c.focus()}return}
+  if(act==="audit"){runAudit();return}
+  if(act==="fix"){fixPieces([b.dataset.v]);return}
+  if(act==="fixall"){fixPieces(fixable(peek(t.id)));return}
+  if(act==="fixhtml"){SHEET="";S.cfg.tab="leer";touch("cfg");render();note("Usa «Revisar la lógica con Claude» y luego «Aplicar las correcciones».");return}
+  if(act==="fixprac"){SHEET="";S.cfg.tab="practicar";touch("cfg");render();genPrac();return}
+  if(act==="undo"){const k=b.dataset.v,key=t.id+":"+k,s=UNDO[key];if(!s)return;const q=T(t.id);Object.assign(q,s);delete UNDO[key];touch(t.id);render();note("Volví a la versión anterior de "+(UNDOLBL[k]||k)+".");return}
+  if(act==="nbfixinfo"){makeNbFix();return}
+  if(act==="nbuse"){const q=T(t.id);q.infoNbUse=b.dataset.v;touch(t.id);render();return}
+  if(act==="dlnbfix"){guarded(async()=>{await save("infografia-notebooklm-completa-"+slug(t.name)+".png",await imgBlob(nbFixSrc(peek(t.id))))});return}
+  if(act==="copyadd"){copyText("# Complemento de investigación: "+t.name+"\n\n"+peek(t.id).infoNbFixAdd);return}
+  if(act==="dlboth"){guarded(async()=>{const q=peek(t.id),n=nbPostSrc(q);
+      if(n){const bl=await imgBlob(n);await save("infografia-notebooklm"+(nbUsesFix(q)?"-completa-":"-")+slug(t.name)+(/png/.test(bl.type)?".png":/webp/.test(bl.type)?".webp":".jpg"),bl)}
       const c=infoClSrc(q);if(c){const bl=await imgBlob(c);await save("infografia-claude-"+slug(t.name)+".png",bl)}});return}
   if(act==="rdl"){const k=b.dataset.v;guarded(async()=>{const q=peek(t.id);
-      if(k==="ig1"){let bl=await srcBlob(infoSrc(q));if(!/png/.test(bl.type))bl=await toPng(bl);await save("infografia-notebooklm.png",bl)}
+      if(k==="ig1"){let bl=await imgBlob(nbPostSrc(q));if(!/png/.test(bl.type))bl=await toPng(bl);await save("infografia-notebooklm.png",bl)}
       else if(k==="ig2")await save("infografia-claude.png",await imgBlob(infoClSrc(q)));
       else if(k==="lec")await save("leccion-claude.md",q.leccion);
       else if(k==="doc")await liDoc(t,"linkedin.html")});return}
@@ -2369,6 +2530,7 @@ document.addEventListener("change",e=>{
       touch(t.id);render();setTimeout(()=>note("Cargado: «"+f.name+"» ("+Math.round(s.length/1024)+" KB)."+(isH?" Ábrelo en la pestaña Leer.":"")),0)}).catch(()=>note("No se pudo leer el archivo «"+f.name+"».",true))}
 });
 document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.amb&&!S.q){S.cfg.open[d.dataset.amb]=d.open;local("cfg")}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&SHEET){SHEET="";LIGHT="";render()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)&&/^(chat-in|fig-in)$/.test(e.target.id)){e.target.form.requestSubmit()}});
 window.addEventListener("hashchange",render);
 
