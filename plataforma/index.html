@@ -337,6 +337,7 @@ body.noscroll{overflow:hidden}
 .fixbox{border-top:1px dashed var(--line);padding-top:10px;margin:-4px 0 12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 img.infothumb[data-act]{cursor:zoom-in}
 .nbidx{margin:6px 0 0;padding-left:22px;columns:2 260px;font-size:14px}
+.nbsteps{margin:6px 0;padding-left:22px;font-size:14.5px}.nbsteps li{margin:3px 0;color:var(--muted)}.nbsteps li.ok{color:#1f9d55}.nbsteps li.cur{color:var(--ink);font-weight:600}.nbrun{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}.hint.err{color:#c0392b}
 </style>
 </head>
 <body>
@@ -429,7 +430,7 @@ function md(src){src=String(src||"").split(/(```[\s\S]*?(?:```|$))/).map((s,i)=>
 
 
 /* ---------- estado ---------- */
-const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:""});
+const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:"",nbDraft:""});
 let S={cfg:{repo:"https://github.com/CarlosFabrishioVenegas/data-science-experto",branch:"main",nb:"",sel:"m01-t01",tab:"leer",custom:{},hideBase:{},open:{m01:true}},t:{},ul:{}};
 const vget=k=>k==="cfg"?S.cfg:k.startsWith("ul-")?S.ul[k]:S.t[k];
 const peek=id=>S.t[id]||DEF;
@@ -547,6 +548,10 @@ function why(e){const c=e&&e.code;
   if(c==="none")return "Claude no está disponible en esta vista. Abre la plataforma desde claude.ai con tu sesión iniciada.";
   if(c==="not_granted")return "No se dio permiso para consultar a Claude desde esta página.";
   if(c==="rate_limited")return "Se alcanzó el límite de consultas. Espera un momento y vuelve a intentar.";
+  if(c==="cancelled")return NBINT.flag?"Se interrumpió la conexión con Claude (posiblemente se apagó la pantalla). Lo avanzado quedó guardado: toca «Continuar».":"Se detuvo. Lo avanzado quedó guardado: toca «Continuar» cuando quieras.";
+  if(c==="empty_completion")return "Claude no devolvió texto porque el pedido era demasiado largo. Vuelve a intentarlo: se pide en partes más cortas.";
+  if(c==="upstream_error")return "Se cortó la conexión con Claude (puede pasar si la pantalla se apaga). Vuelve a intentarlo.";
+  if(c==="session_expired")return "Tu sesión de Claude expiró. Recarga la página e intenta de nuevo.";
   if(c==="images_unavailable")return "Esta vista no puede enviar imágenes a Claude. Abre la plataforma desde claude.ai y acepta el permiso para imágenes.";
   if(c==="image_rejected")return "Claude no aceptó la imagen. Prueba con un PNG o JPG más liviano.";
   if(c==="prompt_too_large")return "El material del tema es demasiado largo para una sola consulta. Acorta el informe o la lección e intenta de nuevo.";
@@ -556,7 +561,7 @@ let lastModel="";
 async function ask(input,opt={}){
   if(!ai)throw {code:"none"};
   const long=opt.tier==="complex",model=long?(S.cfg.mLong||"claude-opus-5-5"):(S.cfg.mFast||"claude-sonnet-5-5");
-  const o={onText:opt.onText,model,modelTier:long?"complex":"default",cache:false};if(opt.images&&opt.images.length)o.images=opt.images;
+  const o={onText:opt.onText,model,modelTier:long?"complex":"default",cache:false};if(opt.images&&opt.images.length)o.images=opt.images;if(opt.signal)o.signal=opt.signal;
   const r=await ai(input,o);
   lastModel=typeof r.modelApplied==="string"?r.modelApplied:model;
   return r;
@@ -574,10 +579,12 @@ async function visionSet(src,max){const cap=await imgCaps();if(!cap||!src)return
     if(n>=2){const vert=H>=W,L=vert?H:W,ov=Math.round(L*0.04);for(let i=0;i<n;i++){const a=Math.max(0,Math.round(i*L/n-ov)),b=Math.min(L,Math.round((i+1)*L/n+ov));if(vert)await cut(0,a,W,b-a);else await cut(a,0,b-a,H)}}
     return {imgs:out,W,H}}finally{URL.revokeObjectURL(u)}}
 function visionNote(n,what){return "IMÁGENES ADJUNTAS: la 1 es "+what+" completa, reducida"+(n>1?"; de la 2 a la "+n+" son franjas de esa misma imagen, en orden, a mayor resolución para leer bien el texto":"")+".\n"}
+let WL=null;const NBINT={flag:false};
+async function keepAwake(on){try{if(on){if(!WL&&navigator.wakeLock&&document.visibilityState==="visible"){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null})}}else if(WL){const w=WL;WL=null;await w.release()}}catch(e){WL=null}}
 async function guarded(fn){
-  if(busy)return;busy=true;document.body.classList.add("busy");note("Claude está trabajando…");
+  if(busy)return;busy=true;document.body.classList.add("busy");note("Claude está trabajando…");keepAwake(true);
   try{await fn();const el=$("#msg");if(!el||/…$/.test(el.textContent))note("")}catch(e){note(why(e),true)}
-  busy=false;document.body.classList.remove("busy");
+  busy=false;document.body.classList.remove("busy");keepAwake(false);
 }
 
 /* ---------- prompts de NotebookLM (tres, separados) ---------- */
@@ -2110,51 +2117,92 @@ function cellsText(cells,num){return cells.map((c,i)=>"%%"+c.type+(num?" ["+(i+1
 function isColab(src){return /^\s*#\s*colab\b/i.test(src)}
 function pyClean(src){return src.split("\n").map(l=>/^\s*[%!]/.test(l)?"# "+l:l).join("\n")}
 function hasStudy(t,p){return !!(p.leccion.trim()||p.fuente.trim()||NBLEC[t.id]||nbHtml(p))}
-function nbMaterials(t,p,k){k=k||1;const parts=[],add=(n,v,max)=>{v=String(v||"").trim();if(v)parts.push("\n=== "+n+" ===\n"+v.slice(0,Math.round(max*k)))};
-  add("INFORME DE NOTEBOOKLM",p.fuente.trim()||(NBLEC[t.id]?LEC[t.id]:""),36000);
-  add("TEORÍA INTERACTIVA EN HTML DE NOTEBOOKLM (texto)",htmlText(p),14000);
-  add("LECCIÓN VERIFICADA POR CLAUDE",p.leccion,24000);
-  add("ARTÍCULO PARA EL EQUIPO",p.resumen,12000);
-  if(nbFixFresh(p))add("INFOGRAFÍA DE NOTEBOOKLM COMPLETADA POR CLAUDE (texto, qué se completó y complemento)",svgText(p.infoNbFix)+"\n"+p.infoNbFixRev+"\n"+p.infoNbFixAdd,8000);
-  add("INFOGRAFÍA DE CLAUDE (texto)",svgText(p.infoClaude),4000);
-  add("TARJETAS Y QUIZ",(p.cards||[]).map(c=>"Tarjeta: "+c.p+" → "+c.r).join("\n")+"\n"+(p.quiz||[]).map(q=>"Pregunta: "+q.p+" | correcta: "+(q.o||[])[q.c]+" | "+(q.e||"")).join("\n"),7000);
-  add("PREGUNTAS QUE HIZO FABRISHIO EN CONSULTAR",(p.chat||[]).filter(m=>m.role==="user").map(m=>"- "+String(m.content||m.text||"").slice(0,300)).join("\n"),4000);
-  add("GRÁFICOS QUE PIDIÓ",(p.charts||[]).map(c=>"- "+c.pedido+": "+c.titulo).join("\n"),2000);
-  if(p.audit&&auditState(t,p)!=="old")add("REVISIÓN DE COHERENCIA Y CITAS (no repitas lo que señala)",p.audit,5000);
-  return parts.join("\n")+guiaCtx(t)}
-function nbPrompt(t,part,soFar,cont,k){const p=peek(t.id),P=pal(t.an);
-  return REGLAS+CITAS+"\nTEMA: «"+ttl(t)+"» (ámbito "+t.an+": "+t.aName+")\nMATERIAL QUE SE ESTUDIÓ DEL TEMA:\n"+nbMaterials(t,p,k)+"\nTÍTULOS DE LAS FUENTES DEL CUADERNO: "+srcTitles(t)+"\n"+
-  "\nTAREA: crea el notebook de práctica del tema como un PROYECTO COMPLETO Y RESUELTO en Python que recopile absolutamente todo lo que se estudió en el material de arriba (informe, teoría HTML, lección, artículo, infografías, tarjetas, quiz, consultas, gráficos y guía de hiperparámetros) y lo convierta en práctica ejecutable. Todo queda resuelto y funcionando: nada de ejercicios en blanco, TODO ni «completa aquí».\n"+
-  "ESTRUCTURA, en este orden. Cada sección empieza con una celda %%md que solo la titula (su espacio propio en el documento), sigue con una celda %%html con la explicación paso a paso y luego las celdas %%code que la resuelven; si ayuda, ciérrala con una %%html corta que interprete el resultado.\n"+
-  "0. Portada (%%md con el título del tema, el ámbito y un índice de secciones) y una %%html «Cómo usar este notebook»: qué se resuelve, requisitos, cómo correrlo en Colab, qué dataset usa y de dónde sale, y la ruta de 0 a experto que sigue.\n1. Configuración: importaciones, semillas y estilo de gráficos.\n2. Datos: el dataset elegido con su respaldo, exploración inicial y diccionario de variables.\n3. Fundamentos (la idea y la intuición) con una simulación pequeña que la muestre.\n4. Formalización: cada definición y fórmula del material implementada desde cero con NumPy y comprobada con assert (contra la librería o contra un cálculo a mano).\n5. Ejemplo resuelto: el ejemplo numérico de la lección reproducido con código, verificando sus números.\n6. Desde cero frente a la librería: el algoritmo del tema programado paso a paso y comparado con scikit-learn, SciPy o statsmodels.\n7. Aplicación al dataset: flujo completo (preparación sin fuga de datos, partición, entrenamiento o estimación, evaluación con las métricas correctas y su lectura).\n8. Hiperparámetros y decisiones: experimentos que muestren el efecto de cada hiperparámetro o decisión clave (usa la guía de hiperparámetros), con gráfico y conclusión.\n9. Supuestos, casos límite y diagnóstico: qué pasa cuando fallan los supuestos, demostrado con datos.\n10. Comparación con alternativas: tabla de resultados con al menos una alternativa razonable y cuándo conviene cada una.\n11. Errores comunes: cada error del material demostrado lado a lado (la forma incorrecta y la correcta), sin romper la ejecución.\n12. Autoevaluación: las preguntas del quiz y las tarjetas convertidas en comprobaciones con assert o en mini ejercicios resueltos.\n13. Conclusiones y siguientes pasos (%%html): hallazgos, recomendaciones y referencias (cuaderno de NotebookLM y referencias clásicas reales, nunca inventadas).\n"+
-  "CELDAS %%md: solo seccionan el documento: un título con #, ## o ### y como mucho una línea que diga qué se resuelve en la sección.\n"+
+const NBSEC=["Portada","Configuración","Datos","Fundamentos","Formalización","Ejemplo resuelto","Desde cero frente a la librería","Aplicación al dataset","Hiperparámetros y decisiones","Supuestos, casos límite y diagnóstico","Comparación con alternativas","Errores comunes","Autoevaluación","Conclusiones y siguientes pasos"];
+const NBSECD=["una celda %%md con el título del tema, el ámbito y un índice de las 14 secciones, y una %%html «Cómo usar este notebook»: qué se resuelve, requisitos, cómo correrlo en Colab, qué dataset usa y de dónde sale, y la ruta de 0 a experto",
+ "importaciones, semillas y estilo de gráficos",
+ "el dataset elegido con su respaldo, exploración inicial y diccionario de variables",
+ "la idea y la intuición, con una simulación pequeña que la muestre",
+ "cada definición y fórmula del material implementada desde cero con NumPy y comprobada con assert (contra la librería o contra un cálculo a mano)",
+ "el ejemplo numérico de la lección reproducido con código, verificando sus números",
+ "el algoritmo del tema programado paso a paso y comparado con scikit-learn, SciPy o statsmodels",
+ "flujo completo sobre el dataset: preparación sin fuga de datos, partición, entrenamiento o estimación, evaluación con las métricas correctas y su lectura",
+ "experimentos que muestren el efecto de cada hiperparámetro o decisión clave (usa la guía de hiperparámetros), con gráfico y conclusión",
+ "qué pasa cuando fallan los supuestos y en los casos límite, demostrado con datos, y cómo diagnosticarlo",
+ "tabla de resultados con al menos una alternativa razonable y cuándo conviene cada una",
+ "cada error común del material demostrado lado a lado (la forma incorrecta y la correcta), sin romper la ejecución",
+ "las preguntas del quiz y las tarjetas convertidas en comprobaciones con assert o en mini ejercicios resueltos",
+ "hallazgos, recomendaciones y referencias (cuaderno de NotebookLM y referencias clásicas reales, nunca inventadas), en una %%html"];
+const NBSTEPS=[["C1","Portada, configuración y datos",[0,1,2]],["C2","Fundamentos, fórmulas y ejemplo resuelto",[3,4,5]],["C3","Desde cero y aplicación al dataset",[6,7]],["C4","Hiperparámetros y supuestos",[8,9]],["C5","Alternativas y errores comunes",[10,11]],["C6","Autoevaluación y conclusiones",[12,13]],["V","Ejecución en Python, correcciones y guardado",[]]];
+let NBRUN=null;
+function nbRules(P){return "CELDAS %%md: solo seccionan el documento: el título de la sección con ## (y ### si hace falta) y como mucho una línea que diga qué se resuelve.\n"+
   "CELDAS %%html: la explicación paso a paso, muy nutrida: qué se hace y por qué, cada paso numerado, las fórmulas en texto Unicode (sin LaTeX ni $), la intuición, qué resultado esperar y cómo leerlo, y las trampas típicas. Solo HTML con estilos en línea (sin <style>, <script>, imágenes externas ni enlaces que no empiecen con https://), dentro de un contenedor <div style=\"font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6;border-left:6px solid "+P.acc+";background:#f7f8fb;padding:16px 20px;border-radius:10px;color:#1d1d1f\">, con <h3>, <ol>, <ul>, <table> con bordes, <code>, <b> y recuadros: advertencias en <div style=\"background:#fff7e6;border:1px solid #f0c36d;border-radius:8px;padding:10px 12px;margin:10px 0\"> e ideas clave en <div style=\"background:#eef7ee;border:1px solid #9bd09b;border-radius:8px;padding:10px 12px;margin:10px 0\">.\n"+
-  "CÓDIGO (%%code): Python 3 que corre de arriba abajo sin errores en Colab o Jupyter, solo con numpy, pandas, scipy, scikit-learn, statsmodels, matplotlib, xgboost, lightgbm, networkx o sympy (sin seaborn, sin IPython.display, sin magics % ni comandos !, sin n_jobs). Semillas fijas (np.random.default_rng(42), random_state=42). Cada celda hace un paso y se entiende sola; imprime los resultados clave con print y formato claro, y verifica lo verificable con assert y tolerancias razonables. Gráficos con matplotlib: título, ejes y leyenda en español y plt.show() al final de cada uno. Cada celda debe tardar menos de 20 segundos: si el dataset es grande, trabaja con una muestra (df.sample(n=..., random_state=42)) y dilo. Si el tema necesita PyTorch, TensorFlow o una API de un modelo de lenguaje, primero implementa el mecanismo con NumPy o scikit-learn de modo que se ejecute, y después agrega la versión con esa librería en una celda cuya primera línea sea «# colab: requiere <librería>», con la instalación dentro de un try y sin claves ni secretos.\n"+
-  "DATOS: si alguno de estos datasets públicos de Kaggle sirve de verdad para practicar el tema, usa uno (solo de esta lista; no inventes otros identificadores):\n"+NB_KAGGLE+"\nCárgalo con este código, copiado tal cual en la sección de datos: completa KAGGLE, ARCHIVO, OPCIONES y COLUMNAS (solo las columnas que usas) y escribe respaldo() para que devuelva un DataFrame con exactamente esas columnas, sus tipos y rangos realistas, de 2 000 a 5 000 filas y con semilla fija:\n"+NB_LOADER+"\nTodo lo demás debe funcionar igual con los datos de Kaggle o con el respaldo. Si ningún dataset de la lista sirve, usa uno incluido en scikit-learn que no necesite internet (load_breast_cancer, load_diabetes, load_wine, load_iris, load_digits) o datos simulados explicados, y dilo en la sección de datos.\n"+
-  (part===1?"\nESCRIBE AHORA LA PARTE 1 DE 2: de la sección 0 hasta la 7 inclusive.\n":"\nNOTEBOOK HASTA AHORA (ya escrito; no lo repitas):\n"+cellsText(soFar)+"\n\nESCRIBE AHORA LA PARTE 2 DE 2: de la sección 8 a la 13, continuando con las mismas variables, datos y funciones (no repitas importaciones ni la carga de datos).\n")+
-  (cont?"La respuesta anterior se cortó antes de terminar esta parte. Continúa exactamente después de la última celda del notebook de arriba, sin repetirla.\n":"")+
-  "FORMATO DE RESPUESTA: solo las celdas, cada una precedida por una línea que diga exactamente %%md, %%html o %%code. Nada de texto fuera de las celdas ni bloques ```."}
-async function nbAsk(t,part,soFar,cont){let k=1,pr=nbPrompt(t,part,soFar,cont,k);while(new Blob([pr]).size>240000&&k>0.3){k*=0.75;pr=nbPrompt(t,part,soFar,cont,k)}
-  const r=await ask(pr,{tier:"complex"});let cells=parseCells(r.text);if(r.truncated&&cells.length)cells.pop();return {cells,truncated:r.truncated}}
-async function nbGenerate(t){let all=[];
-  for(const part of [1,2]){note("Claude está armando el proyecto (parte "+part+" de 2)…");
-    let g=await nbAsk(t,part,all,false);all=all.concat(g.cells);
-    if(g.truncated){note("Claude está terminando la parte "+part+"…");g=await nbAsk(t,part,all,true);all=all.concat(g.cells)}}
-  return all}
+  "Cada sección: una %%md con su título, una %%html con la explicación paso a paso, las %%code que la resuelven y, si ayuda, una %%html corta que interprete el resultado.\n"+
+  "CÓDIGO (%%code): Python 3 que corre de arriba abajo sin errores en Colab o Jupyter, solo con numpy, pandas, scipy, scikit-learn, statsmodels, matplotlib, xgboost, lightgbm, networkx o sympy (sin seaborn, sin IPython.display, sin magics % ni comandos !, sin n_jobs). Semillas fijas (np.random.default_rng(42), random_state=42). Cada celda hace un paso; imprime los resultados clave con print y verifica lo verificable con assert y tolerancias razonables. Gráficos con matplotlib: título, ejes y leyenda en español y plt.show() al final de cada uno. Cada celda debe tardar menos de 20 segundos: con datos grandes usa una muestra (df.sample(n=..., random_state=42)) y dilo. Si el tema necesita PyTorch, TensorFlow o la API de un modelo de lenguaje, primero implementa el mecanismo con NumPy o scikit-learn de modo que se ejecute, y después la versión con esa librería en una celda cuya primera línea sea «# colab: requiere <librería>», con la instalación dentro de un try y sin claves ni secretos.\n"}
+function nbDataRules(){return "DATOS: si alguno de estos datasets públicos de Kaggle sirve de verdad para practicar el tema, usa uno (solo de esta lista; no inventes otros identificadores):\n"+NB_KAGGLE+"\nCárgalo con este código, copiado tal cual en la sección de datos: completa KAGGLE, ARCHIVO, OPCIONES y COLUMNAS (solo las columnas que usarás) y escribe respaldo() para que devuelva un DataFrame con exactamente esas columnas, sus tipos y rangos realistas, de 2 000 a 5 000 filas y con semilla fija:\n"+NB_LOADER+"\nTodo el notebook debe funcionar igual con los datos de Kaggle o con el respaldo. Si ningún dataset de la lista sirve, usa uno incluido en scikit-learn que no necesite internet (load_breast_cancer, load_diabetes, load_wine, load_iris, load_digits) o datos simulados explicados, y dilo.\n"}
+function nbChunkPrompt(t,st,d,o){const p=peek(t.id),P=pal(t.an),k=o.k||1,lec=p.leccion.trim(),inf=p.fuente.trim()||(NBLEC[t.id]?LEC[t.id]:"");let mat="";
+  const add=(n,v,max)=>{v=String(v||"").trim().slice(0,Math.round(max*k));if(v)mat+="\n=== "+n+" ===\n"+v+"\n"};
+  if(st[0]==="C1"){add("LECCIÓN VERIFICADA POR CLAUDE (inicio)",lec,7000);add("INFORME DE NOTEBOOKLM (inicio)",inf,5000);
+    mat+="\nMATERIAL ESTUDIADO DEL TEMA: "+[["informe de NotebookLM",inf],["teoría interactiva HTML",nbHtml(p)],["lección verificada",lec],["artículo para el equipo",p.resumen],["infografía de NotebookLM",infoSrc(p)],["infografía de Claude",p.infoClaude],["tarjetas y quiz",(p.cards||[]).length],["consultas a Claude",(p.chat||[]).length],["guía de hiperparámetros",guiaCtx(t)]].filter(x=>x[1]&&String(x[1]).trim()).map(x=>x[0]).join(", ")+".\n"}
+  else if(st[0]==="C2"){add("LECCIÓN VERIFICADA POR CLAUDE",lec,22000);add("INFORME DE NOTEBOOKLM",inf,10000);add("TEORÍA HTML DE NOTEBOOKLM (texto)",htmlText(p),6000)}
+  else if(st[0]==="C3"){add("LECCIÓN VERIFICADA POR CLAUDE",lec,16000);add("INFORME DE NOTEBOOKLM",inf,8000)}
+  else if(st[0]==="C4"){mat+=guiaCtx(t).slice(0,Math.round(9000*k));add("LECCIÓN VERIFICADA POR CLAUDE",lec,12000);add("GRÁFICOS QUE PIDIÓ",(p.charts||[]).map(c=>"- "+c.pedido+": "+c.titulo).join("\n"),2000)}
+  else if(st[0]==="C5"){add("LECCIÓN VERIFICADA POR CLAUDE",lec,14000);if(p.audit&&auditState(t,p)!=="old")add("REVISIÓN DE COHERENCIA Y CITAS",p.audit,4000);if(nbFixFresh(p))add("LO QUE CLAUDE COMPLETÓ EN LA INFOGRAFÍA DE NOTEBOOKLM",p.infoNbFixRev+"\n"+p.infoNbFixAdd,4000)}
+  else{add("TARJETAS Y QUIZ",(p.cards||[]).map(c=>"Tarjeta: "+c.p+" → "+c.r).join("\n")+"\n"+(p.quiz||[]).map(q=>"Pregunta: "+q.p+" | correcta: "+(q.o||[])[q.c]+" | "+(q.e||"")).join("\n"),8000);
+    add("PREGUNTAS QUE HIZO FABRISHIO EN CONSULTAR",(p.chat||[]).filter(m=>m.role==="user").map(m=>"- "+String(m.content||"").slice(0,300)).join("\n"),3000);
+    add("REFERENCIAS DEL ARTÍCULO",(p.resumen.match(/##\s*Referencias[\s\S]*/i)||[""])[0],3000);add("LECCIÓN (ideas clave)",lec,6000)}
+  const code=d.cells.filter(c=>c.type==="code").map(c=>c.src).join("\n\n# ----\n\n"),done=d.cells.filter(c=>c.type==="md").map(c=>(c.src.match(/^#{1,3}\s+(.+)$/m)||[])[1]).filter(Boolean);
+  const own=d.cells.filter(c=>c.step===st[0]);
+  return REGLAS+CITAS+"\nTEMA: «"+ttl(t)+"» (ámbito "+t.an+": "+t.aName+")\n"+mat+
+    "\nPROYECTO: un notebook de práctica (practica.ipynb) COMPLETO Y RESUELTO que recopila todo lo que se estudió del tema y lo convierte en práctica ejecutable, de 0 a experto, en 14 secciones: "+NBSEC.map((s,i)=>i+". "+s).join("; ")+".\n"+
+    (done.length?"SECCIONES YA ESCRITAS: "+done.join(" · ")+"\n":"")+
+    (code?"CÓDIGO YA ESCRITO (úsalo: mismas variables, datos y funciones; no repitas importaciones, cargas ni cálculos ya hechos):\n"+code.slice(-Math.round(18000*k))+"\n":"")+
+    "\nTAREA: escribe SOLO estas secciones: "+st[2].map(i=>i+". "+NBSEC[i]+" ("+NBSECD[i]+")").join("; ")+". Todo queda resuelto: nada de ejercicios en blanco, TODO ni «completa aquí».\n"+nbRules(P)+(st[0]==="C1"?nbDataRules():"")+
+    (o.cont&&own.length?"\nLA RESPUESTA ANTERIOR SE CORTÓ. Ya están escritas estas celdas de este bloque:\n"+cellsText(own).slice(-12000)+"\nContinúa justo después de la última, sin repetirla, y termina las secciones que faltan de este bloque.\n":"")+
+    (o.short?"\nSé más breve: como máximo 12 celdas en este bloque y explicaciones HTML de hasta 2 000 caracteres.\n":"")+
+    "\nFORMATO DE RESPUESTA: solo las celdas, cada una precedida por una línea que diga exactamente %%md, %%html o %%code. Nada de texto fuera de las celdas ni bloques ```. Este bloque: entre 6 y 16 celdas."}
+function nbLive(){const el=document.getElementById("nbstat");if(!el||!NBRUN)return;const s=NBSTEPS.find(x=>x[0]===NBRUN.step),i=NBSTEPS.findIndex(x=>x[0]===NBRUN.step);
+  el.textContent=s?("Paso "+(i+1)+" de "+NBSTEPS.length+": "+s[1]+(NBRUN.chars?" · Claude va en "+NBRUN.chars.toLocaleString("es-PE")+" caracteres":NBRUN.py?" · "+NBRUN.py:" · Claude está pensando…")):""}
+async function nbAskChunk(t,st,d,o){const ctl=new AbortController();NBRUN.ctl=ctl;NBRUN.last=Date.now();NBRUN.chars=0;NBRUN.py="";nbLive();
+  let pr=nbChunkPrompt(t,st,d,o);while(new Blob([pr]).size>200000&&(o.k||1)>0.3){o.k=(o.k||1)*0.7;pr=nbChunkPrompt(t,st,d,o)}
+  try{return await ask(pr,{tier:"complex",signal:ctl.signal,onText:({text})=>{NBRUN.last=Date.now();NBRUN.chars=text.length;nbLive()}})}finally{NBRUN.ctl=null}}
+async function nbChunk(t,st,d){d.cells=d.cells.filter(c=>c.step!==st[0]);let o={k:1},cont=false;
+  for(let a=0;a<4;a++){let r;
+    try{r=await nbAskChunk(t,st,d,{...o,cont})}catch(e){if(e&&e.code==="empty_completion"&&!o.short){o={k:0.6,short:true};continue}throw e}
+    const cells=parseCells(r.text);if(r.truncated&&cells.length)cells.pop();cells.forEach(c=>c.step=st[0]);d.cells=d.cells.concat(cells);nbSetDraft(t,d);
+    if(!r.truncated){if(!cells.length&&!o.short){o={k:0.6,short:true};continue}if(cells.length)return;break}
+    cont=true}
+  if(!d.cells.some(c=>c.step===st[0]))throw {code:"empty_completion"}}
+function nbDraft(p){try{return p.nbDraft?JSON.parse(p.nbDraft):null}catch(e){return null}}
+function nbSetDraft(t,d){const q=T(t.id);q.nbDraft=d?JSON.stringify(d):"";touch(t.id)}
+async function runNbProj(fresh){const t=current();if(busy)return;
+  await guarded(async()=>{const p=peek(t.id);
+    if(!hasStudy(t,p))throw {message:"todavía no hay material del tema: carga el informe de NotebookLM o genera la lección primero"};
+    let d=fresh?null:nbDraft(p);if(!d)d={v:2,cells:[],done:[],at:new Date().toISOString(),err:""};
+    NBRUN={tid:t.id,step:"",chars:0,ctl:null,last:Date.now(),stop:false,py:""};NBINT.flag=false;d.err="";nbSetDraft(t,d);render();
+    try{for(const st of NBSTEPS){if(d.done.includes(st[0]))continue;if(NBRUN.stop)throw {code:"cancelled"};
+        NBRUN.step=st[0];NBRUN.chars=0;render();note("Paso "+(NBSTEPS.indexOf(st)+1)+" de "+NBSTEPS.length+": "+st[1]+"…");
+        if(st[0]==="V"){if(d.cells.filter(c=>c.type==="code").length<5)throw {message:"el notebook salió incompleto; toca «Empezar de nuevo»"};
+          const ver=await nbVerify(t,d.cells,()=>nbSetDraft(t,d));if(NBRUN.stop)throw {code:"cancelled"};
+          note("Guardando el notebook…");const {info,saved}=await nbSave(t,d.cells,ver);nbSetDraft(t,null);NBRUN=null;render();note(nbSummary(info,saved),info.st==="err");return}
+        await nbChunk(t,st,d);d.done.push(st[0]);d.at=new Date().toISOString();nbSetDraft(t,d)}}
+    catch(e){d.err=why(e);if(nbDraft(peek(t.id)))nbSetDraft(t,d);throw e}
+    finally{NBRUN=null;render()}})}
 function pyWorkerSrc(base){return "importScripts("+JSON.stringify(base+"pyodide.js")+");\nlet py=null;const RUNNER="+JSON.stringify(RUNNER_PY)+";\n"+
   "onmessage=async e=>{const m=e.data;try{\n if(m.t==='boot'){py=await loadPyodide({indexURL:"+JSON.stringify(base)+"});try{await py.loadPackage(['numpy','pandas','matplotlib'])}catch(x){}py.runPython(RUNNER);postMessage({t:'ready',v:py.version});return}\n"+
   " if(m.t==='run'){try{await py.loadPackagesFromImports(m.code)}catch(x){}py.globals.set('_SRC',m.code);const r=py.runPython('_run(_SRC)');postMessage({t:'done',r:JSON.parse(r)});return}\n}catch(x){postMessage({t:'fatal',e:String(x&&x.message||x)})}};"}
-function pyCall(w,msg,ms){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(to);res(v)};const to=setTimeout(()=>fin({timeout:true}),ms);
+let PYPEND=null;
+function pyCall(w,msg,ms){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(to);PYPEND=null;res(v)};PYPEND=fin;const to=setTimeout(()=>fin({timeout:true}),ms);
   w.onmessage=e=>fin(e.data);w.onerror=e=>{try{e.preventDefault()}catch(x){}fin({t:"fatal",e:String(e&&e.message||"error del entorno de Python")})};w.postMessage(msg)})}
 async function pyBoot(){for(const base of (window.__PYBASES||PYBASES)){let w;try{w=new Worker(URL.createObjectURL(new Blob([pyWorkerSrc(base)],{type:"text/javascript"})))}catch(e){continue}
   note("Cargando Python en el navegador para ejecutar el notebook (la primera vez tarda)…");
-  const r=await pyCall(w,{t:"boot"},150000);if(r&&r.t==="ready")return {w,v:r.v};try{w.terminate()}catch(e){}}
+  if(NBRUN){NBRUN.py="cargando Python";NBRUN.last=Date.now();nbLive()}
+  const r=await pyCall(w,{t:"boot"},150000);if(r&&r.stopped){try{w.terminate()}catch(e){}throw {code:"cancelled"}}if(r&&r.t==="ready")return {w,v:r.v};try{w.terminate()}catch(e){}}
   throw {message:"no se pudo cargar Python en esta vista"}}
 async function pyRunAll(cells){const {w,v}=await pyBoot(),res=[],tot=cells.filter(c=>c.type==="code").length;let n=0;
   try{for(let i=0;i<cells.length;i++){const c=cells[i];if(c.type!=="code")continue;n++;
     if(isColab(c.src)){res[i]={skip:true};continue}
-    note("Ejecutando la celda de código "+n+" de "+tot+"…");
-    const r=await pyCall(w,{t:"run",code:pyClean(c.src)},120000);
+    note("Ejecutando la celda de código "+n+" de "+tot+"…");if(NBRUN){NBRUN.py="ejecutando la celda "+n+" de "+tot;NBRUN.last=Date.now();nbLive()}
+    const r=await pyCall(w,{t:"run",code:pyClean(c.src)},120000);if(r&&r.stopped)throw {code:"cancelled"};
     if(r.timeout){res[i]={exc:["TimeoutError","la celda tardó más de 120 s","TimeoutError: la celda tardó más de 120 s; reduce datos o iteraciones"]};break}
     if(r.t==="fatal"){res[i]={exc:["Error",r.e,r.e]};break}
     res[i]=r.r}}finally{try{w.terminate()}catch(e){}}
@@ -2164,13 +2212,15 @@ function parseFixes(text){const out=[],re=/^%%fix\s+(\d+)\s*$/gm;let m,last=null
   if(last)out.push([last.n,s.slice(last.end)]);return out.map(x=>[x[0],x[1].replace(/^\s*\n+/,"").replace(/\s+$/,"").replace(/^```[a-z]*\n?/i,"").replace(/\n?```$/,"")]).filter(x=>x[1].trim())}
 async function nbRepair(t,cells,res){const bad=[];cells.forEach((c,i)=>{const r=res[i];if(r&&r.exc)bad.push("Celda "+(i+1)+": "+r.exc[0]+": "+r.exc[1]+"\n"+String(r.exc[2]||"").slice(-1500)+(r.out?"\nSalida antes del error:\n"+r.out.slice(-600):""))});
   if(!bad.length)return false;
+  const ctl=new AbortController();if(NBRUN)NBRUN.ctl=ctl;
   const r=await ask(REGLAS+"\n\nNOTEBOOK (celdas numeradas):\n"+cellsText(cells,true).slice(0,190000)+"\n\nERRORES AL EJECUTARLO de arriba abajo en Python 3 con numpy, pandas, scipy, scikit-learn, statsmodels, matplotlib, xgboost y lightgbm, sin internet (Kaggle no está disponible, así que corre el respaldo de datos):\n"+bad.join("\n\n").slice(0,30000)+
-    "\n\nTAREA: corrige el notebook para que todas las celdas se ejecuten sin errores y den resultados correctos. Si un error viene de una celda anterior, corrígelo ahí. Si falla un assert, revisa si el error está en el cálculo o en lo esperado y deja la versión correcta. Si cambias un resultado, corrige también la celda %%html que lo comenta. Devuelve solo las celdas que cambias, cada una precedida por una línea «%%fix N» (N es el número de la celda) y con el contenido completo nuevo de esa celda, sin bloques ```.",{tier:"complex"});
+    "\n\nTAREA: corrige el notebook para que todas las celdas se ejecuten sin errores y den resultados correctos. Si un error viene de una celda anterior, corrígelo ahí. Si falla un assert, revisa si el error está en el cálculo o en lo esperado y deja la versión correcta. Si cambias un resultado, corrige también la celda %%html que lo comenta. Devuelve solo las celdas que cambias, cada una precedida por una línea «%%fix N» (N es el número de la celda) y con el contenido completo nuevo de esa celda, sin bloques ```.",{tier:"complex",signal:ctl.signal,onText:({text})=>{if(NBRUN){NBRUN.last=Date.now();NBRUN.chars=text.length}}});if(NBRUN)NBRUN.ctl=null;
   let k=0;for(const [n,src] of parseFixes(r.text)){if(cells[n-1]){cells[n-1].src=src;k++}}return k>0}
-async function nbVerify(t,cells){let run;try{run=await pyRunAll(cells)}catch(e){return {res:[],status:"none",why:e.message||"no se pudo ejecutar Python"}}
+async function nbVerify(t,cells,onFix){let run;try{run=await pyRunAll(cells)}catch(e){if(e&&e.code==="cancelled")throw e;return {res:[],status:"none",why:e.message||"no se pudo ejecutar Python"}}
   for(let k=0;k<2;k++){const bad=cells.filter((c,i)=>run.res[i]&&run.res[i].exc).length;if(!bad)break;
     note("Hay "+bad+" celda(s) con error. Claude las está corrigiendo (intento "+(k+1)+" de 2)…");
-    if(!await nbRepair(t,cells,run.res))break;run=await pyRunAll(cells)}
+    if(NBRUN){NBRUN.py="Claude corrige "+bad+" celda(s)";NBRUN.last=Date.now();nbLive()}
+    if(!await nbRepair(t,cells,run.res))break;if(onFix)onFix();run=await pyRunAll(cells)}
   const code=cells.filter(c=>c.type==="code").length,bad=cells.filter((c,i)=>run.res[i]&&run.res[i].exc).length,skip=cells.filter((c,i)=>run.res[i]&&run.res[i].skip).length,ran=cells.filter((c,i)=>run.res[i]&&!run.res[i].skip&&!run.res[i].exc).length;
   return {res:run.res,status:bad||ran+skip<code?"err":"ok",bad,skip,ran,code,v:run.v}}
 function nbLines(s){return String(s).split(/(?<=\n)/)}
@@ -2194,21 +2244,24 @@ async function nbSave(t,cells,ver){const json=JSON.stringify(toIpynb(t,cells,ver
 function nbInfo(p){try{return p.nbProjInfo?JSON.parse(p.nbProjInfo):null}catch(e){return null}}
 async function nbProjText(t,kind){const m=NBMEM[t.id];if(m)return kind==="src"?m.src:m.json;const p=peek(t.id),id=kind==="src"?p.nbProjSrc:p.nbProj;if(!id)return "";return await (await srcBlob("/_blob/"+id)).text()}
 function nbSummary(i,saved){return "Proyecto listo: "+i.cells+" celdas ("+i.md+" títulos, "+i.html+" explicaciones en HTML, "+i.code+" de código). "+(i.st==="ok"?"Verificado: todas las celdas corrieron sin errores"+(i.colab?" ("+i.colab+(i.colab>1?" quedan":" queda")+" para Colab)":"")+".":i.st==="err"?"Quedan "+i.bad+" celda(s) con error; vuelve a verificar o revísalas en Colab.":"No se pudo ejecutar Python aquí; pruébalo en Colab con «Ejecutar todas».")+(saved?"":" No se pudo guardar en tu cuenta: descárgalo ahora.")}
-async function makeNbProj(){const t=current();await guarded(async()=>{const p=peek(t.id);
-  if(!hasStudy(t,p))throw {message:"todavía no hay material del tema: carga el informe de NotebookLM o genera la lección primero"};
-  const cells=await nbGenerate(t);if(cells.filter(c=>c.type==="code").length<5)throw {message:"el notebook salió incompleto. Intenta de nuevo"};
-  const ver=await nbVerify(t,cells);note("Guardando el notebook…");const {info,saved}=await nbSave(t,cells,ver);render();note(nbSummary(info,saved),info.st==="err")})}
 async function verifyNbProj(){const t=current();await guarded(async()=>{const src=await nbProjText(t,"src");if(!src)throw {message:"primero crea el proyecto"};
-  const cells=parseCells(src),ver=await nbVerify(t,cells);note("Guardando el notebook…");const {info,saved}=await nbSave(t,cells,ver);render();note(nbSummary(info,saved),info.st==="err")})}
-function nbProjBox(t,p){const i=nbInfo(p),when=p.nbProjAt?new Date(p.nbProjAt).toLocaleString("es-PE",{dateStyle:"medium",timeStyle:"short"}):"";
+  NBRUN={tid:t.id,step:"V",chars:0,ctl:null,last:Date.now(),stop:false,py:""};render();
+  let cells,ver;try{cells=parseCells(src);ver=await nbVerify(t,cells)}finally{NBRUN=null}note("Guardando el notebook…");const {info,saved}=await nbSave(t,cells,ver);render();note(nbSummary(info,saved),info.st==="err")})}
+function nbProjBox(t,p){const i=nbInfo(p),d=nbDraft(p),run=NBRUN&&NBRUN.tid===t.id?NBRUN:null,when=p.nbProjAt?new Date(p.nbProjAt).toLocaleString("es-PE",{dateStyle:"medium",timeStyle:"short"}):"";
   const st=i?(i.st==="ok"?'<span class="pill a-ok"><i class="adot a-ok"></i>Verificado: corre sin errores'+(i.colab?" ("+i.colab+(i.colab>1?" celdas":" celda")+" solo en Colab)":"")+'</span>':i.st==="err"?'<span class="pill a-fix"><i class="adot a-fix"></i>'+i.bad+' celda(s) con error</span>':'<span class="pill a-none"><i class="adot"></i>Sin verificar en el navegador</span>'):"";
+  const steps=(d||run)?'<ol class="nbsteps">'+NBSTEPS.map(s=>{const ok=d&&d.done.includes(s[0]),cur=run&&run.step===s[0];return '<li class="'+(ok?"ok":cur?"cur":"")+'">'+(ok?"✓ ":cur?"→ ":"")+esc(s[1])+'</li>'}).join("")+'</ol>':"";
+  const nd=d?d.done.length:0;
   return '<div class="box"><h2 style="margin:0">Proyecto en notebook <code>practica.ipynb</code></h2>'+
     '<p class="hint">Claude junta todo lo que estudiaste del tema (informe, teoría HTML, lección, artículo, infografías, tarjetas, quiz, tus consultas y la guía de hiperparámetros) en un proyecto resuelto: cada sección con su título en Markdown, una explicación paso a paso en HTML y el código que la resuelve. Usa un dataset de Kaggle cuando hay uno adecuado, con un respaldo si Kaggle no está disponible, y ejecuta el código en Python dentro del navegador para corregir lo que falle.</p>'+
-    '<div class="row"><button class="btn p" data-act="nbproj">'+(i?"Volver a crear":"Crear el proyecto con Claude")+'</button>'+(i?'<button class="btn" data-act="nbprojdl">Descargar practica.ipynb</button><button class="btn s" data-act="nbprojrun">Volver a verificar</button>':"")+'</div>'+
-    (i?'<div class="row">'+st+'<span class="hint">'+esc(when)+' · '+i.cells+' celdas: '+i.md+' títulos, '+i.html+' explicaciones HTML, '+i.code+' de código · '+(i.ds?'datos de Kaggle «'+esc(i.ds)+'» con respaldo':'datos de scikit-learn o simulados')+' · '+i.kb+' KB</span></div>'+
+    (run?'<div class="nbrun"><div class="row" style="justify-content:space-between"><b>Creando el proyecto por bloques</b><button class="btn s" data-act="nbstop">Detener</button></div>'+steps+'<p class="hint" id="nbstat"></p><p class="hint">Cada bloque se guarda en tu cuenta apenas termina. Si la pantalla se apaga o cierras la plataforma, vuelve y toca «Continuar»: retoma desde el bloque pendiente.</p></div>':
+     d?'<div class="nbrun"><div class="row" style="justify-content:space-between"><b>Proyecto a medias: '+nd+' de '+NBSTEPS.length+' pasos</b><span class="pill">'+Math.round(100*nd/NBSTEPS.length)+' %</span></div>'+steps+(d.err?'<p class="hint err">Se detuvo: '+esc(d.err)+'</p>':"")+
+       '<div class="row"><button class="btn p" data-act="nbcont">Continuar</button><button class="btn s" data-act="nbreset">Empezar de nuevo</button></div><p class="hint">Lo avanzado está guardado en tu cuenta; «Continuar» sigue desde el paso pendiente, también desde otro dispositivo.</p></div>':
+     '<div class="row"><button class="btn p" data-act="nbproj">'+(i?"Volver a crear":"Crear el proyecto con Claude")+'</button>'+(i?'<button class="btn" data-act="nbprojdl">Descargar practica.ipynb</button><button class="btn s" data-act="nbprojrun">Volver a verificar</button>':"")+'</div>'+
+       '<p class="hint">Se crea en '+NBSTEPS.length+' pasos cortos que se guardan uno por uno. Mientras trabaja, la plataforma intenta mantener la pantalla encendida; si se apaga, no se pierde lo avanzado.</p>')+
+    (i&&!run?'<div class="row">'+st+'<span class="hint">'+esc(when)+' · '+i.cells+' celdas: '+i.md+' títulos, '+i.html+' explicaciones HTML, '+i.code+' de código · '+(i.ds?'datos de Kaggle «'+esc(i.ds)+'» con respaldo':'datos de scikit-learn o simulados')+' · '+i.kb+' KB</span></div>'+
       (i.why?'<p class="hint">'+esc(i.why)+'. Ábrelo en Colab y usa «Entorno de ejecución → Ejecutar todas».</p>':"")+
       (i.idx&&i.idx.length?'<details><summary>Índice del notebook</summary><ol class="nbidx">'+i.idx.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></details>':""):"")+
-    '<p class="hint">Después descárgalo y súbelo a la carpeta del tema con «Subir a GitHub» (reemplaza la plantilla); ahí también se abre en Colab.</p></div>'}
+    '<p class="hint">Al terminar, descárgalo y súbelo a la carpeta del tema con «Subir a GitHub» (reemplaza la plantilla); ahí también se abre en Colab.</p></div>'}
 const NBF=["infoNbFix","infoNbFixRev","infoNbFixAdd","infoNbFixFrom"];
 function snap(p,fs){const o={};for(const f of fs)o[f]=p[f];return o}
 const PIEZAS=["leccion","html","infoNb","infoClaude","resumen","post","practica"];
@@ -2513,7 +2566,10 @@ document.addEventListener("click",async e=>{
   if(act==="fixprac"){SHEET="";S.cfg.tab="practicar";touch("cfg");render();genPrac();return}
   if(act==="undo"){const k=b.dataset.v,key=t.id+":"+k,s=UNDO[key];if(!s)return;const q=T(t.id);Object.assign(q,s);delete UNDO[key];touch(t.id);render();note("Volví a la versión anterior de "+(UNDOLBL[k]||k)+".");return}
   if(act==="nbfixinfo"){makeNbFix();return}
-  if(act==="nbproj"){makeNbProj();return}
+  if(act==="nbproj"){runNbProj(true);return}
+  if(act==="nbcont"){runNbProj(false);return}
+  if(act==="nbreset"){if(!b.dataset.armed){b.dataset.armed="1";const o=b.textContent;b.textContent="Toca otra vez para empezar de nuevo";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=o}},4000);return}nbSetDraft(t,null);render();return}
+  if(act==="nbstop"){if(NBRUN){NBRUN.stop=true;if(NBRUN.ctl)NBRUN.ctl.abort();if(PYPEND)PYPEND({stopped:true});note("Deteniendo…")}return}
   if(act==="nbprojrun"){verifyNbProj();return}
   if(act==="nbprojdl"){guarded(async()=>{const s=await nbProjText(t,"ipynb");if(!s)throw {message:"primero crea el proyecto"};await save("practica.ipynb",s)});return}
   if(act==="nbuse"){const q=T(t.id);q.infoNbUse=b.dataset.v;touch(t.id);render();return}
@@ -2654,6 +2710,9 @@ window.addEventListener("hashchange",render);
 loadLocal();regAllUL();try{const th=localStorage.getItem("dse-theme");if(th)document.documentElement.setAttribute("data-theme",th)}catch(e){}
 render();setSync();{const b=$("#theme");if(b)b.textContent=themeNow()==="dark"?"Modo claro":"Modo oscuro"}
 use("sample").then(s=>{ai=s});
+setInterval(()=>{if(NBRUN&&(NBRUN.ctl||PYPEND)&&Date.now()-NBRUN.last>330000){NBINT.flag=true;NBRUN.stop=true;if(NBRUN.ctl)NBRUN.ctl.abort();if(PYPEND)PYPEND({stopped:true})}},15000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){if(NBRUN)NBRUN.hid=Date.now();return}
+  if(busy)keepAwake(true);if(NBRUN)nbLive()});
 use("downloads").then(d=>{dl=d});
 loadCloud();setTimeout(loadPlotly,1200);
 </script>
