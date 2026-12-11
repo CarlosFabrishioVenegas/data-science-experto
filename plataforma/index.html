@@ -319,6 +319,8 @@ iframe.nbhtml{width:100%;min-height:420px;border:0;border-radius:14px;background
 .sidec{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px}
 @media(max-width:640px){.top{position:static!important;display:flex;flex-wrap:wrap;align-items:center;padding-bottom:10px}.top .brand{flex:1 0 100%}.top .nav{flex:1 0 100%;order:2}.top #theme{order:3}.top .sync{order:4;margin:0}.top .nav{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none}.top .nav a{white-space:nowrap}.top{gap:8px}.sync{font-size:12px}.card{border-radius:18px}.reader{font-size:16.5px}.nbbox{padding:12px!important}.lmain>.box,.lmain>details.box{padding:14px}.reader h2{font-size:22px}.reader h1{font-size:28px}}
 .nbbox.full{position:fixed;inset:0;z-index:200;margin:0;border-radius:0;overflow:auto;background:var(--bg,#fff);padding:10px!important}.nbbox.full .nbrev{display:none}
+.lipv{max-width:555px;background:#fff;color:#1d1d1f;border:1px solid #d9d9d9;border-radius:12px;overflow:hidden;margin:0 auto 16px}.lihd{display:flex;gap:10px;padding:12px 16px}.liav{width:48px;height:48px;border-radius:50%;background:#0a66c2;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}.lisub{color:#666;font-size:12px;line-height:1.35}.litx{padding:0 16px 12px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}.lih{color:#0a66c2;font-weight:600}.limore{border:0;background:none;color:#666;font:inherit;cursor:pointer;padding:0}.liimg{width:100%;display:block;border-top:1px solid #eee}.linoimg{padding:34px;text-align:center;color:#999;background:#f3f2ef;font-size:14px}.libar{display:flex;justify-content:space-around;border-top:1px solid #eee;padding:10px 4px;color:#666;font-weight:600;font-size:13px}
+.chk2{list-style:none;padding:0;margin:0 0 12px}.chk2 li{padding:5px 0;border-bottom:1px solid var(--line);font-size:14.5px}.chk2 li.ok{color:#1f9d55}.chk2 li.no{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -337,7 +339,7 @@ iframe.nbhtml{width:100%;min-height:420px;border:0;border-radius:14px;background
 </header>
 <div id="app"></div>
 
-<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
 <script>
 "use strict";
 /* ---------- Malla base: 14 ámbitos. Los temas son un temario de partida, editable desde la plataforma. ---------- */
@@ -411,7 +413,7 @@ function md(src){src=String(src||"").split(/(```[\s\S]*?(?:```|$))/).map((s,i)=>
 
 
 /* ---------- estado ---------- */
-const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{}});
+const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:""});
 let S={cfg:{repo:"https://github.com/CarlosFabrishioVenegas/data-science-experto",branch:"main",nb:"",sel:"m01-t01",tab:"leer",custom:{},hideBase:{},open:{m01:true}},t:{},ul:{}};
 const vget=k=>k==="cfg"?S.cfg:k.startsWith("ul-")?S.ul[k]:S.t[k];
 const peek=id=>S.t[id]||DEF;
@@ -435,46 +437,74 @@ const folder=t=>pad(t.an)+"-"+slug(t.aName)+"/"+pad(t.an)+"-"+pad(t.k)+"-"+slug(
 /* ---------- guardado: cuenta de Claude si está disponible, navegador como respaldo ---------- */
 let db=null,root=null,cloud=false,flushing=false,timer=null,retries=0;const dirty=new Set();
 const use=n=>(window.claude&&window.claude.use)?window.claude.use(n).catch(()=>null):Promise.resolve(null);
-function setSync(){const el=$("#sync");if(!el)return;el.textContent=dirty.size&&cloud?"Guardando…":cloud?"Avance guardado en tu cuenta":"Avance guardado solo en este navegador"}
+function setSync(){const el=$("#sync");if(!el)return;el.textContent=!ready&&cloud!==false&&db?"Conectando con tu cuenta…":dirty.size&&cloud?(failN?"Reintentando guardar…":"Guardando…"):cloud?"Avance guardado en tu cuenta":"Avance guardado solo en este navegador"}
 function local(k){try{const v=vget(k);if(v===undefined)localStorage.removeItem("dse:"+k);else localStorage.setItem("dse:"+k,JSON.stringify(v))}catch(e){}}
 function touch(k){if(k!=="cfg"&&!k.startsWith("ul-"))mark(k);dirty.add(k);local(k);clearTimeout(timer);timer=setTimeout(flush,1200);setSync()}
 const ref=k=>k==="cfg"?root:root.collection(k.startsWith("ul-")?"labs":"temas").doc(k);
+const SYNC={},LBASE={};let ready=false,failN=0,lastRefresh=0;
+const J=v=>JSON.stringify(v===undefined?null:v);
+function setDoc(k,data){
+  if(k==="cfg"){S.cfg={...S.cfg,...data};return}
+  const box=k.startsWith("ul-")?S.ul:S.t,o=box[k],nv=k.startsWith("ul-")?data:{...clone(DEF),...data};
+  if(o&&typeof o==="object"){for(const f of Object.keys(o))delete o[f];Object.assign(o,nv)}else box[k]=nv}
+function mergeIn(k,srv){const cur=vget(k);
+  if(!dirty.has(k)||!cur){setDoc(k,srv);return}
+  const base=k==="cfg"||k.startsWith("ul-")?(SYNC[k]||LBASE[k]||{}):{...DEF,...(SYNC[k]||LBASE[k]||{})},out={...srv};
+  for(const f of Object.keys(cur))if(J(cur[f])!==J(base[f]))out[f]=cur[f];
+  setDoc(k,out)}
 async function flush(){
+  if(!ready)return;
   if(!cloud){dirty.clear();setSync();return}
   if(flushing)return;flushing=true;
   while(dirty.size){
     const k=dirty.values().next().value;dirty.delete(k);
-    try{const v=vget(k);if(v===undefined)await ref(k).delete();else await ref(k).set(clone(v));retries=0}
+    try{const v=vget(k);
+      if(v===undefined){await ref(k).delete();delete SYNC[k]}
+      else if(SYNC[k]){const cv=clone(v),diff={},bs=(k==="cfg"||k.startsWith("ul-"))?SYNC[k]:{...DEF,...SYNC[k]};for(const f of Object.keys(cv))if(J(cv[f])!==J(bs[f]))diff[f]=cv[f];
+        if(Object.keys(diff).length){try{await ref(k).update(diff)}catch(e){if(e&&(e.code==="not_found"||e.code==="not-found"))await ref(k).set(cv);else throw e}SYNC[k]={...SYNC[k],...diff}}}
+      else{const cv=clone(v);await ref(k).set(cv);SYNC[k]=cv}
+      failN=0}
     catch(e){
-      if(e&&e.code==="unavailable"&&retries<2){retries++;dirty.add(k);timer=setTimeout(flush,4000);break}
-      if(e&&e.code==="quota_exceeded"){note("El almacenamiento de la plataforma está lleno. Borra gráficos o conversaciones antiguas.",true)}
-      cloud=false;dirty.clear();break
-    }
+      dirty.add(k);failN++;
+      if(e&&e.code==="quota_exceeded")note("El almacenamiento de la plataforma está lleno. Borra gráficos o conversaciones antiguas.",true);
+      else if(failN===2)note("No se pudo guardar en tu cuenta"+(e&&e.message?": "+e.message:"")+". Sigue intentando; no cierres la plataforma todavía.",true);
+      if(e&&(e.code==="not_granted"||e.code==="permission_denied")){cloud=false;break}
+      clearTimeout(timer);timer=setTimeout(flush,Math.min(60000,3000*Math.pow(2,Math.min(failN,5))));break}
   }
   flushing=false;setSync();
 }
 function loadLocal(){
   try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!key||!key.startsWith("dse:"))continue;
     const v=JSON.parse(localStorage.getItem(key));const k=key.slice(4);
-    if(k==="cfg")S.cfg={...S.cfg,...v};else if(k.startsWith("ul-")){if(v)S.ul[k]=v}else S.t[k]={...clone(DEF),...v}}}catch(e){}
+    if(k==="cfg")S.cfg={...S.cfg,...v};else if(k.startsWith("ul-")){if(v)S.ul[k]=v}else S.t[k]={...clone(DEF),...v};
+    LBASE[k]=clone(vget(k)||{})}}catch(e){}
+  LBASE.cfg=clone(S.cfg);
 }
+async function pullCloud(first){
+  const wait=new Promise((_,r)=>setTimeout(()=>r({code:"timeout"}),first?30000:20000));
+  const [c,q,ql]=await Promise.race([Promise.all([root.get(),root.collection("temas").limit(1000).get(),root.collection("labs").limit(300).get()]),wait]);
+  ql.docs.forEach(x=>{const d=clone(x.data());mergeIn(x.id,d);SYNC[x.id]=d});regAllUL();
+  if(c.exists){const d=clone(c.data());mergeIn("cfg",d);SYNC.cfg=d}
+  q.docs.forEach(x=>{const d=clone(x.data());mergeIn(x.id,d);SYNC[x.id]=d});
+  lastRefresh=Date.now();return c.exists}
 async function loadCloud(){
   const [d,user]=await Promise.all([use("db"),use("user")]);
   const uid=user&&user.id?await user.id():null;
-  if(!d||!uid){setSync();return}
+  if(!d||!uid){ready=true;setSync();return}
   db=d;root=db.doc("data/users/"+uid+"/espacio");
-  try{
-    const wait=new Promise((_,r)=>setTimeout(()=>r({code:"timeout"}),10000));
-    const [c,q,ql]=await Promise.race([Promise.all([root.get(),root.collection("temas").limit(1000).get(),root.collection("labs").limit(300).get()]),wait]);
-    ql.docs.forEach(x=>{if(!dirty.has(x.id))S.ul[x.id]=clone(x.data())});regAllUL();
-    if(c.exists&&!dirty.has("cfg"))S.cfg={...S.cfg,...clone(c.data())};
-    q.docs.forEach(x=>{if(!dirty.has(x.id))S.t[x.id]={...clone(DEF),...clone(x.data())}});
-    cloud=true;
-    if(!c.exists){Object.keys(S.t).concat(Object.keys(S.ul)).forEach(k=>dirty.add(k));dirty.add("cfg");flush()}
-    if(!document.activeElement||!/TEXTAREA|INPUT/.test(document.activeElement.tagName))render();
-  }catch(e){cloud=false}
+  for(let i=0;i<3&&!ready;i++){
+    try{const ex=await pullCloud(true);cloud=true;ready=true;
+      if(!ex){Object.keys(S.t).concat(Object.keys(S.ul)).forEach(k=>dirty.add(k));dirty.add("cfg")}
+      if(!document.activeElement||!/TEXTAREA|INPUT/.test(document.activeElement.tagName))render()}
+    catch(e){if(i===2){note("No se pudo leer tu cuenta. Lo que hagas ahora se guardará cuando vuelva la conexión.",true);ready=true;cloud=true}else await new Promise(r=>setTimeout(r,3000))}}
+  if(dirty.size)flush();
   setSync();
 }
+async function refreshCloud(){if(!cloud||!ready||busy||flushing||Date.now()-lastRefresh<20000)return;
+  try{await pullCloud(false);const a=document.activeElement;if(!a||!/TEXTAREA|INPUT/.test(a.tagName))render()}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshCloud();else if(dirty.size)flush()});
+window.addEventListener("focus",refreshCloud);
+window.addEventListener("pagehide",()=>{if(dirty.size)flush()});
 
 /* ---------- Claude ---------- */
 let ai=null,dl=null,busy=false;
@@ -557,9 +587,15 @@ function viewEstudio(){
     '<div class="steps" role="tablist">'+TABS.map((x,i)=>'<button role="tab" data-act="tab" data-v="'+x[0]+'" aria-selected="'+(tab===x[0])+'" class="'+(isDone(x[0],p)?"done":"")+'"><span class="i">'+(isDone(x[0],p)?"✓":i+1)+'</span>'+x[1]+'</button>').join("")+'</div>'+
     '<div class="pane">'+pane(t,p)+'<div class="msg" id="msg" role="status"></div></div></section></div></div>';
 }
+function cumple(t,p){const r=p.ruta||{},raw=!!(p.fuente.trim()||NBLEC[t.id]);
+  const it=[[raw,"Informe de NotebookLM cargado","Paso 2 de esta pestaña"],[!!nbHtml(p),"Teoría interactiva HTML cargada","Paso 3 de esta pestaña"],[!!p.htmlRev.trim(),"Lógica del HTML revisada por Claude","Pestaña Leer"],
+    [!!p.leccion.trim(),"Lección revisada por Claude (modo investigación)","Pestaña Leer"],[!!r.audio,"Resumen en audio escuchado","Márcalo en «Ruta para dominar el tema»"],
+    [!!infoSrc(p),"Infografía subida","Pestaña LinkedIn"],[p.cards.length>0,"Tarjetas y quiz de práctica","Pestaña Practicar"],[!!p.post.trim(),"Post de LinkedIn redactado","Pestaña LinkedIn"]];
+  const n=it.filter(x=>x[0]).length;
+  return '<div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Cumplimiento del tema</h2><span class="pill">'+n+' de '+it.length+'</span></div><ul class="chk2">'+it.map(x=>'<li class="'+(x[0]?"ok":"no")+'">'+(x[0]?"✓ ":"• ")+esc(x[1])+(x[0]?"":' <span class="hint">· '+esc(x[2])+'</span>')+'</li>').join("")+'</ul></div>'}
 function paneEstudiar(t,p){
   const nb=p.nb||t.nbUrl;
-  return '<div class="grid2"><div class="box"><h2>1. Pide el material a NotebookLM</h2><p class="hint">Seis prompts separados para este tema: informe, tarjetas, cuestionario, la teoría como página HTML interactiva, un resumen en audio para escuchar y una infografía en boceto con el estilo fijo de la serie. Cópialos en tu cuaderno, que ya tiene los libros cargados.</p>'+
+  return cumple(t,p)+'<div class="grid2"><div class="box"><h2>1. Pide el material a NotebookLM</h2><p class="hint">Seis prompts separados para este tema: informe, tarjetas, cuestionario, la teoría como página HTML interactiva, un resumen en audio para escuchar y una infografía en boceto con el estilo fijo de la serie. Cópialos en tu cuaderno, que ya tiene los libros cargados.</p>'+
     nbPrompts(t).map(x=>'<div><div class="row" style="justify-content:space-between"><h3>'+x[0]+'</h3><button class="btn s" data-act="copy" data-from="'+x[1]+'">Copiar</button></div>'+'<p class="hint">'+(x[3]?esc(x[3])+' ':'')+x[2].length.toLocaleString("es")+' caracteres (máximo 4 000).</p>'+'<pre id="'+x[1]+'">'+esc(x[2])+'</pre></div>').join("")+
     '<label class="l" for="f-nb">Otro cuaderno para este tema (opcional)<input class="in" id="f-nb" data-f="nb" type="url" placeholder="https://notebooklm.google.com/notebook/…" value="'+esc(p.nb)+'"></label>'+
     '<div class="row"><a class="btn p" href="'+esc(nb)+'" rel="noopener">Abrir el cuaderno de este ámbito</a><button class="btn s" data-act="copylink" data-v="'+esc(nb)+'">Copiar enlace</button></div><p class="hint">Si el botón no abre nada en la app, copia el enlace y pégalo en tu navegador o en la app de NotebookLM.</p></div>'+
@@ -582,7 +618,7 @@ function paneGraficos(t,p){
   return '<div><h2>Gráficos interactivos generados por Claude</h2><p class="hint">Describe lo que quieres ver. El gráfico admite zoom, lectura de valores y, si lo pides, un control deslizante. Los datos son simulados salvo que pegues los tuyos en el pedido.</p></div>'+
     '<div class="chips">'+QFIG.map(q=>'<button class="chip" data-act="figq" data-q="'+esc(q)+'">'+esc(q)+'</button>').join("")+'</div>'+
     '<form class="send" data-form="fig"><textarea id="fig-in" rows="2" placeholder="Por ejemplo: frontera de decisión con distintos valores de regularización" aria-label="Gráfico que quieres"></textarea><button class="btn p">Generar gráfico</button></form>'+
-    (typeof Plotly==="undefined"?'<p class="msg err">No se pudo cargar la librería de gráficos. Revisa tu conexión y recarga.</p>':"")+
+    (typeof Plotly==="undefined"?(plotlyState==="fail"?'<p class="msg err">No se pudo cargar la librería de gráficos desde ninguna de sus tres fuentes. <button class="btn s" data-act="plotlyretry">Reintentar</button></p>':'<p class="hint">Cargando la librería de gráficos…</p>'):"")+
     p.charts.map((c,i)=>'<figure class="fig" style="margin:0"><h3>'+esc(c.titulo||c.pedido)+'</h3><div class="plot" id="plot-'+i+'"></div><p class="hint">'+esc(c.lectura||"")+'</p><div class="row"><button class="btn s" data-act="figpng" data-i="'+i+'">Guardar PNG para el repositorio</button><button class="btn s" data-act="figdel" data-i="'+i+'">Quitar</button></div></figure>').join("");
 }
 function paneResumen(t,p){
@@ -597,18 +633,45 @@ function slots(n){const out=[],d=new Date();d.setHours(12,0,0,0);while(out.lengt
 const fdate=d=>d.toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long"});
 const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 function queue(){return allTopics().filter(t=>{const p=peek(t.id);return p.post.trim()&&!p.pub}).sort((a,b)=>peek(a.id).readyAt-peek(b.id).readyAt)}
+function shrink(f,max,qq){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",qq))};im.onerror=()=>rej({message:"no se pudo leer la imagen"});im.src=u})}
+function genPostRev(){const t=current(),p=peek(t.id);
+  stream("postRev",REGLAS+"\n\n"+(p.leccion.trim()?"LECCIÓN QUE ESTUDIÓ:\n"+p.leccion.slice(0,9000)+"\n":ctx(t).slice(0,20000))+"\nPOST DE LINKEDIN A REVISAR:\n\"\"\"\n"+p.post+"\n\"\"\"\n"+(infoSrc(p)?"Lleva adjunta la infografía del tema hecha en NotebookLM.\n":"Todavía no tiene infografía adjunta.\n")+"TAREA: revisa el post como editor exigente de LinkedIn para un científico de datos. Formato Markdown:\n## Veredicto (una línea: listo para publicar o necesita cambios)\n## Exactitud técnica (cada afirmación mal o imprecisa frente a la lección, con la corrección)\n## Gancho y estructura (si las dos primeras líneas se entienden solas antes de «ver más», ritmo, longitud)\n## Claridad y tono (frases a cortar, jerga, vocabulario que suena a texto generado)\n## Cierre y hashtags\n## Relación con la infografía (qué debe decir el post para que la imagen se entienda)\n## Versión corregida\nCierra con la versión corregida completa dentro de un bloque ```text```, texto plano, entre 180 y 260 palabras, sin emojis, con pregunta final y 3 a 5 hashtags. No inventes vivencias: si hace falta una, deja [tu observación aquí].","default")}
+function infoSrc(p){return p.info?"/_blob/"+p.info:p.infoData||""}
+function liPreview(t,p,full){const txt=p.post.trim(),img=infoSrc(p),lines=txt.split("\n"),cut=!full&&(txt.length>210||lines.length>3);
+  const show=UI.liMore||!cut?txt:txt.slice(0,Math.min(210,lines.slice(0,3).join("\n").length)).replace(/\s+\S*$/,"");
+  const fmt=s=>esc(s).replace(/(^|\s)(#[\wáéíóúñÁÉÍÓÚÑ]+)/g,'$1<b class="lih">$2</b>').replace(/\n/g,"<br>");
+  const nm=S.cfg.liName||"Fabrishio Venegas";
+  return '<div class="lipv"><div class="lihd"><div class="liav">'+esc(nm.split(/\s+/).map(w=>w[0]).slice(0,2).join(""))+'</div><div><b>'+esc(nm)+'</b><div class="lisub">'+esc(S.cfg.liHead||"Científico de datos · Ingeniero industrial")+'</div><div class="lisub">Ahora</div></div></div>'+
+    '<div class="litx">'+(txt?fmt(show)+(cut?' <button class="limore" data-act="limore">'+(UI.liMore?"ver menos":"…ver más")+'</button>':""):'<span class="hint">El texto del post aparecerá aquí.</span>')+'</div>'+
+    (img?'<img class="liimg" src="'+esc(img)+'" alt="Infografía de '+esc(t.name)+'">':'<div class="linoimg">Sin infografía adjunta</div>')+
+    '<div class="libar"><span>Recomendar</span><span>Comentar</span><span>Compartir</span><span>Enviar</span></div></div>'}
+function postChecks(p){const s=p.post.trim(),w=s?s.split(/\s+/).length:0,tags=(s.match(/(^|\s)#[\wáéíóúñ]+/gi)||[]).length,first=s.split("\n").filter(Boolean)[0]||"";
+  const body=s.replace(/(\s*#[\wáéíóúñ]+)+\s*$/i,"").trim();
+  const c=[[s.length>0&&s.length<=3000,"Largo dentro del límite de LinkedIn ("+s.length+" de 3 000 caracteres)"],
+    [w>=150&&w<=300,"Entre 150 y 300 palabras ("+w+")"],
+    [first.length>0&&first.length<=150,"Gancho corto: la primera línea se lee completa antes de «ver más»"],
+    [tags>=3&&tags<=5,"De 3 a 5 hashtags ("+tags+")"],
+    [/\?$/.test(body),"Termina con una pregunta abierta"],
+    [s.length>0&&!/\[(tu observación aquí|verificar)/i.test(s),"Sin marcas pendientes ([tu observación aquí] o [verificar])"],
+    [!!infoSrc(p),"Infografía adjunta"]];
+  return '<ul class="chk2">'+c.map(x=>'<li class="'+(x[0]?"ok":"no")+'">'+(x[0]?"✓ ":"• ")+esc(x[1])+'</li>').join("")+'</ul>'}
 function paneLinkedin(t,p){
-  const qi=queue().findIndex(x=>x.id===t.id),sl=slots(Math.max(qi+1,1));
+  const qi=queue().findIndex(x=>x.id===t.id),sl=slots(Math.max(qi+1,1)),img=infoSrc(p);
   return '<div><h2>Publicación en LinkedIn</h2><p class="hint">Publicas martes y viernes. '+(p.pub?"Este tema ya está publicado.":qi>=0?"Según tu cola, a este tema le toca el "+fdate(sl[qi])+".":"Cuando el texto esté listo, este tema entra a la cola de publicación.")+'</p></div>'+
-    '<div class="grid2"><div class="box"><h3>Texto del post</h3><div class="row"><button class="btn p" data-act="genpost">'+(p.post.trim()?"Volver a generar":"Redactar post con Claude")+'</button><button class="btn" data-act="copy" data-from="f-post">Copiar</button></div>'+
+    '<div class="grid2"><div class="box"><h3>1. Texto del post</h3><div class="row"><button class="btn p" data-act="genpost">'+(p.post.trim()?"Volver a generar":"Redactar post con Claude")+'</button><button class="btn" data-act="revpost"'+(p.post.trim()?"":" disabled")+'>Revisar el post con Claude</button><button class="btn" data-act="copy" data-from="f-post">Copiar</button></div>'+
     '<textarea id="f-post" data-f="post" rows="14" placeholder="Relato para LinkedIn">'+esc(p.post)+'</textarea><div class="msg" id="cnt-post">'+p.post.length+' de 3 000 caracteres</div>'+
-    '<p class="hint">LinkedIn no permite publicar desde otra página. El botón copia el texto y abre el editor de LinkedIn para que pegues y adjuntes el PDF y la infografía.</p>'+
-    '<div class="row"><a class="btn p" data-act="copyopen" href="'+esc(liUrl(p.post))+'" rel="noopener">Copiar y abrir LinkedIn</a></div></div>'+
-    '<div class="box"><h3>Guion de infografía para tu plantilla de 13 láminas</h3><div class="row"><button class="btn" data-act="genguion">'+(p.guion.trim()?"Volver a generar":"Generar guion con Claude")+'</button><button class="btn" data-act="copy" data-from="f-guion">Copiar</button></div>'+
-    '<textarea id="f-guion" data-f="guion" rows="9" placeholder="Título y puntos de cada lámina">'+esc(p.guion)+'</textarea>'+
+    '<h3>2. Infografía del post</h3><p class="hint">Sube la infografía que generaste en NotebookLM (PNG o JPG). Se guarda con el tema y aparece en la vista previa.</p>'+
+    '<div class="row"><label class="btn p" for="f-infofile">'+(img?"Cambiar infografía":"Subir infografía")+'</label><input type="file" id="f-infofile" accept="image/png,image/jpeg,image/webp" class="vh">'+(img?'<button class="btn" data-act="dlinfo">Descargar para adjuntar</button><button class="btn s" data-act="infodel">Quitar</button>':"")+'</div>'+
+    '<h3>3. Revisión antes de publicar</h3>'+postChecks(p)+
+    '<div class="reader" style="font-size:15px" id="live-postRev">'+(p.postRev.trim()?md(p.postRev):"")+'</div>'+(/```/.test(p.postRev)?'<div class="row"><button class="btn" data-act="postfix">Usar la versión corregida</button></div>':"")+
+    '<p class="hint">LinkedIn no deja adjuntar imágenes desde otra página. El botón copia el texto y abre LinkedIn; ahí pegas y adjuntas la infografía que descargaste.</p>'+
+    '<div class="row"><a class="btn p" data-act="copyopen" href="'+esc(liUrl(p.post))+'" rel="noopener">Copiar y abrir LinkedIn</a><button class="btn" data-act="dlpreview">Descargar vista previa .html</button></div></div>'+
+    '<div class="box"><h3>Vista previa en LinkedIn</h3>'+liPreview(t,p)+
     '<h3>Registro de publicación</h3><label class="l" for="f-pub">Fecha de publicación<input class="in" id="f-pub" data-f="pub" type="date" value="'+esc(p.pub)+'"></label>'+
     '<label class="l" for="f-pubUrl">Enlace al post publicado<input class="in" id="f-pubUrl" data-f="pubUrl" type="url" placeholder="https://www.linkedin.com/posts/…" value="'+esc(p.pubUrl)+'"></label>'+
-    '<div class="row"><button class="btn" data-act="pubtoday">Marcar como publicado hoy</button>'+(p.pubUrl?'<a class="btn" href="'+esc(p.pubUrl)+'" rel="noopener">Ver post</a>':"")+'</div></div></div>';
+    '<div class="row"><button class="btn" data-act="pubtoday">Marcar como publicado hoy</button>'+(p.pubUrl?'<a class="btn" href="'+esc(p.pubUrl)+'" rel="noopener">Ver post</a>':"")+'</div>'+
+    '<details><summary>Guion de infografía para tu plantilla de 13 láminas</summary><div class="row"><button class="btn" data-act="genguion">'+(p.guion.trim()?"Volver a generar":"Generar guion con Claude")+'</button><button class="btn" data-act="copy" data-from="f-guion">Copiar</button></div>'+
+    '<textarea id="f-guion" data-f="guion" rows="9" placeholder="Título y puntos de cada lámina">'+esc(p.guion)+'</textarea></details></div></div>';
 }
 const FILES=[["nb","Notebook de práctica","practica.ipynb"],["inf","Informe de NotebookLM","informe-notebooklm.md"],["htm","Teoría HTML de NotebookLM","teoria.html"],["res","Resumen de Claude","resumen-claude.md"],["ig1","Infografía de NotebookLM","infografia-notebooklm.png"],["ig2","Infografía de Claude","infografia-claude.png"]];
 function paneRepo(t,p){
@@ -1886,8 +1949,8 @@ async function stream(field,prompt,tier){
   await guarded(async()=>{
     const ta=$("#f-"+field),live=$("#live-"+field);
     const r=await ask(prompt,{tier,onText:({text})=>{if(ta)ta.value=text;if(live)live.innerHTML=md(text)}});
-    p[field]=r.text.trim();
-    if(field==="post"&&!p.readyAt)p.readyAt=Date.now();
+    const q=T(t.id);q[field]=r.text.trim();
+    if(field==="post"&&!q.readyAt)q.readyAt=Date.now();
     touch(t.id);render();
     if(r.truncated)note("El texto se cortó antes de terminar. Genera de nuevo o complétalo a mano.",true);
   });
@@ -1904,7 +1967,13 @@ function genGuion(){const t=current(),p=peek(t.id);
 /* ---------- lectura: la lección vive en la plataforma ---------- */
 const LEC={"m01-t01":"# Informe Pedagógico: Vectores, Matrices y Combinaciones Lineales en la Industria Pesada\n\n## 1. Mapa del tema y objetivos de aprendizaje\n\nEl álgebra lineal no es simplemente una rama de las matemáticas; es el sistema operativo de la ciencia de datos moderna y el lenguaje estratégico para la optimización de activos industriales. En el contexto de la Industria 4.0, donde la digitalización genera flujos masivos de datos, el álgebra lineal permite transformar señales de sensores en estructuras lógicas procesables. Como afirma Gilbert Strang, los vectores y las matrices se han convertido en el lenguaje que debemos dominar para navegar el siglo de los datos, permitiéndonos transitar de lo analógico a lo digital con precisión quirúrgica.\n\n**Objetivos de aprendizaje:** Al finalizar este informe, el profesional habrá desarrollado las siguientes competencias:\n\n- **Dominio de operaciones en Rⁿ:** Comprender la aritmética de vectores en espacios multidimensionales, diferenciando entre componentes individuales y la entidad vectorial.\n- **Dominio de Combinaciones Lineales:** Adquirir la capacidad de construir nuevos vectores y entender cómo estos generan subespacios (planos o volúmenes) críticos para el control de procesos.\n- **Modelado de Activos Físicos:** Conectar la abstracción de la independencia lineal con el \"vector de estado\", permitiendo la creación de Gemelos Digitales (Digital Twins) de maquinaria pesada.\n\nPara construir modelos predictivos robustos, debemos asegurar que los cimientos aritméticos sean sólidos. La transición de la lógica escalar a la multidimensional es, de hecho, el cuello de botella más crítico en la transformación digital industrial.\n\n## 2. Repaso de prerrequisitos: Nivelación desde el álgebra básica\n\nEl paso de las variables escalares simples (donde una temperatura se representa como T=450°C) a estructuras multidimensionales representa el primer gran salto conceptual. El álgebra de secundaria nos enseña a manipular números aislados, pero la industria moderna exige tratar grupos de variables interdependientes como una sola entidad funcional.\n\nConceptos esenciales de nivelación:\n\n- **Manejo de variables y constantes:** Operaciones aritméticas básicas aplicadas a símbolos.\n- **Sistemas de ecuaciones:** Entender que una variable puede estar vinculada a otras mediante relaciones proporcionales.\n- **Representación en el plano:** Familiaridad con el plano cartesiano xy, el precursor natural del espacio Rⁿ.\n\nEsta base aritmética es el punto de partida necesario para definir el objeto fundamental que rige la inteligencia artificial industrial: el vector.\n\n## 3. Desarrollo conceptual desde cero: De la intuición a la idea formal\n\nMientras la mente humana visualiza datos en tres dimensiones, los algoritmos de Machine Learning operan en espacios de cientos de dimensiones. La brecha entre la intuición física y la capacidad de cómputo se cierra mediante la representación vectorial.\n\n### La analogía de las \"manzanas y naranjas\"\n\nBasándonos en la metodología de Strang, un vector es la solución al problema de \"sumar manzanas y naranjas\". En la industria, no podemos sumar directamente la vibración (mm/s) con la temperatura (°C). Un vector nos permite organizar estas categorías en una lista donde cada posición tiene un significado único, manteniéndolas separadas pero vinculadas en una entidad común.\n\n### La dualidad del vector\n\nUn vector posee una naturaleza dual esencial para el ingeniero:\n\n- **Punto de vista de datos (Lista):** Es una columna de números. Es la forma en que el PLC o el sistema SCADA almacena la información.\n- **Punto de vista geométrico (Flecha):** Es una flecha en el espacio que parte del origen. La dirección de esta flecha representa la \"firma\" o el estado actual de la máquina.\n\n### La Combinación Lineal: Construir el espacio\n\nLa Combinación Lineal es la operación reina. Es la capacidad de visualizar y construir nuevos vectores mediante el escalado (estirar/encoger) y la suma (unión punta-con-cola). Si combinamos todos los posibles escalamientos de dos vectores independientes, \"llenamos\" un plano. Si añadimos un tercer vector independiente, llenamos el espacio tridimensional.\n\n## 4. Formalización: Definiciones y fórmulas paso a paso\n\nLa formalización matemática permite una comunicación inequívoca entre el ingeniero y la máquina. Según las fuentes de Strang, estas son las reglas que rigen el universo vectorial:\n\n### 1. Suma de Vectores (v+w)\n\nSe realiza componente a componente. Si v=[v₁; v₂] y w=[w₁; w₂], entonces v+w=[v₁+w₁; v₂+w₂]. Geométricamente, esto produce la diagonal de un paralelogramo.\n\n### 2. Multiplicación por Escalar (cv)\n\nEl escalar c afecta la magnitud. Si c=2, el vector se duplica. Si c=−1, el vector invierte su dirección. Nota técnica: El vector resultante −v+v es el vector cero (0), el cual posee componentes [0;0]. Es vital distinguir este objeto matemático del número cero, especialmente al calibrar sensores (offset cero).\n\n### 3. Combinación Lineal (cv+dw)\n\nEs la estructura fundamental del álgebra lineal:\n\ncv+dw = c[v₁; v₂] + d[w₁; w₂]\n\nAquí, c y d son coeficientes que determinan la influencia de cada vector original en el resultado.\n\n### Nota sobre el formato de vectores\n\nEn este informe priorizamos el vector columna. En textos técnicos, para ahorrar espacio, se suelen escribir horizontalmente como (v₁, v₂), pero matemáticamente debemos entenderlos como la transpuesta vᵀ.\n\n## 5. Ejemplos numéricos resueltos\n\n### Ejemplo 1: Combinación en R²\n\nDados v=[1; 1] y w=[2; 3], calculemos 3v+5w: 3[1; 1] + 5[2; 3] = [3; 3] + [10; 15] = [13; 18].\n\n### Ejemplo 2: El límite del subespacio en R³\n\nConsidere los vectores v=[1;1;1] y w=[2;3;4]. ¿Podemos alcanzar el vector b=[1;0;0] mediante una combinación lineal cv+dw? Esto genera el sistema:\n\n1. c+2d=1\n2. c+3d=0\n3. c+4d=0\n\nDe (2) y (3) se deduce que d=0 y c=0, lo cual contradice la ecuación (1). Resultado: El vector b no está en el plano generado por v y w. En una planta de gas, esto significaría que el setpoint deseado es \"inalcanzable\" dadas las restricciones actuales de los actuadores.\n\n## 6. Puente hacia Machine Learning: Tensores y el \"Column Picture\"\n\nEl corazón del álgebra lineal, según Strang, reside en la conexión entre las filas y las columnas de una matriz.\n\n**La multiplicación Matriz-Vector (Ax=b):** Contrario a la enseñanza tradicional de \"fila por columna\", un experto en IA debe ver Ax=b como una combinación lineal de las columnas de A. Si A=[C₁ | C₂], entonces Ax = x₁C₁ + x₂C₂. Esta es la esencia de las redes neuronales: los pesos (x) determinan cuánto contribuye cada característica (columna) al resultado final (b).\n\n## 7. Capa aplicada a la industria: El vector de estado y matrices especiales\n\nEn la industria pesada, el estado de un activo se define como su posición en un subespacio vectorial.\n\n- **Minería (Molino de Bolas):** Case Study: El análisis de vibraciones utiliza matrices de covarianza para detectar fallas. Estas matrices son siempre Simétricas (A=Aᵀ), una propiedad que garantiza valores propios reales y facilita el diagnóstico predictivo.\n- **Cementera (Horno Rotatorio):** Las variables de temperatura y velocidad forman un vector de estado. Si el activo es \"saludable\", su vector reside en un subespacio de operación óptima. Si el vector se vuelve linealmente independiente respecto a la historia de salud, el Digital Twin detecta una anomalía.\n- **Eléctrica (Transformadores):** La descomposición de señales de carga utiliza matrices Ortogonales (donde las columnas son perpendiculares). Esto permite aislar ruidos de armónicos sin perder información de la frecuencia fundamental.\n- **Gas (Pipelines):** El balance de flujo se modela con matrices Triangulares durante la resolución de sistemas de presiones. Si el vector de salida se desvía del plano esperado, el sistema identifica una fuga residual.\n\n## 8. Errores comunes y malentendidos técnicos\n\nLa transición al pensamiento multidimensional presenta fricciones técnicas documentadas:\n\n- **Identidad vs. Transposición:** Confundir un vector fila con uno columna. En computación industrial, esto genera errores de dimensiones en las multiplicaciones de matrices.\n- **Componentes vs. Magnitud:** Olvidar que la magnitud de v+w no es ∣v∣+∣w∣, sino que depende del ángulo (correlación) entre las variables.\n- **La barrera 4D+:** Intentar visualizar espacios de alta dimensión. Debemos confiar en el formalismo: las leyes algebraicas de 3D se mantienen inmutables para n dimensiones.\n\n## 9. Mini-proyecto guiado: Biblioteca matemática desde cero\n\nEntender la lógica \"low-level\" es vital para el control de procesos.\n\n- **Paso 1:** Definir el vector como una lista inmutable de componentes.\n- **Paso 2:** Implementar funciones de suma componente a componente y escalado.\n- **Paso 3:** Desarrollar la lógica de combinación lineal cv+dw.\n- **Paso 4:** Implementar la multiplicación matriz-vector como una combinación lineal de las columnas de la matriz, aplicando los principios de Strang de eficiencia computacional.\n\n## 10. Glosario técnico\n\n- **Escalar:** Un número real que estira o encoge un vector.\n- **Vector:** Una flecha en el espacio Rⁿ o una lista ordenada de datos.\n- **Matriz:** Un conjunto de vectores columna que representan un sistema o transformación.\n- **Combinación Lineal:** La suma de vectores escalados (cv+dw).\n- **Espacio Vectorial:** El conjunto de todas las combinaciones posibles; el \"universo\" de datos disponible.\n- **Independencia Lineal:** Un conjunto de vectores es independiente si ninguno puede ser descartado sin reducir el \"span\" (el espacio que llenan).\n\n## 11. Resumen y Checklist de comprensión\n\nLos vectores y matrices no son abstracciones; son la infraestructura digital de la Industria 4.0. Dominar la combinación lineal es el primer paso para controlar la complejidad de cualquier activo pesado.\n\nChecklist de autoevaluación:\n\n- Si el vector de vibración de su motor es v y el de temperatura es w, ¿por qué la combinación v+w solo tiene sentido matemático si definimos un espacio de estado conjunto?\n- ¿Puede identificar si las variables de presión en su pipeline son linealmente independientes o si una depende de las otras?\n- ¿Cómo interpreta el \"vector cero\" en un sistema de balance de masas de una planta procesadora?\n- Si una matriz de sensores es simétrica, ¿qué información nos da sobre la correlación de las fallas?\n- ¿Por qué el Gemelo Digital falla cuando el vector de estado real sale del subespacio generado por los datos históricos?","m07-t03":"# Regresión logística\n\n## La idea en una frase\n\nLa regresión logística estima la probabilidad de que ocurra un evento binario (paga o no paga, falla o no falla) pasando una combinación lineal de las variables por una curva en forma de S.\n\n## Cómo funciona\n\nPrimero se calcula un puntaje lineal: z = β₀ + β₁x₁ + … + βₖxₖ. Ese puntaje puede valer cualquier número, así que se comprime al intervalo entre 0 y 1 con la función sigmoide:\n\np = 1 / (1 + e^(−z))\n\nSi se despeja z se obtiene la forma que da nombre al modelo: ln(p / (1 − p)) = z. El lado izquierdo es el logit, el logaritmo de las chances (odds). El modelo es lineal en el logit, no en la probabilidad.\n\nDe ahí sale la interpretación de los coeficientes: cuando x₁ sube una unidad, las chances se multiplican por e^β₁. Si β₁ = 0,7, las chances se duplican aproximadamente, porque e^0,7 ≈ 2. El efecto sobre la probabilidad no es constante: es grande cerca de p = 0,5 y casi nulo en los extremos.\n\n## Cómo se ajusta\n\nNo se minimizan errores al cuadrado. Se buscan los coeficientes que hacen más verosímiles los datos observados, maximizando la log-verosimilitud:\n\nLL = Σ [ y·ln(p) + (1 − y)·ln(1 − p) ]\n\nNo existe una fórmula cerrada como en mínimos cuadrados. Se resuelve de forma iterativa, con Newton-Raphson (también llamado IRLS) o con descenso de gradiente. El gradiente tiene una forma muy simple: Xᵀ(y − p), el error de probabilidad ponderado por cada variable. La función es convexa, así que si existe un óptimo finito, es único.\n\nEl negativo de la log-verosimilitud promedio es la log-loss o entropía cruzada, la misma función de pérdida que usan las redes neuronales para clasificar.\n\n## Supuestos\n\n1. **Respuesta binaria.** Hay extensiones para varias clases (multinomial) y para clases ordenadas.\n2. **Observaciones independientes.** Datos repetidos del mismo cliente o del mismo equipo rompen este supuesto.\n3. **Linealidad en el logit.** Cada variable continua debe relacionarse de forma lineal con el logaritmo de las chances. Es el supuesto que más se incumple y el que menos se revisa.\n4. **Sin multicolinealidad fuerte.** Variables muy correlacionadas inflan la varianza de los coeficientes y los vuelven inestables.\n5. **Sin separación perfecta.** Si una variable separa por completo las dos clases, la verosimilitud no tiene máximo finito y los coeficientes crecen sin límite.\n6. **Muestra suficiente.** Importa el número de eventos de la clase minoritaria, no el total de filas. La guía habitual de unos diez eventos por variable es una referencia, no una ley.\n\nLo que **no** supone: normalidad de las variables, homocedasticidad, ni una relación lineal entre x y la probabilidad.\n\n## Por qué no tiene R²\n\nEl R² clásico mide qué fracción de la varianza explica el modelo, y eso exige residuos continuos. Aquí la respuesta es 0 o 1. Por eso se usan sustitutos:\n\n- **Pseudo-R² de McFadden:** 1 − LL / LL₀, donde LL₀ es la log-verosimilitud de un modelo que solo predice la tasa promedio. Sus valores son mucho más bajos que los de un R² lineal: McFadden señaló que entre 0,2 y 0,4 ya indica un ajuste muy bueno.\n- **Log-loss:** cuanto más baja, mejor; castiga con dureza las predicciones seguras y equivocadas.\n- **AUC, KS y Gini:** miden capacidad de ordenar, no calibración.\n- **Curva de calibración:** compara la probabilidad predicha con la frecuencia observada.\n\n## Curiosidades\n\n- Se llama regresión, pero casi siempre se usa para clasificar. Lo que \"regresa\" es una probabilidad.\n- Una neurona con activación sigmoide es exactamente una regresión logística. Una red neuronal para clasificación binaria termina en una.\n- La curva logística nació en demografía: Pierre-François Verhulst la propuso en el siglo XIX para describir poblaciones que crecen hasta un tope.\n- La frontera de decisión es una recta (o un hiperplano), aunque la curva de probabilidad sea una S.\n- El umbral de 0,5 no es sagrado. Si un falso negativo cuesta diez veces más que un falso positivo, el umbral debe bajar.\n- Con clases perfectamente separables, el modelo \"más seguro de sí mismo\" es también el que no converge.\n\n## En minería y cemento\n\nProbabilidad de falla de un equipo en el próximo turno a partir de vibración y temperatura; probabilidad de que un lote salga fuera de especificación según variables del proceso. La ventaja frente a modelos más complejos es que el signo y el tamaño de cada coeficiente se pueden discutir con el ingeniero de planta.\n\n## En banca\n\nEs la base histórica del credit scoring: estima la probabilidad de incumplimiento y sus coeficientes se traducen en puntos de una scorecard. Su interpretabilidad y su estabilidad la mantienen vigente como modelo de referencia frente al cual se comparan los modelos de boosting.\n\n## Errores comunes\n\n- Leer β como \"cambio en la probabilidad\". Es cambio en el logit.\n- Evaluar con exactitud cuando las clases están desbalanceadas: un modelo que siempre dice \"no\" acierta el 95 % si el evento ocurre el 5 % de las veces.\n- Regularizar sin escalar las variables: la penalización castiga más a las de escala pequeña.\n- Confundir buena discriminación con buena calibración. Un modelo puede ordenar bien y dar probabilidades infladas.\n\n## Pruébalo\n\nEn el Laboratorio, mueve β₀ y β₁ y observa cómo cambian la curva, la log-loss, el pseudo-R² y la matriz de confusión. Luego pulsa el ajuste por máxima verosimilitud y compara con tu intento manual.","m03-t04":"# Regresión lineal y sus supuestos\n\n## La idea en una frase\n\nLa regresión lineal resume la relación entre una respuesta continua y una o más variables con la recta (o el plano) que deja los errores al cuadrado lo más pequeños posible.\n\n## El modelo\n\ny = β₀ + β₁x + ε. El término ε recoge todo lo que la recta no explica. Mínimos cuadrados ordinarios (OLS) elige β₀ y β₁ para minimizar la suma de residuos al cuadrado, SSE = Σ(yᵢ − ŷᵢ)². En el caso simple hay fórmula cerrada:\n\n- β₁ = cov(x, y) / var(x)\n- β₀ = ȳ − β₁·x̄\n\nLa recta siempre pasa por el punto de las medias (x̄, ȳ).\n\n## Qué mide el R²\n\nR² = 1 − SSE / SST, donde SST = Σ(yᵢ − ȳ)² es el error que cometería quien predijera siempre la media. R² es entonces la fracción de esa variabilidad que la recta logra explicar.\n\n- R² = 1: todos los puntos caen sobre la recta.\n- R² = 0: la recta no mejora a la media.\n- R² negativo: solo aparece cuando la recta no fue ajustada por OLS (o se evalúa en datos nuevos) y resulta peor que predecir la media. En el Laboratorio lo verás al mover la recta lejos de los puntos.\n\n## Supuestos\n\n1. **Linealidad.** La media de y cambia de forma lineal con x.\n2. **Independencia de los errores.** En series de tiempo suele fallar: los errores vecinos se parecen.\n3. **Homocedasticidad.** La dispersión de los errores es la misma en todo el rango de x.\n4. **Normalidad de los errores.** No hace falta para estimar los coeficientes; hace falta para que los intervalos y las pruebas sean exactos en muestras pequeñas.\n5. **Sin multicolinealidad perfecta** y variables explicativas no correlacionadas con el error.\n\nCon los supuestos 1 a 3 y 5, OLS es el estimador lineal insesgado de menor varianza (teorema de Gauss-Markov).\n\n## Curiosidades\n\n- \"Regresión\" viene de Francis Galton, que observó que los hijos de padres muy altos tendían a ser menos altos que ellos: regresaban hacia la media.\n- El cuarteto de Anscombe son cuatro conjuntos de datos con la misma recta y prácticamente el mismo R², y cuatro gráficos por completo distintos. Por eso se grafica antes de confiar en un número.\n- R² nunca baja al agregar una variable, aunque sea ruido. Para comparar modelos se usa el R² ajustado o un criterio de validación.\n- Un solo valor atípico con mucha palanca puede girar la recta entera. Actívalo en el Laboratorio.\n- Un R² alto no prueba causalidad ni que el modelo sea correcto; un R² bajo no impide que un coeficiente sea útil.\n\n## En minería y cemento\n\nRelacionar el consumo específico de energía de un molino con el tonelaje y la dureza del mineral, o la resistencia del cemento con la finura. Los residuos graficados contra el tiempo delatan derivas del proceso.\n\n## En banca\n\nModelos de pérdida dado el incumplimiento, proyección de saldos y, sobre todo, como línea base contra la que se justifica cualquier modelo más complejo.\n\n## Pruébalo\n\nEn el Laboratorio, mueve el intercepto y la pendiente para acercar la recta a los puntos y mira subir el R². Después sube el ruido, agrega el valor atípico y compara con el ajuste de mínimos cuadrados."};
 const NBLEC={"m01-t01":1};
-let batch=null;const NARROW=matchMedia("(max-width:959px)");try{NARROW.addEventListener("change",()=>{const a=document.activeElement;if(!a||!/TEXTAREA|INPUT/.test(a.tagName))render()})}catch(e){}const AUTOLEC=new Set();
+let batch=null;const LICSS=".lipv{max-width:555px;background:#fff;color:#1d1d1f;border:1px solid #d9d9d9;border-radius:12px;overflow:hidden;margin:0 auto 16px}.lihd{display:flex;gap:10px;padding:12px 16px}.liav{width:48px;height:48px;border-radius:50%;background:#0a66c2;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}.lisub{color:#666;font-size:12px;line-height:1.35}.litx{padding:0 16px 12px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}.lih{color:#0a66c2;font-weight:600}.limore{border:0;background:none;color:#666;font:inherit;cursor:pointer;padding:0}.liimg{width:100%;display:block;border-top:1px solid #eee}.linoimg{padding:34px;text-align:center;color:#999;background:#f3f2ef;font-size:14px}.libar{display:flex;justify-content:space-around;border-top:1px solid #eee;padding:10px 4px;color:#666;font-weight:600;font-size:13px}";let plotlyState="idle";
+function loadPlotly(){if(typeof Plotly!=="undefined"||plotlyState==="loading")return;plotlyState="loading";
+  const src=["https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js","https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js","https://cdn.plot.ly/plotly-2.35.2.min.js"];
+  const tryI=i=>{if(i>=src.length){plotlyState="fail";if(S.cfg.tab==="graficos")render();return}
+    const s=document.createElement("script");s.src=src[i];s.async=true;const to=setTimeout(()=>{s.onerror=s.onload=null;tryI(i+1)},25000);
+    s.onload=()=>{clearTimeout(to);if(typeof Plotly!=="undefined"){plotlyState="ok";if(S.cfg.tab==="graficos")render()}else tryI(i+1)};
+    s.onerror=()=>{clearTimeout(to);tryI(i+1)};document.head.appendChild(s)};tryI(0)}const NARROW=matchMedia("(max-width:959px)");try{NARROW.addEventListener("change",()=>{const a=document.activeElement;if(!a||!/TEXTAREA|INPUT/.test(a.tagName))render()})}catch(e){}const AUTOLEC=new Set();
 const STUDIO={"m01-t02":"informe, tarjetas y cuestionario","m01-t03":"informe, tarjetas y cuestionario","m01-t04":"informe, tarjetas y cuestionario","m01-t05":"informe, tarjetas y cuestionario"};
 /* ---------- teoría HTML interactiva: ejecución aislada, comprobaciones automáticas y revisión con Claude ---------- */
 const NBHARNESS='<script>(function(){var E=[];function post(){try{var b=document.body;parent.postMessage({nbh:1,h:Math.max(document.documentElement.scrollHeight,b?b.scrollHeight:0),e:E.slice(0,20),c:Array.isArray(window.verificaciones)?window.verificaciones.slice(0,60).map(function(v){return {p:String(v&&(v.prueba||v.name)||""),ok:!!(v&&v.ok),d:String(v&&(v.detalle||v.detail)||"")}}):null},"*")}catch(x){}}'+
@@ -2085,6 +2154,16 @@ document.addEventListener("click",async e=>{
   const act=b.dataset.act,t=current();
   if(act==="copyopen"){copyText(peek(t.id).post);return}
   e.preventDefault();
+  if(act==="limore"){UI.liMore=!UI.liMore;render();return}
+  if(act==="revpost"){genPostRev();return}
+  if(act==="postfix"){const m=peek(t.id).postRev.match(/```(?:text)?\s*([\s\S]*?)```/);if(m){T(t.id).post=m[1].trim();touch(t.id);render();note("Post reemplazado por la versión corregida.")}return}
+  if(act==="infodel"){const q=T(t.id);q.info="";q.infoData="";touch(t.id);render();return}
+  if(act==="dlinfo"){guarded(async()=>{const r=await fetch(infoSrc(peek(t.id)));const bl=await r.blob();await save("infografia-"+slug(t.name)+(/png/.test(bl.type)?".png":".jpg"),bl)});return}
+  if(act==="dlpreview"){guarded(async()=>{const q=peek(t.id);let img=infoSrc(q);if(img&&!img.startsWith("data:")){const bl=await (await fetch(img)).blob();img=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(bl)})}
+    const box=liPreview(t,{...q,info:"",infoData:img},true);
+    const doc='<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Post LinkedIn · '+esc(ttl(t))+'</title><style>body{font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;background:#f3f2ef;margin:0;padding:24px}'+LICSS+'</style></head><body>'+box+'</body></html>';
+    await save("post-linkedin-"+slug(t.name)+".html",doc)});return}
+  if(act==="plotlyretry"){plotlyState="idle";loadPlotly();render();return}
   if(act==="copylink"){copyText(b.dataset.v);note("Enlace copiado: "+b.dataset.v);return}
   if(act==="nbfull"){const bx=b.closest(".nbbox");const on=!bx.classList.contains("full");bx.classList.toggle("full",on);document.body.style.overflow=on?"hidden":"";b.textContent=on?"Cerrar pantalla completa":"Pantalla completa";return}
   if(act==="sideopen"){S.sideOpen=true;render();return}
@@ -2179,6 +2258,11 @@ document.addEventListener("change",e=>{
   const el=e.target;
   if(el.dataset.file){const t=current();T(t.id).files[el.dataset.file]=el.checked;touch(t.id);render()}
   else if(el.dataset.f==="pub"){render()}
+  else if(el.id==="f-infofile"&&el.files&&el.files[0]){const f=el.files[0],t=current();el.value="";
+    guarded(async()=>{const as=await use("assets");let done=false;
+      if(as){try{const r=await as.upload(f);const q=T(t.id);q.info=r.id;q.infoData="";done=true}catch(e){}}
+      if(!done){const url=await shrink(f,1400,0.82);if(url.length>700000)throw {message:"la imagen pesa demasiado para guardarla; súbela más pequeña"};const q=T(t.id);q.infoData=url;q.info=""}
+      touch(t.id);render();note("Infografía guardada con el tema.")})}
   else if((el.id==="f-htmlfile"||el.id==="f-fuentefile")&&el.files&&el.files[0]){const f=el.files[0],isH=el.id==="f-htmlfile",t=current();el.value="";
     if(f.size>(isH?150000:200000)){note("El archivo «"+f.name+"» pesa "+Math.round(f.size/1024)+" KB y supera el máximo de "+(isH?150:200)+" KB.",true);return}
     f.text().then(s=>{const p=T(t.id);if(isH){if(!nbHtml({html:s})){note("«"+f.name+"» no parece una página HTML.",true);return}p.html=s;delete NBR[t.id]}else{p.fuente=s;if(p.st===0)p.st=1}
@@ -2193,7 +2277,7 @@ loadLocal();regAllUL();try{const th=localStorage.getItem("dse-theme");if(th)docu
 render();setSync();{const b=$("#theme");if(b)b.textContent=themeNow()==="dark"?"Modo claro":"Modo oscuro"}
 use("sample").then(s=>{ai=s});
 use("downloads").then(d=>{dl=d});
-loadCloud();
+loadCloud();setTimeout(loadPlotly,1200);
 </script>
 </body>
 </html>
