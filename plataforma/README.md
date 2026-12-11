@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v31 · Infografía de Claude a nivel de especialista (supuestos, límites, trade-offs, cómo se evalúa), sin ejemplos de minería ni cemento, con una segunda pasada automática de revisión que corrige conceptos, recalcula gráficos y evita textos superpuestos; muestra qué se corrigió.
 - v30 · Infografía de Claude del tema (SVG vertical para LinkedIn, con la estructura de la teoría HTML y el color del ámbito) que une el informe y el HTML de NotebookLM con la investigación de Claude; se descarga en PNG o SVG. Los gráficos interactivos se basan en el material de NotebookLM. Documento completo para LinkedIn en .html con el post, ambas infografías, el resumen o la lección y los gráficos.
 - v29 · Guardado seguro: cada cambio se escribe campo por campo (un dispositivo con datos viejos ya no borra lo que hizo otro), se combina con la nube al abrir, se reintenta si falla y se refresca al volver a la plataforma. Librería de gráficos con tres fuentes de respaldo. LinkedIn: infografía adjunta guardada con el tema, vista previa como en LinkedIn, revisión automática y revisión del post con Claude, descarga de la vista previa en .html. Pestaña NotebookLM con «Cumplimiento del tema».
 - v28 · El prompt de la teoría HTML empieza pidiendo a NotebookLM que construya la página en Studio en vez de responder con código en el chat; el resto mantiene el formato del ejemplo (entre 3 446 y 3 555 caracteres).
