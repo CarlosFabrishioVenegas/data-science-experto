@@ -338,6 +338,7 @@ body.noscroll{overflow:hidden}
 img.infothumb[data-act]{cursor:zoom-in}
 .nbidx{margin:6px 0 0;padding-left:22px;columns:2 260px;font-size:14px}
 .nbsteps{margin:6px 0;padding-left:22px;font-size:14.5px}.nbsteps li{margin:3px 0;color:var(--muted)}.nbsteps li.ok{color:#1f9d55}.nbsteps li.cur{color:var(--ink);font-weight:600}.nbrun{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}.hint.err{color:#c0392b}
+.sheet.nbv .sheet-in{width:min(1040px,100%);display:flex;flex-direction:column;gap:10px;padding:12px}#nbframe{flex:1;width:100%;min-height:60vh;border:0;border-radius:12px;background:#fff}
 </style>
 </head>
 <body>
@@ -631,7 +632,7 @@ function viewEstudio(){
     '<div class="row"><div class="seg" role="group" aria-label="Estado del tema">'+["Pendiente","En estudio","Estudiado"].map((l,i)=>'<button data-act="st" data-v="'+i+'" aria-pressed="'+(p.st===i)+'">'+l+'</button>').join("")+'</div>'+
     (p.pub?'<span class="pill">Publicado el '+esc(p.pub)+'</span>':"")+'<span class="grow"></span><button class="btn s abtn" data-act="sheetopen" title="Revisar coherencia, claridad y citas de todo el tema"><i class="adot a-'+auditState(t,p)+'"></i>Coherencia y citas</button>'+(prev?'<button class="btn s" data-act="sel" data-id="'+prev.id+'">Tema anterior</button>':"")+(next?'<button class="btn s" data-act="sel" data-id="'+next.id+'">Tema siguiente</button>':"")+'</div></div>'+
     '<div class="steps" role="tablist">'+TABS.map((x,i)=>'<button role="tab" data-act="tab" data-v="'+x[0]+'" aria-selected="'+(tab===x[0])+'" class="'+(isDone(x[0],p,t)?"done":"")+'"><span class="i">'+(isDone(x[0],p,t)?"✓":i+1)+'</span>'+x[1]+'</button>').join("")+'</div>'+
-    '<div class="pane">'+pane(t,p)+'<div class="msg" id="msg" role="status"></div></div></section></div></div>'+(SHEET==="audit"?auditSheet(t,p):SHEET==="img"&&LIGHT?lightbox():"");
+    '<div class="pane">'+pane(t,p)+'<div class="msg" id="msg" role="status"></div></div></section></div></div>'+(SHEET==="audit"?auditSheet(t,p):SHEET==="img"&&LIGHT?lightbox():SHEET==="nbv"&&NBVIEW?nbViewSheet(t):"");
 }
 function cumple(t,p){const r=p.ruta||{},raw=!!(p.fuente.trim()||NBLEC[t.id]),as=auditState(t,p);
   const it=[[raw,"Informe de NotebookLM cargado","estudiar","NotebookLM"],[!!nbHtml(p),"Teoría interactiva HTML cargada","estudiar","NotebookLM"],[!!infoSrc(p),"Infografía de NotebookLM subida","estudiar","NotebookLM"],[!!r.audio,"Resumen en audio escuchado","estudiar","NotebookLM"],
@@ -691,7 +692,7 @@ async function genPostRev(){if(busy)return;const t=current(),p=peek(t.id),list=p
    (imgs.length?"IMÁGENES ADJUNTAS: "+(imgs.length>1?"la 1 es la infografía del cuaderno de NotebookLM y la 2 la infografía de Claude; las dos van adjuntas al post.":"la infografía que va adjunta al post.")+"\n":list.length?"El post lleva "+list.length+" infografía(s) adjunta(s), pero en esta revisión no las puedes ver.\n":"Todavía no tiene infografías adjuntas.\n")+
    "TAREA: revisa el post como editor exigente de contenido técnico en LinkedIn. El post debe compartir con la red y el equipo lo que encontró la investigación del tema, no contar un hito personal. Formato Markdown:\n## Veredicto (una línea: listo para publicar o necesita cambios)\n## Enfoque de contenido (¿aporta información útil de la investigación o suena a «estudié» o «terminé»?, qué cambiar)\n## Exactitud técnica (cada afirmación mal o imprecisa frente a la lección, con la corrección)\n## Coherencia con las infografías (si las ves: ¿dicen lo mismo que el post?, ¿qué debe decir el post para que se entiendan?)\n## Citas (¿la línea «Fuentes:» es correcta y verificable?, ¿algo atribuido a una fuente que no lo respalda?, ¿datos sin respaldo?)\n## Gancho, estructura y tono (las dos primeras líneas antes de «ver más», ritmo, longitud, frases a cortar, vocabulario que suena a texto generado)\n## Versión corregida\nCierra con la versión corregida completa dentro de un bloque ```text```, texto plano, entre 180 y 260 palabras, sin emojis, con la pregunta abierta, la línea «Fuentes:» y de 3 a 5 hashtags al final. No inventes vivencias: si hace falta una, deja [tu observación aquí].","default",imgs)}
 async function toData(u){if(!u||u.startsWith("data:"))return u;const bl=await (await fetch(u)).blob();return await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(bl)})}
-async function liDoc(t,fname){const p=peek(t.id),P=pal(t.an),body=p.resumen.trim()||p.leccion.trim();
+async function liDoc(t,fname,ret){const p=peek(t.id),P=pal(t.an),body=p.resumen.trim()||p.leccion.trim();
   if(!body&&!p.post.trim())throw {message:"primero escribe la lección o el resumen del tema"};
   const nb=await toData(nbPostSrc(p));let figs="";let bodyHtml=body?md(body):"",dek="";
   {const m=bodyHtml.match(/^\s*<h([12])>([\s\S]*?)<\/h\1>/);if(m){dek=(new DOMParser().parseFromString(m[2],"text/html").body.textContent||"").trim();bodyHtml=bodyHtml.slice(m[0].length);if(dek.toLowerCase()===ttl(t).toLowerCase()||dek.toLowerCase()===t.name.toLowerCase())dek=""}}
@@ -708,6 +709,7 @@ async function liDoc(t,fname){const p=peek(t.id),P=pal(t.an),body=p.resumen.trim
     (bodyHtml?'<section>'+bodyHtml+'</section>':"")+
     (figs?'<section><h2>Gráficos del tema</h2>'+figs+'</section>':"")+
     '<footer>'+(auditState(t,p)==="ok"?'Revisado por coherencia, claridad y citas el '+esc(new Date(p.auditAt).toLocaleDateString("es-PE"))+'. ':'')+'Elaborado por Fabrishio a partir de su cuaderno de NotebookLM ('+t.nsrc+' fuentes) y de la investigación de Claude. Fuentes del cuaderno: '+esc(t.src.slice(0,12).join("; "))+(t.src.length>12?"; …":"")+'.</footer></main></body></html>';
+  if(ret)return doc;
   await save(fname||"linkedin-"+pad(t.an)+"-"+pad(t.k)+"-"+slug(t.name)+".html",doc)}
 function infoSrc(p){return p.info?"/_blob/"+p.info:p.infoData||""}
 function srcBlob(src){if(src.startsWith("data:")){const c=src.indexOf(","),head=src.slice(5,c),body=src.slice(c+1),type=head.split(";")[0]||"application/octet-stream";
@@ -797,10 +799,11 @@ function paneRepo(t,p){ensurePngs(t.id);
   const repo=S.cfg.repo.replace(/\/+$/,""),br=S.cfg.branch||"main",f=folder(t);
   const gh=repo.match(/github\.com\/([^/]+\/[^/]+)/);
   return nbProjBox(t,p)+'<div><h2>Archivos de este tema en GitHub</h2><p class="hint">Carpeta del tema: <code>'+esc(f)+'</code>. Cada «Descargar» guarda el archivo con el nombre exacto que va en GitHub: súbelo tal cual y marca la casilla. Los gráficos del paso 3 van en la subcarpeta <code>graficos</code>.</p></div>'+
+    '<div class="box"><div class="row" style="justify-content:space-between"><b>Todo el tema de una vez</b><span class="hint">'+FILES.filter(x=>p.files[x[0]]).length+' de '+FILES.length+' marcados</span></div><div class="row"><button class="btn" data-act="dlall">Descargar todo (.zip)</button><a class="btn" href="'+esc(repo+"/upload/"+br+"/"+f)+'" rel="noopener">Subir todo a GitHub</a></div><p class="hint">Baja en un .zip todos los archivos que ya tienes del tema, con sus nombres exactos. Descomprímelo y sube los archivos juntos en «Subir todo a GitHub».</p></div>'+
     '<div class="files">'+FILES.map(x=>x[0]==="htm"?[x[0],x[1],htmlName(t)]:x).map(x=>'<div class="file"><input type="checkbox" id="fl-'+x[0]+'" data-file="'+x[0]+'"'+(p.files[x[0]]?" checked":"")+'><label for="fl-'+x[0]+'"><strong>'+x[1]+'</strong><div class="path">'+esc(f+"/"+x[2])+'</div></label><div class="acts">'+
       '<a class="btn s" href="'+esc(repo+"/upload/"+br+"/"+f)+'" rel="noopener">Subir a GitHub</a>'+
       '<a class="btn s" href="'+esc(repo+"/blob/"+br+"/"+f+"/"+x[2])+'" rel="noopener">Ver archivo</a>'+
-      (x[0]==="nb"&&gh?'<a class="btn s" href="'+esc("https://colab.research.google.com/github/"+gh[1]+"/blob/"+br+"/"+f+"/"+x[2])+'" rel="noopener">Abrir en Colab</a>':"")+(x[0]==="nb"&&nbInfo(p)?'<button class="btn s" data-act="nbprojdl">Descargar</button>':"")+
+      (x[0]==="nb"&&gh?'<a class="btn s" href="'+esc("https://colab.research.google.com/github/"+gh[1]+"/blob/"+br+"/"+f+"/"+x[2])+'" rel="noopener">Abrir en Colab</a>':"")+(x[0]==="nb"&&nbInfo(p)?'<button class="btn s" data-act="nbprojdl">Descargar (.zip)</button>':"")+
       (x[0]==="inf"?'<button class="btn s" data-act="dlinf">Descargar desde lo pegado</button>':"")+(x[0]==="htm"?'<button class="btn s" data-act="dlnbhtml">Descargar desde lo pegado</button>':"")+
       (x[0]==="res"?'<button class="btn s" data-act="dlmd">Descargar resumen</button>':"")+
       (x[0]==="ig1"?(infoSrc(p)?'<button class="btn s" data-act="rdl" data-v="ig1">Descargar</button>':'<button class="btn s" data-act="tab" data-v="estudiar">Subirla primero</button>'):"")+
@@ -2014,7 +2017,7 @@ function route(){const h=location.hash.slice(1);return ["inicio","estudio","labo
 function render(){
   const r=route();
   document.querySelectorAll("[data-nav]").forEach(a=>a.setAttribute("aria-current",a.dataset.nav===r?"page":"false"));
-  if(r!=="estudio"){SHEET="";LIGHT=""}document.body.classList.toggle("noscroll",!!SHEET);
+  if(r!=="estudio"){SHEET="";LIGHT=""}document.body.classList.toggle("noscroll",!!SHEET);setTimeout(()=>{const f=document.getElementById("nbframe");if(f&&NBVIEW&&f.srcdoc!==NBVIEW)f.srcdoc=NBVIEW},0);
   $("#app").innerHTML=r==="panel"?viewPanel():r==="ajustes"?viewAjustes():r==="inicio"?viewInicio():r==="laboratorio"?viewLab():r==="guia"?viewGuia():viewEstudio();
   if(r==="ajustes")runDiag();
   if(r==="laboratorio")drawLab();
@@ -2187,19 +2190,35 @@ async function runNbProj(fresh){const t=current();if(busy)return;
         await nbChunk(t,st,d);d.done.push(st[0]);d.at=new Date().toISOString();nbSetDraft(t,d)}}
     catch(e){d.err=why(e);if(nbDraft(peek(t.id)))nbSetDraft(t,d);throw e}
     finally{NBRUN=null;render()}})}
-function pyWorkerSrc(base){return "importScripts("+JSON.stringify(base+"pyodide.js")+");\nlet py=null;const RUNNER="+JSON.stringify(RUNNER_PY)+";\n"+
-  "onmessage=async e=>{const m=e.data;try{\n if(m.t==='boot'){py=await loadPyodide({indexURL:"+JSON.stringify(base)+"});try{await py.loadPackage(['numpy','pandas','matplotlib'])}catch(x){}py.runPython(RUNNER);postMessage({t:'ready',v:py.version});return}\n"+
-  " if(m.t==='run'){try{await py.loadPackagesFromImports(m.code)}catch(x){}py.globals.set('_SRC',m.code);const r=py.runPython('_run(_SRC)');postMessage({t:'done',r:JSON.parse(r)});return}\n}catch(x){postMessage({t:'fatal',e:String(x&&x.message||x)})}};"}
+function pyWorkerSrc(base){return "let py=null;const RUNNER="+JSON.stringify(RUNNER_PY)+";\n"+
+  "onmessage=async e=>{const m=e.data;try{\n"+
+  " if(m.t==='boot'){try{importScripts("+JSON.stringify(base+"pyodide.js")+")}catch(x){postMessage({t:'fatal',stage:'script',e:String(x&&x.message||x)});return}\n"+
+  "  py=await loadPyodide({indexURL:"+JSON.stringify(base)+"});py.runPython(RUNNER);postMessage({t:'ready',v:py.version});return}\n"+
+  " if(m.t==='pkgs'){const errs=[];for(const c of m.codes){try{await py.loadPackagesFromImports(c,{messageCallback:s=>postMessage({t:'msg',m:String(s).slice(0,140)}),errorCallback:s=>errs.push(String(s).slice(0,200))})}catch(x){errs.push(String(x&&x.message||x).slice(0,200))}}postMessage({t:'pkgs-ok',errs});return}\n"+
+  " if(m.t==='run'){try{await py.loadPackagesFromImports(m.code)}catch(x){}py.globals.set('_SRC',m.code);const r=py.runPython('_run(_SRC)');postMessage({t:'done',r:JSON.parse(r)});return}\n"+
+  "}catch(x){postMessage({t:'fatal',stage:m.t,e:String(x&&x.message||x)})}};"}
 let PYPEND=null;
-function pyCall(w,msg,ms){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(to);PYPEND=null;res(v)};PYPEND=fin;const to=setTimeout(()=>fin({timeout:true}),ms);
-  w.onmessage=e=>fin(e.data);w.onerror=e=>{try{e.preventDefault()}catch(x){}fin({t:"fatal",e:String(e&&e.message||"error del entorno de Python")})};w.postMessage(msg)})}
-async function pyBoot(){for(const base of (window.__PYBASES||PYBASES)){let w;try{w=new Worker(URL.createObjectURL(new Blob([pyWorkerSrc(base)],{type:"text/javascript"})))}catch(e){continue}
-  note("Cargando Python en el navegador para ejecutar el notebook (la primera vez tarda)…");
-  if(NBRUN){NBRUN.py="cargando Python";NBRUN.last=Date.now();nbLive()}
-  const r=await pyCall(w,{t:"boot"},150000);if(r&&r.stopped){try{w.terminate()}catch(e){}throw {code:"cancelled"}}if(r&&r.t==="ready")return {w,v:r.v};try{w.terminate()}catch(e){}}
-  throw {message:"no se pudo cargar Python en esta vista"}}
+function nbPy(s){if(NBRUN){NBRUN.py=s;nbLive()}note(s.charAt(0).toUpperCase()+s.slice(1)+"…")}
+function pyCall(w,msg,ms,onMsg){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(to);PYPEND=null;res(v)};PYPEND=fin;const to=setTimeout(()=>fin({timeout:true}),ms);
+  w.onmessage=e=>{const d=e.data;if(d&&d.t==="msg"){if(onMsg)onMsg(d.m);return}fin(d)};w.onerror=e=>{try{e.preventDefault()}catch(x){}fin({t:"fatal",e:String(e&&e.message||"error del entorno de Python")})};w.postMessage(msg)})}
+async function pyBoot(){const bases=window.__PYBASES||PYBASES;let last="";
+  for(const base of bases){let w;try{w=new Worker(URL.createObjectURL(new Blob([pyWorkerSrc(base)],{type:"text/javascript"})))}catch(e){last="el visor no permitió crear el proceso de Python ("+(e&&e.message||e)+")";continue}
+    const t0=Date.now();nbPy("cargando Python (la primera vez descarga unos 12 MB)");
+    const tick=setInterval(()=>nbPy("cargando Python · "+Math.round((Date.now()-t0)/1000)+" s"),5000);let r;
+    try{r=await pyCall(w,{t:"boot"},300000)}finally{clearInterval(tick)}
+    if(r&&r.stopped){try{w.terminate()}catch(e){}throw {code:"cancelled"}}
+    if(r&&r.t==="ready")return {w,v:r.v};
+    try{w.terminate()}catch(e){}
+    if(r&&r.timeout){last="la descarga de Python tardó más de 5 minutos (conexión lenta). Prueba con wifi: lo ya descargado queda guardado en el navegador";break}
+    last=r&&r.e?(r.stage==="script"?"el visor no permitió cargar Python (":"no se pudo iniciar Python (")+r.e+")":"no se pudo iniciar Python"}
+  throw {message:last||"no se pudo cargar Python en esta vista"}}
 async function pyRunAll(cells){const {w,v}=await pyBoot(),res=[],tot=cells.filter(c=>c.type==="code").length;let n=0;
-  try{for(let i=0;i<cells.length;i++){const c=cells[i];if(c.type!=="code")continue;n++;
+  try{const codes=cells.filter(c=>c.type==="code"&&!isColab(c.src)).map(c=>pyClean(c.src));
+    nbPy("descargando las librerías del notebook (numpy, pandas, scikit-learn…); con datos móviles puede tardar varios minutos");
+    const pk=await pyCall(w,{t:"pkgs",codes},600000,m=>nbPy("librerías: "+m));
+    if(pk&&pk.stopped)throw {code:"cancelled"};if(pk&&pk.timeout)throw {message:"la descarga de las librerías tardó más de 10 minutos (conexión lenta). Prueba con wifi"};
+    if(pk&&pk.t==="fatal")throw {message:"no se pudieron descargar las librerías ("+pk.e+")"};
+    for(let i=0;i<cells.length;i++){const c=cells[i];if(c.type!=="code")continue;n++;
     if(isColab(c.src)){res[i]={skip:true};continue}
     note("Ejecutando la celda de código "+n+" de "+tot+"…");if(NBRUN){NBRUN.py="ejecutando la celda "+n+" de "+tot;NBRUN.last=Date.now();nbLive()}
     const r=await pyCall(w,{t:"run",code:pyClean(c.src)},120000);if(r&&r.stopped)throw {code:"cancelled"};
@@ -2241,12 +2260,46 @@ async function nbSave(t,cells,ver){const json=JSON.stringify(toIpynb(t,cells,ver
   if(as){try{const a=await as.upload(new File([json],"practica.ipynb",{type:"application/json"}));const b=await as.upload(new File([src],"practica-fuente.txt",{type:"text/plain"}));
     const old=[q0.nbProj,q0.nbProjSrc].filter(x=>x&&x!==a.id&&x!==b.id);const q=T(t.id);q.nbProj=a.id;q.nbProjSrc=b.id;saved=true;for(const o of old){try{await as.delete(o)}catch(e){}}}catch(e){}}
   const q=T(t.id);q.nbProjAt=new Date().toISOString();q.nbProjInfo=JSON.stringify(info);if(!saved){q.nbProj="";q.nbProjSrc=""}touch(t.id);return {info,saved}}
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+async function zipBlob(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const d=new Date();
+  const tm=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xFFFF,dt=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xFFFF;
+  for(const f of files){const nm=enc.encode(f.name),u=typeof f.data==="string"?enc.encode(f.data):new Uint8Array(await f.data.arrayBuffer()),crc=crc32(u);
+    const l=new DataView(new ArrayBuffer(30));l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x0800,true);l.setUint16(8,0,true);l.setUint16(10,tm,true);l.setUint16(12,dt,true);l.setUint32(14,crc,true);l.setUint32(18,u.length,true);l.setUint32(22,u.length,true);l.setUint16(26,nm.length,true);l.setUint16(28,0,true);
+    parts.push(new Uint8Array(l.buffer),nm,u);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,crc,true);c.setUint32(20,u.length,true);c.setUint32(24,u.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+u.length}
+  const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:"application/zip"})}
+async function topicFiles(t){const p=peek(t.id),out=[];
+  if(nbInfo(p)){const s=await nbProjText(t,"ipynb");if(s)out.push({name:"practica.ipynb",data:s})}
+  if(p.fuente.trim())out.push({name:"informe-notebooklm.md",data:"# "+t.name+"\n\n"+p.fuente});
+  {const s=nbHtml(p);if(s)out.push({name:htmlName(t),data:withTema(withTitle(s,t),t)})}
+  {const s=nbPostSrc(p);if(s){let bl=await imgBlob(s);if(!/png/.test(bl.type))bl=await toPng(bl);out.push({name:"infografia-notebooklm.png",data:bl})}}
+  if(p.leccion.trim())out.push({name:"leccion-claude.md",data:p.leccion});
+  {const s=infoClSrc(p);if(s)out.push({name:"infografia-claude.png",data:await imgBlob(s)})}
+  if(p.resumen.trim())out.push({name:"resumen-claude.md",data:p.resumen});
+  if(p.post.trim()||p.resumen.trim()||p.leccion.trim()){try{out.push({name:"linkedin.html",data:await liDoc(t,"",true)})}catch(e){}}
+  return out}
+function nbViewHtml(t,nb){const P=pal(t.an),A=x=>[].concat(x||[]).join("");
+  const out=o=>{if(o.output_type==="stream")return '<pre class="o'+(o.name==="stderr"?" e":"")+'">'+esc(A(o.text))+'</pre>';
+    if(o.output_type==="error")return '<pre class="o e">'+esc((o.ename||"Error")+": "+(o.evalue||""))+'</pre>';
+    const d=o.data||{};if(d["image/png"])return '<img src="data:image/png;base64,'+A(d["image/png"]).replace(/\s/g,"")+'" alt="Gráfico del notebook">';
+    if(d["text/html"])return '<div class="oh">'+A(d["text/html"])+'</div>';if(d["text/plain"])return '<pre class="o">'+esc(A(d["text/plain"]))+'</pre>';return ""};
+  const body=(nb.cells||[]).map(c=>{const s=A(c.source);if(c.cell_type==="markdown")return /^\s*</.test(s)?'<div class="h">'+s+'</div>':'<div class="m">'+md(s)+'</div>';
+    const colab=/^\s*#\s*colab/i.test(s);return '<div class="c"><div class="n">['+(c.execution_count||" ")+']'+(colab?" · solo en Colab":"")+'</div><pre class="code">'+esc(s)+'</pre>'+(c.outputs||[]).map(out).join("")+'</div>'}).join("");
+  return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;padding:18px;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1f;background:#fff}.m h1,.m h2,.m h3{line-height:1.2}.m h1,.m h2{border-bottom:3px solid '+P.acc+';padding-bottom:4px}.m,.h{margin:16px 0}.c{margin:12px 0;border:1px solid #e5e5ea;border-radius:10px;overflow:hidden}.n{font:12px ui-monospace,Menlo,monospace;color:#6e6e73;background:#f5f5f7;padding:4px 10px}.code{margin:0;padding:10px 12px;background:#fbfbfd;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.o{margin:0;padding:8px 12px;border-top:1px solid #eee;font:12.5px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.o.e{color:#b00020;background:#fff5f5}img{max-width:100%;display:block;margin:8px auto}.oh{padding:8px 12px;overflow:auto;border-top:1px solid #eee}.oh table{border-collapse:collapse;font-size:12.5px}.oh td,.oh th{border:1px solid #ddd;padding:3px 6px}</style></head><body>'+body+'</body></html>'}
+let NBVIEW="";
+function nbViewSheet(t){return '<div class="sheet nbv" data-act="sheetbg"><div class="sheet-in" role="dialog" aria-modal="true" aria-label="Vista del notebook"><div class="row" style="justify-content:space-between"><b>practica.ipynb · '+esc(t.name)+'</b><div class="row"><button class="btn s" data-act="nbprojdl">Descargar (.zip)</button><button class="btn s" data-act="nbcopy">Copiar</button><button class="btn s" data-act="sheetclose">Cerrar</button></div></div><iframe id="nbframe" sandbox="" title="Vista del notebook"></iframe></div></div>'}
 function nbInfo(p){try{return p.nbProjInfo?JSON.parse(p.nbProjInfo):null}catch(e){return null}}
 async function nbProjText(t,kind){const m=NBMEM[t.id];if(m)return kind==="src"?m.src:m.json;const p=peek(t.id),id=kind==="src"?p.nbProjSrc:p.nbProj;if(!id)return "";return await (await srcBlob("/_blob/"+id)).text()}
 function nbSummary(i,saved){return "Proyecto listo: "+i.cells+" celdas ("+i.md+" títulos, "+i.html+" explicaciones en HTML, "+i.code+" de código). "+(i.st==="ok"?"Verificado: todas las celdas corrieron sin errores"+(i.colab?" ("+i.colab+(i.colab>1?" quedan":" queda")+" para Colab)":"")+".":i.st==="err"?"Quedan "+i.bad+" celda(s) con error; vuelve a verificar o revísalas en Colab.":"No se pudo ejecutar Python aquí; pruébalo en Colab con «Ejecutar todas».")+(saved?"":" No se pudo guardar en tu cuenta: descárgalo ahora.")}
 async function verifyNbProj(){const t=current();await guarded(async()=>{const src=await nbProjText(t,"src");if(!src)throw {message:"primero crea el proyecto"};
   NBRUN={tid:t.id,step:"V",chars:0,ctl:null,last:Date.now(),stop:false,py:""};render();
-  let cells,ver;try{cells=parseCells(src);ver=await nbVerify(t,cells)}finally{NBRUN=null}note("Guardando el notebook…");const {info,saved}=await nbSave(t,cells,ver);render();note(nbSummary(info,saved),info.st==="err")})}
+  let cells,ver;try{cells=parseCells(src);ver=await nbVerify(t,cells)}finally{NBRUN=null}
+  if(ver.status==="none"){const q=T(t.id),old=nbInfo(q)||{};old.why=ver.why;old.tried=new Date().toISOString();q.nbProjInfo=JSON.stringify(old);touch(t.id);render();note("No se pudo ejecutar en el navegador: "+ver.why+". El notebook guardado no cambió.",true);return}
+  note("Guardando el notebook…");const {info,saved}=await nbSave(t,cells,ver);render();note(nbSummary(info,saved),info.st==="err")})}
+function nbEditUrl(t){const repo=S.cfg.repo.replace(/\/+$/,"");return /github\.com\//.test(repo)?repo+"/edit/"+(S.cfg.branch||"main")+"/"+folder(t)+"/practica.ipynb":""}
 function nbProjBox(t,p){const i=nbInfo(p),d=nbDraft(p),run=NBRUN&&NBRUN.tid===t.id?NBRUN:null,when=p.nbProjAt?new Date(p.nbProjAt).toLocaleString("es-PE",{dateStyle:"medium",timeStyle:"short"}):"";
   const st=i?(i.st==="ok"?'<span class="pill a-ok"><i class="adot a-ok"></i>Verificado: corre sin errores'+(i.colab?" ("+i.colab+(i.colab>1?" celdas":" celda")+" solo en Colab)":"")+'</span>':i.st==="err"?'<span class="pill a-fix"><i class="adot a-fix"></i>'+i.bad+' celda(s) con error</span>':'<span class="pill a-none"><i class="adot"></i>Sin verificar en el navegador</span>'):"";
   const steps=(d||run)?'<ol class="nbsteps">'+NBSTEPS.map(s=>{const ok=d&&d.done.includes(s[0]),cur=run&&run.step===s[0];return '<li class="'+(ok?"ok":cur?"cur":"")+'">'+(ok?"✓ ":cur?"→ ":"")+esc(s[1])+'</li>'}).join("")+'</ol>':"";
@@ -2256,10 +2309,12 @@ function nbProjBox(t,p){const i=nbInfo(p),d=nbDraft(p),run=NBRUN&&NBRUN.tid===t.
     (run?'<div class="nbrun"><div class="row" style="justify-content:space-between"><b>Creando el proyecto por bloques</b><button class="btn s" data-act="nbstop">Detener</button></div>'+steps+'<p class="hint" id="nbstat"></p><p class="hint">Cada bloque se guarda en tu cuenta apenas termina. Si la pantalla se apaga o cierras la plataforma, vuelve y toca «Continuar»: retoma desde el bloque pendiente.</p></div>':
      d?'<div class="nbrun"><div class="row" style="justify-content:space-between"><b>Proyecto a medias: '+nd+' de '+NBSTEPS.length+' pasos</b><span class="pill">'+Math.round(100*nd/NBSTEPS.length)+' %</span></div>'+steps+(d.err?'<p class="hint err">Se detuvo: '+esc(d.err)+'</p>':"")+
        '<div class="row"><button class="btn p" data-act="nbcont">Continuar</button><button class="btn s" data-act="nbreset">Empezar de nuevo</button></div><p class="hint">Lo avanzado está guardado en tu cuenta; «Continuar» sigue desde el paso pendiente, también desde otro dispositivo.</p></div>':
-     '<div class="row"><button class="btn p" data-act="nbproj">'+(i?"Volver a crear":"Crear el proyecto con Claude")+'</button>'+(i?'<button class="btn" data-act="nbprojdl">Descargar practica.ipynb</button><button class="btn s" data-act="nbprojrun">Volver a verificar</button>':"")+'</div>'+
-       '<p class="hint">Se crea en '+NBSTEPS.length+' pasos cortos que se guardan uno por uno. Mientras trabaja, la plataforma intenta mantener la pantalla encendida; si se apaga, no se pierde lo avanzado.</p>')+
+     (i?'<div class="row"><button class="btn p" data-act="nbview">Ver el notebook</button><button class="btn" data-act="nbprojdl">Descargar (.zip)</button><button class="btn" data-act="nbcopy">Copiar el notebook</button>'+(nbEditUrl(t)?'<a class="btn" href="'+esc(nbEditUrl(t))+'" rel="noopener">Pegarlo en GitHub</a>':"")+'</div>'+
+       '<p class="hint">El visor de claude.ai no deja bajar archivos .ipynb sueltos: se descarga <b>practica.zip</b> con practica.ipynb adentro. Descomprímelo y sube practica.ipynb con «Subir a GitHub». También puedes tocar «Copiar el notebook», abrir «Pegarlo en GitHub», reemplazar todo el texto del archivo y guardar.</p>'+
+       '<div class="row"><button class="btn s" data-act="nbprojrun">Ejecutar en el navegador</button><button class="btn s" data-act="nbproj">Volver a crear</button></div>':'<div class="row"><button class="btn p" data-act="nbproj">Crear el proyecto con Claude</button></div>')+
+       (i?'<p class="hint">«Ejecutar en el navegador» descarga Python y las librerías (unos 40 MB la primera vez; con datos móviles puede tardar varios minutos) y corrige con Claude las celdas que fallen.</p>':'<p class="hint">Se crea en '+NBSTEPS.length+' pasos cortos que se guardan uno por uno. Mientras trabaja, la plataforma intenta mantener la pantalla encendida; si se apaga, no se pierde lo avanzado.</p>'))+
     (i&&!run?'<div class="row">'+st+'<span class="hint">'+esc(when)+' · '+i.cells+' celdas: '+i.md+' títulos, '+i.html+' explicaciones HTML, '+i.code+' de código · '+(i.ds?'datos de Kaggle «'+esc(i.ds)+'» con respaldo':'datos de scikit-learn o simulados')+' · '+i.kb+' KB</span></div>'+
-      (i.why?'<p class="hint">'+esc(i.why)+'. Ábrelo en Colab y usa «Entorno de ejecución → Ejecutar todas».</p>':"")+
+      (i.why?'<p class="hint err">'+(i.st==="ok"?"El último intento de ejecutar en el navegador falló: ":"No se pudo ejecutar en el navegador: ")+esc(i.why)+'.'+(i.st==="ok"?" El notebook guardado sigue verificado.":"")+'</p><p class="hint">Alternativa: súbelo a GitHub, ábrelo con «Abrir en Colab» y usa «Entorno de ejecución → Ejecutar todas».</p>':"")+
       (i.idx&&i.idx.length?'<details><summary>Índice del notebook</summary><ol class="nbidx">'+i.idx.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></details>':""):"")+
     '<p class="hint">Al terminar, descárgalo y súbelo a la carpeta del tema con «Subir a GitHub» (reemplaza la plantilla); ahí también se abre en Colab.</p></div>'}
 const NBF=["infoNbFix","infoNbFixRev","infoNbFixAdd","infoNbFixFrom"];
@@ -2571,7 +2626,10 @@ document.addEventListener("click",async e=>{
   if(act==="nbreset"){if(!b.dataset.armed){b.dataset.armed="1";const o=b.textContent;b.textContent="Toca otra vez para empezar de nuevo";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=o}},4000);return}nbSetDraft(t,null);render();return}
   if(act==="nbstop"){if(NBRUN){NBRUN.stop=true;if(NBRUN.ctl)NBRUN.ctl.abort();if(PYPEND)PYPEND({stopped:true});note("Deteniendo…")}return}
   if(act==="nbprojrun"){verifyNbProj();return}
-  if(act==="nbprojdl"){guarded(async()=>{const s=await nbProjText(t,"ipynb");if(!s)throw {message:"primero crea el proyecto"};await save("practica.ipynb",s)});return}
+  if(act==="nbprojdl"){guarded(async()=>{const s=await nbProjText(t,"ipynb");if(!s)throw {message:"primero crea el proyecto"};await save("practica.zip",await zipBlob([{name:"practica.ipynb",data:s}]))});return}
+  if(act==="nbview"){guarded(async()=>{const s=await nbProjText(t,"ipynb");if(!s)throw {message:"primero crea el proyecto"};NBVIEW=nbViewHtml(t,JSON.parse(s));SHEET="nbv";render()});return}
+  if(act==="nbcopy"){const m=NBMEM[t.id];if(m){copyText(m.json);return}guarded(async()=>{const s=await nbProjText(t,"ipynb");if(!s)throw {message:"primero crea el proyecto"};copyText(s)});return}
+  if(act==="dlall"){guarded(async()=>{const fs=await topicFiles(t);if(!fs.length)throw {message:"todavía no hay archivos de este tema"};await save(htmlName(t).replace(/\.html$/,"")+".zip",await zipBlob(fs))});return}
   if(act==="nbuse"){const q=T(t.id);q.infoNbUse=b.dataset.v;touch(t.id);render();return}
   if(act==="dlnbfix"){guarded(async()=>{await save("infografia-notebooklm-completa-"+slug(t.name)+".png",await imgBlob(nbFixSrc(peek(t.id))))});return}
   if(act==="copyadd"){copyText("# Complemento de investigación: "+t.name+"\n\n"+peek(t.id).infoNbFixAdd);return}
@@ -2710,7 +2768,7 @@ window.addEventListener("hashchange",render);
 loadLocal();regAllUL();try{const th=localStorage.getItem("dse-theme");if(th)document.documentElement.setAttribute("data-theme",th)}catch(e){}
 render();setSync();{const b=$("#theme");if(b)b.textContent=themeNow()==="dark"?"Modo claro":"Modo oscuro"}
 use("sample").then(s=>{ai=s});
-setInterval(()=>{if(NBRUN&&(NBRUN.ctl||PYPEND)&&Date.now()-NBRUN.last>330000){NBINT.flag=true;NBRUN.stop=true;if(NBRUN.ctl)NBRUN.ctl.abort();if(PYPEND)PYPEND({stopped:true})}},15000);
+setInterval(()=>{if(NBRUN&&NBRUN.ctl&&Date.now()-NBRUN.last>330000){NBINT.flag=true;NBRUN.stop=true;if(NBRUN.ctl)NBRUN.ctl.abort();if(PYPEND)PYPEND({stopped:true})}},15000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){if(NBRUN)NBRUN.hid=Date.now();return}
   if(busy)keepAwake(true);if(NBRUN)nbLive()});
 use("downloads").then(d=>{dl=d});
