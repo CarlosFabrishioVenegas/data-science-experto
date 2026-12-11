@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v21 · Las correcciones al cuaderno ya no se marcan: Claude corrige en silencio y solo agrega una «Aclaración» cuando hay una contradicción real. Lecciones de nivel experto (supuestos y diagnóstico, comparación con alternativas, preguntas de entrevista) y «Ruta para dominar el tema» con los seis materiales. Tablas en las lecciones. Diseño adaptado a celular, tablet y laptop, incluida la teoría HTML de NotebookLM.
 - v20 · Sexto prompt de NotebookLM por tema: infografía en boceto (sketchnote) muy detallada, con estilo y estructura fijos para toda la serie y el color de cada ámbito.
 - v19 · Quinto prompt de NotebookLM por tema: resumen en audio para estudiar escuchando, con las indicaciones de formato, idioma y duración.
 - v18 · Modo investigación: el informe de NotebookLM ya no se muestra tal cual. Claude lo verifica, corrige, reescribe y formatea (se lanza solo al abrir el tema); el original queda plegado debajo. Las fórmulas en LaTeX se muestran con símbolos legibles y el lote de lecciones incluye los temas que solo tenían el informe sin revisar.
