@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v28 · El prompt de la teoría HTML empieza pidiendo a NotebookLM que construya la página en Studio en vez de responder con código en el chat; el resto mantiene el formato del ejemplo (entre 3 446 y 3 555 caracteres).
 - v27 · Los enlaces externos (cuadernos, LinkedIn, GitHub, Colab) se abren como enlaces simples, que es lo que admite el visor de la app; botón «Copiar enlace» junto al cuaderno como respaldo.
 - v26 · El prompt de la teoría HTML vuelve al formato del ejemplo de Fabrishio (página en un bloque de código, interactivos, lógica verificable, contenido en orden y formato), con título explícito y el color de cada ámbito; entre 3 481 y 3 589 caracteres.
 - v25 · Vuelve el prompt que funcionaba: «Crear un sitio web interactivo y dashboard explicativo…», en lenguaje natural (unos 2 200 caracteres), con las seis secciones de cero a experto y el color del ámbito. Los sitios de NotebookLM conservan su diseño propio; la plataforma solo les pone el color del ámbito y una franja con el título del tema. Botón de pantalla completa.
