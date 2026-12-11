@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v22 · Prompts de NotebookLM que caben en su cuadro de instrucciones: el de la teoría HTML pasa de unos 8 000 a menos de 2 900 caracteres (la plataforma aplica el diseño y el color del ámbito al mostrarlo o descargarlo). Los seis prompts siguen la misma ruta de cero a experto (niveles N0 a N5) y muestran cuántos caracteres tienen.
 - v21 · Las correcciones al cuaderno ya no se marcan: Claude corrige en silencio y solo agrega una «Aclaración» cuando hay una contradicción real. Lecciones de nivel experto (supuestos y diagnóstico, comparación con alternativas, preguntas de entrevista) y «Ruta para dominar el tema» con los seis materiales. Tablas en las lecciones. Diseño adaptado a celular, tablet y laptop, incluida la teoría HTML de NotebookLM.
 - v20 · Sexto prompt de NotebookLM por tema: infografía en boceto (sketchnote) muy detallada, con estilo y estructura fijos para toda la serie y el color de cada ámbito.
 - v19 · Quinto prompt de NotebookLM por tema: resumen en audio para estudiar escuchando, con las indicaciones de formato, idioma y duración.
