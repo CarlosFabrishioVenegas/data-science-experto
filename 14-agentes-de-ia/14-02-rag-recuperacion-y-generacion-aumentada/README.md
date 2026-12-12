@@ -4,7 +4,7 @@
 
 | Archivo | Estado |
 |---|---|
-| [`practica.ipynb`](practica.ipynb) | Plantilla; se reemplaza por el proyecto resuelto que crea la plataforma (pestaña Repositorio) |
+| [`practica.ipynb`](practica.ipynb) | Proyecto resuelto: RAG sobre reseñas de IMDB (Kaggle), 85 celdas; ejecutado de principio a fin con Python sin errores · [Abrir en Colab](https://colab.research.google.com/github/CarlosFabrishioVenegas/data-science-experto/blob/main/14-agentes-de-ia/14-02-rag-recuperacion-y-generacion-aumentada/practica.ipynb) |
 | `informe-notebooklm.md` | Por subir |
 | `14-02-rag-recuperacion-y-generacion-aumentada.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |
