@@ -4,7 +4,7 @@
 
 | Archivo | Estado |
 |---|---|
-| [`practica.ipynb`](practica.ipynb) | Plantilla; se reemplaza por el proyecto resuelto que crea la plataforma (pestaña Repositorio) |
+| [`practica.ipynb`](practica.ipynb) | Proyecto resuelto (79 celdas; datos de Kaggle «maajdl/yeh-concret-data» con respaldo); ejecutado de principio a fin con Python sin errores · [Abrir en Colab](https://colab.research.google.com/github/CarlosFabrishioVenegas/data-science-experto/blob/main/01-matematicas-y-analisis/01-01-vectores-matrices-y-combinaciones-lineales/practica.ipynb) |
 | [`informe-notebooklm.md`](informe-notebooklm.md) | Importado del Studio de NotebookLM |
 | `01-01-vectores-matrices-y-combinaciones-lineales.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |
