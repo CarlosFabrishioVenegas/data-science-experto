@@ -2628,6 +2628,7 @@ function artHtml(t,p,mode){const F=artFiles(t,p).filter(f=>f.kind==="img");
     f.appendChild(d.createTextNode(s.slice(last)));n.replaceWith(f)});
   const fig=f=>{if(mode==="copy"){const q=d.createElement("p"),b=d.createElement("strong");b.textContent="[Imagen "+f.n+": "+f.what+". Súbela aquí desde el archivo «"+f.base+"» y borra esta línea]";q.appendChild(b);return q}
     const fi=d.createElement("figure"),im=d.createElement("img");im.src=f.src;im.alt=f.what.charAt(0).toUpperCase()+f.what.slice(1)+" sobre "+t.name;fi.appendChild(im);return fi};
+  if(r.querySelector("h2"))for(const el of [...r.children]){if(el.tagName==="H2")break;if(el.tagName==="P"&&!el.querySelector("em")){const em=d.createElement("em");while(el.firstChild)em.appendChild(el.firstChild);el.appendChild(em)}}
   const h2=[...r.querySelectorAll("h2")];
   if(F[0]){if(h2[0])h2[0].before(fig(F[0]));else r.appendChild(fig(F[0]))}
   if(F[1]){const g=h2.find((h,i)=>i>0&&/concepto|cómo funciona/i.test(h.textContent))||h2[Math.max(1,Math.floor(h2.length/2))];if(g)g.before(fig(F[1]));else r.appendChild(fig(F[1]))}
