@@ -337,7 +337,7 @@ body.noscroll{overflow:hidden}
 .fixbox{border-top:1px dashed var(--line);padding-top:10px;margin:-4px 0 12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 img.infothumb[data-act]{cursor:zoom-in}
 .nbidx{margin:6px 0 0;padding-left:22px;columns:2 260px;font-size:14px}
-.nbsteps{margin:6px 0;padding-left:22px;font-size:14.5px}.nbsteps li{margin:3px 0;color:var(--muted)}.nbsteps li.ok{color:#1f9d55}.nbsteps li.cur{color:var(--ink);font-weight:600}.nbrun{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}.ghline{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0}.likit{border:1.5px solid var(--accent)}.liseg{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.liseg .hint{font-size:13px}.cvpv svg{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.14)}.likit .post{white-space:pre-wrap;background:var(--surface);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:8px}.likit details .reader{font-size:15px;margin-top:8px}.nlbox>summary{cursor:pointer;font-size:15px}.nlbox[open]{gap:10px}.nllogo svg{width:120px;height:120px;border-radius:16px;display:block}.likit h3{margin:0}.listeps{margin:0;padding-left:20px;font-size:14px;color:var(--muted);display:grid;gap:4px}.likit .warn{color:var(--warn);font-weight:600}.spin{display:inline-block;width:9px;height:9px;margin-right:7px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite;vertical-align:-1px}@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.spin{animation:none}}.hint.err{color:#c0392b}
+.nbsteps{margin:6px 0;padding-left:22px;font-size:14.5px}.nbsteps li{margin:3px 0;color:var(--muted)}.nbsteps li.ok{color:#1f9d55}.nbsteps li.cur{color:var(--ink);font-weight:600}.nbrun{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}.ghline{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0}.likit{border:1.5px solid var(--accent)}.liseg{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.liseg .hint{font-size:13px}.cvpv svg{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.14)}.likit .post{white-space:pre-wrap;background:var(--surface);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:8px}.likit details .reader{font-size:15px;margin-top:8px}.nlbox>summary{cursor:pointer;font-size:15px}.nlbox[open]{gap:10px}.nllogo svg{width:120px;height:120px;border-radius:16px;display:block}.docpv{max-width:240px}.docpv svg{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.14)}.likit h3{margin:0}.listeps{margin:0;padding-left:20px;font-size:14px;color:var(--muted);display:grid;gap:4px}.likit .warn{color:var(--warn);font-weight:600}.spin{display:inline-block;width:9px;height:9px;margin-right:7px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite;vertical-align:-1px}@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.spin{animation:none}}.hint.err{color:#c0392b}
 .sheet.nbv .sheet-in{width:min(1040px,100%);display:flex;flex-direction:column;gap:10px;padding:12px}#nbframe{flex:1;width:100%;min-height:60vh;border:0;border-radius:12px;background:#fff}
 </style>
 </head>
@@ -431,7 +431,7 @@ function md(src){src=String(src||"").split(/(```[\s\S]*?(?:```|$))/).map((s,i)=>
 
 
 /* ---------- estado ---------- */
-const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:"",nbDraft:"",nbProjGh:"",nbProjGhReq:"",postRevOf:"",liKit:"",liSaved:"",artRev:"",artRevOf:"",artMeta:"",artKit:"",artSaved:""});
+const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:"",nbDraft:"",nbProjGh:"",nbProjGhReq:"",postRevOf:"",liKit:"",liSaved:"",artRev:"",artRevOf:"",artMeta:"",artKit:"",artSaved:"",docSaved:""});
 let S={cfg:{repo:"https://github.com/CarlosFabrishioVenegas/data-science-experto",branch:"main",nb:"",sel:"m01-t01",tab:"leer",custom:{},hideBase:{},open:{m01:true},liFmt:"art"},t:{},ul:{}};
 const vget=k=>k==="cfg"?S.cfg:k.startsWith("ul-")?S.ul[k]:S.t[k];
 const peek=id=>S.t[id]||DEF;
@@ -685,7 +685,7 @@ const PUBDAYS=[1,3,5];
 function slots(n){const out=[],d=new Date();d.setHours(12,0,0,0);while(out.length<n){if(PUBDAYS.includes(d.getDay()))out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
 const fdate=d=>d.toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long"});
 const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-function queue(){return allTopics().filter(t=>{const p=peek(t.id);return (p.post.trim()||(S.cfg.liFmt!=="post"&&p.resumen.trim()))&&!p.pub}).sort((a,b)=>peek(a.id).readyAt-peek(b.id).readyAt)}
+function queue(){return allTopics().filter(t=>{const p=peek(t.id);return (p.post.trim()||(liFormat()!=="post"&&p.resumen.trim()))&&!p.pub}).sort((a,b)=>peek(a.id).readyAt-peek(b.id).readyAt)}
 function shrink(f,max,qq){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",qq))};im.onerror=()=>rej({message:"no se pudo leer la imagen"});im.src=u})}
 async function postRevInput(t){const p=peek(t.id),list=postImgs(t,p),nl=liNbLine(t);let imgs=[];
   try{for(const x of list){const v=await visionSet(x[0],1);imgs.push(...v.imgs)}const cap=await imgCaps();if(cap&&imgs.length>cap.maxCount)imgs=imgs.slice(0,cap.maxCount)}catch(e){imgs=[]}
@@ -786,7 +786,7 @@ function postChecks(p,t){const s=p.post.trim(),tags=(s.match(/(^|\s)#[\wáéíó
   return '<ul class="chk2">'+c.map(x=>'<li class="'+(x[0]?"ok":"no")+'">'+(x[0]?"✓ ":"• ")+esc(x[1])+'</li>').join("")+'</ul>'}
 function paneLinkedin(t,p){ensurePngs(t.id);
   const qi=queue().findIndex(x=>x.id===t.id),sl=slots(Math.max(qi+1,1)),img=infoSrc(p);
-  return '<div><h2>Publicación en LinkedIn</h2><p class="hint">Explica el tema en detalle a tu red y a tu equipo, con las infografías y el notebook de práctica. Publicas lunes, miércoles y viernes. '+(p.pub?"Este tema ya está publicado.":qi>=0?"Según tu cola, a este tema le toca el "+fdate(sl[qi])+".":"Cuando el texto esté listo, este tema entra a la cola de publicación.")+'</p></div>'+liFmtBar()+(S.cfg.liFmt==="post"?liCard(t,p,sl,qi):artCard(t,p,sl,qi)+nlBox())+
+  return '<div><h2>Publicación en LinkedIn</h2><p class="hint">Explica el tema en detalle a tu red y a tu equipo, con las infografías y el notebook de práctica. Publicas lunes, miércoles y viernes. '+(p.pub?"Este tema ya está publicado.":qi>=0?"Según tu cola, a este tema le toca el "+fdate(sl[qi])+".":"Cuando el texto esté listo, este tema entra a la cola de publicación.")+'</p></div>'+liFmtBar()+(liFormat()==="post"?liCard(t,p,sl,qi):liFormat()==="art"?artCard(t,p,sl,qi)+nlBox():docCard(t,p,sl,qi))+
     '<div class="grid2"><div class="box"><h3>1. Texto del post</h3><div class="row"><button class="btn p" data-act="genpost">'+(p.post.trim()?"Volver a generar":"Redactar post con Claude")+'</button><button class="btn" data-act="revpost"'+(p.post.trim()?"":" disabled")+'>Revisar el post con Claude</button><button class="btn" data-act="copy" data-from="f-post">Copiar</button></div>'+
     '<textarea id="f-post" data-f="post" rows="14" placeholder="Relato para LinkedIn">'+esc(p.post)+'</textarea><div class="msg" id="cnt-post">'+p.post.length+' de 3 000 caracteres</div>'+
     '<h3>2. Infografías del post</h3><p class="hint">Se cargan solas desde las pestañas NotebookLM y Gráficos. LinkedIn las muestra lado a lado.</p>'+
@@ -2529,7 +2529,7 @@ async function liBuild(force){const t=current();if(busy)return;
       q=T(t.id);q.postRevOf=hashStr(q.post.trim())+":r"+LIREV;done.push("lo ajusté a 3 000 caracteres")}
     q.liKit=JSON.stringify({v:2,at:new Date().toISOString(),h:hashStr(q.post.trim()),k:liImgKey(t,q),n:postImgs(t,q).length});touch(t.id);
     ok="Listo para LinkedIn"+(done.length?": "+done.join(", ")+".":".");note(ok)});
-  LIRUN="";LISTEP="";render();
+  LIRUN="";LISTEP="";renderKeep();
   if(ok){const p=peek(t.id);if(p.liSaved!==liSaveKey(t,p)&&document.visibilityState==="visible")await liSaveAll(t,ok+" ")}}
 function liCard(t,p,sl,qi){const run=busy&&LIRUN===t.id,imgs=postImgs(t,p),post=p.post.trim(),k=liKit(p),nbI=nbInfo(p),gs=ghState(p,nbI),rq=ghReq(p);
   const when=qi>=0&&sl[qi]?"Según tu cola, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
@@ -2596,13 +2596,13 @@ function artFiles(t,p){const s=slug(t.name),n=nbPostSrc(p),c=infoClSrc(p),L=[["c
   if(n)L.push(["img","infografia-notebooklm"+(nbUsesFix(p)?"-completa":""),n,"infografía de NotebookLM"]);if(c)L.push(["img","infografia-claude",c,"infografía de Claude"]);
   return L.map((x,i)=>({kind:x[0],src:x[2],what:x[3]||"portada",base:(i+1)+"-"+x[1]+"-"+s,n:i+1}))}
 function artDocName(t){return "articulo-"+pad(t.an)+"-"+pad(t.k)+"-"+slug(t.name)+".html"}
-function artTodo(t,p){const a=[],m=artMeta(p);
+function artTodo(t,p,last){const a=[],m=artMeta(p);
   if(!p.resumen.trim())a.push("Escribe el artículo: explica en detalle cada concepto del tema, con fórmulas, ejemplos y el enlace del notebook de práctica.");
   if(!p.infoClaude)a.push("Diseña la infografía de Claude (tarda unos minutos).");
   if(!nbInfo(p)&&hasStudy(t,p))a.push("Crea el notebook de práctica y lo manda a probar con Python y subir a GitHub, para que el enlace funcione (es el paso más largo).");
   if(!artRevOk(t,p))a.push("Revisa el artículo: exactitud, detalle, citas, coherencia con las infografías y formato para LinkedIn, y aplica la versión corregida.");
   if(!m||m.of!==hashStr(p.resumen.trim()))a.push("Escribe la nota que acompaña al artículo en el feed y el título y la descripción para Google (SEO).");
-  a.push("Arma la portada de 1920 × 1080 y guarda la portada, las infografías y un .html con todo.");return a}
+  a.push(last||"Arma la portada de 1920 × 1080 y guarda la portada, las infografías y un .html con todo.");return a}
 function wrapTxt(s,max){const w=String(s).split(/\s+/).filter(Boolean),L=[];let c="";for(const x of w){if(c&&(c+" "+x).length>max){L.push(c);c=x}else c=c?c+" "+x:x}if(c)L.push(c);return L}
 function coverSrc(p){return infoClSrc(p)||nbPostSrc(p)}
 function coverSvg(t,p,img){const P=pal(t.an),ti=artTitle(p)||t.name,fs=ti.length>72?58:ti.length>48?68:80,L=wrapTxt(ti,Math.floor(980/(fs*0.56))).slice(0,5),F="font-family:Helvetica,Arial,sans-serif;",y0=Math.round(Math.max(340,560-L.length*fs*0.56));
@@ -2669,8 +2669,8 @@ async function artSaveAll(t,pre){pre=pre||"";const p=peek(t.id),key=artSaveKey(t
     catch(e){const dc=e&&e.code==="declined";note(pre?pre+(dc?"Guardado cancelado: ":"")+"toca «Guardar» en la tarjeta para bajar la portada, las infografías y el .html.":dc?(k?"Guardé "+k+" de "+all+" archivos; el resto se canceló.":"Guardado cancelado."):"No pude guardar un archivo"+(e&&e.message?": "+e.message:"")+". Intenta de nuevo.",!pre);break}}
   if(k===all){T(t.id).artSaved=key;touch(t.id);render();const ni=F.length-1;note(pre+"Guardé la portada, "+(ni>1?"las "+ni+" infografías":ni?"la infografía":"")+(ni?" y ":"")+"el .html en tu dispositivo. Ahora copia el título y el artículo, y abre el editor de LinkedIn.")}
   return k}
-async function artBuild(force){const t=current();if(busy)return;
-  if(!force&&artReady(t,peek(t.id))){const p=peek(t.id);if(p.artSaved!==artSaveKey(t,p))await artSaveAll(t);return}
+async function artBuild(force,mode){const t=current();if(busy)return;
+  if(!force&&artReady(t,peek(t.id))){const p=peek(t.id);if(mode==="doc"){if(docSavedInfo(p).k!==docSaveKey(t,p))await docSave(t)}else if(p.artSaved!==artSaveKey(t,p))await artSaveAll(t);return}
   let ok="";ARTRUN=t.id;
   const step=x=>{ARTSTEP=x;note(x);render()};
   await guarded(async()=>{const done=[],p0=peek(t.id),rev=force||!artRevOk(t,p0),mkNb=!nbInfo(p0)&&hasStudy(t,p0),m0=artMeta(p0);
@@ -2695,9 +2695,9 @@ async function artBuild(force){const t=current();if(busy)return;
       q=T(t.id);q.artMeta=JSON.stringify({...mt,of:hashStr(q.resumen.trim())});done.push("escribí la nota para el feed")}
     q=T(t.id);if(!q.readyAt)q.readyAt=Date.now();
     q.artKit=JSON.stringify({v:1,at:new Date().toISOString(),h:hashStr(q.resumen.trim()),k:liImgKey(t,q)});touch(t.id);
-    ok="Artículo listo"+(done.length?": "+done.join(", ")+".":".");note(ok)});
-  ARTRUN="";ARTSTEP="";render();
-  if(ok){const p=peek(t.id);if(p.artSaved!==artSaveKey(t,p)&&document.visibilityState==="visible")await artSaveAll(t,ok+" ")}}
+    ok=(mode==="doc"?"Documento listo":"Artículo listo")+(done.length?": "+done.join(", ")+".":".");note(ok)});
+  ARTRUN="";ARTSTEP="";renderKeep();
+  if(ok&&document.visibilityState==="visible"){const p=peek(t.id);if(mode==="doc"){if(docSavedInfo(p).k!==docSaveKey(t,p))await docSave(t,ok+" ")}else if(p.artSaved!==artSaveKey(t,p))await artSaveAll(t,ok+" ")}}
 function pubCardHtml(p){return '<div class="box likit"><h3>Publicado en LinkedIn</h3><p class="hint">Lo marcaste como publicado el '+esc(fdate(new Date(p.pub+"T12:00:00")))+'.</p>'+(p.pubUrl?'<div class="row"><a class="btn" href="'+esc(p.pubUrl)+'" rel="noopener">Ver la publicación</a></div>':"")+'</div>'}
 function artCard(t,p,sl,qi){const run=busy&&ARTRUN===t.id,F=artFiles(t,p),k=artKit(p),mt=artMeta(p),nbI=nbInfo(p),gs=ghState(p,nbI),rq=ghReq(p),body=p.resumen.trim();
   const when=qi>=0&&sl[qi]?"Según tu cola, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
@@ -2738,9 +2738,136 @@ function nlBox(){const n=S.cfg.nlName||NLDEF.name,d=S.cfg.nlDesc||NLDEF.desc;
   '<div class="nllogo">'+nlLogoSvg()+'</div>'+
   '<div class="row"><button class="btn" data-act="nlcopy">Copiar nombre y descripción</button><button class="btn" data-act="nllogo">Guardar el logo (PNG)</button></div>'+
   '<ol class="listeps"><li>Créalo una sola vez desde la computadora: en LinkedIn, «Escribir artículo» → «Gestionar» → «Crear boletín».</li><li>Pega el nombre y la descripción, elige la frecuencia (por ejemplo, semanal) y sube el logo.</li><li>Desde entonces, en cada artículo eliges tu boletín junto a tu nombre y se publica como edición.</li><li>Al publicar la primera edición, LinkedIn invita a tus contactos y seguidores a suscribirse.</li></ol></details>'}
-function liFmtBar(){const f=S.cfg.liFmt==="post"?"post":"art";
-  return '<div class="liseg"><div class="seg" role="group" aria-label="Formato de la publicación">'+[["art","Artículo o boletín"],["post","Post"]].map(x=>'<button data-act="lifmt" data-v="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>').join("")+'</div>'+
-  '<span class="hint">'+(f==="art"?"Texto completo con portada, títulos e infografías dentro; se escribe desde la computadora.":"Hasta 3 000 caracteres con las infografías adjuntas; se publica desde el celular.")+'</span></div>'}
+function renderKeep(){const el=$("#msg"),tx=el?el.textContent:"",er=!!(el&&el.classList.contains("err"));render();if(tx)note(tx,er)}
+function liFormat(){const f=S.cfg.liFormat;return f==="art"||f==="post"?f:"doc"}
+function liFmtBar(){const f=liFormat(),H={doc:"PDF con portada, el texto completo y las infografías; se publica desde el celular.",art:"Artículo con portada, títulos e infografías dentro, en tu perfil o tu boletín; se escribe desde la computadora.",post:"Hasta 3 000 caracteres con las infografías adjuntas; se publica desde el celular."};
+  return '<div class="liseg"><div class="seg" role="group" aria-label="Formato de la publicación">'+[["doc","Documento PDF"],["art","Artículo o boletín"],["post","Post"]].map(x=>'<button data-act="lifmt" data-v="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>').join("")+'</div><span class="hint">'+H[f]+'</span></div>'}
+/* ---------- Documento PDF para LinkedIn ---------- */
+const DOCW=1080,DOCH=1350,DOCV="1",DOCF="Helvetica, Arial, sans-serif",DOCLAST="Arma el PDF (portada, el artículo completo y las infografías, en páginas de 1080 × 1350 para el celular) y lo guarda en tu dispositivo.";
+function artLead(p){const b=artBody(p),i=b.search(/\n#{1,6}\s/);return (i>=0?b.slice(0,i):b).replace(/[*_`>#]/g,"").replace(/\s+/g," ").trim()}
+function docCoverSvg(t,p){const P=pal(t.an),ti=artTitle(p)||t.name,fs=ti.length>72?60:ti.length>48?70:82,lh=Math.round(fs*1.14),L=wrapTxt(ti,Math.floor(900/(fs*0.56))).slice(0,6),F="font-family:Helvetica,Arial,sans-serif;";
+  const y0=330,yl=y0+(L.length-1)*lh+100,nl=Math.max(0,Math.floor((1100-yl)/48));let LL=wrapTxt(artLead(p),Math.floor(900/(34*0.5)));
+  if(LL.length>nl){LL=LL.slice(0,nl);if(nl)LL[nl-1]=LL[nl-1].replace(/[\s,;:.]*\S*$/,"")+"…"}
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img" aria-label="Portada del documento"><rect width="1080" height="1350" style="fill:'+P.soft+'"/><rect width="22" height="1350" style="fill:'+P.acc+'"/>'+
+    '<text x="90" y="150" style="'+F+'font-size:26px;font-weight:700;letter-spacing:4px;fill:'+P.ink+'">'+esc((S.cfg.nlName||NLDEF.name).toUpperCase())+'</text>'+
+    '<text x="90" y="198" style="'+F+'font-size:26px;fill:#5a6275">Ámbito '+pad(t.an)+' · '+esc(t.aName)+' · Tema '+t.an+'.'+t.k+'</text>'+
+    L.map((l,i)=>'<text x="90" y="'+(y0+i*lh)+'" style="'+F+'font-size:'+fs+'px;font-weight:700;fill:#0e1a3c">'+esc(l)+'</text>').join("")+
+    LL.map((l,i)=>'<text x="90" y="'+(yl+i*48)+'" style="'+F+'font-size:34px;font-style:italic;fill:#3a3a3c">'+esc(l)+'</text>').join("")+
+    '<rect x="90" y="1150" width="110" height="8" style="fill:'+P.acc+'"/><text x="90" y="1212" style="'+F+'font-size:32px;font-weight:600;fill:#0e1a3c">'+esc(S.cfg.liName||"Fabrishio Venegas")+'</text>'+
+    '<text x="90" y="1254" style="'+F+'font-size:25px;fill:#5a6275">'+esc(S.cfg.liHead||"Científico de datos · Ingeniero industrial")+'</text>'+
+    '<text x="990" y="1254" text-anchor="end" style="'+F+'font-size:28px;font-weight:700;fill:'+P.acc+'">Desliza →</text></svg>'}
+function docFileName(t,p){const s=(artTitle(p)||t.name).normalize("NFC").replace(/[^\p{L}\p{N} ,.()-]/gu," ").replace(/\s+/g," ").trim().slice(0,90).trim();return (s||slug(t.name))+".pdf"}
+function docPostText(t,p){const m=artMeta(p);return m?withNbLink(t,m.nota):""}
+function docSaveKey(t,p){return hashStr(["d",DOCV,liImgKey(t,p),hashStr(p.resumen.trim()),S.cfg.nlName||"",S.cfg.liName||"",S.cfg.liHead||""].join("|"))}
+function docSavedInfo(p){const a=String(p.docSaved||"").split("|");return {k:a[0]||"",pages:+a[1]||0,mb:a[2]||""}}
+function docFont(st,size){return (st.i?"italic ":"")+(st.b?"700 ":"400 ")+size+"px "+(st.m?"ui-monospace, Menlo, Consolas, monospace":DOCF)}
+function docRuns(node,st,out){for(const n of node.childNodes){if(n.nodeType===3){out.push({t:n.nodeValue,st:{...st}});continue}if(n.nodeType!==1)continue;const tg=n.tagName;
+    if(tg==="UL"||tg==="OL")continue;if(tg==="BR"){out.push({t:"\n",st:{...st}});continue}
+    const s2={...st};if(tg==="STRONG"||tg==="B")s2.b=1;if(tg==="EM"||tg==="I")s2.i=1;if(tg==="CODE")s2.m=1;if(tg==="A")s2.a=1;docRuns(n,s2,out)}return out}
+function docWrap(ctx,runs,size,maxW){const lines=[];let line=[],w=0;
+  const push=()=>{while(line.length&&line[line.length-1].t===" ")w-=line.pop().w;lines.push(line);line=[];w=0};
+  for(const r of runs){const parts=r.t.replace(/\s+/g,m=>m.includes("\n")?"\n":" ").split(/( |\n)/);ctx.font=docFont(r.st,size);
+    for(const s of parts){if(!s)continue;if(s==="\n"){push();continue}
+      if(s===" "){if(line.length){const sw=ctx.measureText(" ").width;line.push({t:" ",st:r.st,w:sw});w+=sw}continue}
+      const ww=ctx.measureText(s).width;
+      if(w+ww>maxW&&line.length)push();
+      if(ww>maxW){let cur="";for(const ch of s){if(cur&&w+ctx.measureText(cur+ch).width>maxW){line.push({t:cur,st:r.st,w:ctx.measureText(cur).width});push();cur=ch}else cur+=ch}
+        if(cur){const cw=ctx.measureText(cur).width;line.push({t:cur,st:r.st,w:cw});w+=cw}continue}
+      line.push({t:s,st:r.st,w:ww});w+=ww}}
+  if(line.length)push();return lines.filter(l=>l.length)}
+async function docLayout(t,p){const P=pal(t.an),M=88,W=DOCW-2*M,TOP=160,BOT=DOCH-120,BS=33,lineH=s=>Math.round(s*1.42);
+  const mc=document.createElement("canvas").getContext("2d");
+  const root=new DOMParser().parseFromString('<div id="r">'+artHtml(t,p,"view")+'</div>',"text/html").getElementById("r");
+  const pages=[{kind:"cover"}];let pg=null,y=0;
+  const newPage=()=>{pg={kind:"text",ops:[]};pages.push(pg);y=TOP};
+  const draw=(lines,size,x,color,bar)=>{for(const ln of lines){if(!pg||y+lineH(size)>BOT)newPage();const top=y,base=y+Math.round(size*1.02);let xx=x;
+      for(const sg of ln){pg.ops.push({t:sg.t,x:xx,y:base,f:docFont(sg.st,size),c:sg.st.a?P.ink:color,u:sg.st.a?1:0,w:sg.w});xx+=sg.w}
+      if(bar)pg.ops.push({r:[x-32,top,6,lineH(size)],c:P.acc});y=top+lineH(size)}};
+  const list=(el,depth)=>{let i=0;for(const li of el.children){if(li.tagName!=="LI")continue;i++;const x=M+44+depth*40;
+      const L=docWrap(mc,docRuns(li,{},[]),BS,W-(x-M));
+      if(L.length){if(!pg||y+lineH(BS)>BOT)newPage();pg.ops.push({t:el.tagName==="OL"?i+".":"•",x:x-36,y:y+Math.round(BS*1.02),f:docFont({b:1},BS),c:P.acc,u:0,w:0});draw(L,BS,x,"#1d1d1f");y+=8}
+      for(const sub of li.children)if(sub.tagName==="UL"||sub.tagName==="OL")list(sub,depth+1)}};
+  let lead=true;
+  for(const el of [...root.children]){const tg=el.tagName;
+    if(lead&&tg==="P")continue;lead=false;
+    if(tg==="FIGURE"){const im=el.querySelector("img");if(im){const src=im.getAttribute("src"),cap=(im.getAttribute("alt")||"").replace(/ sobre .*/,"");let n=1;
+        try{const bm=await createImageBitmap(await imgBlob(src)),r=bm.height/bm.width;if(bm.close)bm.close();if(r>1.6)n=Math.min(4,Math.ceil(r*(DOCW-80)/(DOCH-200)))}catch(e){}
+        for(let k=0;k<n;k++)pages.push({kind:"img",src,cap:cap+(n>1?" ("+(k+1)+" de "+n+")":""),k,n});pg=null}continue}
+    if(tg==="H2"||tg==="H3"){const s=tg==="H2"?46:38,L=docWrap(mc,docRuns(el,{b:1},[]),s,W),need=L.length*lineH(s)+lineH(BS)*3+30;
+      if(!pg||y+need>BOT)newPage();else y+=tg==="H2"?44:28;
+      draw(L,s,M,"#0e1a3c");if(tg==="H2"){pg.ops.push({r:[M,y+2,90,6],c:P.acc});y+=26}else y+=10;continue}
+    if(tg==="UL"||tg==="OL"){list(el,0);y+=10;continue}
+    if(tg==="BLOCKQUOTE"){if(pg)y+=6;draw(docWrap(mc,docRuns(el,{i:1},[]),31,W-44),31,M+44,"#3a3a3c",true);y+=20;continue}
+    if(tg==="HR"){if(pg)y+=40;continue}
+    const L=docWrap(mc,docRuns(el,{},[]),BS,W);if(L.length){draw(L,BS,M,"#1d1d1f");y+=20}}
+  return pages}
+function docClip(ctx,s,w){if(ctx.measureText(s).width<=w)return s;while(s.length>3&&ctx.measureText(s+"…").width>w)s=s.slice(0,-1);return s+"…"}
+async function docRender(t,p,pages){const P=pal(t.an),cv=document.createElement("canvas");cv.width=DOCW;cv.height=DOCH;const ctx=cv.getContext("2d"),N=pages.length,out=[],ti=artTitle(p)||t.name;
+  for(let i=0;i<N;i++){const pg=pages[i];ctx.textBaseline="alphabetic";ctx.fillStyle="#ffffff";ctx.fillRect(0,0,DOCW,DOCH);
+    if(pg.kind==="cover"){const bm=await createImageBitmap(await svgPng(docCoverSvg(t,p),1));ctx.drawImage(bm,0,0,DOCW,DOCH);if(bm.close)bm.close()}
+    else if(pg.kind==="img"){ctx.fillStyle="#5a6275";ctx.font=docFont({b:1},26);ctx.fillText(pg.cap,88,78);
+      try{const bm=await createImageBitmap(await imgBlob(pg.src)),bw=DOCW-80,bh=DOCH-200,sh=bm.height/(pg.n||1),sy=sh*(pg.k||0),s=Math.min(bw/bm.width,bh/sh),w=bm.width*s,h=sh*s;ctx.drawImage(bm,0,sy,bm.width,sh,(DOCW-w)/2,104+(bh-h)/2,w,h);if(bm.close)bm.close()}
+      catch(e){ctx.fillText("No pude cargar esta imagen.",88,200)}}
+    else{for(const o of pg.ops){ctx.fillStyle=o.c;if(o.r){ctx.fillRect(o.r[0],o.r[1],o.r[2],o.r[3]);continue}ctx.font=o.f;ctx.fillText(o.t,o.x,o.y);if(o.u&&o.t.trim())ctx.fillRect(o.x,o.y+5,o.w,2)}
+      ctx.fillStyle=P.acc;ctx.fillRect(88,66,60,6);ctx.fillStyle="#5a6275";ctx.font=docFont({b:1},22);ctx.fillText(docClip(ctx,"Tema "+t.an+"."+t.k+" · "+ti,DOCW-176),88,110)}
+    if(i>0){ctx.fillStyle="#8a8f98";ctx.font=docFont({},22);ctx.fillText(S.cfg.liName||"Fabrishio Venegas",88,DOCH-56);const s=(i+1)+" / "+N;ctx.fillText(s,DOCW-88-ctx.measureText(s).width,DOCH-56)}
+    const jb=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej({message:"no pude crear la página "+(i+1)}),"image/jpeg",0.92));
+    out.push({bytes:new Uint8Array(await jb.arrayBuffer()),w:DOCW,h:DOCH})}
+  return out}
+function pdfHex(s){let h="FEFF";for(const ch of String(s)){let c=ch.codePointAt(0);if(c>0xffff){c-=0x10000;h+=(0xd800+(c>>10)).toString(16).padStart(4,"0")+(0xdc00+(c&1023)).toString(16).padStart(4,"0")}else h+=c.toString(16).padStart(4,"0")}return "<"+h.toUpperCase()+">"}
+function pdfFromJpegs(list,wPt,hPt,title,author){const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const add=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length};
+  const obj=(n,...xs)=>{offs[n]=len;add(n+" 0 obj\n");xs.forEach(add);add("\nendobj\n")};
+  const n=list.length,info=3+n*3,size=info+1;
+  add("%PDF-1.4\n");add(new Uint8Array([37,226,227,207,211,10]));
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Kids ["+list.map((_,i)=>(3+i*3)+" 0 R").join(" ")+"] /Count "+n+" >>");
+  list.forEach((im,i)=>{const pg=3+i*3,cs="q "+wPt+" 0 0 "+hPt+" 0 0 cm /Im"+i+" Do Q";
+    obj(pg,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+wPt+" "+hPt+"] /Resources << /XObject << /Im"+i+" "+(pg+2)+" 0 R >> >> /Contents "+(pg+1)+" 0 R >>");
+    obj(pg+1,"<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream");
+    obj(pg+2,"<< /Type /XObject /Subtype /Image /Width "+im.w+" /Height "+im.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+im.bytes.length+" >>\nstream\n",im.bytes,"\nendstream")});
+  obj(info,"<< /Title "+pdfHex(title)+" /Author "+pdfHex(author)+" /Creator (Data Science Experto) /Producer (Data Science Experto) >>");
+  const x=len;add("xref\n0 "+size+"\n0000000000 65535 f \n");for(let i=1;i<size;i++)add(String(offs[i]).padStart(10,"0")+" 00000 n \n");
+  add("trailer\n<< /Size "+size+" /Root 1 0 R /Info "+info+" 0 R >>\nstartxref\n"+x+"\n%%EOF\n");
+  return new Blob(parts,{type:"application/pdf"})}
+async function docPdf(t){const p=peek(t.id),jp=await docRender(t,p,await docLayout(t,p));
+  return {blob:pdfFromJpegs(jp,540,675,artTitle(p)||ttl(t),S.cfg.liName||"Fabrishio Venegas"),pages:jp.length}}
+async function docSave(t,pre){pre=pre||"";if(!dl){note(pre+"Esta vista no permite guardar archivos: abre la plataforma desde claude.ai o la app de Claude.",true);return 0}
+  let ok=0;
+  await guarded(async()=>{note(pre+"Armando el PDF…");const p=peek(t.id),key=docSaveKey(t,p),r=await docPdf(t),mb=(r.blob.size/1048576).toFixed(1);
+    try{await dl.save({filename:docFileName(t,p),data:r.blob})}
+    catch(e){if(e&&e.code==="declined"){note(pre+"Guardado cancelado: toca «Guardar el PDF» en la tarjeta.",!pre);return}throw e}
+    T(t.id).docSaved=key+"|"+r.pages+"|"+mb;touch(t.id);ok=1;
+    note(pre+"Guardé el PDF ("+r.pages+" páginas, "+mb+" MB) en tu dispositivo. Ahora toca «Abrir LinkedIn con el texto copiado».")});
+  renderKeep();return ok}
+function docCard(t,p,sl,qi){const run=busy&&ARTRUN===t.id,k=artKit(p),nbI=nbInfo(p),gs=ghState(p,nbI),rq=ghReq(p),body=p.resumen.trim();
+  const when=qi>=0&&sl[qi]?"Según tu cola, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
+  if(p.pub)return pubCardHtml(p);
+  if(!artReady(t,p))return '<div class="box likit"><h3>Documento PDF para LinkedIn con un toque</h3><p class="hint">Toca el botón y Claude hace esto, en orden:</p><ol class="listeps">'+artTodo(t,p,DOCLAST).map(x=>"<li>"+x+"</li>").join("")+'</ol><p class="hint">Al terminar te quedan el PDF y el texto del post, listos para publicar desde el celular.'+(when?" "+when:"")+'</p>'+
+    (run?'<div class="ghline"><span class="pill"><span class="spin"></span>'+esc(ARTSTEP||"Armando…")+'</span></div><p class="hint">Deja la pantalla encendida mientras trabaja. Cada paso se guarda al terminar: si se corta, toca el botón otra vez y sigue desde ahí.</p><details><summary>Ver la revisión mientras se escribe</summary><div class="reader" id="live-artRev"></div></details>'
+      :'<div class="row"><button class="btn p" data-act="dockit">'+(body?"Revisar y armar el documento":"Armar el documento")+'</button></div>')+
+    (!infoSrc(p)?'<p class="hint">Sin infografía de NotebookLM el documento sale solo con la de Claude. Si quieres las dos, súbela antes en la sección 2.</p>':"")+
+    (!nbI&&!hasStudy(t,p)?'<p class="hint">Para crear el notebook de práctica (y su enlace) primero hace falta la lección o el material de NotebookLM del tema.</p>':"")+'</div>';
+  const si=docSavedInfo(p),saved=si.k===docSaveKey(t,p),w=words(body),stale=k&&k.h!==hashStr(body),imgOld=k&&k.k&&k.k!==liImgKey(t,p),pend=/\[(tu observación aquí|verificar)/i.test(body),ti=artTitle(p)||ttl(t),txt=docPostText(t,p),cu=colabUrl(t);
+  const nbPill=!nbI?'<span class="pill pe">Sin notebook</span>':gs==="ok"?'<span class="pill pl">Notebook en GitHub</span>':gs==="old"?'<span class="pill pi">GitHub tiene un notebook anterior</span>':rq&&!rq.err?'<span class="pill pi">Notebook subiendo</span>':'<span class="pill pe">Notebook sin subir</span>';
+  const nbWarn=!nbI?"Este tema todavía no tiene notebook de práctica, así que el enlace del post no abre nada. Toca «Volver a revisar» y Claude lo crea."
+    :gs==="ok"||gs==="old"?"":rq&&!rq.err?"El notebook se está subiendo a GitHub (tarda unos minutos). Publica cuando aquí diga «Notebook en GitHub», para que el enlace funcione."
+    :"El notebook todavía no está en GitHub, así que el enlace del post no funciona. Súbelo desde la pestaña Repositorio.";
+  return '<div class="box likit"><h3>Documento listo para LinkedIn</h3><div class="docpv">'+docCoverSvg(t,p)+'</div>'+
+    '<div class="ghline"><span class="pill '+(stale?"pi":"pl")+'">'+(stale?"Editado después de la revisión":"Revisado por Claude")+'</span><span class="pill pl">'+w+' palabras</span>'+(saved&&si.pages?'<span class="pill pl">'+si.pages+' páginas · '+esc(si.mb)+' MB</span>':"")+nbPill+(saved?'<span class="pill pl">Guardado en tu dispositivo</span>':"")+'</div>'+
+    (pend?warn("El texto todavía tiene una marca para completar ([tu observación aquí] o [verificar]). Toca «Volver a revisar» y Claude la resuelve con el contenido del tema."):"")+
+    (cu&&!txt.includes(cu)?warn("El texto del post no tiene el enlace del notebook. Toca «Volver a revisar»."):"")+
+    (nbWarn?warn(nbWarn):"")+(gs==="old"?'<p class="hint">El enlace abre la versión anterior del notebook. Si quieres la última, súbela de nuevo desde la pestaña Repositorio.</p>':"")+
+    (imgOld?warn("Las infografías cambiaron después de la revisión. Toca «Volver a revisar» para que el documento y las imágenes digan lo mismo."):"")+
+    '<div class="row"><button class="btn'+(saved?"":" p")+'" data-act="docsave">'+(saved?"Guardar el PDF de nuevo":"1 · Guardar el PDF")+'</button>'+
+    '<a class="btn'+(saved?" p":"")+'" data-act="copyopen" data-v="doc" href="'+esc(liUrl(txt))+'" rel="noopener">'+(saved?"":"2 · ")+'Abrir LinkedIn con el texto copiado</a>'+
+    '<button class="btn" data-act="doccopy">Copiar título del documento</button></div>'+
+    '<p class="hint">Título del documento: <b>'+esc(ti)+'</b></p>'+
+    '<ol class="listeps"><li>En la app de LinkedIn toca «Publicar» (+). El texto no llega solo: mantén presionado el cuadro y elige «Pegar». Ya trae el enlace del notebook, porque dentro del PDF los enlaces no se pueden tocar en el celular.</li><li>Toca «Más» (…) → «Documento» y elige el PDF que guardaste.</li><li>LinkedIn te pide un título: pega el que copias con «Copiar título del documento» o escríbelo, y toca «Siguiente».</li><li>Toca «Publicar». Luego vuelve aquí y toca «Ya lo publiqué».</li></ol>'+
+    '<details><summary>Ver el texto del post</summary><div class="post">'+esc(txt)+'</div></details>'+
+    (p.artRev?'<details><summary>Ver la revisión de Claude</summary><div class="reader" id="live-artRev">'+md(p.artRev)+'</div></details>':"")+
+    '<div class="row"><button class="btn" data-act="pubtoday">Ya lo publiqué</button><button class="btn" data-act="dockit" data-v="re">Volver a revisar</button></div>'+
+    (when?'<p class="hint">'+when+'</p>':"")+'</div>'}
 function genPost(){stream("post",postPrompt(current()),"default")}
 function genGuion(){const t=current(),p=peek(t.id);
   stream("guion",REGLAS+"\n\n"+ctx(t)+(p.resumen.trim()?"\nRESUMEN YA REDACTADO:\n"+p.resumen.slice(0,16000)+"\n":"")+"\nTAREA: escribe el guion de una infografía de 13 láminas en formato 16:9 para la serie «Fabrishio · Ciencia de Datos». Láminas: 1 Portada; 2 Introducción; 3 a 9 desarrollo del tema (concepto, cómo funciona, pasos, comparaciones, riesgos técnicos); 10 Aplicaciones por industria con minería y banca destacadas; 11 Síntesis; 12 Conclusión; 13 Cierre. Por lámina: título de máximo 8 palabras y hasta 3 puntos de máximo 14 palabras. En la lámina 10 no inventes casos: escribe [caso real por verificar] donde haga falta buscar uno. Texto plano, una lámina por bloque.","default")}
@@ -2933,14 +3060,17 @@ function printable(t,p){
 document.addEventListener("click",async e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const act=b.dataset.act,t=current();
-  if(act==="copyopen"){copyText(peek(t.id).post);return}
+  if(act==="copyopen"){copyText(b.dataset.v==="doc"?docPostText(t,peek(t.id)):peek(t.id).post);return}
   if(act==="sheetbg"){if(!e.target.closest(".sheet-in")){SHEET="";LIGHT="";render()}return}
   if(act==="ruta"){const p=T(t.id);p.ruta=Object.assign({},p.ruta||{},{[b.dataset.v]:b.checked});touch(t.id);const n=RUTA.filter(x=>p.ruta[x[0]]).length;const box=b.closest(".ruta"),pl=box&&box.querySelector(".pill");if(pl)pl.textContent=n+" de "+RUTA.length;else render();if(n===RUTA.length)confetti();return}
   e.preventDefault();
   if(act==="geninfo"){makeInfoClaude();return}
   if(act==="likit"){liBuild(b.dataset.v==="re");return}
-  if(act==="lifmt"){S.cfg.liFmt=b.dataset.v==="post"?"post":"art";touch("cfg");render();return}
-  if(act==="artkit"){artBuild(b.dataset.v==="re");return}
+  if(act==="lifmt"){S.cfg.liFormat=["doc","art","post"].includes(b.dataset.v)?b.dataset.v:"doc";touch("cfg");render();return}
+  if(act==="artkit"){artBuild(b.dataset.v==="re","art");return}
+  if(act==="dockit"){artBuild(b.dataset.v==="re","doc");return}
+  if(act==="docsave"){docSave(t);return}
+  if(act==="doccopy"){copyText(artTitle(peek(t.id))||ttl(t));return}
   if(act==="artsave"){artSaveAll(t);return}
   if(act==="artcopy"){const q=peek(t.id),v=b.dataset.v;if(v==="body"){const h=artHtml(t,q,"copy");copyRich(h,artPlain(h),"Artículo")}else if(v==="title")copyText(artTitle(q)||ttl(t));else{const m=artMeta(q);copyText(!m?"":v==="seo"?"Título SEO: "+m.seoT+"\nDescripción SEO: "+m.seoD:m.nota)}return}
   if(act==="nlcopy"){copyText((S.cfg.nlName||NLDEF.name)+"\n\n"+(S.cfg.nlDesc||NLDEF.desc));return}
@@ -3076,7 +3206,7 @@ document.addEventListener("input",e=>{
   if(el.dataset.lab){const k=el.dataset.lab,s=LSt(LAB[L.lab]?L.lab:"log");s[k]=el.type==="checkbox"?+el.checked:el.tagName==="SELECT"?el.value:+el.value;drawLab();return}
   if(el.id==="q"){S.q=el.value;const pos=el.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(pos,pos);return}
   if(el.dataset.f){const t=current(),p=T(t.id),f=el.dataset.f;if(f==="html"&&el.value.length>150000){const c=$("#cnt-html");if(c){c.textContent="Supera 150 KB y no se guardará. Pide a NotebookLM una versión más corta.";c.classList.add("err")}return}p[f]=el.value;
-    if(f==="post"){if(el.value.trim()&&!p.readyAt)p.readyAt=Date.now();for(const a of document.querySelectorAll("[data-act=copyopen]"))a.href=liUrl(el.value)}
+    if(f==="post"){if(el.value.trim()&&!p.readyAt)p.readyAt=Date.now();for(const a of document.querySelectorAll("[data-act=copyopen]:not([data-v=doc])"))a.href=liUrl(el.value)}
     if(f==="fuente"&&p.st===0&&el.value.trim())p.st=1;
     touch(t.id);
     const c=$("#cnt-"+f);if(c)c.textContent=f==="html"?(c.classList.remove("err"),Math.round(el.value.length/1024)+" KB"):f==="post"?el.value.length+" de 3 000 caracteres":f==="resumen"?words(el.value)+" palabras · unas "+Math.round(words(el.value)/480*10)/10+" páginas":words(el.value)+" palabras";
