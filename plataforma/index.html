@@ -337,7 +337,7 @@ body.noscroll{overflow:hidden}
 .fixbox{border-top:1px dashed var(--line);padding-top:10px;margin:-4px 0 12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 img.infothumb[data-act]{cursor:zoom-in}
 .nbidx{margin:6px 0 0;padding-left:22px;columns:2 260px;font-size:14px}
-.nbsteps{margin:6px 0;padding-left:22px;font-size:14.5px}.nbsteps li{margin:3px 0;color:var(--muted)}.nbsteps li.ok{color:#1f9d55}.nbsteps li.cur{color:var(--ink);font-weight:600}.nbrun{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}.ghline{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0}.likit{border:1.5px solid var(--accent)}.liseg{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.liseg .hint{font-size:13px}.cvpv svg{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.14)}.likit .post{white-space:pre-wrap;background:var(--surface);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:8px}.likit details .reader{font-size:15px;margin-top:8px}.nlbox>summary{cursor:pointer;font-size:15px}.nlbox[open]{gap:10px}.nllogo svg{width:120px;height:120px;border-radius:16px;display:block}.docpv{max-width:240px}.docpv svg{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.14)}.likit h3{margin:0}.listeps{margin:0;padding-left:20px;font-size:14px;color:var(--muted);display:grid;gap:4px}.likit .warn{color:var(--warn);font-weight:600}.spin{display:inline-block;width:9px;height:9px;margin-right:7px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite;vertical-align:-1px}@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.spin{animation:none}}.hint.err{color:#c0392b}
+.nbsteps{margin:6px 0;padding-left:22px;font-size:14.5px}.nbsteps li{margin:3px 0;color:var(--muted)}.nbsteps li.ok{color:#1f9d55}.nbsteps li.cur{color:var(--ink);font-weight:600}.nbrun{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}.ghline{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0}.likit{border:1.5px solid var(--accent)}.liseg{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.liseg .hint{font-size:13px}.cvpv svg{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.14)}.likit .post{white-space:pre-wrap;background:var(--surface);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:8px}.likit details .reader{font-size:15px;margin-top:8px}.nlbox>summary{cursor:pointer;font-size:15px}.nlbox[open]{gap:10px}.nllogo svg{width:120px;height:120px;border-radius:16px;display:block}.pubban{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.docpv{max-width:240px}.docpv svg{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.14)}.likit h3{margin:0}.listeps{margin:0;padding-left:20px;font-size:14px;color:var(--muted);display:grid;gap:4px}.likit .warn{color:var(--warn);font-weight:600}.spin{display:inline-block;width:9px;height:9px;margin-right:7px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite;vertical-align:-1px}@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.spin{animation:none}}.hint.err{color:#c0392b}
 .sheet.nbv .sheet-in{width:min(1040px,100%);display:flex;flex-direction:column;gap:10px;padding:12px}#nbframe{flex:1;width:100%;min-height:60vh;border:0;border-radius:12px;background:#fff}
 </style>
 </head>
@@ -431,7 +431,7 @@ function md(src){src=String(src||"").split(/(```[\s\S]*?(?:```|$))/).map((s,i)=>
 
 
 /* ---------- estado ---------- */
-const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:"",nbDraft:"",nbProjGh:"",nbProjGhReq:"",postRevOf:"",liKit:"",liSaved:"",artRev:"",artRevOf:"",artMeta:"",artKit:"",artSaved:"",docSaved:""});
+const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:"",nbDraft:"",nbProjGh:"",nbProjGhReq:"",postRevOf:"",liKit:"",liSaved:"",artRev:"",artRevOf:"",artMeta:"",artKit:"",artSaved:"",docSaved:"",docTxt:"",docDraft:"",docRev:"",docRevOf:"",docNota:"",docNotaOf:""});
 let S={cfg:{repo:"https://github.com/CarlosFabrishioVenegas/data-science-experto",branch:"main",nb:"",sel:"m01-t01",tab:"leer",custom:{},hideBase:{},open:{m01:true},liFmt:"art"},t:{},ul:{}};
 const vget=k=>k==="cfg"?S.cfg:k.startsWith("ul-")?S.ul[k]:S.t[k];
 const peek=id=>S.t[id]||DEF;
@@ -685,7 +685,7 @@ const PUBDAYS=[1,3,5];
 function slots(n){const out=[],d=new Date();d.setHours(12,0,0,0);while(out.length<n){if(PUBDAYS.includes(d.getDay()))out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
 const fdate=d=>d.toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long"});
 const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-function queue(){return allTopics().filter(t=>{const p=peek(t.id);return (p.post.trim()||(liFormat()!=="post"&&p.resumen.trim()))&&!p.pub}).sort((a,b)=>peek(a.id).readyAt-peek(b.id).readyAt)}
+function queue(){return allTopics().filter(t=>{const p=peek(t.id);return (p.post.trim()||(liFormat()==="art"&&p.resumen.trim())||(liFormat()==="doc"&&p.docTxt.trim()))&&!p.pub}).sort((a,b)=>peek(a.id).readyAt-peek(b.id).readyAt)}
 function shrink(f,max,qq){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",qq))};im.onerror=()=>rej({message:"no se pudo leer la imagen"});im.src=u})}
 async function postRevInput(t){const p=peek(t.id),list=postImgs(t,p),nl=liNbLine(t);let imgs=[];
   try{for(const x of list){const v=await visionSet(x[0],1);imgs.push(...v.imgs)}const cap=await imgCaps();if(cap&&imgs.length>cap.maxCount)imgs=imgs.slice(0,cap.maxCount)}catch(e){imgs=[]}
@@ -2533,8 +2533,7 @@ async function liBuild(force){const t=current();if(busy)return;
   if(ok){const p=peek(t.id);if(p.liSaved!==liSaveKey(t,p)&&document.visibilityState==="visible")await liSaveAll(t,ok+" ")}}
 function liCard(t,p,sl,qi){const run=busy&&LIRUN===t.id,imgs=postImgs(t,p),post=p.post.trim(),k=liKit(p),nbI=nbInfo(p),gs=ghState(p,nbI),rq=ghReq(p);
   const when=qi>=0&&sl[qi]?"Según tu cola, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
-  if(p.pub)return '<div class="box likit"><h3>Publicado en LinkedIn</h3><p class="hint">Lo marcaste como publicado el '+esc(fdate(new Date(p.pub+"T12:00:00")))+'.</p>'+(p.pubUrl?'<div class="row"><a class="btn" href="'+esc(p.pubUrl)+'" rel="noopener">Ver post</a></div>':"")+'</div>';
-  if(!liReady(t,p))return '<div class="box likit"><h3>Publicar en LinkedIn con un toque</h3><p class="hint">Toca el botón y Claude hace esto, en orden:</p><ol class="listeps">'+liTodo(t,p).map(x=>"<li>"+x+"</li>").join("")+'</ol><p class="hint">Al terminar te queda un botón que copia el texto y abre LinkedIn.'+(when?" "+when:"")+'</p>'+
+  if(!liReady(t,p))return '<div class="box likit"><h3>Publicar en LinkedIn con un toque</h3>'+pubBanner(p)+'<p class="hint">Toca el botón y Claude hace esto, en orden:</p><ol class="listeps">'+liTodo(t,p).map(x=>"<li>"+x+"</li>").join("")+'</ol><p class="hint">Al terminar te queda un botón que copia el texto y abre LinkedIn.'+(when?" "+when:"")+'</p>'+
     (run?'<div class="ghline"><span class="pill"><span class="spin"></span>'+esc(LISTEP||"Armando…")+'</span></div><p class="hint">Deja la pantalla encendida mientras trabaja. Cada paso se guarda al terminar: si se corta, toca el botón otra vez y sigue desde ahí.</p>'
       :'<div class="row"><button class="btn p" data-act="likit">'+(post?"Revisar y dejar listo para LinkedIn":"Armar todo para LinkedIn")+'</button></div>')+
     (!infoSrc(p)?'<p class="hint">Sin infografía de NotebookLM el post sale solo con la de Claude. Si quieres las dos, súbela antes en la sección 2.</p>':"")+
@@ -2545,7 +2544,7 @@ function liCard(t,p,sl,qi){const run=busy&&LIRUN===t.id,imgs=postImgs(t,p),post=
     :gs==="ok"||gs==="old"?"":rq&&!rq.err?"El notebook se está subiendo a GitHub (tarda unos minutos). Publica cuando aquí diga «Notebook en GitHub», para que el enlace funcione."
     :"El notebook todavía no está en GitHub, así que el enlace del post no funciona. Súbelo desde la pestaña Repositorio.";
   const sv=imgs.length?(imgs.length>1?"las "+imgs.length+" infografías y el .html":"la infografía y el .html"):"el .html";
-  return '<div class="box likit"><h3>Listo para LinkedIn</h3>'+
+  return '<div class="box likit"><h3>Listo para LinkedIn</h3>'+pubBanner(p)+
     '<div class="ghline"><span class="pill '+(stale?"pi":"pl")+'">'+(stale?"Editado después de la revisión":"Revisado por Claude")+'</span><span class="pill '+(post.length<=3000?"pl":"pe")+'">'+w+' palabras · '+post.length+' caracteres</span><span class="pill '+(imgs.length?"pl":"pe")+'">'+(imgs.length?imgs.length+(imgs.length>1?" infografías":" infografía"):"Sin infografías")+'</span>'+nbPill+(saved?'<span class="pill pl">Guardado en tu dispositivo</span>':"")+'</div>'+
     (pend?warn("El texto todavía tiene una marca para completar ([tu observación aquí] o [verificar]). Toca «Volver a revisar» y Claude la resuelve con el contenido del tema."):"")+
     (post.length>3000?warn("El texto pasa los 3 000 caracteres que acepta LinkedIn. Toca «Volver a revisar» para que Claude lo ajuste."):"")+
@@ -2558,7 +2557,7 @@ function liCard(t,p,sl,qi){const run=busy&&LIRUN===t.id,imgs=postImgs(t,p),post=
     (imgs.length?'<li>Adjunta solo '+(imgs.length>1?"las "+imgs.length+" infografías":"la infografía")+': toca el ícono de imagen y elige las que se guardaron.</li>':"")+
     '<li>Toca «Publicar». Luego vuelve aquí y toca «Ya lo publiqué».</li></ol>'+
     '<p class="hint">El .html con todo (el post con el enlace, las infografías y el texto completo del tema) queda en tu dispositivo: LinkedIn no permite adjuntar archivos .html.</p>'+
-    '<div class="row"><button class="btn" data-act="pubtoday">Ya lo publiqué</button><button class="btn" data-act="likit" data-v="re">Volver a revisar</button></div>'+
+    '<div class="row">'+(p.pub?"":'<button class="btn" data-act="pubtoday">Ya lo publiqué</button>')+'<button class="btn" data-act="likit" data-v="re">Volver a revisar</button></div>'+
     (when?'<p class="hint">'+when+'</p>':"")+'</div>'}
 function postPrompt(t){const p=peek(t.id),two=!!nbPostSrc(p),nl=liNbLine(t);
   const parts=["un gancho de una o dos líneas con la idea central del tema o un error común que el post aclara",
@@ -2582,9 +2581,9 @@ function artBody(p){return String(p.resumen||"").replace(/^\s*#\s+.+(\n|$)/,"").
 function artFix(rev){const s=String(rev||""),i=s.search(/#+\s*Versión corregida/i);if(i<0)return "";const a=s.indexOf("```",i);if(a<0)return "";const nl=s.indexOf("\n",a),b=s.lastIndexOf("```");return nl>0&&b>nl?s.slice(nl+1,b).trim():""}
 function withNbLinkArt(t,s){s=String(s||"").trim();const u=colabUrl(t),nl=liNbLine(t);if(!s||!u||s.includes(u))return s;
   if(/https?:\/\/colab\.research\.google\.com\/\S+/.test(s))return s.replace(/https?:\/\/colab\.research\.google\.com\/[^\s)\]»]+/g,u);
-  const L=s.split("\n");let k=L.findIndex(l=>/^#{2,3}\s+.*practic/i.test(l));
+  const L=s.split("\n");let k=L.findIndex(l=>/^#{2,3}\s+.*pr[aá]ctic/i.test(l));
   if(k>=0){L.splice(k+1,0,"",nl,"");return L.join("\n").replace(/\n{3,}/g,"\n\n").trim()}
-  k=L.findIndex(l=>/^#{2,3}\s+referencias/i.test(l));if(k<0)k=L.length;
+  k=L.findIndex(l=>/^#{2,3}\s+(\d+[.)]\s*)?referencias/i.test(l));if(k<0)k=L.length;
   L.splice(k,0,"","## Cómo practicarlo","",nl,"");return L.join("\n").replace(/\n{3,}/g,"\n\n").trim()}
 function artKit(p){try{const k=p.artKit?JSON.parse(p.artKit):null;return k&&k.v===1?k:null}catch(e){return null}}
 function artMeta(p){try{const m=p.artMeta?JSON.parse(p.artMeta):null;return m&&m.nota?m:null}catch(e){return null}}
@@ -2701,8 +2700,7 @@ async function artBuild(force,mode){const t=current();if(busy)return;
 function pubCardHtml(p){return '<div class="box likit"><h3>Publicado en LinkedIn</h3><p class="hint">Lo marcaste como publicado el '+esc(fdate(new Date(p.pub+"T12:00:00")))+'.</p>'+(p.pubUrl?'<div class="row"><a class="btn" href="'+esc(p.pubUrl)+'" rel="noopener">Ver la publicación</a></div>':"")+'</div>'}
 function artCard(t,p,sl,qi){const run=busy&&ARTRUN===t.id,F=artFiles(t,p),k=artKit(p),mt=artMeta(p),nbI=nbInfo(p),gs=ghState(p,nbI),rq=ghReq(p),body=p.resumen.trim();
   const when=qi>=0&&sl[qi]?"Según tu cola, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
-  if(p.pub)return pubCardHtml(p);
-  if(!artReady(t,p))return '<div class="box likit"><h3>Artículo o boletín de LinkedIn con un toque</h3><p class="hint">Toca el botón y Claude hace esto, en orden:</p><ol class="listeps">'+artTodo(t,p).map(x=>"<li>"+x+"</li>").join("")+'</ol><p class="hint">Al terminar te quedan la portada, el título, el artículo con formato y la nota para el feed, listos para pegar en el editor de artículos de LinkedIn.'+(when?" "+when:"")+'</p>'+
+  if(!artReady(t,p))return '<div class="box likit"><h3>Artículo o boletín de LinkedIn con un toque</h3>'+pubBanner(p)+'<p class="hint">Toca el botón y Claude hace esto, en orden:</p><ol class="listeps">'+artTodo(t,p).map(x=>"<li>"+x+"</li>").join("")+'</ol><p class="hint">Al terminar te quedan la portada, el título, el artículo con formato y la nota para el feed, listos para pegar en el editor de artículos de LinkedIn.'+(when?" "+when:"")+'</p>'+
     (run?'<div class="ghline"><span class="pill"><span class="spin"></span>'+esc(ARTSTEP||"Armando…")+'</span></div><p class="hint">Deja la pantalla encendida mientras trabaja. Cada paso se guarda al terminar: si se corta, toca el botón otra vez y sigue desde ahí.</p><details><summary>Ver la revisión mientras se escribe</summary><div class="reader" id="live-artRev"></div></details>'
       :'<div class="row"><button class="btn p" data-act="artkit">'+(body?"Revisar y dejar listo el artículo":"Armar el artículo")+'</button></div>')+
     (!infoSrc(p)?'<p class="hint">Sin infografía de NotebookLM el artículo sale solo con la de Claude. Si quieres las dos, súbela antes en la sección 2.</p>':"")+
@@ -2712,7 +2710,7 @@ function artCard(t,p,sl,qi){const run=busy&&ARTRUN===t.id,F=artFiles(t,p),k=artK
   const nbWarn=!nbI?"Este tema todavía no tiene notebook de práctica, así que el enlace del artículo no abre nada. Toca «Volver a revisar» y Claude lo crea."
     :gs==="ok"||gs==="old"?"":rq&&!rq.err?"El notebook se está subiendo a GitHub (tarda unos minutos). Publica cuando aquí diga «Notebook en GitHub», para que el enlace funcione."
     :"El notebook todavía no está en GitHub, así que el enlace del artículo no funciona. Súbelo desde la pestaña Repositorio.";
-  return '<div class="box likit"><h3>Artículo listo para LinkedIn</h3><div class="cvpv">'+coverSvg(t,p,coverSrc(p))+'</div>'+
+  return '<div class="box likit"><h3>Artículo listo para LinkedIn</h3>'+pubBanner(p)+'<div class="cvpv">'+coverSvg(t,p,coverSrc(p))+'</div>'+
     '<div class="ghline"><span class="pill '+(stale?"pi":"pl")+'">'+(stale?"Editado después de la revisión":"Revisado por Claude")+'</span><span class="pill pl">'+w+' palabras</span><span class="pill '+(ti&&ti.length<=100?"pl":"pe")+'">Título de '+ti.length+' caracteres</span><span class="pill pl">'+F.length+' imágenes: portada'+(ni?(ni>1?" y "+ni+" infografías":" e infografía"):"")+'</span>'+nbPill+(saved?'<span class="pill pl">Guardado en tu dispositivo</span>':"")+'</div>'+
     (pend?warn("El artículo todavía tiene una marca para completar ([tu observación aquí] o [verificar]). Toca «Volver a revisar» y Claude la resuelve con el contenido del tema."):"")+
     (!ti||ti.length>100?warn("El título debe tener entre 1 y 100 caracteres. Toca «Volver a revisar» para que Claude lo ajuste."):"")+
@@ -2725,7 +2723,7 @@ function artCard(t,p,sl,qi){const run=busy&&ARTRUN===t.id,F=artFiles(t,p),k=artK
     '<details><summary>Ver la nota para el feed</summary><div class="post">'+esc(mt?mt.nota:"")+'</div></details>'+
     (mt&&(mt.seoT||mt.seoD)?'<details><summary>SEO para Google (opcional, en la configuración del artículo)</summary><p class="hint"><b>Título SEO:</b> '+esc(mt.seoT)+'<br><b>Descripción SEO:</b> '+esc(mt.seoD)+'</p><div class="row"><button class="btn s" data-act="artcopy" data-v="seo">Copiar SEO</button></div></details>':"")+
     (p.artRev?'<details><summary>Ver la revisión de Claude</summary><div class="reader" id="live-artRev">'+md(p.artRev)+'</div></details>':"")+
-    '<div class="row"><button class="btn" data-act="pubtoday">Ya lo publiqué</button><button class="btn" data-act="artkit" data-v="re">Volver a revisar</button></div>'+
+    '<div class="row">'+(p.pub?"":'<button class="btn" data-act="pubtoday">Ya lo publiqué</button>')+'<button class="btn" data-act="artkit" data-v="re">Volver a revisar</button></div>'+
     (when?'<p class="hint">'+when+'</p>':"")+'</div>'}
 function nlInit(n){const w=String(n||NLDEF.name).split(/\s+/).filter(x=>x&&!/^(de|del|la|las|el|los|y|en|para|con)$/i.test(x));return (w.map(x=>x[0]).join("").slice(0,2)||"DS").toUpperCase()}
 function nlLogoSvg(){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Logo del boletín"><rect width="300" height="300" style="fill:#0e1a3c"/><circle cx="150" cy="150" r="118" style="fill:none;stroke:#0a84ff;stroke-width:9"/>'+
@@ -2740,13 +2738,85 @@ function nlBox(){const n=S.cfg.nlName||NLDEF.name,d=S.cfg.nlDesc||NLDEF.desc;
   '<ol class="listeps"><li>Créalo una sola vez desde la computadora: en LinkedIn, «Escribir artículo» → «Gestionar» → «Crear boletín».</li><li>Pega el nombre y la descripción, elige la frecuencia (por ejemplo, semanal) y sube el logo.</li><li>Desde entonces, en cada artículo eliges tu boletín junto a tu nombre y se publica como edición.</li><li>Al publicar la primera edición, LinkedIn invita a tus contactos y seguidores a suscribirse.</li></ol></details>'}
 function renderKeep(){const el=$("#msg"),tx=el?el.textContent:"",er=!!(el&&el.classList.contains("err"));render();if(tx)note(tx,er)}
 function liFormat(){const f=S.cfg.liFormat;return f==="art"||f==="post"?f:"doc"}
-function liFmtBar(){const f=liFormat(),H={doc:"PDF con portada, el texto completo y las infografías; se publica desde el celular.",art:"Artículo con portada, títulos e infografías dentro, en tu perfil o tu boletín; se escribe desde la computadora.",post:"Hasta 3 000 caracteres con las infografías adjuntas; se publica desde el celular."};
+function liFmtBar(){const f=liFormat(),H={doc:"Documento PDF de al menos 20 páginas con todo el tema explicado en detalle; se publica desde el celular.",art:"Artículo con portada, títulos e infografías dentro, en tu perfil o tu boletín; se escribe desde la computadora.",post:"Hasta 3 000 caracteres con las infografías adjuntas; se publica desde el celular."};
   return '<div class="liseg"><div class="seg" role="group" aria-label="Formato de la publicación">'+[["doc","Documento PDF"],["art","Artículo o boletín"],["post","Post"]].map(x=>'<button data-act="lifmt" data-v="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>').join("")+'</div><span class="hint">'+H[f]+'</span></div>'}
+function pubBanner(p){return p.pub?'<div class="pubban"><span class="pill pl">Publicado el '+esc(fdate(new Date(p.pub+"T12:00:00")))+'</span>'+(p.pubUrl?'<a class="btn s" href="'+esc(p.pubUrl)+'" rel="noopener">Ver la publicación</a>':"")+'<button class="btn s" data-act="unpub">Marcar como no publicado</button></div>':""}
 /* ---------- Documento PDF para LinkedIn ---------- */
-const DOCW=1080,DOCH=1350,DOCV="1",DOCF="Helvetica, Arial, sans-serif",DOCLAST="Arma el PDF (portada, el artículo completo y las infografías, en páginas de 1080 × 1350 para el celular) y lo guarda en tu dispositivo.";
-function artLead(p){const b=artBody(p),i=b.search(/\n#{1,6}\s/);return (i>=0?b.slice(0,i):b).replace(/[*_`>#]/g,"").replace(/\s+/g," ").trim()}
-function docCoverSvg(t,p){const P=pal(t.an),ti=artTitle(p)||t.name,fs=ti.length>72?60:ti.length>48?70:82,lh=Math.round(fs*1.14),L=wrapTxt(ti,Math.floor(900/(fs*0.56))).slice(0,6),F="font-family:Helvetica,Arial,sans-serif;";
-  const y0=330,yl=y0+(L.length-1)*lh+100,nl=Math.max(0,Math.floor((1100-yl)/48));let LL=wrapTxt(artLead(p),Math.floor(900/(34*0.5)));
+let DOCRUN="",DOCSTEP="";
+const DOCW=1080,DOCH=1350,DOCV="2",DOCREV="1",DOCMIN=20,DOCF="Helvetica, Arial, sans-serif";
+const DOCPARTS=[
+  ["Inicio","# un título de como mucho 70 caracteres que diga la idea principal; una entradilla de dos o tres líneas; ## 1. Resumen ejecutivo (de 6 a 8 viñetas con las ideas que hay que llevarse, cada una de una o dos frases); ## 2. Por qué importa (el problema que resuelve y dónde aparece en la práctica); ## 3. Lo que necesitas saber antes (los prerrequisitos, explicados en breve); ## 4. La idea central (la intuición antes que la fórmula, con una analogía si ayuda)",800,1100],
+  ["Conceptos clave","## 5. Conceptos clave, uno por uno: un ### 5.1, ### 5.2… por cada concepto esencial del tema, de lo básico a lo avanzado (entre 5 y 8 conceptos). En cada uno, en este orden y con la etiqueta en negrita al inicio del párrafo: **Qué es.** la definición precisa; **Cómo funciona.** el mecanismo paso a paso; un recuadro «> **Fórmula:**» en texto plano con símbolos Unicode y lo que significa cada símbolo; **Ejemplo.** un ejemplo numérico corto resuelto paso a paso; **Cuándo falla.** supuestos y límites",1500,1900],
+  ["Método y aplicaciones","## 6. El método paso a paso (lista numerada con lo que se hace en cada paso y por qué); ## 7. Ejemplo resuelto completo (un caso de principio a fin, con números y la interpretación del resultado); ## 8. Cómo se implementa en Python (las librerías y funciones clave y uno o dos bloques de código de como mucho 15 líneas, con comentarios en español); ## 9. Aplicaciones en minería y cemento; ## 10. Aplicaciones en banca",1100,1400],
+  ["Cierre","## 11. Errores comunes y buenas prácticas (cada error con por qué ocurre y cómo evitarlo); ## 12. Preguntas de repaso (de 6 a 8 preguntas, cada una con su respuesta explicada debajo en un párrafo que empiece con «**Respuesta:**»); ## 13. Glosario (de 10 a 15 términos, en lista, con «**término:** definición»); ## 14. Notebook de práctica (qué resuelve el notebook del tema, sección por sección); ## 15. Referencias",900,1200]];
+function mdTitle(s){const m=String(s||"").match(/^\s*#\s+(.+)$/m);return m?m[1].replace(/[*_`]/g,"").trim():""}
+function mdBody(s){return String(s||"").replace(/^\s*#\s+.+(\n|$)/,"").trim()}
+function mdLead(s){const b=mdBody(s),i=b.search(/\n#{1,6}\s/);return (i>=0?b.slice(0,i):b).replace(/[*_`>#]/g,"").replace(/\s+/g," ").trim()}
+function docTitle(t,p){return mdTitle(p.docTxt)||artTitle(p)||ttl(t)}
+function docRevOk(t,p){const s=p.docTxt.trim();return !!(s&&p.docRevOf===hashStr(s)+":d"+DOCREV)}
+function docReady(t,p){const s=p.docTxt.trim();return !!(s&&docRevOk(t,p)&&p.docNota.trim()&&p.docNotaOf===hashStr(s))}
+function docDraftGet(p){try{const d=p.docDraft?JSON.parse(p.docDraft):null;if(d&&d.v===DOCREV&&Array.isArray(d.parts))return d}catch(e){}return {v:DOCREV,parts:[]}}
+function docPostText(t,p){return p.docNota.trim()?withNbLink(t,p.docNota):""}
+function docSaveKey(t,p){return hashStr(["d",DOCV,liImgKey(t,p),hashStr(p.docTxt.trim()),S.cfg.nlName||"",S.cfg.liName||"",S.cfg.liHead||""].join("|"))}
+function docSavedInfo(p){const a=String(p.docSaved||"").split("|");return {k:a[0]||"",pages:+a[1]||0,mb:a[2]||""}}
+function docFileName(t,p){const s=docTitle(t,p).normalize("NFC").replace(/[^\p{L}\p{N} ,.()-]/gu," ").replace(/\s+/g," ").trim().slice(0,90).trim();return (s||slug(t.name))+".pdf"}
+function docTodo(t,p){const a=[];
+  if(!p.infoClaude)a.push("Diseña la infografía de Claude (tarda unos minutos).");
+  if(!nbInfo(p)&&hasStudy(t,p))a.push("Crea el notebook de práctica y lo manda a probar con Python y subir a GitHub, para tener su enlace (es el paso más largo).");
+  if(!p.docTxt.trim())a.push("Analiza todo el material del tema (informe y teoría de NotebookLM, lección, artículo, tarjetas, cuestionario y notebook) y escribe el documento en "+DOCPARTS.length+" partes: resumen, conceptos uno por uno con fórmulas y ejemplos, método, ejemplo resuelto, código en Python, aplicaciones, errores comunes, preguntas de repaso, glosario y referencias.");
+  if(!docRevOk(t,p))a.push("Revisa el documento (exactitud, cuentas de los ejemplos, citas y coherencia con las infografías) y aplica las correcciones.");
+  if(!p.docNota.trim()||p.docNotaOf!==hashStr(p.docTxt.trim()))a.push("Escribe el texto del post, con el enlace del notebook.");
+  a.push("Arma el PDF de al menos "+DOCMIN+" páginas (portada, índice, el documento y las infografías) y lo guarda en tu dispositivo.");return a}
+function docBase(t){const p=peek(t.id),nbI=nbInfo(p),it=x=>typeof x==="string"?x:(x&&(x.t||x.title||x.name))||"";
+  const cards=(Array.isArray(p.cards)?p.cards:[]).slice(0,40).map(c=>"- "+(c.p||c.q||"")+" → "+(c.r||c.a||"")).join("\n");
+  const quiz=(Array.isArray(p.quiz)?p.quiz:[]).slice(0,20).map(q=>"- "+(q.q||q.p||"")+(Array.isArray(q.o)&&q.o[q.c]!=null?" Respuesta: "+q.o[q.c]+".":"")+(q.e?" "+q.e:"")).join("\n");
+  return REGLAS+"\n\n"+ctx(t)+guiaCtx(t)+
+    (p.leccion.trim()?"\nLECCIÓN VERIFICADA POR CLAUDE (base técnica):\n"+p.leccion.slice(0,16000)+"\n":"")+
+    (p.resumen.trim()?"\nARTÍCULO YA REDACTADO DEL TEMA:\n"+p.resumen.slice(0,10000)+"\n":"")+
+    (cards?"\nTARJETAS DE ESTUDIO DEL TEMA:\n"+cards.slice(0,5000)+"\n":"")+
+    (quiz?"\nCUESTIONARIO DEL TEMA:\n"+quiz.slice(0,5000)+"\n":"")+
+    (nbI?"\nNOTEBOOK DE PRÁCTICA DEL TEMA (secciones): "+(Array.isArray(nbI.idx)?nbI.idx.map(it).filter(Boolean).join("; "):"")+(nbI.ds?". Datos de Kaggle: "+nbI.ds:"")+"\n":"")+
+    (nbUsesFix(p)&&p.infoNbFixRev?"\nLO QUE CLAUDE COMPLETÓ EN LA INFOGRAFÍA DE NOTEBOOKLM:\n"+p.infoNbFixRev.slice(0,3000)+"\n":"")+pubRule(t)}
+function docPrev(parts){const all=parts.join("\n\n");if(all.length<=18000)return all;
+  return "ÍNDICE DE LO YA ESCRITO:\n"+all.split("\n").filter(l=>/^#{1,3}\s/.test(l)).join("\n")+"\n\nFINAL DE LO YA ESCRITO:\n"+all.slice(-9000)}
+function docPartPrompt(t,k,prev){const P=DOCPARTS[k],nl=liNbLine(t),last=k===DOCPARTS.length-1;
+  return docBase(t)+"\nTAREA: escribe la parte "+(k+1)+" de "+DOCPARTS.length+" («"+P[0]+"») de un documento PDF sobre «"+ttl(t)+"» que se publica en LinkedIn como documento. El documento completo explica el tema con mucho detalle y de forma muy estructurada, en lenguaje sencillo: quien lo lea debe entender cada concepto sin abrir nada más. Analiza todo el material de arriba (informe y teoría de NotebookLM, lección, artículo, tarjetas, cuestionario y notebook) y no afirmes nada que no esté respaldado por ese material o por tu conocimiento verificado.\n"+
+    (prev?"PARTES YA ESCRITAS (no repitas lo que ya dicen y sigue su numeración):\n\"\"\"\n"+prev+"\n\"\"\"\n":"")+
+    "ESTA PARTE CONTIENE: "+P[1]+".\nExtensión de esta parte: entre "+P[2]+" y "+P[3]+" palabras.\n"+
+    (last?(nl?"En «14. Notebook de práctica» incluye esta línea exactamente igual: «"+nl+"». ":"")+"Cierra con «## 15. Referencias» siguiendo las reglas de referencias de arriba.\n":"No incluyas referencias en esta parte: van en la última.\n")+
+    "Formato Markdown: títulos con ## y ###, párrafos cortos, listas, negritas para las ideas clave y, donde ayude, recuadros con un bloque de cita que empiece con «> **Idea clave:**», «> **Fórmula:**» o «> **Error común:**». Fórmulas en texto plano con símbolos Unicode (por ejemplo κ(A) = ‖A‖·‖A⁻¹‖), nunca LaTeX. Sin tablas (usa listas). Voz didáctica, sin opiniones ni vivencias personales, sin hablar de Fabrishio y sin marcas para completar. Devuelve solo esta parte, empezando por su primer título."}
+function docMorePrompt(t,n){const p=peek(t.id);
+  return docBase(t)+"\nDOCUMENTO ACTUAL:\n\"\"\"\n"+docPrev([p.docTxt])+"\n\"\"\"\nTAREA: el documento ocupa "+n+" páginas y debe tener al menos "+DOCMIN+". Escribe una sección nueva «## Ejercicios resueltos» con 5 o 6 ejercicios del tema que no repitan los ejemplos del documento; cada uno con «**Enunciado.**», «**Solución.**» paso a paso con números y «**Qué muestra.**». Entre 1 000 y 1 400 palabras, en Markdown, con fórmulas en texto plano con símbolos Unicode, sin LaTeX ni tablas. Devuelve solo esa sección."}
+function docInsertMore(txt,more){const L=txt.split("\n"),k=L.findIndex(l=>/^##\s+(11\.|errores comunes)/i.test(l));if(k<0)return txt.trim()+"\n\n"+more.trim();L.splice(k,0,more.trim(),"");return L.join("\n")}
+async function docRevInput(t){const p=peek(t.id),list=postImgs(t,p);let imgs=[];
+  try{for(const x of list){const v=await visionSet(x[0],1);imgs.push(...v.imgs)}const cap=await imgCaps();if(cap&&imgs.length>cap.maxCount)imgs=imgs.slice(0,cap.maxCount)}catch(e){imgs=[]}
+  return {imgs,prompt:REGLAS+"\n\n"+(p.leccion.trim()?"LECCIÓN VERIFICADA POR CLAUDE:\n"+p.leccion.slice(0,16000)+"\n":"")+ctx(t).slice(0,40000)+CITAS+"\nTÍTULOS DE LAS FUENTES DEL CUADERNO DE ESTE ÁMBITO: "+srcTitles(t)+"\nDOCUMENTO A REVISAR (Markdown):\n\"\"\"\n"+p.docTxt+"\n\"\"\"\n"+
+    (imgs.length?"IMÁGENES ADJUNTAS: "+(imgs.length>1?"la 1 es la infografía del cuaderno de NotebookLM y la 2 la infografía de Claude; las dos van dentro del documento.":"la infografía que va dentro del documento.")+"\n":"")+
+    "TAREA: revisa el documento como editor técnico exigente antes de publicarlo como PDF en LinkedIn: exactitud de cada afirmación, fórmula y número frente a la lección y el material; cuentas de los ejemplos bien hechas; coherencia con las infografías; citas y referencias verificables; nada inventado; sin marcas para completar. Devuelve SOLO un objeto JSON válido, sin texto antes ni después y sin bloques de código, con esta forma: {\"veredicto\": string, \"correcciones\": [{\"buscar\": string, \"reemplazar\": string, \"motivo\": string}]}. «buscar» debe ser un fragmento EXACTO y único del documento, copiado tal cual, de 20 a 300 caracteres; «reemplazar» es el texto corregido que va en su lugar; «motivo», una frase corta. Como mucho 20 correcciones; si no hace falta ninguna, devuelve la lista vacía."}}
+function docApplyRev(t,text){const q=T(t.id);let txt=q.docTxt,j=null;try{const a=text.indexOf("{"),b=text.lastIndexOf("}");j=JSON.parse(text.slice(a,b+1))}catch(e){}
+  if(!j){q.docRev="## Revisión de Claude\n\n"+String(text||"").trim();q.docRevOf=hashStr(txt.trim())+":d"+DOCREV;touch(t.id);return "revisé el documento"}
+  const ok=[],no=[];
+  for(const c of (Array.isArray(j.correcciones)?j.correcciones:[]).slice(0,25)){const b=String(c.buscar||""),r=String(c.reemplazar||"");if(b.length<8||txt.split(b).length!==2){no.push(c);continue}txt=txt.replace(b,()=>r);ok.push(c)}
+  txt=withNbLinkArt(t,txt.trim());q.docTxt=txt;q.docRevOf=hashStr(txt.trim())+":d"+DOCREV;
+  q.docRev="## Veredicto\n\n"+String(j.veredicto||"Sin veredicto.")+"\n\n## Correcciones aplicadas ("+ok.length+")\n\n"+(ok.map(c=>"- "+String(c.motivo||"Corrección")+": «"+String(c.reemplazar).slice(0,200)+"»").join("\n")||"Ninguna.")+
+    (no.length?"\n\n## No se pudieron aplicar ("+no.length+")\n\n"+no.map(c=>"- "+String(c.motivo||"Corrección")+": «"+String(c.buscar||"").slice(0,140)+"»").join("\n"):"");
+  touch(t.id);return "revisé el documento y apliqué "+ok.length+(ok.length===1?" corrección":" correcciones")}
+function docNotaPrompt(t){const p=peek(t.id),secs=p.docTxt.split("\n").filter(l=>/^##\s/.test(l)).map(l=>l.replace(/^##\s+/,"")).join("; ");
+  return REGLAS+"\n\nDOCUMENTO PDF QUE ACOMPAÑA AL POST (inicio):\n\"\"\"\n"+p.docTxt.slice(0,9000)+"\n\"\"\"\nSECCIONES DEL DOCUMENTO: "+secs+"\nTAREA: escribe el texto del post de LinkedIn que acompaña a este documento PDF. Entre 500 y 1 200 caracteres: un gancho de una o dos líneas con la idea central; una línea que diga qué trae el documento; de 3 a 5 líneas que empiecen con «→ » con lo que aprende quien lo lea; una pregunta abierta breve; y de 3 a 5 hashtags al final. Texto plano sin Markdown, sin emojis, sin opiniones ni vivencias personales, sin hablar de Fabrishio y sin marcas para completar. Devuelve solo el texto."}
+function docHtml(t,p){const F=artFiles(t,p).filter(f=>f.kind==="img");
+  const d=new DOMParser().parseFromString('<div id="r">'+md(mdBody(p.docTxt))+'</div>',"text/html"),r=d.getElementById("r");
+  r.querySelectorAll("h2,h3,h4,h5,h6").forEach(h=>{const lv=+h.tagName[1];let n;if(lv<=3){n=d.createElement("h2");n.innerHTML=h.innerHTML}else if(lv===4){n=d.createElement("h3");n.innerHTML=h.innerHTML}else{n=d.createElement("p");const b=d.createElement("strong");b.innerHTML=h.innerHTML;n.appendChild(b)}h.replaceWith(n)});
+  r.querySelectorAll("table").forEach(tb=>{const hd=[...tb.querySelectorAll("thead th")].map(x=>x.textContent.trim()),ul=d.createElement("ul");
+    tb.querySelectorAll("tbody tr").forEach(tr=>{const li=d.createElement("li");li.textContent=[...tr.children].map((c,i)=>(hd[i]?hd[i]+": ":"")+c.textContent.trim()).join(" · ");ul.appendChild(li)});(tb.closest(".tw")||tb).replaceWith(ul)});
+  r.querySelectorAll("div.note").forEach(x=>{const q=d.createElement("blockquote");q.innerHTML=x.innerHTML;x.replaceWith(q)});
+  r.querySelectorAll("span.mk").forEach(x=>x.replaceWith(d.createTextNode(x.textContent)));
+  const fig=f=>{const fi=d.createElement("figure"),im=d.createElement("img");im.src=f.src;im.alt=f.what.charAt(0).toUpperCase()+f.what.slice(1)+" sobre "+t.name;fi.appendChild(im);return fi};
+  const h2=[...r.querySelectorAll("h2")];
+  if(F[0]){const g=h2[1]||null;if(g)g.before(fig(F[0]));else r.appendChild(fig(F[0]))}
+  if(F[1]){const g=h2.find((h,i)=>i>1&&/concepto/i.test(h.textContent))||h2[Math.max(2,Math.floor(h2.length/3))];if(g)g.before(fig(F[1]));else r.appendChild(fig(F[1]))}
+  return r.innerHTML}
+function docCoverSvg(t,p,N){const P=pal(t.an),ti=docTitle(t,p),fs=ti.length>72?60:ti.length>48?70:82,lh=Math.round(fs*1.14),L=wrapTxt(ti,Math.floor(900/(fs*0.56))).slice(0,6),F="font-family:Helvetica,Arial,sans-serif;";
+  const y0=330,yl=y0+(L.length-1)*lh+100,nl=Math.max(0,Math.floor((1100-yl)/48));let LL=wrapTxt(mdLead(p.docTxt)||mdLead(p.resumen),Math.floor(900/(34*0.5)));
   if(LL.length>nl){LL=LL.slice(0,nl);if(nl)LL[nl-1]=LL[nl-1].replace(/[\s,;:.]*\S*$/,"")+"…"}
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img" aria-label="Portada del documento"><rect width="1080" height="1350" style="fill:'+P.soft+'"/><rect width="22" height="1350" style="fill:'+P.acc+'"/>'+
     '<text x="90" y="150" style="'+F+'font-size:26px;font-weight:700;letter-spacing:4px;fill:'+P.ink+'">'+esc((S.cfg.nlName||NLDEF.name).toUpperCase())+'</text>'+
@@ -2755,11 +2825,7 @@ function docCoverSvg(t,p){const P=pal(t.an),ti=artTitle(p)||t.name,fs=ti.length>
     LL.map((l,i)=>'<text x="90" y="'+(yl+i*48)+'" style="'+F+'font-size:34px;font-style:italic;fill:#3a3a3c">'+esc(l)+'</text>').join("")+
     '<rect x="90" y="1150" width="110" height="8" style="fill:'+P.acc+'"/><text x="90" y="1212" style="'+F+'font-size:32px;font-weight:600;fill:#0e1a3c">'+esc(S.cfg.liName||"Fabrishio Venegas")+'</text>'+
     '<text x="90" y="1254" style="'+F+'font-size:25px;fill:#5a6275">'+esc(S.cfg.liHead||"Científico de datos · Ingeniero industrial")+'</text>'+
-    '<text x="990" y="1254" text-anchor="end" style="'+F+'font-size:28px;font-weight:700;fill:'+P.acc+'">Desliza →</text></svg>'}
-function docFileName(t,p){const s=(artTitle(p)||t.name).normalize("NFC").replace(/[^\p{L}\p{N} ,.()-]/gu," ").replace(/\s+/g," ").trim().slice(0,90).trim();return (s||slug(t.name))+".pdf"}
-function docPostText(t,p){const m=artMeta(p);return m?withNbLink(t,m.nota):""}
-function docSaveKey(t,p){return hashStr(["d",DOCV,liImgKey(t,p),hashStr(p.resumen.trim()),S.cfg.nlName||"",S.cfg.liName||"",S.cfg.liHead||""].join("|"))}
-function docSavedInfo(p){const a=String(p.docSaved||"").split("|");return {k:a[0]||"",pages:+a[1]||0,mb:a[2]||""}}
+    '<text x="990" y="1254" text-anchor="end" style="'+F+'font-size:28px;font-weight:700;fill:'+P.acc+'">'+(N?N+" páginas · ":"")+'Desliza →</text></svg>'}
 function docFont(st,size){return (st.i?"italic ":"")+(st.b?"700 ":"400 ")+size+"px "+(st.m?"ui-monospace, Menlo, Consolas, monospace":DOCF)}
 function docRuns(node,st,out){for(const n of node.childNodes){if(n.nodeType===3){out.push({t:n.nodeValue,st:{...st}});continue}if(n.nodeType!==1)continue;const tg=n.tagName;
     if(tg==="UL"||tg==="OL")continue;if(tg==="BR"){out.push({t:"\n",st:{...st}});continue}
@@ -2775,14 +2841,21 @@ function docWrap(ctx,runs,size,maxW){const lines=[];let line=[],w=0;
         if(cur){const cw=ctx.measureText(cur).width;line.push({t:cur,st:r.st,w:cw});w+=cw}continue}
       line.push({t:s,st:r.st,w:ww});w+=ww}}
   if(line.length)push();return lines.filter(l=>l.length)}
+function docWrapCode(ctx,text,size,maxW){ctx.font=docFont({m:1},size);const out=[];
+  for(const raw of String(text).split("\n")){const line=raw.replace(/\t/g,"    ");if(!line.trim()){out.push([{t:" ",st:{m:1},w:0}]);continue}
+    let cur="";for(const ch of line){if(cur&&ctx.measureText(cur+ch).width>maxW){out.push([{t:cur,st:{m:1},w:ctx.measureText(cur).width}]);cur="    "+ch}else cur+=ch}
+    out.push([{t:cur,st:{m:1},w:ctx.measureText(cur).width}])}
+  return out}
 async function docLayout(t,p){const P=pal(t.an),M=88,W=DOCW-2*M,TOP=160,BOT=DOCH-120,BS=33,lineH=s=>Math.round(s*1.42);
   const mc=document.createElement("canvas").getContext("2d");
-  const root=new DOMParser().parseFromString('<div id="r">'+artHtml(t,p,"view")+'</div>',"text/html").getElementById("r");
-  const pages=[{kind:"cover"}];let pg=null,y=0;
+  const root=new DOMParser().parseFromString('<div id="r">'+docHtml(t,p)+'</div>',"text/html").getElementById("r");
+  const pages=[{kind:"cover"},{kind:"toc",items:[]}],toc=[];let pg=null,y=0;
   const newPage=()=>{pg={kind:"text",ops:[]};pages.push(pg);y=TOP};
-  const draw=(lines,size,x,color,bar)=>{for(const ln of lines){if(!pg||y+lineH(size)>BOT)newPage();const top=y,base=y+Math.round(size*1.02);let xx=x;
-      for(const sg of ln){pg.ops.push({t:sg.t,x:xx,y:base,f:docFont(sg.st,size),c:sg.st.a?P.ink:color,u:sg.st.a?1:0,w:sg.w});xx+=sg.w}
-      if(bar)pg.ops.push({r:[x-32,top,6,lineH(size)],c:P.acc});y=top+lineH(size)}};
+  const seg=(ln,x,base,size,color)=>{let xx=x;for(const sg of ln){pg.ops.push({t:sg.t,x:xx,y:base,f:docFont(sg.st,size),c:sg.st.a?P.ink:color,u:sg.st.a?1:0,w:sg.w});xx+=sg.w}};
+  const draw=(lines,size,x,color)=>{for(const ln of lines){if(!pg||y+lineH(size)>BOT)newPage();seg(ln,x,y+Math.round(size*1.02),size,color);y+=lineH(size)}};
+  const box=(lines,size,x,color,bg,bar)=>{const lh=lineH(size),pad=18;for(let k=0;k<lines.length;k++){const f=k===0,l=k===lines.length-1,h=lh+(f?pad:0)+(l?pad:0);
+      if(!pg||y+h>BOT)newPage();const top=y;pg.ops.push({r:[x-32,top,DOCW-M-(x-32),h],c:bg});if(bar)pg.ops.push({r:[x-32,top,6,h],c:P.acc});
+      seg(lines[k],x,top+(f?pad:0)+Math.round(size*1.02),size,color);y=top+h}};
   const list=(el,depth)=>{let i=0;for(const li of el.children){if(li.tagName!=="LI")continue;i++;const x=M+44+depth*40;
       const L=docWrap(mc,docRuns(li,{},[]),BS,W-(x-M));
       if(L.length){if(!pg||y+lineH(BS)>BOT)newPage();pg.ops.push({t:el.tagName==="OL"?i+".":"•",x:x-36,y:y+Math.round(BS*1.02),f:docFont({b:1},BS),c:P.acc,u:0,w:0});draw(L,BS,x,"#1d1d1f");y+=8}
@@ -2795,16 +2868,23 @@ async function docLayout(t,p){const P=pal(t.an),M=88,W=DOCW-2*M,TOP=160,BOT=DOCH
         for(let k=0;k<n;k++)pages.push({kind:"img",src,cap:cap+(n>1?" ("+(k+1)+" de "+n+")":""),k,n});pg=null}continue}
     if(tg==="H2"||tg==="H3"){const s=tg==="H2"?46:38,L=docWrap(mc,docRuns(el,{b:1},[]),s,W),need=L.length*lineH(s)+lineH(BS)*3+30;
       if(!pg||y+need>BOT)newPage();else y+=tg==="H2"?44:28;
+      if(tg==="H2")toc.push({t:el.textContent.trim(),n:pages.length});
       draw(L,s,M,"#0e1a3c");if(tg==="H2"){pg.ops.push({r:[M,y+2,90,6],c:P.acc});y+=26}else y+=10;continue}
     if(tg==="UL"||tg==="OL"){list(el,0);y+=10;continue}
-    if(tg==="BLOCKQUOTE"){if(pg)y+=6;draw(docWrap(mc,docRuns(el,{i:1},[]),31,W-44),31,M+44,"#3a3a3c",true);y+=20;continue}
+    if(tg==="BLOCKQUOTE"){if(pg)y+=8;box(docWrap(mc,docRuns(el,{},[]),31,W-48),31,M+40,"#1d1d1f",P.soft,true);y+=22;continue}
+    if(tg==="PRE"){if(pg)y+=8;box(docWrapCode(mc,el.textContent.replace(/\n+$/,""),24,W-48),24,M+40,"#1d1d1f","#f2f4f7",false);y+=22;continue}
     if(tg==="HR"){if(pg)y+=40;continue}
     const L=docWrap(mc,docRuns(el,{},[]),BS,W);if(L.length){draw(L,BS,M,"#1d1d1f");y+=20}}
-  return pages}
+  pages[1].items=toc;return pages}
 function docClip(ctx,s,w){if(ctx.measureText(s).width<=w)return s;while(s.length>3&&ctx.measureText(s+"…").width>w)s=s.slice(0,-1);return s+"…"}
-async function docRender(t,p,pages){const P=pal(t.an),cv=document.createElement("canvas");cv.width=DOCW;cv.height=DOCH;const ctx=cv.getContext("2d"),N=pages.length,out=[],ti=artTitle(p)||t.name;
+async function docRender(t,p,pages){const P=pal(t.an),cv=document.createElement("canvas");cv.width=DOCW;cv.height=DOCH;const ctx=cv.getContext("2d"),N=pages.length,out=[],ti=docTitle(t,p);
   for(let i=0;i<N;i++){const pg=pages[i];ctx.textBaseline="alphabetic";ctx.fillStyle="#ffffff";ctx.fillRect(0,0,DOCW,DOCH);
-    if(pg.kind==="cover"){const bm=await createImageBitmap(await svgPng(docCoverSvg(t,p),1));ctx.drawImage(bm,0,0,DOCW,DOCH);if(bm.close)bm.close()}
+    if(pg.kind==="cover"){const bm=await createImageBitmap(await svgPng(docCoverSvg(t,p,N),1));ctx.drawImage(bm,0,0,DOCW,DOCH);if(bm.close)bm.close()}
+    else if(pg.kind==="toc"){ctx.fillStyle=P.acc;ctx.fillRect(88,66,60,6);ctx.fillStyle="#0e1a3c";ctx.font=docFont({b:1},50);ctx.fillText("Contenido",88,190);
+      const it=pg.items,fs=it.length>18?26:30,lh=Math.round(fs*1.8);let yy=280;
+      for(const x of it){if(yy>DOCH-150)break;ctx.font=docFont({b:1},fs);const num=String(x.n),nw=ctx.measureText(num).width;ctx.fillStyle=P.ink;ctx.fillText(num,DOCW-88-nw,yy);
+        ctx.font=docFont({},fs);const title=docClip(ctx,x.t,DOCW-176-nw-70),tw=ctx.measureText(title).width;ctx.fillStyle="#1d1d1f";ctx.fillText(title,88,yy);
+        const dw=ctx.measureText(" .").width,sp=DOCW-88-nw-20-(88+tw+20);if(sp>dw){ctx.fillStyle="#b5b9c2";ctx.fillText(" .".repeat(Math.floor(sp/dw)),88+tw+10,yy)}yy+=lh}}
     else if(pg.kind==="img"){ctx.fillStyle="#5a6275";ctx.font=docFont({b:1},26);ctx.fillText(pg.cap,88,78);
       try{const bm=await createImageBitmap(await imgBlob(pg.src)),bw=DOCW-80,bh=DOCH-200,sh=bm.height/(pg.n||1),sy=sh*(pg.k||0),s=Math.min(bw/bm.width,bh/sh),w=bm.width*s,h=sh*s;ctx.drawImage(bm,0,sy,bm.width,sh,(DOCW-w)/2,104+(bh-h)/2,w,h);if(bm.close)bm.close()}
       catch(e){ctx.fillText("No pude cargar esta imagen.",88,200)}}
@@ -2831,7 +2911,7 @@ function pdfFromJpegs(list,wPt,hPt,title,author){const enc=new TextEncoder(),par
   add("trailer\n<< /Size "+size+" /Root 1 0 R /Info "+info+" 0 R >>\nstartxref\n"+x+"\n%%EOF\n");
   return new Blob(parts,{type:"application/pdf"})}
 async function docPdf(t){const p=peek(t.id),jp=await docRender(t,p,await docLayout(t,p));
-  return {blob:pdfFromJpegs(jp,540,675,artTitle(p)||ttl(t),S.cfg.liName||"Fabrishio Venegas"),pages:jp.length}}
+  return {blob:pdfFromJpegs(jp,540,675,docTitle(t,p),S.cfg.liName||"Fabrishio Venegas"),pages:jp.length}}
 async function docSave(t,pre){pre=pre||"";if(!dl){note(pre+"Esta vista no permite guardar archivos: abre la plataforma desde claude.ai o la app de Claude.",true);return 0}
   let ok=0;
   await guarded(async()=>{note(pre+"Armando el PDF…");const p=peek(t.id),key=docSaveKey(t,p),r=await docPdf(t),mb=(r.blob.size/1048576).toFixed(1);
@@ -2840,33 +2920,66 @@ async function docSave(t,pre){pre=pre||"";if(!dl){note(pre+"Esta vista no permit
     T(t.id).docSaved=key+"|"+r.pages+"|"+mb;touch(t.id);ok=1;
     note(pre+"Guardé el PDF ("+r.pages+" páginas, "+mb+" MB) en tu dispositivo. Ahora toca «Abrir LinkedIn con el texto copiado».")});
   renderKeep();return ok}
-function docCard(t,p,sl,qi){const run=busy&&ARTRUN===t.id,k=artKit(p),nbI=nbInfo(p),gs=ghState(p,nbI),rq=ghReq(p),body=p.resumen.trim();
-  const when=qi>=0&&sl[qi]?"Según tu cola, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
-  if(p.pub)return pubCardHtml(p);
-  if(!artReady(t,p))return '<div class="box likit"><h3>Documento PDF para LinkedIn con un toque</h3><p class="hint">Toca el botón y Claude hace esto, en orden:</p><ol class="listeps">'+artTodo(t,p,DOCLAST).map(x=>"<li>"+x+"</li>").join("")+'</ol><p class="hint">Al terminar te quedan el PDF y el texto del post, listos para publicar desde el celular.'+(when?" "+when:"")+'</p>'+
-    (run?'<div class="ghline"><span class="pill"><span class="spin"></span>'+esc(ARTSTEP||"Armando…")+'</span></div><p class="hint">Deja la pantalla encendida mientras trabaja. Cada paso se guarda al terminar: si se corta, toca el botón otra vez y sigue desde ahí.</p><details><summary>Ver la revisión mientras se escribe</summary><div class="reader" id="live-artRev"></div></details>'
-      :'<div class="row"><button class="btn p" data-act="dockit">'+(body?"Revisar y armar el documento":"Armar el documento")+'</button></div>')+
+async function docBuild(mode){const t=current();if(busy)return;
+  if(mode==="new"){const q=T(t.id);q.docTxt="";q.docDraft="";q.docRev="";q.docRevOf="";q.docNota="";q.docNotaOf="";touch(t.id)}
+  if(!mode&&docReady(t,peek(t.id))){const p=peek(t.id);if(docSavedInfo(p).k!==docSaveKey(t,p))await docSave(t);return}
+  let ok="";DOCRUN=t.id;
+  const step=x=>{DOCSTEP=x;note(x);render()};
+  await guarded(async()=>{const done=[],p0=peek(t.id),mkNb=!nbInfo(p0)&&hasStudy(t,p0),needTxt=!p0.docTxt.trim(),rev=mode==="re"||needTxt||!docRevOk(t,p0);
+    const n=(p0.infoClaude?0:1)+(mkNb?1:0)+(needTxt?1:0)+(rev?1:0)+((rev||!p0.docNota.trim()||p0.docNotaOf!==hashStr(p0.docTxt.trim()))?1:0);let i=0;
+    if(!peek(t.id).infoClaude){step("Paso "+(++i)+" de "+n+": Claude diseña la infografía (tarda unos minutos)…");await infoClaudeCore(t,"");done.push("diseñé la infografía de Claude")}
+    await ensurePng(t.id,"infoClaude",true);if(nbFixFresh(peek(t.id)))await ensurePng(t.id,"infoNbFix");
+    if(mkNb&&!nbInfo(peek(t.id))){step("Paso "+(++i)+" de "+n+": Claude crea el notebook de práctica (el paso más largo)…");await nbProjCore(t,false);
+      if(!nbInfo(peek(t.id)))throw {message:"el notebook de práctica no se terminó de guardar. Toca el botón otra vez y sigue desde donde quedó"};
+      done.push("creé el notebook de práctica y pedí que se suba a GitHub")}
+    if(!peek(t.id).docTxt.trim()){++i;const d=docDraftGet(peek(t.id));
+      for(let k=d.parts.length;k<DOCPARTS.length;k++){step("Paso "+i+" de "+n+": Claude escribe el documento, parte "+(k+1)+" de "+DOCPARTS.length+" ("+DOCPARTS[k][0].toLowerCase()+")…");
+        const r=await ask(docPartPrompt(t,k,docPrev(d.parts)),{tier:"complex",onText:({text})=>{const el=$("#live-doc");if(el&&current().id===t.id)el.innerHTML=md(text)}});
+        if(r.truncated)throw {message:"la parte "+(k+1)+" del documento se cortó antes de terminar. Toca el botón otra vez y Claude la escribe de nuevo"};
+        d.parts.push(r.text.trim());T(t.id).docDraft=JSON.stringify(d);touch(t.id)}
+      const q=T(t.id);q.docTxt=withNbLinkArt(t,d.parts.join("\n\n").trim());q.docDraft="";q.docNota="";q.docNotaOf="";touch(t.id);
+      const np=(await docLayout(t,peek(t.id))).length;
+      if(np<DOCMIN){step("Claude amplía el documento con ejercicios resueltos para llegar a "+DOCMIN+" páginas…");const r=await ask(docMorePrompt(t,np),{tier:"complex"});
+        if(!r.truncated&&r.text.trim()){const q2=T(t.id);q2.docTxt=docInsertMore(q2.docTxt,r.text.trim());touch(t.id)}}
+      done.push("escribí el documento ("+words(peek(t.id).docTxt)+" palabras)")}
+    if(mode==="re"||!docRevOk(t,peek(t.id))){step("Paso "+(++i)+" de "+n+": Claude revisa el documento (exactitud, cuentas, citas e infografías)…");
+      const a=await docRevInput(t),r=await ask(a.prompt,{tier:"complex",images:a.imgs});done.push(docApplyRev(t,r.text))}
+    const p1=peek(t.id);
+    if(!p1.docNota.trim()||p1.docNotaOf!==hashStr(p1.docTxt.trim())){step("Paso "+(++i)+" de "+n+": Claude escribe el texto del post…");const r=await ask(docNotaPrompt(t),{});
+      const q=T(t.id);q.docNota=r.text.trim();q.docNotaOf=hashStr(q.docTxt.trim());touch(t.id);done.push("escribí el texto del post")}
+    const q=T(t.id);if(!q.readyAt)q.readyAt=Date.now();touch(t.id);
+    ok="Documento listo"+(done.length?": "+done.join(", ")+".":".");note(ok)});
+  DOCRUN="";DOCSTEP="";renderKeep();
+  if(ok&&document.visibilityState==="visible"){const p=peek(t.id);if(docSavedInfo(p).k!==docSaveKey(t,p))await docSave(t,ok+" ")}}
+function docCard(t,p,sl,qi){const run=busy&&DOCRUN===t.id,nbI=nbInfo(p),gs=ghState(p,nbI),rq=ghReq(p),body=p.docTxt.trim(),d=docDraftGet(p);
+  const when=!p.pub&&qi>=0&&sl[qi]?"Según tu cola, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
+  if(!docReady(t,p))return '<div class="box likit"><h3>Documento PDF para LinkedIn con un toque</h3>'+pubBanner(p)+'<p class="hint">Toca el botón y Claude hace esto, en orden:</p><ol class="listeps">'+docTodo(t,p).map(x=>"<li>"+x+"</li>").join("")+'</ol><p class="hint">Al terminar te quedan el PDF y el texto del post, listos para publicar desde el celular.'+(when?" "+when:"")+'</p>'+
+    (run?'<div class="ghline"><span class="pill"><span class="spin"></span>'+esc(DOCSTEP||"Armando…")+'</span></div><p class="hint">Deja la pantalla encendida mientras trabaja. Cada parte se guarda al terminar: si se corta, toca el botón otra vez y sigue desde ahí.</p><details><summary>Ver el documento mientras se escribe</summary><div class="reader" id="live-doc"></div></details>'
+      :'<div class="row"><button class="btn p" data-act="dockit">'+(body?"Revisar y armar el PDF":d.parts.length?"Seguir con el documento ("+d.parts.length+" de "+DOCPARTS.length+" partes listas)":"Armar el documento")+'</button></div>')+
     (!infoSrc(p)?'<p class="hint">Sin infografía de NotebookLM el documento sale solo con la de Claude. Si quieres las dos, súbela antes en la sección 2.</p>':"")+
-    (!nbI&&!hasStudy(t,p)?'<p class="hint">Para crear el notebook de práctica (y su enlace) primero hace falta la lección o el material de NotebookLM del tema.</p>':"")+'</div>';
-  const si=docSavedInfo(p),saved=si.k===docSaveKey(t,p),w=words(body),stale=k&&k.h!==hashStr(body),imgOld=k&&k.k&&k.k!==liImgKey(t,p),pend=/\[(tu observación aquí|verificar)/i.test(body),ti=artTitle(p)||ttl(t),txt=docPostText(t,p),cu=colabUrl(t);
+    (!hasStudy(t,p)?'<p class="hint warn">Este tema todavía no tiene material de estudio (informe de NotebookLM o lección). Agrégalo antes para que el documento tenga de dónde salir.</p>':"")+'</div>';
+  const si=docSavedInfo(p),saved=si.k===docSaveKey(t,p),w=words(body),pend=/\[(tu observación aquí|verificar)/i.test(body),ti=docTitle(t,p),txt=docPostText(t,p),cu=colabUrl(t);
   const nbPill=!nbI?'<span class="pill pe">Sin notebook</span>':gs==="ok"?'<span class="pill pl">Notebook en GitHub</span>':gs==="old"?'<span class="pill pi">GitHub tiene un notebook anterior</span>':rq&&!rq.err?'<span class="pill pi">Notebook subiendo</span>':'<span class="pill pe">Notebook sin subir</span>';
   const nbWarn=!nbI?"Este tema todavía no tiene notebook de práctica, así que el enlace del post no abre nada. Toca «Volver a revisar» y Claude lo crea."
     :gs==="ok"||gs==="old"?"":rq&&!rq.err?"El notebook se está subiendo a GitHub (tarda unos minutos). Publica cuando aquí diga «Notebook en GitHub», para que el enlace funcione."
     :"El notebook todavía no está en GitHub, así que el enlace del post no funciona. Súbelo desde la pestaña Repositorio.";
-  return '<div class="box likit"><h3>Documento listo para LinkedIn</h3><div class="docpv">'+docCoverSvg(t,p)+'</div>'+
-    '<div class="ghline"><span class="pill '+(stale?"pi":"pl")+'">'+(stale?"Editado después de la revisión":"Revisado por Claude")+'</span><span class="pill pl">'+w+' palabras</span>'+(saved&&si.pages?'<span class="pill pl">'+si.pages+' páginas · '+esc(si.mb)+' MB</span>':"")+nbPill+(saved?'<span class="pill pl">Guardado en tu dispositivo</span>':"")+'</div>'+
-    (pend?warn("El texto todavía tiene una marca para completar ([tu observación aquí] o [verificar]). Toca «Volver a revisar» y Claude la resuelve con el contenido del tema."):"")+
-    (cu&&!txt.includes(cu)?warn("El texto del post no tiene el enlace del notebook. Toca «Volver a revisar»."):"")+
+  const secs=body.split("\n").filter(l=>/^##\s/.test(l)).map(l=>l.replace(/^##\s+/,""));
+  return '<div class="box likit"><h3>Documento listo para LinkedIn</h3>'+pubBanner(p)+'<div class="docpv">'+docCoverSvg(t,p,saved?si.pages:0)+'</div>'+
+    '<div class="ghline"><span class="pill pl">Revisado por Claude</span><span class="pill pl">'+w+' palabras · '+secs.length+' secciones</span>'+(saved&&si.pages?'<span class="pill '+(si.pages>=DOCMIN?"pl":"pi")+'">'+si.pages+' páginas · '+esc(si.mb)+' MB</span>':"")+nbPill+(saved?'<span class="pill pl">Guardado en tu dispositivo</span>':"")+'</div>'+
+    (pend?warn("El documento todavía tiene una marca para completar ([tu observación aquí] o [verificar]). Toca «Volver a revisar» y Claude la resuelve."):"")+
+    (saved&&si.pages&&si.pages<DOCMIN?warn("El PDF quedó con "+si.pages+" páginas, menos de las "+DOCMIN+" que buscas. Toca «Escribir de nuevo» para que Claude lo amplíe."):"")+
+    (cu&&txt&&!txt.includes(cu)?warn("El texto del post no tiene el enlace del notebook. Toca «Volver a revisar»."):"")+
     (nbWarn?warn(nbWarn):"")+(gs==="old"?'<p class="hint">El enlace abre la versión anterior del notebook. Si quieres la última, súbela de nuevo desde la pestaña Repositorio.</p>':"")+
-    (imgOld?warn("Las infografías cambiaron después de la revisión. Toca «Volver a revisar» para que el documento y las imágenes digan lo mismo."):"")+
     '<div class="row"><button class="btn'+(saved?"":" p")+'" data-act="docsave">'+(saved?"Guardar el PDF de nuevo":"1 · Guardar el PDF")+'</button>'+
     '<a class="btn'+(saved?" p":"")+'" data-act="copyopen" data-v="doc" href="'+esc(liUrl(txt))+'" rel="noopener">'+(saved?"":"2 · ")+'Abrir LinkedIn con el texto copiado</a>'+
     '<button class="btn" data-act="doccopy">Copiar título del documento</button></div>'+
     '<p class="hint">Título del documento: <b>'+esc(ti)+'</b></p>'+
-    '<ol class="listeps"><li>En la app de LinkedIn toca «Publicar» (+). El texto no llega solo: mantén presionado el cuadro y elige «Pegar». Ya trae el enlace del notebook, porque dentro del PDF los enlaces no se pueden tocar en el celular.</li><li>Toca «Más» (…) → «Documento» y elige el PDF que guardaste.</li><li>LinkedIn te pide un título: pega el que copias con «Copiar título del documento» o escríbelo, y toca «Siguiente».</li><li>Toca «Publicar». Luego vuelve aquí y toca «Ya lo publiqué».</li></ol>'+
+    '<ol class="listeps"><li>En la app de LinkedIn toca «Publicar» (+). El texto no llega solo: mantén presionado el cuadro y elige «Pegar». Ya trae el enlace del notebook, porque dentro del PDF los enlaces no siempre se pueden tocar en el celular.</li><li>Toca «Más» (…) → «Documento» y elige el PDF que guardaste.</li><li>LinkedIn te pide un título: pega el que copias con «Copiar título del documento» o escríbelo, y toca «Siguiente».</li><li>Toca «Publicar».'+(p.pub?"":" Luego vuelve aquí y toca «Ya lo publiqué».")+'</li></ol>'+
+    '<details><summary>Ver el índice ('+secs.length+' secciones)</summary><ol class="listeps">'+secs.map(s=>"<li>"+esc(s.replace(/^\d+\.\s*/,""))+"</li>").join("")+'</ol></details>'+
+    '<details><summary>Leer el documento</summary><div class="reader">'+md(body)+'</div></details>'+
     '<details><summary>Ver el texto del post</summary><div class="post">'+esc(txt)+'</div></details>'+
-    (p.artRev?'<details><summary>Ver la revisión de Claude</summary><div class="reader" id="live-artRev">'+md(p.artRev)+'</div></details>':"")+
-    '<div class="row"><button class="btn" data-act="pubtoday">Ya lo publiqué</button><button class="btn" data-act="dockit" data-v="re">Volver a revisar</button></div>'+
+    (p.docRev?'<details><summary>Ver la revisión de Claude</summary><div class="reader">'+md(p.docRev)+'</div></details>':"")+
+    '<div class="row">'+(p.pub?"":'<button class="btn" data-act="pubtoday">Ya lo publiqué</button>')+'<button class="btn" data-act="dockit" data-v="re">Volver a revisar</button><button class="btn" data-act="dockit" data-v="new">Escribir de nuevo</button></div>'+
     (when?'<p class="hint">'+when+'</p>':"")+'</div>'}
 function genPost(){stream("post",postPrompt(current()),"default")}
 function genGuion(){const t=current(),p=peek(t.id);
@@ -3068,7 +3181,8 @@ document.addEventListener("click",async e=>{
   if(act==="likit"){liBuild(b.dataset.v==="re");return}
   if(act==="lifmt"){S.cfg.liFormat=["doc","art","post"].includes(b.dataset.v)?b.dataset.v:"doc";touch("cfg");render();return}
   if(act==="artkit"){artBuild(b.dataset.v==="re","art");return}
-  if(act==="dockit"){artBuild(b.dataset.v==="re","doc");return}
+  if(act==="dockit"){docBuild(b.dataset.v||"");return}
+  if(act==="unpub"){T(t.id).pub="";touch(t.id);render();note("Lo marqué como no publicado.");return}
   if(act==="docsave"){docSave(t);return}
   if(act==="doccopy"){copyText(artTitle(peek(t.id))||ttl(t));return}
   if(act==="artsave"){artSaveAll(t);return}
