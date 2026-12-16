@@ -10,6 +10,8 @@ Cuando la plataforma termina de crear el notebook de práctica de un tema, dispa
 | `extraer.py` | Saca el texto de un asset leído con `read_asset` y da su tamaño y sha256. |
 | `verificar.py` | Ejecuta el notebook completo y lista las celdas que fallan, con su traza. |
 | `publicar.py` | Escribe `practica.ipynb` sin salidas en la carpeta del tema y actualiza su README. |
+| `juntar.py` | Une las partes de un asset leído con `read_asset`, comprueba su sha256 y lo escribe en la carpeta del tema. |
+| `documentos.py` | Deja una fila por archivo subido en el README del tema y quita enlaces de cuadernos de NotebookLM de los `.md` y `.html`. |
 
 ## Pedido (lo manda la plataforma)
 
@@ -26,6 +28,21 @@ Documento `data/users/<usuario>/espacio/gh/<tema>` en la base del artefacto:
 ```
 
 Con `ok: false`, `msg` explica en una frase por qué no se subió.
+
+## Pedido de documentos (tipo `docs`)
+
+La plataforma lo manda después de armar el documento en APA, o con «Subir todo a GitHub». JSON con `id`, `tipo: "docs"`, `tema`, `nombre`, `carpeta` y `files`: una lista de `{nombre, asset, sha, bytes}` con el informe y la teoría de NotebookLM, las infografías, la lección, el artículo, `linkedin.html`, `documento-apa.pdf` y `documento-apa.md`, y las diapositivas (`diapositivas-notebooklm.pdf` y `diapositivas.md`). Cada asset es una copia binaria temporal: la plataforma la borra cuando ve el resultado.
+
+```bash
+python3 -I plataforma/sync/juntar.py <sha> <carpeta> <nombre> <parte1> [<parte2> …]
+python3 -I plataforma/sync/documentos.py --carpeta <carpeta> --repo . <nombre1> <nombre2> …
+```
+
+Resultado en `data/users/<usuario>/espacio/gh/<tema>-docs`:
+
+```json
+{"req": "<id del pedido>", "ok": true, "at": "<fecha ISO>", "sha": "<commit corto>", "files": ["documento-apa.pdf", "…"], "msg": ""}
+```
 
 ## Ejecutarlo a mano
 

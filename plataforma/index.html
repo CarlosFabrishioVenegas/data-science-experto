@@ -337,7 +337,7 @@ body.noscroll{overflow:hidden}
 .fixbox{border-top:1px dashed var(--line);padding-top:10px;margin:-4px 0 12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 img.infothumb[data-act]{cursor:zoom-in}
 .nbidx{margin:6px 0 0;padding-left:22px;columns:2 260px;font-size:14px}
-.nbsteps{margin:6px 0;padding-left:22px;font-size:14.5px}.nbsteps li{margin:3px 0;color:var(--muted)}.nbsteps li.ok{color:#1f9d55}.nbsteps li.cur{color:var(--ink);font-weight:600}.nbrun{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}.ghline{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0}.likit{border:1.5px solid var(--accent)}.liseg{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.liseg .hint{font-size:13px}.cvpv svg{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.14)}.likit .post{white-space:pre-wrap;background:var(--surface);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:8px}.likit details .reader{font-size:15px;margin-top:8px}.nlbox>summary{cursor:pointer;font-size:15px}.nlbox[open]{gap:10px}.nllogo svg{width:120px;height:120px;border-radius:16px;display:block}.pubban{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.docpv{max-width:240px}.docpv svg{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.14)}.likit h3{margin:0}.listeps{margin:0;padding-left:20px;font-size:14px;color:var(--muted);display:grid;gap:4px}.likit .warn{color:var(--warn);font-weight:600}.spin{display:inline-block;width:9px;height:9px;margin-right:7px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite;vertical-align:-1px}@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.spin{animation:none}}.hint.err{color:#c0392b}
+.nbsteps{margin:6px 0;padding-left:22px;font-size:14.5px}.nbsteps li{margin:3px 0;color:var(--muted)}.nbsteps li.ok{color:#1f9d55}.nbsteps li.cur{color:var(--ink);font-weight:600}.nbrun{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}.ghline{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0}.likit{border:1.5px solid var(--accent)}.liseg{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.liseg .hint{font-size:13px}.cvpv svg{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.14)}.likit .post{white-space:pre-wrap;background:var(--surface);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:8px}.likit details .reader{font-size:15px;margin-top:8px}.nlbox>summary{cursor:pointer;font-size:15px}.nlbox[open]{gap:10px}.nllogo svg{width:120px;height:120px;border-radius:16px;display:block}.pubban{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.docpv{max-width:260px}.slthumbs{display:flex;gap:6px;overflow-x:auto;padding:4px 0;align-items:center}.slthumbs img{height:72px;border-radius:6px;border:1px solid #d5d9e0;flex:none;background:#fff}.docpv svg{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.14)}.likit h3{margin:0}.listeps{margin:0;padding-left:20px;font-size:14px;color:var(--muted);display:grid;gap:4px}.likit .warn{color:var(--warn);font-weight:600}.spin{display:inline-block;width:9px;height:9px;margin-right:7px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite;vertical-align:-1px}@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.spin{animation:none}}.hint.err{color:#c0392b}
 .sheet.nbv .sheet-in{width:min(1040px,100%);display:flex;flex-direction:column;gap:10px;padding:12px}#nbframe{flex:1;width:100%;min-height:60vh;border:0;border-radius:12px;background:#fff}
 </style>
 </head>
@@ -431,7 +431,7 @@ function md(src){src=String(src||"").split(/(```[\s\S]*?(?:```|$))/).map((s,i)=>
 
 
 /* ---------- estado ---------- */
-const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:"",nbDraft:"",nbProjGh:"",nbProjGhReq:"",postRevOf:"",liKit:"",liSaved:"",artRev:"",artRevOf:"",artMeta:"",artKit:"",artSaved:"",docSaved:"",docTxt:"",docDraft:"",docRev:"",docRevOf:"",docNota:"",docNotaOf:""});
+const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:"",nbDraft:"",nbProjGh:"",nbProjGhReq:"",postRevOf:"",liKit:"",liSaved:"",artRev:"",artRevOf:"",artMeta:"",artKit:"",artSaved:"",docSaved:"",docTxt:"",docDraft:"",docRev:"",docRevOf:"",docNota:"",docNotaOf:"",docFmt:"",docAt:0,docSlidesOf:"",slides:"",slidesTxt:"",slidesOf:"",slidesDraft:"",docsGh:"",docsGhReq:""});
 let S={cfg:{repo:"https://github.com/CarlosFabrishioVenegas/data-science-experto",branch:"main",nb:"",sel:"m01-t01",tab:"leer",custom:{},hideBase:{},open:{m01:true},liFmt:"art"},t:{},ul:{}};
 const vget=k=>k==="cfg"?S.cfg:k.startsWith("ul-")?S.ul[k]:S.t[k];
 const peek=id=>S.t[id]||DEF;
@@ -597,7 +597,8 @@ function nbPrompts(t){
    ["Cuestionario","nb-cuestionario",base+"\n\nGenera el cuestionario más completo que las fuentes permitan, sin número fijo de preguntas. Mezcla opción múltiple, verdadero o falso con justificación y problemas de cálculo. Ordénalo por niveles, de N0 a N4, e incluye la solución explicada de cada pregunta.","Dónde pegarlo: en el panel Studio abre «Cuestionario», toca el lápiz para personalizar y pega este texto en el cuadro de instrucciones."],
    ["Teoría interactiva en HTML","nb-html","Crea en Studio una página web interactiva con la teoría completa de «"+ttl(t)+"» (ámbito "+t.an+": "+t.aName+"), para abrirla en el visor de Studio. No me respondas con el código en el chat: construye la página.\n\nUsa solo las fuentes de este cuaderno. Si las fuentes no cubren un punto, dilo de forma explícita en vez de completarlo. Nivel de cero a experto, en español. La página es un único documento HTML autocontenido.\n\nTÍTULO: <title> y <h1> dicen exactamente «"+ttl(t)+"»; debajo, «Fabrishio · Ciencia de Datos · Ámbito "+pad(t.an)+": "+t.aName+"».\n\nINTERACTIVIDAD (JavaScript puro dentro de <script> al final del <body>, sin librerías ni recursos externos):\n- Al menos cinco elementos interactivos propios del tema: deslizadores que cambian parámetros y redibujan al instante un gráfico en <canvas> o SVG; una calculadora de la fórmula principal donde el lector ingresa sus propios datos; una simulación paso a paso con botones «Siguiente paso» y «Reiniciar»; el desarrollo matemático revelable paso a paso; y un cuestionario de 10 preguntas con retroalimentación inmediata, explicación y puntaje.\n- Cada interactivo lleva un recuadro «Qué observar» que dice qué mover y qué debería pasar, y valores iniciales razonables.\n\nLÓGICA VERIFICABLE:\n- Cada fórmula del código debe ser la misma que aparece en el texto; usa nombres de variables iguales a los símbolos.\n- Para datos simulados usa un generador pseudoaleatorio con semilla fija (por ejemplo mulberry32), nunca Math.random sin semilla, para que los resultados sean reproducibles.\n- Valida las entradas: si el lector escribe un valor inválido, muestra un aviso y no rompas la página.\n- Incluye al final una sección «Comprobaciones» con al menos 8 pruebas automáticas que se ejecutan al cargar: comparan la implementación con un ejemplo resuelto a mano, verifican propiedades que deben cumplirse (por ejemplo, probabilidades que suman 1, varianzas no negativas, que la simulación converge al valor teórico con su tolerancia) y que la opción correcta de cada pregunta coincide con su explicación. Guarda los resultados en window.verificaciones = [{prueba: \"…\", ok: true o false, detalle: \"valor obtenido frente a esperado\"}] y muéstralos en la página en verde o rojo.\n\nCONTENIDO, de cero a experto, en este orden y con un id en cada sección: título y resumen de tres líneas; índice con enlaces internos; intuición con una analogía de planta o de banca; definiciones formales; desarrollo matemático paso a paso; algoritmo o procedimiento numerado; supuestos y qué pasa si se incumplen; hiperparámetros o decisiones clave y su efecto, en una tabla; ejemplo numérico resuelto; código Python comentado; aplicación en minería o cemento; aplicación en banca; errores comunes; glosario; cuestionario; comprobaciones; fuentes del cuaderno usadas en cada sección.\n\nFORMATO: todo el CSS dentro de <style>; sin alert, prompt, localStorage ni fetch; fórmulas con HTML y Unicode (<sup>, <sub>, Σ, √, ∂, ≤), sin LaTeX ni MathJax; código Python en <pre><code>; tablas con encabezado. Diseño: ancho máximo de 820 px, tipografía del sistema, 17 px, interlineado 1,6, títulos en azul marino #0e1a3c, acentos en "+pal(t.an).acc+" (color del ámbito "+pad(t.an)+"), cajas grises claras para definiciones y ejemplos, controles grandes y cómodos en celular.\n\nSi no cabe todo en una respuesta, prioriza en este orden: interactivos, comprobaciones, desarrollo matemático, cuestionario; acorta el glosario y el texto de relleno.","Dónde pegarlo: en el chat de tu cuaderno. La primera línea le pide construir la página en Studio. Si aun así responde con código en el chat, copia ese código y pégalo aquí en el paso 3. Si la página queda en Studio, ábrela, descárgala como .html y súbela con «Cargar archivo .html»."],
    ["Resumen en audio","nb-audio","Audio de estudio sobre «"+ttl(t)+"» (ámbito "+t.an+": "+t.aName+"). Usa solo las fuentes de este cuaderno; si no cubren un punto, dilo en voz alta en vez de completarlo.\n\nOyente: Fabrishio, ingeniero industrial y científico de datos en banca, con experiencia en cemento y minería. Lo escucha mientras se traslada, sin ver pantalla, así que todo debe entenderse solo de oído. Español latinoamericano neutro, nivel posgrado, sin relleno ni elogios a las fuentes.\n\nOrden:\n1) Para qué sirve el tema y qué problema resuelve, en un minuto.\n2) La intuición, con una analogía de planta o de banco.\n3) Las definiciones exactas.\n4) Cómo funciona paso a paso. Di cada fórmula en palabras (por ejemplo, «la suma de los errores al cuadrado dividida entre n») y explica qué representa cada término y qué pasa si crece o disminuye.\n5) Supuestos, hiperparámetros y su efecto, si el tema los tiene.\n6) Errores comunes y cómo detectarlos en la práctica.\n7) Un ejemplo en minería o cemento y otro en banca, solo si las fuentes lo permiten; si no, dilo.\n8) Un caso en el que el método falla o no conviene, y qué usar en su lugar.\n\nUn presentador hace las preguntas de un estudiante exigente y el otro responde con precisión. Si alguno simplifica algo que pueda llevar a error, el otro lo corrige en el momento. Nombra el libro o la fuente que sustenta cada idea importante.\n\nCierra con las cinco ideas clave y tres preguntas de repaso, cada una con una pausa breve antes de la respuesta.","Dónde pegarlo: en el panel Studio de tu cuaderno abre «Resumen en audio» (Audio Overview) y toca el lápiz para personalizar. Elige el formato de análisis profundo (Deep Dive), idioma español y la duración más larga que te ofrezca, y pega este texto en el cuadro de instrucciones. Para un repaso corto usa el formato Breve; para escuchar ventajas y límites del método, Debate."],
-   ["Infografía","nb-infografia","Infografía de estudio sobre «"+ttl(t)+"» (ámbito "+t.an+": "+t.aName+"), parte de una serie con el mismo diseño para todos los temas. Usa solo las fuentes de este cuaderno; no inventes cifras ni casos, y si las fuentes no cubren algo, déjalo fuera.\n\nESTILO FIJO DE LA SERIE, igual en todas las infografías: sketchnote dibujado a mano, muy detallado, como el cuaderno de apuntes de un ingeniero. Fondo de papel color hueso con cuadrícula tenue; trazos de tinta gris oscuro con línea irregular de rotulador; letra manuscrita clara y legible; flechas, recuadros, llamadas y pequeños iconos dibujados a mano. Un solo color de acento, "+pal(t.an).acc+" (color del ámbito "+t.an+"), para títulos, flechas clave y resaltados; nada de degradados, fotos ni estética 3D.\n\nESTRUCTURA FIJA, de arriba abajo:\n1) Cabecera: arriba, en pequeño, «Fabrishio · Ciencia de Datos · Ámbito "+pad(t.an)+"»; debajo, el título «"+ttl(t)+"» en grande.\n2) La idea en una frase, dentro de un recuadro.\n3) Intuición: un dibujo o analogía que explique el concepto.\n4) Cómo funciona: los pasos numerados con flechas y la fórmula principal escrita a mano, con una nota que explique cada término.\n5) Un gráfico dibujado a mano que muestre el comportamiento clave (curva, frontera, distribución o diagrama, según el tema), con ejes rotulados.\n6) Supuestos e hiperparámetros con su efecto, si el tema los tiene.\n7) Errores comunes, marcados con una señal de advertencia.\n8) Dos viñetas de aplicación: una de minería o cemento y otra de banca, solo si las fuentes las sustentan.\n9) Pie: tres ideas para recordar.\n\nTodo el texto en español, con la ortografía y los símbolos matemáticos correctos. Prioriza la exactitud sobre la decoración.","Dónde pegarlo: en el panel Studio abre «Infografía» y toca el lápiz para personalizar. Elige idioma español, nivel de detalle Detallado, orientación Vertical y, si te aparece la opción de estilo, Sketch Note. Pega este texto en el cuadro de instrucciones. Usa siempre la misma configuración para que toda la serie se vea igual. Después súbela al repositorio del tema como infografia-notebooklm.png."]
+   ["Infografía","nb-infografia","Infografía de estudio sobre «"+ttl(t)+"» (ámbito "+t.an+": "+t.aName+"), parte de una serie con el mismo diseño para todos los temas. Usa solo las fuentes de este cuaderno; no inventes cifras ni casos, y si las fuentes no cubren algo, déjalo fuera.\n\nESTILO FIJO DE LA SERIE, igual en todas las infografías: sketchnote dibujado a mano, muy detallado, como el cuaderno de apuntes de un ingeniero. Fondo de papel color hueso con cuadrícula tenue; trazos de tinta gris oscuro con línea irregular de rotulador; letra manuscrita clara y legible; flechas, recuadros, llamadas y pequeños iconos dibujados a mano. Un solo color de acento, "+pal(t.an).acc+" (color del ámbito "+t.an+"), para títulos, flechas clave y resaltados; nada de degradados, fotos ni estética 3D.\n\nESTRUCTURA FIJA, de arriba abajo:\n1) Cabecera: arriba, en pequeño, «Fabrishio · Ciencia de Datos · Ámbito "+pad(t.an)+"»; debajo, el título «"+ttl(t)+"» en grande.\n2) La idea en una frase, dentro de un recuadro.\n3) Intuición: un dibujo o analogía que explique el concepto.\n4) Cómo funciona: los pasos numerados con flechas y la fórmula principal escrita a mano, con una nota que explique cada término.\n5) Un gráfico dibujado a mano que muestre el comportamiento clave (curva, frontera, distribución o diagrama, según el tema), con ejes rotulados.\n6) Supuestos e hiperparámetros con su efecto, si el tema los tiene.\n7) Errores comunes, marcados con una señal de advertencia.\n8) Dos viñetas de aplicación: una de minería o cemento y otra de banca, solo si las fuentes las sustentan.\n9) Pie: tres ideas para recordar.\n\nTodo el texto en español, con la ortografía y los símbolos matemáticos correctos. Prioriza la exactitud sobre la decoración.","Dónde pegarlo: en el panel Studio abre «Infografía» y toca el lápiz para personalizar. Elige idioma español, nivel de detalle Detallado, orientación Vertical y, si te aparece la opción de estilo, Sketch Note. Pega este texto en el cuadro de instrucciones. Usa siempre la misma configuración para que toda la serie se vea igual. Después súbela al repositorio del tema como infografia-notebooklm.png."],
+   ["Diapositivas","nb-diapositivas",base+"\n\nCrea una presentación detallada que explique el tema de cero a experto siguiendo la ruta N0 a N4 en orden, con una idea por diapositiva: portada con el título del tema; la idea en una frase; prerrequisitos; intuición con una analogía de planta o de banca; definiciones; el desarrollo de la fórmula principal paso a paso, con cada símbolo explicado; el algoritmo en pasos numerados; un ejemplo numérico resuelto; cómo se implementa en Python; supuestos y qué pasa si fallan; hiperparámetros y su efecto; comparación con alternativas; una aplicación en minería o cemento y otra en banca, solo si las fuentes las sustentan; errores comunes; y un cierre con cinco ideas para recordar. Texto completo y legible en cada diapositiva, fórmulas con los símbolos matemáticos correctos y diagramas que expliquen, no que decoren. Todo en español.","Dónde pegarlo: en el panel Studio toca el lápiz de «Presentación» (Slide Deck) para personalizarla: formato «Presentación detallada», extensión larga e idioma español, y pega este texto en las instrucciones. Cuando termine, toca los tres puntos de la presentación → «Descargar documento PDF» y súbelo en la sección 5 de esta pestaña."]
   ];
 }
 
@@ -644,7 +645,7 @@ function cumple(t,p){const r=p.ruta||{},raw=!!(p.fuente.trim()||NBLEC[t.id]),as=
   return '<div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Flujo del tema, paso a paso</h2><span class="pill">'+n+' de '+it.length+'</span></div><ul class="chk2">'+it.map(x=>'<li class="'+(x[0]?"ok":"no")+'">'+(x[0]?"✓ ":"• ")+esc(x[1])+' <button class="lnk" '+(x[2]==="audit"?'data-act="sheetopen"':'data-act="tab" data-v="'+x[2]+'"')+'>'+esc(x[3])+'</button></li>').join("")+'</ul></div>'}
 function paneEstudiar(t,p){ensurePngs(t.id);
   const nb=p.nb||t.nbUrl;
-  return cumple(t,p)+'<div class="grid2"><div class="box"><h2>1. Pide el material a NotebookLM</h2><p class="hint">Seis prompts separados para este tema: informe, tarjetas, cuestionario, la teoría como página HTML interactiva, un resumen en audio para escuchar y una infografía en boceto con el estilo fijo de la serie. Cópialos en tu cuaderno, que ya tiene los libros cargados.</p>'+
+  return cumple(t,p)+'<div class="grid2"><div class="box"><h2>1. Pide el material a NotebookLM</h2><p class="hint">Siete prompts separados para este tema: informe, tarjetas, cuestionario, la teoría como página HTML interactiva, un resumen en audio para escuchar, una infografía en boceto con el estilo fijo de la serie y una presentación de diapositivas. Cópialos en tu cuaderno, que ya tiene los libros cargados.</p>'+
     nbPrompts(t).map(x=>'<div><div class="row" style="justify-content:space-between"><h3>'+x[0]+'</h3><button class="btn s" data-act="copy" data-from="'+x[1]+'">Copiar</button></div>'+'<p class="hint">'+(x[3]?esc(x[3])+' ':'')+x[2].length.toLocaleString("es")+' caracteres (máximo 4 000).</p>'+'<pre id="'+x[1]+'">'+esc(x[2])+'</pre></div>').join("")+
     '<label class="l" for="f-nb">Otro cuaderno para este tema (opcional)<input class="in" id="f-nb" data-f="nb" type="url" placeholder="https://notebooklm.google.com/notebook/…" value="'+esc(p.nb)+'"></label>'+
     '<div class="row"><a class="btn p" href="'+esc(nb)+'" rel="noopener">Abrir el cuaderno de este ámbito</a><button class="btn s" data-act="copylink" data-v="'+esc(nb)+'">Copiar enlace</button></div><p class="hint">Si el botón no abre nada en la app, copia el enlace y pégalo en tu navegador o en la app de NotebookLM.</p></div>'+
@@ -652,8 +653,8 @@ function paneEstudiar(t,p){ensurePngs(t.id);
     '<div class="row"><label class="btn" for="f-fuentefile">Cargar informe (.md o .txt)</label><input type="file" id="f-fuentefile" accept=".md,.txt,.markdown,text/plain,text/markdown" class="vh"><span class="hint">o pégalo abajo</span></div><textarea id="f-fuente" data-f="fuente" rows="14" placeholder="Pega el informe completo de NotebookLM">'+esc(p.fuente)+'</textarea><div class="msg" id="cnt-fuente">'+words(p.fuente)+' palabras</div>'+
     '<h2>3. Carga o pega la teoría interactiva en HTML</h2><p class="hint">Copia el bloque de código que te devuelva NotebookLM con el prompt «Teoría interactiva en HTML». En la pestaña Leer se ejecuta con sus controles, se revisan sus errores y comprobaciones, y Claude puede auditar su lógica.</p><div class="row"><label class="btn p" for="f-htmlfile">Cargar archivo .html</label><input type="file" id="f-htmlfile" accept=".html,.htm,.txt,text/html,text/plain" class="vh"><span class="hint">o pega el código abajo</span></div><textarea class="mono" id="f-html" data-f="html" rows="7" spellcheck="false" placeholder="<!DOCTYPE html> …">'+esc(p.html)+'</textarea><div class="msg" id="cnt-html">'+(p.html?Math.round(p.html.length/1024)+" KB":"Vacío")+'</div>'+(p.html?'<div class="row"><button class="btn s" data-act="tab" data-v="leer">Ver en Leer</button><button class="btn s" data-act="dlnbhtml">Descargar .html</button></div>':"")+
     '<h2>4. Sube la infografía de NotebookLM</h2>'+nbInfoBox(t,p,"estudiar")+
-    '<h2>5. Resumen en audio</h2><label class="chk"><input type="checkbox" data-act="ruta" data-v="audio"'+((p.ruta||{}).audio?" checked":"")+'> Ya escuché el resumen en audio de este tema</label>'+
-    '<h2>6. Tus notas</h2><textarea id="f-notas" data-f="notas" rows="6" placeholder="Dudas, ideas propias, observaciones de planta o de banca para el post">'+esc(p.notas)+'</textarea></div></div>';
+    '<h2>5. Diapositivas de NotebookLM</h2>'+slidesBox(t,p)+'<h2>6. Resumen en audio</h2><label class="chk"><input type="checkbox" data-act="ruta" data-v="audio"'+((p.ruta||{}).audio?" checked":"")+'> Ya escuché el resumen en audio de este tema</label>'+
+    '<h2>7. Tus notas</h2><textarea id="f-notas" data-f="notas" rows="6" placeholder="Dudas, ideas propias, observaciones de planta o de banca para el post">'+esc(p.notas)+'</textarea></div></div>';
 }
 const QCHAT=["Explícame la intuición antes de la fórmula","¿Qué errores comunes debo evitar?","Dame un ejemplo en minería o cemento y otro en banca","Hazme 5 preguntas de examen y corrígeme","¿Qué debería practicar en el notebook?"];
 function bubbles(p){return p.chat.map(m=>'<div class="bub '+(m.role==="user"?"u":"a")+'">'+(m.role==="user"?esc(m.content):md(m.content))+'</div>').join("")}
@@ -803,12 +804,12 @@ function paneLinkedin(t,p){ensurePngs(t.id);
     '<details><summary>Guion de infografía para tu plantilla de 13 láminas</summary><div class="row"><button class="btn" data-act="genguion">'+(p.guion.trim()?"Volver a generar":"Generar guion con Claude")+'</button><button class="btn" data-act="copy" data-from="f-guion">Copiar</button></div>'+
     '<textarea id="f-guion" data-f="guion" rows="9" placeholder="Título y puntos de cada lámina">'+esc(p.guion)+'</textarea></details></div></div>';
 }
-const FILES=[["nb","Proyecto en notebook","practica.ipynb"],["inf","Informe de NotebookLM","informe-notebooklm.md"],["htm","Teoría HTML de NotebookLM","teoria.html"],["ig1","Infografía de NotebookLM","infografia-notebooklm.png"],["lec","Lección de Claude","leccion-claude.md"],["ig2","Infografía de Claude","infografia-claude.png"],["res","Resumen de Claude","resumen-claude.md"],["doc","Documento para LinkedIn","linkedin.html"]];
+const FILES=[["nb","Proyecto en notebook","practica.ipynb"],["inf","Informe de NotebookLM","informe-notebooklm.md"],["htm","Teoría HTML de NotebookLM","teoria.html"],["ig1","Infografía de NotebookLM","infografia-notebooklm.png"],["lec","Lección de Claude","leccion-claude.md"],["ig2","Infografía de Claude","infografia-claude.png"],["res","Resumen de Claude","resumen-claude.md"],["doc","Documento para LinkedIn","linkedin.html"],["apa","Documento en formato APA (PDF)","documento-apa.pdf"],["apamd","Texto del documento en APA","documento-apa.md"],["sld","Diapositivas de NotebookLM (PDF)","diapositivas-notebooklm.pdf"],["sldmd","Diapositivas revisadas por Claude","diapositivas.md"]];
 function paneRepo(t,p){ensurePngs(t.id);
   const repo=S.cfg.repo.replace(/\/+$/,""),br=S.cfg.branch||"main",f=folder(t);
   const gh=repo.match(/github\.com\/([^/]+\/[^/]+)/);
   return nbProjBox(t,p)+'<div><h2>Archivos de este tema en GitHub</h2><p class="hint">Carpeta del tema: <code>'+esc(f)+'</code>. Cada «Descargar» guarda el archivo con el nombre exacto que va en GitHub: súbelo tal cual y marca la casilla. Los gráficos del paso 3 van en la subcarpeta <code>graficos</code>.</p></div>'+
-    '<div class="box"><div class="row" style="justify-content:space-between"><b>Todo el tema de una vez</b><span class="hint">'+FILES.filter(x=>p.files[x[0]]).length+' de '+FILES.length+' marcados</span></div><div class="row"><button class="btn" data-act="dlall">Descargar todo (.zip)</button><a class="btn" href="'+esc(repo+"/upload/"+br+"/"+f)+'" rel="noopener">Subir todo a GitHub</a></div><p class="hint">Baja en un .zip todos los archivos que ya tienes del tema, con sus nombres exactos. Descomprímelo y sube los archivos juntos en «Subir todo a GitHub».</p></div>'+
+    '<div class="box"><div class="row" style="justify-content:space-between"><b>Todo el tema de una vez</b><span class="hint">'+FILES.filter(x=>p.files[x[0]]).length+' de '+FILES.length+' marcados</span></div><div class="row"><button class="btn" data-act="dlall">Descargar todo (.zip)</button><a class="btn" href="'+esc(repo+"/upload/"+br+"/"+f)+'" rel="noopener">Subirlos a mano</a></div>'+docGhLine(t,p)+'<p class="hint">'+(docsOn()?"Con «Subir todo a GitHub», Claude sube el PDF en APA, su texto, las diapositivas y los demás archivos del tema, y actualiza el README de la carpeta. El notebook de práctica se sube aparte, arriba, porque antes se prueba con Python. ":"")+'También puedes bajar todo en un .zip y subirlo a mano con «Subirlos a mano».</p></div>'+
     '<div class="files">'+FILES.map(x=>x[0]==="htm"?[x[0],x[1],htmlName(t)]:x).map(x=>'<div class="file"><input type="checkbox" id="fl-'+x[0]+'" data-file="'+x[0]+'"'+(p.files[x[0]]?" checked":"")+'><label for="fl-'+x[0]+'"><strong>'+x[1]+'</strong><div class="path">'+esc(f+"/"+x[2])+'</div></label><div class="acts">'+
       '<a class="btn s" href="'+esc(repo+"/upload/"+br+"/"+f)+'" rel="noopener">Subir a GitHub</a>'+
       '<a class="btn s" href="'+esc(repo+"/blob/"+br+"/"+f+"/"+x[2])+'" rel="noopener">Ver archivo</a>'+
@@ -819,6 +820,10 @@ function paneRepo(t,p){ensurePngs(t.id);
       (x[0]==="ig2"?(p.infoClaude?'<button class="btn s" data-act="rdl" data-v="ig2">Descargar</button>':'<button class="btn s" data-act="tab" data-v="graficos">Generarla primero</button>'):"")+
       (x[0]==="lec"?(p.leccion.trim()?'<button class="btn s" data-act="rdl" data-v="lec">Descargar</button>':'<button class="btn s" data-act="tab" data-v="leer">Escribirla primero</button>'):"")+
       (x[0]==="doc"?(p.post.trim()?'<button class="btn s" data-act="rdl" data-v="doc">Descargar</button>':'<button class="btn s" data-act="tab" data-v="linkedin">Redactar el post primero</button>'):"")+
+      (x[0]==="apa"?(docReady(t,p)?'<button class="btn s" data-act="docsave">Descargar</button>':'<button class="btn s" data-act="tab" data-v="linkedin">Armarlo primero</button>'):"")+
+      (x[0]==="apamd"&&p.docTxt.trim()&&p.docFmt===DOCFMT?'<button class="btn s" data-act="rdl" data-v="apamd">Descargar</button>':"")+
+      (x[0]==="sld"?(slidesGet(p)?'<button class="btn s" data-act="rdl" data-v="sld">Descargar</button>':'<button class="btn s" data-act="tab" data-v="estudiar">Subirlas primero</button>'):"")+
+      (x[0]==="sldmd"&&slidesOk(p)?'<button class="btn s" data-act="rdl" data-v="sldmd">Descargar</button>':"")+
       '</div></div>').join("")+'</div>'+
     '<div class="row"><a class="btn" href="'+esc(repo+"/tree/"+br+"/"+f)+'" rel="noopener">Ver carpeta del tema</a><a class="btn" href="'+esc(repo)+'" rel="noopener">Abrir repositorio</a><a class="btn" href="#ajustes">Cambiar repositorio</a></div>';
 }
@@ -2282,8 +2287,8 @@ async function zipBlob(files){const enc=new TextEncoder(),parts=[],cen=[];let of
     cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+u.length}
   const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
   return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:"application/zip"})}
-async function topicFiles(t){const p=peek(t.id),out=[];
-  if(nbInfo(p)){const s=await nbProjText(t,"ipynb");if(s)out.push({name:"practica.ipynb",data:s})}
+async function topicFiles(t,noNb){const p=peek(t.id),out=[];
+  if(!noNb&&nbInfo(p)){const s=await nbProjText(t,"ipynb");if(s)out.push({name:"practica.ipynb",data:s})}
   if(p.fuente.trim())out.push({name:"informe-notebooklm.md",data:"# "+t.name+"\n\n"+p.fuente});
   {const s=nbHtml(p);if(s)out.push({name:htmlName(t),data:withTema(withTitle(s,t),t)})}
   {const s=nbPostSrc(p);if(s){let bl=await imgBlob(s);if(!/png/.test(bl.type))bl=await toPng(bl);out.push({name:"infografia-notebooklm.png",data:bl})}}
@@ -2291,6 +2296,9 @@ async function topicFiles(t){const p=peek(t.id),out=[];
   {const s=infoClSrc(p);if(s)out.push({name:"infografia-claude.png",data:await imgBlob(s)})}
   if(p.resumen.trim())out.push({name:"resumen-claude.md",data:p.resumen});
   if(p.post.trim()||p.resumen.trim()||p.leccion.trim()){try{out.push({name:"linkedin.html",data:await liDoc(t,"",true)})}catch(e){}}
+  if(p.docTxt.trim()&&p.docFmt===DOCFMT){try{const k=docSaveKey(t,p),c=DOCBLOB[t.id];out.push({name:"documento-apa.pdf",data:c&&c.k===k?c.blob:(await docPdf(t)).blob})}catch(e){}out.push({name:"documento-apa.md",data:p.docTxt})}
+  {const sl=slidesGet(p);if(sl){try{out.push({name:"diapositivas-notebooklm.pdf",data:await slidesPdfBlob(sl)})}catch(e){}}}
+  if(String(p.slidesTxt||"").trim())out.push({name:"diapositivas.md",data:p.slidesTxt});
   return out}
 function nbViewHtml(t,nb){const P=pal(t.an),A=x=>[].concat(x||[]).join("");
   const out=o=>{if(o.output_type==="stream")return '<pre class="o'+(o.name==="stderr"?" e":"")+'">'+esc(A(o.text))+'</pre>';
@@ -2581,7 +2589,7 @@ function artBody(p){return String(p.resumen||"").replace(/^\s*#\s+.+(\n|$)/,"").
 function artFix(rev){const s=String(rev||""),i=s.search(/#+\s*Versión corregida/i);if(i<0)return "";const a=s.indexOf("```",i);if(a<0)return "";const nl=s.indexOf("\n",a),b=s.lastIndexOf("```");return nl>0&&b>nl?s.slice(nl+1,b).trim():""}
 function withNbLinkArt(t,s){s=String(s||"").trim();const u=colabUrl(t),nl=liNbLine(t);if(!s||!u||s.includes(u))return s;
   if(/https?:\/\/colab\.research\.google\.com\/\S+/.test(s))return s.replace(/https?:\/\/colab\.research\.google\.com\/[^\s)\]»]+/g,u);
-  const L=s.split("\n");let k=L.findIndex(l=>/^#{2,3}\s+.*pr[aá]ctic/i.test(l));
+  const L=s.split("\n");let k=L.findIndex(l=>/^#{2,3}\s+.*notebook/i.test(l));if(k<0)k=L.findIndex(l=>/^#{2,3}\s+.*pr[aá]ctica(\s|$)/i.test(l));
   if(k>=0){L.splice(k+1,0,"",nl,"");return L.join("\n").replace(/\n{3,}/g,"\n\n").trim()}
   k=L.findIndex(l=>/^#{2,3}\s+(\d+[.)]\s*)?referencias/i.test(l));if(k<0)k=L.length;
   L.splice(k,0,"","## Cómo practicarlo","",nl,"");return L.join("\n").replace(/\n{3,}/g,"\n\n").trim()}
@@ -2738,61 +2746,74 @@ function nlBox(){const n=S.cfg.nlName||NLDEF.name,d=S.cfg.nlDesc||NLDEF.desc;
   '<ol class="listeps"><li>Créalo una sola vez desde la computadora: en LinkedIn, «Escribir artículo» → «Gestionar» → «Crear boletín».</li><li>Pega el nombre y la descripción, elige la frecuencia (por ejemplo, semanal) y sube el logo.</li><li>Desde entonces, en cada artículo eliges tu boletín junto a tu nombre y se publica como edición.</li><li>Al publicar la primera edición, LinkedIn invita a tus contactos y seguidores a suscribirse.</li></ol></details>'}
 function renderKeep(){const el=$("#msg"),tx=el?el.textContent:"",er=!!(el&&el.classList.contains("err"));render();if(tx)note(tx,er)}
 function liFormat(){const f=S.cfg.liFormat;return f==="art"||f==="post"?f:"doc"}
-function liFmtBar(){const f=liFormat(),H={doc:"Documento PDF de al menos 20 páginas con todo el tema explicado en detalle; se publica desde el celular.",art:"Artículo con portada, títulos e infografías dentro, en tu perfil o tu boletín; se escribe desde la computadora.",post:"Hasta 3 000 caracteres con las infografías adjuntas; se publica desde el celular."};
+function liFmtBar(){const f=liFormat(),H={doc:"Documento PDF en formato APA, con portada, índice, todo el tema explicado en detalle, las infografías y las diapositivas; se publica desde el celular.",art:"Artículo con portada, títulos e infografías dentro, en tu perfil o tu boletín; se escribe desde la computadora.",post:"Hasta 3 000 caracteres con las infografías adjuntas; se publica desde el celular."};
   return '<div class="liseg"><div class="seg" role="group" aria-label="Formato de la publicación">'+[["doc","Documento PDF"],["art","Artículo o boletín"],["post","Post"]].map(x=>'<button data-act="lifmt" data-v="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>').join("")+'</div><span class="hint">'+H[f]+'</span></div>'}
 function pubBanner(p){return p.pub?'<div class="pubban"><span class="pill pl">Publicado el '+esc(fdate(new Date(p.pub+"T12:00:00")))+'</span>'+(p.pubUrl?'<a class="btn s" href="'+esc(p.pubUrl)+'" rel="noopener">Ver la publicación</a>':"")+'<button class="btn s" data-act="unpub">Marcar como no publicado</button></div>':""}
-/* ---------- Documento PDF para LinkedIn ---------- */
-let DOCRUN="",DOCSTEP="";
-const DOCW=1080,DOCH=1350,DOCV="2",DOCREV="1",DOCMIN=20,DOCF="Helvetica, Arial, sans-serif";
+/* ---------- Documento PDF en formato APA para LinkedIn ---------- */
+let DOCRUN="",DOCSTEP="";const DOCBLOB={};
+const DOCW=1080,DOCH=1398,DOCV="3",DOCREV="2",DOCMIN=20,DOCFMT="apa1";
+const DOCF='"Times New Roman", Tinos, "Liberation Serif", "Noto Serif", Georgia, serif',DOCSANS="Helvetica, Arial, sans-serif";
+const AP={M:127,TOP:127,BOT:1306,BS:42,LH:84,IND:64,NS:36,NLH:54,TS:38,TLH:64};
 const DOCPARTS=[
-  ["Inicio","# un título de como mucho 70 caracteres que diga la idea principal; una entradilla de dos o tres líneas; ## 1. Resumen ejecutivo (de 6 a 8 viñetas con las ideas que hay que llevarse, cada una de una o dos frases); ## 2. Por qué importa (el problema que resuelve y dónde aparece en la práctica); ## 3. Lo que necesitas saber antes (los prerrequisitos, explicados en breve); ## 4. La idea central (la intuición antes que la fórmula, con una analogía si ayuda)",800,1100],
-  ["Conceptos clave","## 5. Conceptos clave, uno por uno: un ### 5.1, ### 5.2… por cada concepto esencial del tema, de lo básico a lo avanzado (entre 5 y 8 conceptos). En cada uno, en este orden y con la etiqueta en negrita al inicio del párrafo: **Qué es.** la definición precisa; **Cómo funciona.** el mecanismo paso a paso; un recuadro «> **Fórmula:**» en texto plano con símbolos Unicode y lo que significa cada símbolo; **Ejemplo.** un ejemplo numérico corto resuelto paso a paso; **Cuándo falla.** supuestos y límites",1500,1900],
-  ["Método y aplicaciones","## 6. El método paso a paso (lista numerada con lo que se hace en cada paso y por qué); ## 7. Ejemplo resuelto completo (un caso de principio a fin, con números y la interpretación del resultado); ## 8. Cómo se implementa en Python (las librerías y funciones clave y uno o dos bloques de código de como mucho 15 líneas, con comentarios en español); ## 9. Aplicaciones en minería y cemento; ## 10. Aplicaciones en banca",1100,1400],
-  ["Cierre","## 11. Errores comunes y buenas prácticas (cada error con por qué ocurre y cómo evitarlo); ## 12. Preguntas de repaso (de 6 a 8 preguntas, cada una con su respuesta explicada debajo en un párrafo que empiece con «**Respuesta:**»); ## 13. Glosario (de 10 a 15 términos, en lista, con «**término:** definición»); ## 14. Notebook de práctica (qué resuelve el notebook del tema, sección por sección); ## 15. Referencias",900,1200]];
+  ["Inicio","# un título de como mucho 70 caracteres que diga la idea principal; ## Resumen: un solo párrafo de 150 a 220 palabras, sin viñetas ni citas, con el objetivo del documento, lo que explica y la conclusión principal, y debajo, en una línea aparte, «*Palabras clave:*» seguido de 4 a 6 términos en minúscula separados por comas; ## Introducción: el problema que resuelve el tema, por qué importa en la práctica, el objetivo del documento y cómo está organizado, con un ### Ideas clave del documento de 6 a 8 viñetas de una o dos frases; ## Fundamentos, con ### Lo que necesitas saber antes (los prerrequisitos, explicados en breve) y ### La idea central (la intuición antes que la fórmula, con una analogía de planta o de banca)",900,1200],
+  ["Conceptos clave","## Conceptos clave: un ### por cada concepto esencial del tema, de lo básico a lo avanzado (entre 5 y 8 conceptos), con el nombre del concepto como título. En cada uno, en este orden y con la etiqueta en negrita al inicio del párrafo: **Qué es.** la definición precisa; **Cómo funciona.** el mecanismo paso a paso; un recuadro «> **Fórmula:**» en texto plano con símbolos Unicode y lo que significa cada símbolo; **Ejemplo.** un ejemplo numérico corto resuelto paso a paso; **Cuándo falla.** supuestos y límites",1500,1900],
+  ["Método y aplicaciones","## Método, con ### Procedimiento paso a paso (lista numerada con lo que se hace en cada paso y por qué), ### Ejemplo resuelto (un caso de principio a fin, con números y la interpretación del resultado) e ### Implementación en Python (las librerías y funciones clave y uno o dos bloques de código de como mucho 15 líneas, con comentarios en español); ## Aplicaciones, con ### Minería y cemento y ### Banca",1100,1400],
+  ["Cierre","## Errores comunes y buenas prácticas (cada error con por qué ocurre y cómo evitarlo); ## Preguntas de repaso (de 6 a 8 preguntas, cada una con su respuesta explicada debajo en un párrafo que empiece con «**Respuesta:**»); ## Glosario (de 10 a 15 términos, en lista, con «**término:** definición»); ## Notebook de práctica (qué resuelve el notebook del tema, sección por sección); ## Conclusiones (de 150 a 250 palabras: lo esencial del tema y cómo seguir aprendiendo); ## Referencias",1000,1300]];
 function mdTitle(s){const m=String(s||"").match(/^\s*#\s+(.+)$/m);return m?m[1].replace(/[*_`]/g,"").trim():""}
 function mdBody(s){return String(s||"").replace(/^\s*#\s+.+(\n|$)/,"").trim()}
 function mdLead(s){const b=mdBody(s),i=b.search(/\n#{1,6}\s/);return (i>=0?b.slice(0,i):b).replace(/[*_`>#]/g,"").replace(/\s+/g," ").trim()}
 function docTitle(t,p){return mdTitle(p.docTxt)||artTitle(p)||ttl(t)}
-function docRevOk(t,p){const s=p.docTxt.trim();return !!(s&&p.docRevOf===hashStr(s)+":d"+DOCREV)}
+function docRevOk(t,p){const s=p.docTxt.trim();return !!(s&&p.docFmt===DOCFMT&&p.docRevOf===hashStr(s)+":d"+DOCREV)}
 function docReady(t,p){const s=p.docTxt.trim();return !!(s&&docRevOk(t,p)&&p.docNota.trim()&&p.docNotaOf===hashStr(s))}
 function docDraftGet(p){try{const d=p.docDraft?JSON.parse(p.docDraft):null;if(d&&d.v===DOCREV&&Array.isArray(d.parts))return d}catch(e){}return {v:DOCREV,parts:[]}}
+function docNeedTxt(p){return !p.docTxt.trim()||p.docFmt!==DOCFMT}
 function docPostText(t,p){return p.docNota.trim()?withNbLink(t,p.docNota):""}
-function docSaveKey(t,p){return hashStr(["d",DOCV,liImgKey(t,p),hashStr(p.docTxt.trim()),S.cfg.nlName||"",S.cfg.liName||"",S.cfg.liHead||""].join("|"))}
+function docSaveKey(t,p){return hashStr(["d",DOCV,liImgKey(t,p),hashStr(p.docTxt.trim()),slidesKey(p),hashStr(p.slidesTxt||""),S.cfg.nlName||"",S.cfg.liName||"",S.cfg.liHead||"",docAuthor(),p.docAt||""].join("|"))}
 function docSavedInfo(p){const a=String(p.docSaved||"").split("|");return {k:a[0]||"",pages:+a[1]||0,mb:a[2]||""}}
 function docFileName(t,p){const s=docTitle(t,p).normalize("NFC").replace(/[^\p{L}\p{N} ,.()-]/gu," ").replace(/\s+/g," ").trim().slice(0,90).trim();return (s||slug(t.name))+".pdf"}
-function docTodo(t,p){const a=[];
+function docAuthor(){return String(S.cfg.docAuthor||"").trim()||"Carlos Fabrishio Venegas Arana"}
+function docDateTxt(p){try{return new Date(p.docAt||Date.now()).toLocaleDateString("es-PE",{day:"numeric",month:"long",year:"numeric"})}catch(e){return fdate(new Date())}}
+function docRunHead(t){const s=t.name.toUpperCase();return s.length>50?s.slice(0,49).replace(/\s+\S*$/,"")+"…":s}
+function docTodo(t,p){const a=[],sl=slidesGet(p);
   if(!p.infoClaude)a.push("Diseña la infografía de Claude (tarda unos minutos).");
   if(!nbInfo(p)&&hasStudy(t,p))a.push("Crea el notebook de práctica y lo manda a probar con Python y subir a GitHub, para tener su enlace (es el paso más largo).");
-  if(!p.docTxt.trim())a.push("Analiza todo el material del tema (informe y teoría de NotebookLM, lección, artículo, tarjetas, cuestionario y notebook) y escribe el documento en "+DOCPARTS.length+" partes: resumen, conceptos uno por uno con fórmulas y ejemplos, método, ejemplo resuelto, código en Python, aplicaciones, errores comunes, preguntas de repaso, glosario y referencias.");
-  if(!docRevOk(t,p))a.push("Revisa el documento (exactitud, cuentas de los ejemplos, citas y coherencia con las infografías) y aplica las correcciones.");
+  if(sl&&!slidesOk(p))a.push("Lee las "+sl.imgs.length+" diapositivas de NotebookLM: transcribe, explica y revisa cada una.");
+  if(docNeedTxt(p))a.push("Analiza todo el material del tema (informe y teoría de NotebookLM"+(sl?", diapositivas":"")+", lección, artículo, tarjetas, cuestionario y notebook) y escribe el documento en formato APA, en "+DOCPARTS.length+" partes: resumen y palabras clave, introducción, fundamentos, conceptos uno por uno con fórmulas y ejemplos, método, ejemplo resuelto, código en Python, aplicaciones, errores comunes, preguntas de repaso, glosario, conclusiones y referencias.");
+  if(!docRevOk(t,p))a.push("Revisa el documento (exactitud, cuentas de los ejemplos, citas y referencias APA, coherencia con las infografías) y aplica las correcciones.");
   if(!p.docNota.trim()||p.docNotaOf!==hashStr(p.docTxt.trim()))a.push("Escribe el texto del post, con el enlace del notebook.");
-  a.push("Arma el PDF de al menos "+DOCMIN+" páginas (portada, índice, el documento y las infografías) y lo guarda en tu dispositivo.");return a}
+  a.push("Arma el PDF con letra grande: portada llamativa, resumen, índice, el documento en APA, las infografías como figuras"+(sl?" y las diapositivas en un apéndice":"")+", y lo guarda en tu dispositivo.");
+  if(docsOn())a.push("Sube a GitHub el PDF, su texto"+(sl?", las diapositivas":"")+" y los demás archivos del tema.");
+  return a}
+function docSrcRule(t){const p=peek(t.id),has=!!(p.fuente.trim()||NBLEC[t.id]||htmlText(p));
+  return "\nCÓMO USAR LAS FUENTES: "+(has?"une dos bases: el material de NotebookLM de arriba (informe, teoría en HTML y diapositivas, que salen de los libros del cuaderno) y tu propia investigación. Lleva al texto las ideas, fórmulas y datos importantes del cuaderno; lo que el cuaderno no cubre, complétalo con tu investigación directamente y sin marcas de vacío; corrige sus errores dentro de la explicación sin anunciarlo.":"todavía no hay material de NotebookLM: escribe desde tu investigación.")+CITAS+
+  "NORMAS APA 7 (edición en español): cita en el texto con autor y año, «(Apellido, año)» o «Apellido (año)», solo obras que estás seguro de que existen y que van en las referencias; lo que sale del material del cuaderno se atribuye al cuaderno, sin inventar autor ni año. La sección «## Referencias» lleva una entrada por párrafo, sin viñetas, en orden alfabético por el apellido del primer autor y con el formato APA 7: libro «Apellido, I. (año). *Título del libro* (2.ª ed.). Editorial.»; artículo «Apellido, I., y Apellido, I. (año). Título del artículo. *Nombre de la Revista*, *volumen*(número), páginas. https://doi.org/…». Pon el DOI o la URL solo si estás seguro de ellos. Incluye también las lecturas del cuaderno que por su título traten el tema, con su título exacto en cursiva, y autor y año solo si los conoces con seguridad: "+srcTitles(t)+". Nunca pongas enlaces de NotebookLM.\n"}
 function docBase(t){const p=peek(t.id),nbI=nbInfo(p),it=x=>typeof x==="string"?x:(x&&(x.t||x.title||x.name))||"";
   const cards=(Array.isArray(p.cards)?p.cards:[]).slice(0,40).map(c=>"- "+(c.p||c.q||"")+" → "+(c.r||c.a||"")).join("\n");
   const quiz=(Array.isArray(p.quiz)?p.quiz:[]).slice(0,20).map(q=>"- "+(q.q||q.p||"")+(Array.isArray(q.o)&&q.o[q.c]!=null?" Respuesta: "+q.o[q.c]+".":"")+(q.e?" "+q.e:"")).join("\n");
   return REGLAS+"\n\n"+ctx(t)+guiaCtx(t)+
     (p.leccion.trim()?"\nLECCIÓN VERIFICADA POR CLAUDE (base técnica):\n"+p.leccion.slice(0,16000)+"\n":"")+
+    (p.slidesTxt.trim()?"\nDIAPOSITIVAS DE NOTEBOOKLM DEL TEMA, TRANSCRITAS Y REVISADAS POR CLAUDE (usa su contenido y respeta sus correcciones):\n"+p.slidesTxt.slice(0,16000)+"\n":"")+
     (p.resumen.trim()?"\nARTÍCULO YA REDACTADO DEL TEMA:\n"+p.resumen.slice(0,10000)+"\n":"")+
     (cards?"\nTARJETAS DE ESTUDIO DEL TEMA:\n"+cards.slice(0,5000)+"\n":"")+
     (quiz?"\nCUESTIONARIO DEL TEMA:\n"+quiz.slice(0,5000)+"\n":"")+
     (nbI?"\nNOTEBOOK DE PRÁCTICA DEL TEMA (secciones): "+(Array.isArray(nbI.idx)?nbI.idx.map(it).filter(Boolean).join("; "):"")+(nbI.ds?". Datos de Kaggle: "+nbI.ds:"")+"\n":"")+
-    (nbUsesFix(p)&&p.infoNbFixRev?"\nLO QUE CLAUDE COMPLETÓ EN LA INFOGRAFÍA DE NOTEBOOKLM:\n"+p.infoNbFixRev.slice(0,3000)+"\n":"")+pubRule(t)}
+    (nbUsesFix(p)&&p.infoNbFixRev?"\nLO QUE CLAUDE COMPLETÓ EN LA INFOGRAFÍA DE NOTEBOOKLM:\n"+p.infoNbFixRev.slice(0,3000)+"\n":"")+docSrcRule(t)}
 function docPrev(parts){const all=parts.join("\n\n");if(all.length<=18000)return all;
   return "ÍNDICE DE LO YA ESCRITO:\n"+all.split("\n").filter(l=>/^#{1,3}\s/.test(l)).join("\n")+"\n\nFINAL DE LO YA ESCRITO:\n"+all.slice(-9000)}
-function docPartPrompt(t,k,prev){const P=DOCPARTS[k],nl=liNbLine(t),last=k===DOCPARTS.length-1;
-  return docBase(t)+"\nTAREA: escribe la parte "+(k+1)+" de "+DOCPARTS.length+" («"+P[0]+"») de un documento PDF sobre «"+ttl(t)+"» que se publica en LinkedIn como documento. El documento completo explica el tema con mucho detalle y de forma muy estructurada, en lenguaje sencillo: quien lo lea debe entender cada concepto sin abrir nada más. Analiza todo el material de arriba (informe y teoría de NotebookLM, lección, artículo, tarjetas, cuestionario y notebook) y no afirmes nada que no esté respaldado por ese material o por tu conocimiento verificado.\n"+
-    (prev?"PARTES YA ESCRITAS (no repitas lo que ya dicen y sigue su numeración):\n\"\"\"\n"+prev+"\n\"\"\"\n":"")+
+function docPartPrompt(t,k,prev){const P=DOCPARTS[k],nl=liNbLine(t),last=k===DOCPARTS.length-1,sl=!!slidesGet(peek(t.id));
+  return docBase(t)+"\nTAREA: escribe la parte "+(k+1)+" de "+DOCPARTS.length+" («"+P[0]+"») de un documento académico en formato APA 7 (edición en español) sobre «"+ttl(t)+"», que se publica en LinkedIn como documento PDF. El documento explica el tema con mucho detalle y de forma muy estructurada, en lenguaje sencillo: quien lo lea debe entender cada concepto sin abrir nada más. Analiza todo el material de arriba (informe y teoría de NotebookLM"+(sl?", diapositivas":"")+", lección, artículo, tarjetas, cuestionario y notebook), aprovecha todo lo que aporte y no afirmes nada que no esté respaldado por ese material o por tu conocimiento verificado.\n"+
+    (prev?"PARTES YA ESCRITAS (no repitas lo que ya dicen):\n\"\"\"\n"+prev+"\n\"\"\"\n":"")+
     "ESTA PARTE CONTIENE: "+P[1]+".\nExtensión de esta parte: entre "+P[2]+" y "+P[3]+" palabras.\n"+
-    (last?(nl?"En «14. Notebook de práctica» incluye esta línea exactamente igual: «"+nl+"». ":"")+"Cierra con «## 15. Referencias» siguiendo las reglas de referencias de arriba.\n":"No incluyas referencias en esta parte: van en la última.\n")+
-    "Formato Markdown: títulos con ## y ###, párrafos cortos, listas, negritas para las ideas clave y, donde ayude, recuadros con un bloque de cita que empiece con «> **Idea clave:**», «> **Fórmula:**» o «> **Error común:**». Fórmulas en texto plano con símbolos Unicode (por ejemplo κ(A) = ‖A‖·‖A⁻¹‖), nunca LaTeX. Sin tablas (usa listas). Voz didáctica, sin opiniones ni vivencias personales, sin hablar de Fabrishio y sin marcas para completar. Devuelve solo esta parte, empezando por su primer título."}
+    (last?(nl?"En «## Notebook de práctica» incluye esta línea exactamente igual: «"+nl+"». ":"")+"Cierra con «## Referencias» según las normas APA de arriba.\n":"No escribas la sección de referencias: va en la última parte. Sí cita en el texto con autor y año cuando corresponda.\n")+
+    "Formato Markdown: ## para los títulos de nivel 1 y ### para los de nivel 2, sin numerarlos; #### solo si hace falta un nivel 3. En los títulos, mayúscula solo en la primera palabra y en los nombres propios. Párrafos de 3 a 6 oraciones, listas cuando ayuden, negritas solo para las etiquetas al inicio de párrafo y las ideas clave, y donde ayude un recuadro con un bloque de cita que empiece con «> **Idea clave:**», «> **Fórmula:**» o «> **Error común:**». Fórmulas en texto plano con símbolos Unicode (por ejemplo κ(A) = ‖A‖·‖A⁻¹‖), nunca LaTeX. Sin tablas (usa listas) y sin figuras: las infografías"+(sl?" y las diapositivas":"")+" las agrega el PDF. Tercera persona y voz didáctica, sin opiniones ni vivencias personales, sin hablar de Fabrishio y sin marcas para completar. Devuelve solo esta parte, empezando por "+(k===0?"«# » y el título.":"su primer título.")}
 function docMorePrompt(t,n){const p=peek(t.id);
-  return docBase(t)+"\nDOCUMENTO ACTUAL:\n\"\"\"\n"+docPrev([p.docTxt])+"\n\"\"\"\nTAREA: el documento ocupa "+n+" páginas y debe tener al menos "+DOCMIN+". Escribe una sección nueva «## Ejercicios resueltos» con 5 o 6 ejercicios del tema que no repitan los ejemplos del documento; cada uno con «**Enunciado.**», «**Solución.**» paso a paso con números y «**Qué muestra.**». Entre 1 000 y 1 400 palabras, en Markdown, con fórmulas en texto plano con símbolos Unicode, sin LaTeX ni tablas. Devuelve solo esa sección."}
+  return docBase(t)+"\nDOCUMENTO ACTUAL:\n\"\"\"\n"+docPrev([p.docTxt])+"\n\"\"\"\nTAREA: el documento ocupa "+n+" páginas y debe tener al menos "+DOCMIN+". Escribe una sección nueva «## Ejercicios resueltos» con 5 o 6 ejercicios del tema que no repitan los ejemplos del documento, cada uno con un título ### y con «**Enunciado.**», «**Solución.**» paso a paso con números y «**Qué muestra.**». Entre 1 000 y 1 400 palabras, en Markdown, con fórmulas en texto plano con símbolos Unicode, sin LaTeX ni tablas. Devuelve solo esa sección."}
 function docInsertMore(txt,more){const L=txt.split("\n"),k=L.findIndex(l=>/^##\s+(11\.|errores comunes)/i.test(l));if(k<0)return txt.trim()+"\n\n"+more.trim();L.splice(k,0,more.trim(),"");return L.join("\n")}
 async function docRevInput(t){const p=peek(t.id),list=postImgs(t,p);let imgs=[];
   try{for(const x of list){const v=await visionSet(x[0],1);imgs.push(...v.imgs)}const cap=await imgCaps();if(cap&&imgs.length>cap.maxCount)imgs=imgs.slice(0,cap.maxCount)}catch(e){imgs=[]}
-  return {imgs,prompt:REGLAS+"\n\n"+(p.leccion.trim()?"LECCIÓN VERIFICADA POR CLAUDE:\n"+p.leccion.slice(0,16000)+"\n":"")+ctx(t).slice(0,40000)+CITAS+"\nTÍTULOS DE LAS FUENTES DEL CUADERNO DE ESTE ÁMBITO: "+srcTitles(t)+"\nDOCUMENTO A REVISAR (Markdown):\n\"\"\"\n"+p.docTxt+"\n\"\"\"\n"+
-    (imgs.length?"IMÁGENES ADJUNTAS: "+(imgs.length>1?"la 1 es la infografía del cuaderno de NotebookLM y la 2 la infografía de Claude; las dos van dentro del documento.":"la infografía que va dentro del documento.")+"\n":"")+
-    "TAREA: revisa el documento como editor técnico exigente antes de publicarlo como PDF en LinkedIn: exactitud de cada afirmación, fórmula y número frente a la lección y el material; cuentas de los ejemplos bien hechas; coherencia con las infografías; citas y referencias verificables; nada inventado; sin marcas para completar. Devuelve SOLO un objeto JSON válido, sin texto antes ni después y sin bloques de código, con esta forma: {\"veredicto\": string, \"correcciones\": [{\"buscar\": string, \"reemplazar\": string, \"motivo\": string}]}. «buscar» debe ser un fragmento EXACTO y único del documento, copiado tal cual, de 20 a 300 caracteres; «reemplazar» es el texto corregido que va en su lugar; «motivo», una frase corta. Como mucho 20 correcciones; si no hace falta ninguna, devuelve la lista vacía."}}
+  return {imgs,prompt:REGLAS+"\n\n"+(p.leccion.trim()?"LECCIÓN VERIFICADA POR CLAUDE:\n"+p.leccion.slice(0,16000)+"\n":"")+ctx(t).slice(0,40000)+(p.slidesTxt.trim()?"\nDIAPOSITIVAS REVISADAS:\n"+p.slidesTxt.slice(0,8000)+"\n":"")+CITAS+"\nTÍTULOS DE LAS FUENTES DEL CUADERNO DE ESTE ÁMBITO: "+srcTitles(t)+"\nDOCUMENTO A REVISAR (Markdown):\n\"\"\"\n"+p.docTxt+"\n\"\"\"\n"+
+    (imgs.length?"IMÁGENES ADJUNTAS: "+(imgs.length>1?"la 1 es la infografía del cuaderno de NotebookLM y la 2 la infografía de Claude; las dos van dentro del documento como figuras.":"la infografía que va dentro del documento como figura.")+"\n":"")+
+    "TAREA: revisa el documento como editor técnico exigente antes de publicarlo como PDF en LinkedIn: exactitud de cada afirmación, fórmula y número frente a la lección y el material; cuentas de los ejemplos bien hechas; coherencia con las infografías; formato APA 7 (cada cita en el texto con su entrada en «Referencias», referencias completas, sin viñetas y en orden alfabético, títulos sin numerar); citas y referencias verificables; nada inventado; sin marcas para completar. Devuelve SOLO un objeto JSON válido, sin texto antes ni después y sin bloques de código, con esta forma: {\"veredicto\": string, \"correcciones\": [{\"buscar\": string, \"reemplazar\": string, \"motivo\": string}]}. «buscar» debe ser un fragmento EXACTO y único del documento, copiado tal cual, de 20 a 300 caracteres; «reemplazar» es el texto corregido que va en su lugar; «motivo», una frase corta. Como mucho 20 correcciones; si no hace falta ninguna, devuelve la lista vacía."}}
 function docApplyRev(t,text){const q=T(t.id);let txt=q.docTxt,j=null;try{const a=text.indexOf("{"),b=text.lastIndexOf("}");j=JSON.parse(text.slice(a,b+1))}catch(e){}
   if(!j){q.docRev="## Revisión de Claude\n\n"+String(text||"").trim();q.docRevOf=hashStr(txt.trim())+":d"+DOCREV;touch(t.id);return "revisé el documento"}
   const ok=[],no=[];
@@ -2803,41 +2824,70 @@ function docApplyRev(t,text){const q=T(t.id);let txt=q.docTxt,j=null;try{const a
   touch(t.id);return "revisé el documento y apliqué "+ok.length+(ok.length===1?" corrección":" correcciones")}
 function docNotaPrompt(t){const p=peek(t.id),secs=p.docTxt.split("\n").filter(l=>/^##\s/.test(l)).map(l=>l.replace(/^##\s+/,"")).join("; ");
   return REGLAS+"\n\nDOCUMENTO PDF QUE ACOMPAÑA AL POST (inicio):\n\"\"\"\n"+p.docTxt.slice(0,9000)+"\n\"\"\"\nSECCIONES DEL DOCUMENTO: "+secs+"\nTAREA: escribe el texto del post de LinkedIn que acompaña a este documento PDF. Entre 500 y 1 200 caracteres: un gancho de una o dos líneas con la idea central; una línea que diga qué trae el documento; de 3 a 5 líneas que empiecen con «→ » con lo que aprende quien lo lea; una pregunta abierta breve; y de 3 a 5 hashtags al final. Texto plano sin Markdown, sin emojis, sin opiniones ni vivencias personales, sin hablar de Fabrishio y sin marcas para completar. Devuelve solo el texto."}
-function docHtml(t,p){const F=artFiles(t,p).filter(f=>f.kind==="img");
+/* figuras: las infografías van como Figura 1 y 2, con su mención en el texto */
+function docFigs(t,p){const a=[],n=nbPostSrc(p),c=infoClSrc(p),fx=nbUsesFix(p);
+  if(n)a.push({src:n,title:fx?"Infografía del tema elaborada con NotebookLM y completada por Claude":"Infografía del tema elaborada con NotebookLM",note:"Infografía generada por NotebookLM a partir de las fuentes del cuaderno del ámbito "+t.an+" ("+t.aName+")."+(fx?" Claude completó lo que faltaba y corrigió sus errores.":""),call:"presenta una síntesis visual del tema elaborada con NotebookLM"});
+  if(c)a.push({src:c,title:"Infografía del tema elaborada por Claude",note:"Elaborada por Claude a partir del material del tema y revisada contra la lección.",call:"reúne en una sola vista los conceptos clave, el método y sus aplicaciones"});
+  return a}
+function docHtml(t,p){const F=docFigs(t,p);
   const d=new DOMParser().parseFromString('<div id="r">'+md(mdBody(p.docTxt))+'</div>',"text/html"),r=d.getElementById("r");
-  r.querySelectorAll("h2,h3,h4,h5,h6").forEach(h=>{const lv=+h.tagName[1];let n;if(lv<=3){n=d.createElement("h2");n.innerHTML=h.innerHTML}else if(lv===4){n=d.createElement("h3");n.innerHTML=h.innerHTML}else{n=d.createElement("p");const b=d.createElement("strong");b.innerHTML=h.innerHTML;n.appendChild(b)}h.replaceWith(n)});
+  r.querySelectorAll("h2,h3,h4,h5,h6").forEach(h=>{const lv=+h.tagName[1],n=d.createElement(lv<=3?"h2":lv===4?"h3":"h4");n.innerHTML=h.innerHTML;h.replaceWith(n)});
   r.querySelectorAll("table").forEach(tb=>{const hd=[...tb.querySelectorAll("thead th")].map(x=>x.textContent.trim()),ul=d.createElement("ul");
     tb.querySelectorAll("tbody tr").forEach(tr=>{const li=d.createElement("li");li.textContent=[...tr.children].map((c,i)=>(hd[i]?hd[i]+": ":"")+c.textContent.trim()).join(" · ");ul.appendChild(li)});(tb.closest(".tw")||tb).replaceWith(ul)});
   r.querySelectorAll("div.note").forEach(x=>{const q=d.createElement("blockquote");q.innerHTML=x.innerHTML;x.replaceWith(q)});
   r.querySelectorAll("span.mk").forEach(x=>x.replaceWith(d.createTextNode(x.textContent)));
-  const fig=f=>{const fi=d.createElement("figure"),im=d.createElement("img");im.src=f.src;im.alt=f.what.charAt(0).toUpperCase()+f.what.slice(1)+" sobre "+t.name;fi.appendChild(im);return fi};
-  const h2=[...r.querySelectorAll("h2")];
-  if(F[0]){const g=h2[1]||null;if(g)g.before(fig(F[0]));else r.appendChild(fig(F[0]))}
-  if(F[1]){const g=h2.find((h,i)=>i>1&&/concepto/i.test(h.textContent))||h2[Math.max(2,Math.floor(h2.length/3))];if(g)g.before(fig(F[1]));else r.appendChild(fig(F[1]))}
+  const h2=[...r.querySelectorAll("h2")],ix=h2.findIndex(h=>/^introducci/i.test(h.textContent.trim()));
+  const put=(f,i,g)=>{const pa=d.createElement("p");pa.textContent="La Figura "+i+" "+f.call+".";const fi=d.createElement("figure");fi.dataset.n=String(i);fi.dataset.title=f.title;fi.dataset.note=f.note;fi.dataset.src=f.src;
+    if(g){g.before(pa);g.before(fi)}else{r.appendChild(pa);r.appendChild(fi)}};
+  let i=0;
+  if(F[0]){i++;put(F[0],i,h2[ix>=0?ix+1:2]||null)}
+  if(F[1]){i++;put(F[1],i,h2.find(h=>/^m[eé]todo/i.test(h.textContent.trim()))||h2[Math.max(3,Math.floor(h2.length/2))]||null)}
   return r.innerHTML}
-function docCoverSvg(t,p,N){const P=pal(t.an),ti=docTitle(t,p),fs=ti.length>72?60:ti.length>48?70:82,lh=Math.round(fs*1.14),L=wrapTxt(ti,Math.floor(900/(fs*0.56))).slice(0,6),F="font-family:Helvetica,Arial,sans-serif;";
-  const y0=330,yl=y0+(L.length-1)*lh+100,nl=Math.max(0,Math.floor((1100-yl)/48));let LL=wrapTxt(mdLead(p.docTxt)||mdLead(p.resumen),Math.floor(900/(34*0.5)));
-  if(LL.length>nl){LL=LL.slice(0,nl);if(nl)LL[nl-1]=LL[nl-1].replace(/[\s,;:.]*\S*$/,"")+"…"}
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img" aria-label="Portada del documento"><rect width="1080" height="1350" style="fill:'+P.soft+'"/><rect width="22" height="1350" style="fill:'+P.acc+'"/>'+
-    '<text x="90" y="150" style="'+F+'font-size:26px;font-weight:700;letter-spacing:4px;fill:'+P.ink+'">'+esc((S.cfg.nlName||NLDEF.name).toUpperCase())+'</text>'+
-    '<text x="90" y="198" style="'+F+'font-size:26px;fill:#5a6275">Ámbito '+pad(t.an)+' · '+esc(t.aName)+' · Tema '+t.an+'.'+t.k+'</text>'+
-    L.map((l,i)=>'<text x="90" y="'+(y0+i*lh)+'" style="'+F+'font-size:'+fs+'px;font-weight:700;fill:#0e1a3c">'+esc(l)+'</text>').join("")+
-    LL.map((l,i)=>'<text x="90" y="'+(yl+i*48)+'" style="'+F+'font-size:34px;font-style:italic;fill:#3a3a3c">'+esc(l)+'</text>').join("")+
-    '<rect x="90" y="1150" width="110" height="8" style="fill:'+P.acc+'"/><text x="90" y="1212" style="'+F+'font-size:32px;font-weight:600;fill:#0e1a3c">'+esc(S.cfg.liName||"Fabrishio Venegas")+'</text>'+
-    '<text x="90" y="1254" style="'+F+'font-size:25px;fill:#5a6275">'+esc(S.cfg.liHead||"Científico de datos · Ingeniero industrial")+'</text>'+
-    '<text x="990" y="1254" text-anchor="end" style="'+F+'font-size:28px;font-weight:700;fill:'+P.acc+'">'+(N?N+" páginas · ":"")+'Desliza →</text></svg>'}
-function docFont(st,size){return (st.i?"italic ":"")+(st.b?"700 ":"400 ")+size+"px "+(st.m?"ui-monospace, Menlo, Consolas, monospace":DOCF)}
+/* portada: llamativa en el feed y con los datos de la página de título APA */
+function docHero(p){const sl=slidesGet(p);if(sl){const a=sl.imgs[0];return {src:"/_blob/"+a.id,wide:a.w>=a.h*1.15,ar:a.w/Math.max(1,a.h)}}const n=nbPostSrc(p);if(n)return {src:n,wide:false};const c=infoClSrc(p);return c?{src:c,wide:false}:null}
+function docChips(t,p){const sl=slidesGet(p),a=["Conceptos y fórmulas","Ejemplos resueltos","Código en Python","Minería, cemento y banca"];if(sl)a.push(sl.imgs.length+" diapositivas");if(nbInfo(p))a.push("Notebook en Colab");return a}
+function docCoverGeo(t,p){const ti=docTitle(t,p),fs=ti.length>80?64:ti.length>56?74:ti.length>34?84:96,lh=Math.round(fs*1.14),L=wrapTxt(ti,Math.max(10,Math.floor(900/(fs*0.56)))).slice(0,5);
+  const yT=300,yS=yT+(L.length-1)*lh+82,panel=Math.max(700,yS+96),hy=panel+12,hh=Math.max(260,1112-hy),hero=docHero(p),fh=hh-52,fw=hero&&hero.wide&&hero.ar?Math.min(900,Math.round(fh*hero.ar)):900;
+  return {ti,fs,lh,L,yT,yS,panel,hero,hy,hh,fx:Math.round((1080-fw)/2),fy:hy+26,fw,fh}}
+function docCoverSvg(t,p,N,raster){const g=docCoverGeo(t,p),P=pal(t.an),F="font-family:"+DOCF.replace(/"/g,"'")+";",SF="font-family:"+DOCSANS+";",nv="#0e1a3c";
+  let x=90,y=1176,ch="";for(const c of docChips(t,p)){const w=Math.round(c.length*13.4+46);if(x+w>990&&x>90){x=90;y+=62}if(y>1240)break;
+    ch+='<rect x="'+x+'" y="'+(y-35)+'" width="'+w+'" height="50" rx="25" style="fill:'+P.soft+'"/><text x="'+(x+23)+'" y="'+(y-3)+'" style="'+SF+'font-size:24px;font-weight:700;fill:'+nv+'">'+esc(c)+'</text>';x+=w+12}
+  const hx=g.fx,hyy=g.fy,hw=g.fw,hhh=g.fh;
+  const hero=g.hero?(raster?"":'<defs><clipPath id="dch"><rect x="'+hx+'" y="'+hyy+'" width="'+hw+'" height="'+hhh+'" rx="18"/></clipPath></defs><rect x="'+hx+'" y="'+hyy+'" width="'+hw+'" height="'+hhh+'" rx="18" style="fill:#ffffff"/><image href="'+esc(g.hero.src)+'" x="'+hx+'" y="'+hyy+'" width="'+hw+'" height="'+hhh+'" preserveAspectRatio="'+(g.hero.wide?"xMidYMid meet":"xMidYMin slice")+'" clip-path="url(#dch)"/><rect x="'+hx+'" y="'+hyy+'" width="'+hw+'" height="'+hhh+'" rx="18" style="fill:none;stroke:rgba(14,26,60,.18);stroke-width:2"/>')
+    :'<text x="540" y="'+Math.round(g.hy+g.hh/2+70)+'" text-anchor="middle" style="'+F+'font-size:230px;font-weight:700;fill:'+P.acc+';opacity:.85">'+t.an+'.'+t.k+'</text>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1398" width="1080" height="1398" role="img" aria-label="Portada del documento"><rect width="1080" height="1398" style="fill:#ffffff"/>'+
+    '<rect width="1080" height="'+g.panel+'" style="fill:'+nv+'"/><rect y="'+g.panel+'" width="1080" height="12" style="fill:'+P.acc+'"/><rect y="'+g.hy+'" width="1080" height="'+g.hh+'" style="fill:'+P.soft+'"/>'+
+    '<text x="90" y="104" style="'+SF+'font-size:26px;font-weight:700;letter-spacing:4px;fill:#ffffff">'+esc((S.cfg.nlName||NLDEF.name).toUpperCase())+'</text><text x="990" y="104" text-anchor="end" style="'+F+'font-size:26px;fill:#9aa6c4">1</text>'+
+    '<text x="90" y="176" style="'+SF+'font-size:28px;font-weight:600;fill:'+P.soft+'">Ámbito '+pad(t.an)+' · '+esc(t.aName)+' · Tema '+t.an+'.'+t.k+'</text><rect x="90" y="204" width="120" height="8" style="fill:'+P.acc+'"/>'+
+    g.L.map((l,i)=>'<text x="90" y="'+(g.yT+i*g.lh)+'" style="'+F+'font-size:'+g.fs+'px;font-weight:700;fill:#ffffff">'+esc(l)+'</text>').join("")+
+    '<text x="90" y="'+g.yS+'" style="'+F+'font-size:38px;font-style:italic;fill:#c9d1e3">Guía completa en formato APA: de cero a experto</text>'+
+    '<text x="90" y="'+(g.yS+50)+'" style="'+SF+'font-size:24px;fill:#9aa6c4">Elaborado con NotebookLM y Claude</text>'+hero+ch+
+    '<rect x="90" y="1268" width="900" height="2" style="fill:#e3e6ec"/>'+
+    '<text x="90" y="1318" style="'+F+'font-size:34px;font-weight:700;fill:'+nv+'">'+esc(docAuthor())+'</text>'+
+    '<text x="90" y="1360" style="'+SF+'font-size:24px;fill:#5a6275">'+esc((S.cfg.nlName||NLDEF.name)+" · "+docDateTxt(p))+'</text>'+
+    '<text x="990" y="1318" text-anchor="end" style="'+SF+'font-size:27px;font-weight:700;fill:'+P.acc+'">'+(N?N+" páginas · ":"")+'APA 7</text>'+
+    '<text x="990" y="1360" text-anchor="end" style="'+SF+'font-size:25px;font-weight:700;fill:'+nv+'">Desliza →</text></svg>'}
+function docRRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+async function docCoverDraw(ctx,t,p,N){const g=docCoverGeo(t,p),bm=await createImageBitmap(await svgPng(docCoverSvg(t,p,N,true),1));ctx.drawImage(bm,0,0,DOCW,DOCH);if(bm.close)bm.close();
+  if(!g.hero)return;
+  try{const im=await createImageBitmap(await imgBlob(g.hero.src)),x=g.fx,y=g.fy,w=g.fw,h=g.fh,iw=im.width,ih=im.height;
+    ctx.save();docRRect(ctx,x,y,w,h,18);ctx.clip();ctx.fillStyle="#ffffff";ctx.fillRect(x,y,w,h);
+    if(iw/ih>=1.15){const s=Math.min(w/iw,h/ih),dw=iw*s,dh=ih*s;ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
+    else{const s=w/iw,sh=Math.min(ih,h/s);ctx.drawImage(im,0,0,iw,sh,x,y,w,sh*s)}
+    ctx.restore();ctx.strokeStyle="rgba(14,26,60,.18)";ctx.lineWidth=2;docRRect(ctx,x,y,w,h,18);ctx.stroke();if(im.close)im.close()}catch(e){}}
+/* composición APA: Times, doble espacio, sangría de 0,5", títulos por niveles, figuras con número, título y nota */
+function docFont(st,size){return (st.i?"italic ":"")+(st.b?"700 ":"400 ")+size+"px "+(st.m?"ui-monospace, Menlo, Consolas, monospace":st.s?DOCSANS:DOCF)}
 function docRuns(node,st,out){for(const n of node.childNodes){if(n.nodeType===3){out.push({t:n.nodeValue,st:{...st}});continue}if(n.nodeType!==1)continue;const tg=n.tagName;
     if(tg==="UL"||tg==="OL")continue;if(tg==="BR"){out.push({t:"\n",st:{...st}});continue}
     const s2={...st};if(tg==="STRONG"||tg==="B")s2.b=1;if(tg==="EM"||tg==="I")s2.i=1;if(tg==="CODE")s2.m=1;if(tg==="A")s2.a=1;docRuns(n,s2,out)}return out}
-function docWrap(ctx,runs,size,maxW){const lines=[];let line=[],w=0;
+function docWrap(ctx,runs,size,maxW){const W1=Array.isArray(maxW)?maxW[0]:maxW,W2=Array.isArray(maxW)?maxW[1]:maxW,lines=[];let line=[],w=0;const lim=()=>lines.length?W2:W1;
   const push=()=>{while(line.length&&line[line.length-1].t===" ")w-=line.pop().w;lines.push(line);line=[];w=0};
   for(const r of runs){const parts=r.t.replace(/\s+/g,m=>m.includes("\n")?"\n":" ").split(/( |\n)/);ctx.font=docFont(r.st,size);
     for(const s of parts){if(!s)continue;if(s==="\n"){push();continue}
       if(s===" "){if(line.length){const sw=ctx.measureText(" ").width;line.push({t:" ",st:r.st,w:sw});w+=sw}continue}
       const ww=ctx.measureText(s).width;
-      if(w+ww>maxW&&line.length)push();
-      if(ww>maxW){let cur="";for(const ch of s){if(cur&&w+ctx.measureText(cur+ch).width>maxW){line.push({t:cur,st:r.st,w:ctx.measureText(cur).width});push();cur=ch}else cur+=ch}
+      if(w+ww>lim()&&line.length)push();
+      if(ww>lim()){let cur="";for(const ch of s){if(cur&&w+ctx.measureText(cur+ch).width>lim()){line.push({t:cur,st:r.st,w:ctx.measureText(cur).width});push();cur=ch}else cur+=ch}
         if(cur){const cw=ctx.measureText(cur).width;line.push({t:cur,st:r.st,w:cw});w+=cw}continue}
       line.push({t:s,st:r.st,w:ww});w+=ww}}
   if(line.length)push();return lines.filter(l=>l.length)}
@@ -2846,52 +2896,80 @@ function docWrapCode(ctx,text,size,maxW){ctx.font=docFont({m:1},size);const out=
     let cur="";for(const ch of line){if(cur&&ctx.measureText(cur+ch).width>maxW){out.push([{t:cur,st:{m:1},w:ctx.measureText(cur).width}]);cur="    "+ch}else cur+=ch}
     out.push([{t:cur,st:{m:1},w:ctx.measureText(cur).width}])}
   return out}
-async function docLayout(t,p){const P=pal(t.an),M=88,W=DOCW-2*M,TOP=160,BOT=DOCH-120,BS=33,lineH=s=>Math.round(s*1.42);
-  const mc=document.createElement("canvas").getContext("2d");
+function docFlow(P,mc){const W=DOCW-2*AP.M,F={pages:[],pg:null,y:0};
+  const base=(y,lh,size)=>y+Math.round(lh/2+size*0.34);
+  F.np=()=>{F.pg={kind:"text",ops:[]};F.pages.push(F.pg);F.y=AP.TOP};
+  F.room=h=>{if(!F.pg||F.y+h>AP.BOT)F.np()};
+  F.ln=(ln,x,size,color,lh)=>{F.room(lh);let xx=x;const b=base(F.y,lh,size);for(const sg of ln){F.pg.ops.push({t:sg.t,x:xx,y:b,f:docFont(sg.st,size),c:sg.st.a?P.ink:color,u:sg.st.a?1:0,w:sg.w});xx+=sg.w}F.y+=lh};
+  F.par=(runs,o)=>{o=o||{};const size=o.size||AP.BS,lh=o.lh||AP.LH,i1=o.ind||0,i2=o.hang||0,L=docWrap(mc,runs,size,[W-i1,W-i2]);L.forEach((l,i)=>F.ln(l,AP.M+(i?i2:i1),size,"#111111",lh));return L.length};
+  F.ctr=(runs,o)=>{o=o||{};const size=o.size||AP.BS,lh=o.lh||AP.LH;for(const l of docWrap(mc,runs,size,W)){const lw=l.reduce((a,b)=>a+b.w,0);F.ln(l,Math.round((DOCW-lw)/2),size,"#111111",lh)}};
+  F.box=(lines,size,lh,bg)=>{const pad=20,x=AP.M+28;for(let k=0;k<lines.length;k++){const f=k===0,l=k===lines.length-1,h=lh+(f?pad:0)+(l?pad:0);
+      if(!F.pg||F.y+h>AP.BOT)F.np();const top=F.y;F.pg.ops.push({r:[AP.M,top,W,h],c:bg});
+      let xx=x;const b=base(top+(f?pad:0),lh,size);for(const sg of lines[k]){F.pg.ops.push({t:sg.t,x:xx,y:b,f:docFont(sg.st,size),c:"#111111",u:0,w:sg.w});xx+=sg.w}F.y=top+h}};
+  F.list=(el,depth)=>{let i=0;for(const li of el.children){if(li.tagName!=="LI")continue;i++;const x=AP.M+AP.IND+depth*48,L=docWrap(mc,docRuns(li,{},[]),AP.BS,W-(x-AP.M));
+      if(L.length){F.room(AP.LH);F.pg.ops.push({t:el.tagName==="OL"?i+".":"•",x:x-44,y:base(F.y,AP.LH,AP.BS),f:docFont({},AP.BS),c:"#111111",u:0,w:0});L.forEach(l=>F.ln(l,x,AP.BS,"#111111",AP.LH))}
+      for(const sub of li.children)if(sub.tagName==="UL"||sub.tagName==="OL")F.list(sub,depth+1)}};
+  return F}
+function docFigSlices(mc,src,title,note,maxNote,ar){const W=DOCW-2*AP.M,tl=docWrap(mc,[{t:title,st:{i:1}}],AP.BS,W).length,nl=note?Math.min(maxNote,docWrap(mc,[{t:"Nota. ",st:{i:1}},{t:note,st:{}}],AP.NS,W).length):0;
+  const ah=AP.BOT-(AP.TOP+AP.LH*(1+tl)+14)-(nl?nl*AP.NLH+30:0);return Math.max(1,Math.min(5,Math.ceil(ar*W/Math.max(200,ah)-0.06)))}
+async function docLayout(t,p){const P=pal(t.an),W=DOCW-2*AP.M,mc=document.createElement("canvas").getContext("2d");
   const root=new DOMParser().parseFromString('<div id="r">'+docHtml(t,p)+'</div>',"text/html").getElementById("r");
-  const pages=[{kind:"cover"},{kind:"toc",items:[]}],toc=[];let pg=null,y=0;
-  const newPage=()=>{pg={kind:"text",ops:[]};pages.push(pg);y=TOP};
-  const seg=(ln,x,base,size,color)=>{let xx=x;for(const sg of ln){pg.ops.push({t:sg.t,x:xx,y:base,f:docFont(sg.st,size),c:sg.st.a?P.ink:color,u:sg.st.a?1:0,w:sg.w});xx+=sg.w}};
-  const draw=(lines,size,x,color)=>{for(const ln of lines){if(!pg||y+lineH(size)>BOT)newPage();seg(ln,x,y+Math.round(size*1.02),size,color);y+=lineH(size)}};
-  const box=(lines,size,x,color,bg,bar)=>{const lh=lineH(size),pad=18;for(let k=0;k<lines.length;k++){const f=k===0,l=k===lines.length-1,h=lh+(f?pad:0)+(l?pad:0);
-      if(!pg||y+h>BOT)newPage();const top=y;pg.ops.push({r:[x-32,top,DOCW-M-(x-32),h],c:bg});if(bar)pg.ops.push({r:[x-32,top,6,h],c:P.acc});
-      seg(lines[k],x,top+(f?pad:0)+Math.round(size*1.02),size,color);y=top+h}};
-  const list=(el,depth)=>{let i=0;for(const li of el.children){if(li.tagName!=="LI")continue;i++;const x=M+44+depth*40;
-      const L=docWrap(mc,docRuns(li,{},[]),BS,W-(x-M));
-      if(L.length){if(!pg||y+lineH(BS)>BOT)newPage();pg.ops.push({t:el.tagName==="OL"?i+".":"•",x:x-36,y:y+Math.round(BS*1.02),f:docFont({b:1},BS),c:P.acc,u:0,w:0});draw(L,BS,x,"#1d1d1f");y+=8}
-      for(const sub of li.children)if(sub.tagName==="UL"||sub.tagName==="OL")list(sub,depth+1)}};
-  let lead=true;
-  for(const el of [...root.children]){const tg=el.tagName;
-    if(lead&&tg==="P")continue;lead=false;
-    if(tg==="FIGURE"){const im=el.querySelector("img");if(im){const src=im.getAttribute("src"),cap=(im.getAttribute("alt")||"").replace(/ sobre .*/,"");let n=1;
-        try{const bm=await createImageBitmap(await imgBlob(src)),r=bm.height/bm.width;if(bm.close)bm.close();if(r>1.6)n=Math.min(4,Math.ceil(r*(DOCW-80)/(DOCH-200)))}catch(e){}
-        for(let k=0;k<n;k++)pages.push({kind:"img",src,cap:cap+(n>1?" ("+(k+1)+" de "+n+")":""),k,n});pg=null}continue}
-    if(tg==="H2"||tg==="H3"){const s=tg==="H2"?46:38,L=docWrap(mc,docRuns(el,{b:1},[]),s,W),need=L.length*lineH(s)+lineH(BS)*3+30;
-      if(!pg||y+need>BOT)newPage();else y+=tg==="H2"?44:28;
-      if(tg==="H2")toc.push({t:el.textContent.trim(),n:pages.length});
-      draw(L,s,M,"#0e1a3c");if(tg==="H2"){pg.ops.push({r:[M,y+2,90,6],c:P.acc});y+=26}else y+=10;continue}
-    if(tg==="UL"||tg==="OL"){list(el,0);y+=10;continue}
-    if(tg==="BLOCKQUOTE"){if(pg)y+=8;box(docWrap(mc,docRuns(el,{},[]),31,W-48),31,M+40,"#1d1d1f",P.soft,true);y+=22;continue}
-    if(tg==="PRE"){if(pg)y+=8;box(docWrapCode(mc,el.textContent.replace(/\n+$/,""),24,W-48),24,M+40,"#1d1d1f","#f2f4f7",false);y+=22;continue}
-    if(tg==="HR"){if(pg)y+=40;continue}
-    const L=docWrap(mc,docRuns(el,{},[]),BS,W);if(L.length){draw(L,BS,M,"#1d1d1f");y+=20}}
-  pages[1].items=toc;return pages}
+  const front=docFlow(P,mc),body=docFlow(P,mc),toc=[];let sec="",started=false;
+  const head=(F,tx,l)=>{if(F===body)toc.push({t:tx,l,pg:body.pages.length-1})};
+  for(const el of [...root.children]){const tg=el.tagName,tx=el.textContent.trim();
+    if(tg==="H2"){
+      if(/^resumen$/i.test(tx)&&!started){sec="res";front.np();front.ctr(docRuns(el,{b:1},[]));continue}
+      if(!started){started=true;body.np();body.ctr([{t:docTitle(t,p),st:{b:1}}]);sec="body";
+        if(/^introducci/i.test(tx)){head(body,"Introducción",1);continue}}
+      if(/^referencias$/i.test(tx)){sec="ref";body.np()}else{sec="body";body.room(AP.LH*3)}
+      head(body,tx,1);body.ctr(docRuns(el,{b:1},[]));continue}
+    if(sec==="res"){
+      if(tg==="P"){const kw=/^palabras clave/i.test(tx);front.par(docRuns(el,{},[]),{ind:kw?AP.IND:0})}
+      else if(tg==="UL"||tg==="OL")front.list(el,0);else if(tx)front.par(docRuns(el,{},[]),{});continue}
+    if(!started)continue;
+    if(tg==="H3"||tg==="H4"){body.room(AP.LH*3);if(tg==="H3")head(body,tx,2);body.par(docRuns(el,tg==="H3"?{b:1}:{b:1,i:1},[]),{});continue}
+    if(tg==="FIGURE"){const src=el.dataset.src,num="Figura "+el.dataset.n,title=el.dataset.title,note=el.dataset.note;let ar=0.75;
+      try{const bm=await createImageBitmap(await imgBlob(src));ar=bm.height/bm.width;if(bm.close)bm.close()}catch(e){}
+      const n=docFigSlices(mc,src,title,note,4,ar);for(let k=0;k<n;k++)body.pages.push({kind:"fig",src,num,title,note:k===n-1?note:"",maxNote:4,k,n,cont:k>0});body.pg=null;continue}
+    if(sec==="ref"){if(tg==="UL"||tg==="OL"){for(const li of el.children)if(li.tagName==="LI")body.par(docRuns(li,{},[]),{hang:AP.IND})}else if(tx)body.par(docRuns(el,{},[]),{hang:AP.IND});continue}
+    if(tg==="UL"||tg==="OL"){body.list(el,0);continue}
+    if(tg==="BLOCKQUOTE"){body.box(docWrap(mc,docRuns(el,{},[]),40,W-56),40,64,"#f1f2f4");continue}
+    if(tg==="PRE"){body.box(docWrapCode(mc,el.textContent.replace(/\n+$/,""),28,W-56),28,42,"#eef1f5");continue}
+    if(tg==="HR")continue;
+    if(tx)body.par(docRuns(el,{},[]),{ind:AP.IND})}
+  const sl=slidesGet(p);
+  if(sl){const info=slidesParse(p.slidesTxt||""),N=sl.imgs.length;body.np();head(body,"Apéndice A. Diapositivas de NotebookLM",1);
+    body.ctr([{t:"Apéndice A",st:{b:1}}]);body.ctr([{t:"Diapositivas de NotebookLM",st:{b:1}}]);
+    body.par([{t:"Este apéndice reúne las "+N+" diapositivas que NotebookLM generó con las fuentes del cuaderno del tema. "+(p.slidesTxt.trim()?"La nota de cada figura resume la explicación de Claude y, cuando hizo falta, su corrección. La transcripción completa está en el archivo diapositivas.md de la carpeta del tema en GitHub.":"Cada figura muestra una diapositiva en el orden original."),st:{}}],{ind:AP.IND});
+    sl.imgs.forEach((im,k)=>{const x=info[k+1]||{},rv=x.rev&&!/^correct[ao]/i.test(x.rev)?" Corrección de Claude: "+x.rev:"";
+      body.pages.push({kind:"fig",src:"/_blob/"+im.id,num:"Figura A"+(k+1),title:"Diapositiva "+(k+1)+(x.title?": "+x.title:""),note:((x.expl||"")+rv).trim(),maxNote:9,k:0,n:1})});body.pg=null}
+  const per=k=>k?17:16,tocPages=[];let left=toc.length,k=0;while(left>0||!tocPages.length){tocPages.push({kind:"toc",first:k===0,items:[]});left-=per(k);k++}
+  const off=1+front.pages.length+tocPages.length;let pos=0;
+  tocPages.forEach((tp,i)=>{tp.items=toc.slice(pos,pos+per(i)).map(x=>({t:x.t,l:x.l,n:off+x.pg+1}));pos+=per(i)});
+  return [{kind:"cover"},...front.pages,...tocPages,...body.pages]}
 function docClip(ctx,s,w){if(ctx.measureText(s).width<=w)return s;while(s.length>3&&ctx.measureText(s+"…").width>w)s=s.slice(0,-1);return s+"…"}
-async function docRender(t,p,pages){const P=pal(t.an),cv=document.createElement("canvas");cv.width=DOCW;cv.height=DOCH;const ctx=cv.getContext("2d"),N=pages.length,out=[],ti=docTitle(t,p);
-  for(let i=0;i<N;i++){const pg=pages[i];ctx.textBaseline="alphabetic";ctx.fillStyle="#ffffff";ctx.fillRect(0,0,DOCW,DOCH);
-    if(pg.kind==="cover"){const bm=await createImageBitmap(await svgPng(docCoverSvg(t,p,N),1));ctx.drawImage(bm,0,0,DOCW,DOCH);if(bm.close)bm.close()}
-    else if(pg.kind==="toc"){ctx.fillStyle=P.acc;ctx.fillRect(88,66,60,6);ctx.fillStyle="#0e1a3c";ctx.font=docFont({b:1},50);ctx.fillText("Contenido",88,190);
-      const it=pg.items,fs=it.length>18?26:30,lh=Math.round(fs*1.8);let yy=280;
-      for(const x of it){if(yy>DOCH-150)break;ctx.font=docFont({b:1},fs);const num=String(x.n),nw=ctx.measureText(num).width;ctx.fillStyle=P.ink;ctx.fillText(num,DOCW-88-nw,yy);
-        ctx.font=docFont({},fs);const title=docClip(ctx,x.t,DOCW-176-nw-70),tw=ctx.measureText(title).width;ctx.fillStyle="#1d1d1f";ctx.fillText(title,88,yy);
-        const dw=ctx.measureText(" .").width,sp=DOCW-88-nw-20-(88+tw+20);if(sp>dw){ctx.fillStyle="#b5b9c2";ctx.fillText(" .".repeat(Math.floor(sp/dw)),88+tw+10,yy)}yy+=lh}}
-    else if(pg.kind==="img"){ctx.fillStyle="#5a6275";ctx.font=docFont({b:1},26);ctx.fillText(pg.cap,88,78);
-      try{const bm=await createImageBitmap(await imgBlob(pg.src)),bw=DOCW-80,bh=DOCH-200,sh=bm.height/(pg.n||1),sy=sh*(pg.k||0),s=Math.min(bw/bm.width,bh/sh),w=bm.width*s,h=sh*s;ctx.drawImage(bm,0,sy,bm.width,sh,(DOCW-w)/2,104+(bh-h)/2,w,h);if(bm.close)bm.close()}
-      catch(e){ctx.fillText("No pude cargar esta imagen.",88,200)}}
-    else{for(const o of pg.ops){ctx.fillStyle=o.c;if(o.r){ctx.fillRect(o.r[0],o.r[1],o.r[2],o.r[3]);continue}ctx.font=o.f;ctx.fillText(o.t,o.x,o.y);if(o.u&&o.t.trim())ctx.fillRect(o.x,o.y+5,o.w,2)}
-      ctx.fillStyle=P.acc;ctx.fillRect(88,66,60,6);ctx.fillStyle="#5a6275";ctx.font=docFont({b:1},22);ctx.fillText(docClip(ctx,"Tema "+t.an+"."+t.k+" · "+ti,DOCW-176),88,110)}
-    if(i>0){ctx.fillStyle="#8a8f98";ctx.font=docFont({},22);ctx.fillText(S.cfg.liName||"Fabrishio Venegas",88,DOCH-56);const s=(i+1)+" / "+N;ctx.fillText(s,DOCW-88-ctx.measureText(s).width,DOCH-56)}
-    const jb=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej({message:"no pude crear la página "+(i+1)}),"image/jpeg",0.92));
+async function docFigDraw(ctx,pg){const W=DOCW-2*AP.M,bl=(y,lh,s)=>y+Math.round(lh/2+s*0.34);let y=AP.TOP;ctx.fillStyle="#111111";
+  ctx.font=docFont({b:1},AP.BS);ctx.fillText(pg.num,AP.M,bl(y,AP.LH,AP.BS));y+=AP.LH;
+  const tl=pg.cont?[[{t:"(continuación)",st:{i:1},w:0}]]:docWrap(ctx,[{t:pg.title,st:{i:1}}],AP.BS,W);
+  for(const l of tl){let x=AP.M;for(const sg of l){ctx.font=docFont(sg.st,AP.BS);ctx.fillText(sg.t,x,bl(y,AP.LH,AP.BS));x+=sg.w||ctx.measureText(sg.t).width}y+=AP.LH}
+  let nl=pg.note?docWrap(ctx,[{t:"Nota. ",st:{i:1}},{t:pg.note,st:{}}],AP.NS,W):[];
+  if(nl.length>(pg.maxNote||4)){nl=nl.slice(0,pg.maxNote||4);const last=nl[nl.length-1];while(last.length>1&&last[last.length-1].t===" ")last.pop();const sg=last[last.length-1];ctx.font=docFont(sg.st,AP.NS);sg.t=sg.t.replace(/[\s,;:.]*$/,"")+"…";sg.w=ctx.measureText(sg.t).width}
+  const top=y+14,ah=AP.BOT-top-(nl.length?nl.length*AP.NLH+30:0);let ny=top+40;
+  try{const bm=await createImageBitmap(await imgBlob(pg.src)),iw=bm.width,ih=bm.height,n=pg.n||1,ov=n>1?Math.round(ih*0.02):0,sy=Math.max(0,Math.round(ih*(pg.k||0)/n)-ov),sh=Math.min(ih-sy,Math.round(ih/n)+2*ov),s=Math.min(W/iw,ah/sh),w=iw*s,h=sh*s;
+    ctx.drawImage(bm,0,sy,iw,sh,AP.M+(W-w)/2,top,w,h);ctx.strokeStyle="#d5d9e0";ctx.lineWidth=2;ctx.strokeRect(AP.M+(W-w)/2,top,w,h);ny=top+h+22;if(bm.close)bm.close()}
+  catch(e){ctx.font=docFont({},AP.NS);ctx.fillText("No pude cargar esta imagen.",AP.M,top+40);ny=top+80}
+  ctx.fillStyle="#111111";for(const l of nl){let x=AP.M;for(const sg of l){ctx.font=docFont(sg.st,AP.NS);ctx.fillText(sg.t,x,bl(ny,AP.NLH,AP.NS));x+=sg.w}ny+=AP.NLH}}
+async function docRender(t,p,pages,onp){const cv=document.createElement("canvas");cv.width=DOCW;cv.height=DOCH;const ctx=cv.getContext("2d"),N=pages.length,out=[],rh=docRunHead(t),bl=(y,lh,s)=>y+Math.round(lh/2+s*0.34);
+  for(let i=0;i<N;i++){const pg=pages[i];if(onp)onp(i+1,N);ctx.textBaseline="alphabetic";ctx.fillStyle="#ffffff";ctx.fillRect(0,0,DOCW,DOCH);
+    if(pg.kind==="cover")await docCoverDraw(ctx,t,p,N);
+    else{ctx.fillStyle="#111111";ctx.font=docFont({},28);const pn=String(i+1),pw=ctx.measureText(pn).width;ctx.fillText(pn,DOCW-AP.M-pw,84);ctx.fillText(docClip(ctx,rh,DOCW-2*AP.M-pw-40),AP.M,84);
+      if(pg.kind==="toc"){let y=AP.TOP;if(pg.first){ctx.font=docFont({b:1},AP.BS);const tw=ctx.measureText("Índice").width;ctx.fillText("Índice",(DOCW-tw)/2,bl(y,AP.LH,AP.BS));y+=AP.LH+16}
+        for(const x of pg.items){const b=bl(y,AP.TLH,AP.TS),xi=AP.M+(x.l>1?48:0);ctx.font=docFont(x.l>1?{}:{b:1},AP.TS);const num=String(x.n),nw=ctx.measureText(num).width;ctx.fillStyle="#111111";ctx.fillText(num,DOCW-AP.M-nw,b);
+          const title=docClip(ctx,x.t,DOCW-AP.M-nw-40-xi),tw=ctx.measureText(title).width;ctx.fillText(title,xi,b);
+          ctx.font=docFont({},AP.TS);const dw=ctx.measureText(" .").width,sp=DOCW-AP.M-nw-16-(xi+tw+12);if(sp>dw){ctx.fillStyle="#9aa0aa";ctx.fillText(" .".repeat(Math.floor(sp/dw)),xi+tw+8,b)}y+=AP.TLH}}
+      else if(pg.kind==="fig")await docFigDraw(ctx,pg);
+      else for(const o of pg.ops){ctx.fillStyle=o.c;if(o.r){ctx.fillRect(o.r[0],o.r[1],o.r[2],o.r[3]);continue}ctx.font=o.f;ctx.fillText(o.t,o.x,o.y);if(o.u&&o.t.trim())ctx.fillRect(o.x,o.y+5,o.w,2)}}
+    const jb=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej({message:"no pude crear la página "+(i+1)}),"image/jpeg",0.88));
     out.push({bytes:new Uint8Array(await jb.arrayBuffer()),w:DOCW,h:DOCH})}
   return out}
 function pdfHex(s){let h="FEFF";for(const ch of String(s)){let c=ch.codePointAt(0);if(c>0xffff){c-=0x10000;h+=(0xd800+(c>>10)).toString(16).padStart(4,"0")+(0xdc00+(c&1023)).toString(16).padStart(4,"0")}else h+=c.toString(16).padStart(4,"0")}return "<"+h.toUpperCase()+">"}
@@ -2910,39 +2988,41 @@ function pdfFromJpegs(list,wPt,hPt,title,author){const enc=new TextEncoder(),par
   const x=len;add("xref\n0 "+size+"\n0000000000 65535 f \n");for(let i=1;i<size;i++)add(String(offs[i]).padStart(10,"0")+" 00000 n \n");
   add("trailer\n<< /Size "+size+" /Root 1 0 R /Info "+info+" 0 R >>\nstartxref\n"+x+"\n%%EOF\n");
   return new Blob(parts,{type:"application/pdf"})}
-async function docPdf(t){const p=peek(t.id),jp=await docRender(t,p,await docLayout(t,p));
-  return {blob:pdfFromJpegs(jp,540,675,docTitle(t,p),S.cfg.liName||"Fabrishio Venegas"),pages:jp.length}}
+async function docPdf(t,onp){const p=peek(t.id),jp=await docRender(t,p,await docLayout(t,p),onp);
+  return {blob:pdfFromJpegs(jp,612,792,docTitle(t,p),docAuthor()),pages:jp.length}}
 async function docSave(t,pre){pre=pre||"";if(!dl){note(pre+"Esta vista no permite guardar archivos: abre la plataforma desde claude.ai o la app de Claude.",true);return 0}
   let ok=0;
-  await guarded(async()=>{note(pre+"Armando el PDF…");const p=peek(t.id),key=docSaveKey(t,p),r=await docPdf(t),mb=(r.blob.size/1048576).toFixed(1);
+  await guarded(async()=>{note(pre+"Armando el PDF…");const p=peek(t.id),key=docSaveKey(t,p),r=await docPdf(t,(i,n)=>{if(i===1||i%10===0)note(pre+"Armando el PDF: página "+i+" de "+n+"…")}),mb=(r.blob.size/1048576).toFixed(1);
+    DOCBLOB[t.id]={k:key,blob:r.blob};
     try{await dl.save({filename:docFileName(t,p),data:r.blob})}
     catch(e){if(e&&e.code==="declined"){note(pre+"Guardado cancelado: toca «Guardar el PDF» en la tarjeta.",!pre);return}throw e}
     T(t.id).docSaved=key+"|"+r.pages+"|"+mb;touch(t.id);ok=1;
     note(pre+"Guardé el PDF ("+r.pages+" páginas, "+mb+" MB) en tu dispositivo. Ahora toca «Abrir LinkedIn con el texto copiado».")});
   renderKeep();return ok}
 async function docBuild(mode){const t=current();if(busy)return;
-  if(mode==="new"){const q=T(t.id);q.docTxt="";q.docDraft="";q.docRev="";q.docRevOf="";q.docNota="";q.docNotaOf="";touch(t.id)}
-  if(!mode&&docReady(t,peek(t.id))){const p=peek(t.id);if(docSavedInfo(p).k!==docSaveKey(t,p))await docSave(t);return}
+  {const p=peek(t.id);if(mode==="new"||(p.docTxt.trim()&&p.docFmt!==DOCFMT)){const q=T(t.id);q.docTxt="";q.docDraft="";q.docRev="";q.docRevOf="";q.docNota="";q.docNotaOf="";q.docFmt="";touch(t.id)}}
+  if(!mode&&docReady(t,peek(t.id))){const p=peek(t.id);let saved=docSavedInfo(p).k===docSaveKey(t,p);if(!saved)saved=!!(await docSave(t));if(saved)await docsAuto(t);return}
   let ok="";DOCRUN=t.id;
   const step=x=>{DOCSTEP=x;note(x);render()};
-  await guarded(async()=>{const done=[],p0=peek(t.id),mkNb=!nbInfo(p0)&&hasStudy(t,p0),needTxt=!p0.docTxt.trim(),rev=mode==="re"||needTxt||!docRevOk(t,p0);
-    const n=(p0.infoClaude?0:1)+(mkNb?1:0)+(needTxt?1:0)+(rev?1:0)+((rev||!p0.docNota.trim()||p0.docNotaOf!==hashStr(p0.docTxt.trim()))?1:0);let i=0;
+  await guarded(async()=>{const done=[],p0=peek(t.id),mkNb=!nbInfo(p0)&&hasStudy(t,p0),rdSl=!!slidesGet(p0)&&!slidesOk(p0),needTxt=!p0.docTxt.trim(),rev=mode==="re"||needTxt||!docRevOk(t,p0);
+    const n=(p0.infoClaude?0:1)+(mkNb?1:0)+(rdSl?1:0)+(needTxt?1:0)+(rev?1:0)+((rev||!p0.docNota.trim()||p0.docNotaOf!==hashStr(p0.docTxt.trim()))?1:0);let i=0;
     if(!peek(t.id).infoClaude){step("Paso "+(++i)+" de "+n+": Claude diseña la infografía (tarda unos minutos)…");await infoClaudeCore(t,"");done.push("diseñé la infografía de Claude")}
     await ensurePng(t.id,"infoClaude",true);if(nbFixFresh(peek(t.id)))await ensurePng(t.id,"infoNbFix");
     if(mkNb&&!nbInfo(peek(t.id))){step("Paso "+(++i)+" de "+n+": Claude crea el notebook de práctica (el paso más largo)…");await nbProjCore(t,false);
       if(!nbInfo(peek(t.id)))throw {message:"el notebook de práctica no se terminó de guardar. Toca el botón otra vez y sigue desde donde quedó"};
       done.push("creé el notebook de práctica y pedí que se suba a GitHub")}
+    if(rdSl&&!slidesOk(peek(t.id))){const k=++i;done.push(await slidesReadCore(t,x=>step("Paso "+k+" de "+n+": "+x)))}
     if(!peek(t.id).docTxt.trim()){++i;const d=docDraftGet(peek(t.id));
-      for(let k=d.parts.length;k<DOCPARTS.length;k++){step("Paso "+i+" de "+n+": Claude escribe el documento, parte "+(k+1)+" de "+DOCPARTS.length+" ("+DOCPARTS[k][0].toLowerCase()+")…");
+      for(let k=d.parts.length;k<DOCPARTS.length;k++){step("Paso "+i+" de "+n+": Claude escribe el documento en APA, parte "+(k+1)+" de "+DOCPARTS.length+" ("+DOCPARTS[k][0].toLowerCase()+")…");
         const r=await ask(docPartPrompt(t,k,docPrev(d.parts)),{tier:"complex",onText:({text})=>{const el=$("#live-doc");if(el&&current().id===t.id)el.innerHTML=md(text)}});
         if(r.truncated)throw {message:"la parte "+(k+1)+" del documento se cortó antes de terminar. Toca el botón otra vez y Claude la escribe de nuevo"};
         d.parts.push(r.text.trim());T(t.id).docDraft=JSON.stringify(d);touch(t.id)}
-      const q=T(t.id);q.docTxt=withNbLinkArt(t,d.parts.join("\n\n").trim());q.docDraft="";q.docNota="";q.docNotaOf="";touch(t.id);
+      const q=T(t.id);q.docTxt=withNbLinkArt(t,d.parts.join("\n\n").trim());q.docDraft="";q.docNota="";q.docNotaOf="";q.docFmt=DOCFMT;q.docAt=Date.now();q.docSlidesOf=slidesKey(q);touch(t.id);
       const np=(await docLayout(t,peek(t.id))).length;
       if(np<DOCMIN){step("Claude amplía el documento con ejercicios resueltos para llegar a "+DOCMIN+" páginas…");const r=await ask(docMorePrompt(t,np),{tier:"complex"});
         if(!r.truncated&&r.text.trim()){const q2=T(t.id);q2.docTxt=docInsertMore(q2.docTxt,r.text.trim());touch(t.id)}}
-      done.push("escribí el documento ("+words(peek(t.id).docTxt)+" palabras)")}
-    if(mode==="re"||!docRevOk(t,peek(t.id))){step("Paso "+(++i)+" de "+n+": Claude revisa el documento (exactitud, cuentas, citas e infografías)…");
+      done.push("escribí el documento en APA ("+words(peek(t.id).docTxt)+" palabras)")}
+    if(mode==="re"||!docRevOk(t,peek(t.id))){step("Paso "+(++i)+" de "+n+": Claude revisa el documento (exactitud, cuentas, citas APA e infografías)…");
       const a=await docRevInput(t),r=await ask(a.prompt,{tier:"complex",images:a.imgs});done.push(docApplyRev(t,r.text))}
     const p1=peek(t.id);
     if(!p1.docNota.trim()||p1.docNotaOf!==hashStr(p1.docTxt.trim())){step("Paso "+(++i)+" de "+n+": Claude escribe el texto del post…");const r=await ask(docNotaPrompt(t),{});
@@ -2950,13 +3030,21 @@ async function docBuild(mode){const t=current();if(busy)return;
     const q=T(t.id);if(!q.readyAt)q.readyAt=Date.now();touch(t.id);
     ok="Documento listo"+(done.length?": "+done.join(", ")+".":".");note(ok)});
   DOCRUN="";DOCSTEP="";renderKeep();
-  if(ok&&document.visibilityState==="visible"){const p=peek(t.id);if(docSavedInfo(p).k!==docSaveKey(t,p))await docSave(t,ok+" ")}}
-function docCard(t,p,sl,qi){const run=busy&&DOCRUN===t.id,nbI=nbInfo(p),gs=ghState(p,nbI),rq=ghReq(p),body=p.docTxt.trim(),d=docDraftGet(p);
+  if(ok&&document.visibilityState==="visible"){const p=peek(t.id);let saved=docSavedInfo(p).k===docSaveKey(t,p);if(!saved)saved=!!(await docSave(t,ok+" "));if(saved)await docsAuto(t)}}
+function docGhLine(t,p){if(!ghTrig())return "";if(!S.cfg.ghDocs)return '<p class="hint">La subida automática a GitHub del PDF y de los demás archivos se activa cuando apruebes, en el chat con Claude, la actualización de la tarea que sube los archivos. Mientras, usa «Descargar todo (.zip)» en la pestaña Repositorio.</p>';const st=docsState(t,p),g=docsGhInfo(p),r=docsReq(p),run=DSRUN===t.id;
+  if(run)return '<div class="ghline"><span class="pill"><span class="spin"></span>Preparando la subida a GitHub…</span></div>';
+  if(st==="run"){if(!DST[t.id])docsSchedule(t.id,8000);return '<div class="ghline"><span class="pill pi"><span class="spin"></span>Subiendo '+((r&&r.files)||[]).length+' archivos a GitHub…</span><span class="hint">Tarda unos minutos; puedes cerrar la plataforma.</span></div>'}
+  if(st==="ok")return '<div class="ghline"><span class="pill pl">Todo en GitHub'+(g&&g.sha?" · commit "+esc(g.sha):"")+'</span><a class="btn s" href="'+esc(S.cfg.repo.replace(/\/+$/,"")+"/tree/"+(S.cfg.branch||"main")+"/"+folder(t))+'" rel="noopener">Ver la carpeta</a></div>';
+  if(st==="err")return '<p class="hint warn">No se pudo subir a GitHub: '+esc(r.err)+'</p><div class="row"><button class="btn" data-act="docsgh">Intentar de nuevo</button></div>';
+  if(st==="slow"){if(!DST[t.id])docsSchedule(t.id,8000);return '<p class="hint warn">La subida a GitHub lleva más de 45 minutos sin respuesta.</p><div class="row"><button class="btn" data-act="docsgh">Subir de nuevo</button></div>'}
+  return '<div class="row"><button class="btn" data-act="docsgh">'+(st==="old"?"Actualizar en GitHub":"Subir todo a GitHub")+'</button><span class="hint">'+(st==="old"?"GitHub tiene una versión anterior de los archivos.":"El PDF, su texto"+(slidesGet(p)?", las diapositivas":"")+" y los demás archivos del tema.")+'</span></div>'}
+function docCard(t,p,sl,qi){const run=busy&&DOCRUN===t.id,nbI=nbInfo(p),gs=ghState(p,nbI),rq=ghReq(p),body=p.docTxt.trim(),d=docDraftGet(p),sld=slidesGet(p),old=!!(body&&p.docFmt!==DOCFMT);
   const when=!p.pub&&qi>=0&&sl[qi]?"Según tu cola, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
-  if(!docReady(t,p))return '<div class="box likit"><h3>Documento PDF para LinkedIn con un toque</h3>'+pubBanner(p)+'<p class="hint">Toca el botón y Claude hace esto, en orden:</p><ol class="listeps">'+docTodo(t,p).map(x=>"<li>"+x+"</li>").join("")+'</ol><p class="hint">Al terminar te quedan el PDF y el texto del post, listos para publicar desde el celular.'+(when?" "+when:"")+'</p>'+
+  if(!docReady(t,p))return '<div class="box likit"><h3>Documento PDF en formato APA para LinkedIn</h3>'+pubBanner(p)+(old?'<p class="hint">El documento de este tema tiene el formato anterior. Claude lo escribe de nuevo en APA, con letra más grande y todo el material del tema.</p>':"")+'<p class="hint">Toca el botón y Claude hace esto, en orden:</p><ol class="listeps">'+docTodo(t,p).map(x=>"<li>"+x+"</li>").join("")+'</ol><p class="hint">Al terminar te quedan el PDF y el texto del post, listos para publicar desde el celular.'+(when?" "+when:"")+'</p>'+
     (run?'<div class="ghline"><span class="pill"><span class="spin"></span>'+esc(DOCSTEP||"Armando…")+'</span></div><p class="hint">Deja la pantalla encendida mientras trabaja. Cada parte se guarda al terminar: si se corta, toca el botón otra vez y sigue desde ahí.</p><details><summary>Ver el documento mientras se escribe</summary><div class="reader" id="live-doc"></div></details>'
-      :'<div class="row"><button class="btn p" data-act="dockit">'+(body?"Revisar y armar el PDF":d.parts.length?"Seguir con el documento ("+d.parts.length+" de "+DOCPARTS.length+" partes listas)":"Armar el documento")+'</button></div>')+
-    (!infoSrc(p)?'<p class="hint">Sin infografía de NotebookLM el documento sale solo con la de Claude. Si quieres las dos, súbela antes en la sección 2.</p>':"")+
+      :'<div class="row"><button class="btn p" data-act="dockit">'+(old?"Escribirlo en APA":body?"Revisar y armar el PDF":d.parts.length?"Seguir con el documento ("+d.parts.length+" de "+DOCPARTS.length+" partes listas)":"Armar el documento")+'</button></div>')+
+    (!sld?'<p class="hint">Para más información, sube antes las diapositivas de NotebookLM en la pestaña NotebookLM (sección 5): Claude las lee, las revisa y las suma al documento y a su apéndice.</p>':"")+
+    (!infoSrc(p)?'<p class="hint">Sin infografía de NotebookLM el documento sale solo con la de Claude. Si quieres las dos, súbela antes en la pestaña NotebookLM.</p>':"")+
     (!hasStudy(t,p)?'<p class="hint warn">Este tema todavía no tiene material de estudio (informe de NotebookLM o lección). Agrégalo antes para que el documento tenga de dónde salir.</p>':"")+'</div>';
   const si=docSavedInfo(p),saved=si.k===docSaveKey(t,p),w=words(body),pend=/\[(tu observación aquí|verificar)/i.test(body),ti=docTitle(t,p),txt=docPostText(t,p),cu=colabUrl(t);
   const nbPill=!nbI?'<span class="pill pe">Sin notebook</span>':gs==="ok"?'<span class="pill pl">Notebook en GitHub</span>':gs==="old"?'<span class="pill pi">GitHub tiene un notebook anterior</span>':rq&&!rq.err?'<span class="pill pi">Notebook subiendo</span>':'<span class="pill pe">Notebook sin subir</span>';
@@ -2964,16 +3052,17 @@ function docCard(t,p,sl,qi){const run=busy&&DOCRUN===t.id,nbI=nbInfo(p),gs=ghSta
     :gs==="ok"||gs==="old"?"":rq&&!rq.err?"El notebook se está subiendo a GitHub (tarda unos minutos). Publica cuando aquí diga «Notebook en GitHub», para que el enlace funcione."
     :"El notebook todavía no está en GitHub, así que el enlace del post no funciona. Súbelo desde la pestaña Repositorio.";
   const secs=body.split("\n").filter(l=>/^##\s/.test(l)).map(l=>l.replace(/^##\s+/,""));
-  return '<div class="box likit"><h3>Documento listo para LinkedIn</h3>'+pubBanner(p)+'<div class="docpv">'+docCoverSvg(t,p,saved?si.pages:0)+'</div>'+
-    '<div class="ghline"><span class="pill pl">Revisado por Claude</span><span class="pill pl">'+w+' palabras · '+secs.length+' secciones</span>'+(saved&&si.pages?'<span class="pill '+(si.pages>=DOCMIN?"pl":"pi")+'">'+si.pages+' páginas · '+esc(si.mb)+' MB</span>':"")+nbPill+(saved?'<span class="pill pl">Guardado en tu dispositivo</span>':"")+'</div>'+
+  return '<div class="box likit"><h3>Documento en APA listo para LinkedIn</h3>'+pubBanner(p)+'<div class="docpv">'+docCoverSvg(t,p,saved?si.pages:0)+'</div>'+
+    '<div class="ghline"><span class="pill pl">Formato APA 7</span><span class="pill pl">Revisado por Claude</span><span class="pill pl">'+w+' palabras · '+secs.length+' secciones</span>'+(saved&&si.pages?'<span class="pill '+(si.pages>=DOCMIN?"pl":"pi")+'">'+si.pages+' páginas · '+esc(si.mb)+' MB</span>':"")+(sld?'<span class="pill '+(slidesOk(p)?"pl":"pe")+'">'+sld.imgs.length+' diapositivas'+(slidesOk(p)?" en el apéndice":" sin leer")+'</span>':"")+nbPill+(saved?'<span class="pill pl">Guardado en tu dispositivo</span>':"")+'</div>'+
     (pend?warn("El documento todavía tiene una marca para completar ([tu observación aquí] o [verificar]). Toca «Volver a revisar» y Claude la resuelve."):"")+
+    (sld&&!slidesOk(p)?warn("Las diapositivas todavía no están leídas: toca «Volver a revisar» y Claude las lee, las revisa y arma el apéndice."):sld&&p.docSlidesOf!==slidesKey(p)?warn("Subiste diapositivas después de escribir el documento: el apéndice ya las trae, pero para que su contenido entre al texto toca «Escribir de nuevo»."):"")+
     (saved&&si.pages&&si.pages<DOCMIN?warn("El PDF quedó con "+si.pages+" páginas, menos de las "+DOCMIN+" que buscas. Toca «Escribir de nuevo» para que Claude lo amplíe."):"")+
     (cu&&txt&&!txt.includes(cu)?warn("El texto del post no tiene el enlace del notebook. Toca «Volver a revisar»."):"")+
     (nbWarn?warn(nbWarn):"")+(gs==="old"?'<p class="hint">El enlace abre la versión anterior del notebook. Si quieres la última, súbela de nuevo desde la pestaña Repositorio.</p>':"")+
     '<div class="row"><button class="btn'+(saved?"":" p")+'" data-act="docsave">'+(saved?"Guardar el PDF de nuevo":"1 · Guardar el PDF")+'</button>'+
     '<a class="btn'+(saved?" p":"")+'" data-act="copyopen" data-v="doc" href="'+esc(liUrl(txt))+'" rel="noopener">'+(saved?"":"2 · ")+'Abrir LinkedIn con el texto copiado</a>'+
     '<button class="btn" data-act="doccopy">Copiar título del documento</button></div>'+
-    '<p class="hint">Título del documento: <b>'+esc(ti)+'</b></p>'+
+    '<p class="hint">Título del documento: <b>'+esc(ti)+'</b></p>'+docGhLine(t,p)+
     '<ol class="listeps"><li>En la app de LinkedIn toca «Publicar» (+). El texto no llega solo: mantén presionado el cuadro y elige «Pegar». Ya trae el enlace del notebook, porque dentro del PDF los enlaces no siempre se pueden tocar en el celular.</li><li>Toca «Más» (…) → «Documento» y elige el PDF que guardaste.</li><li>LinkedIn te pide un título: pega el que copias con «Copiar título del documento» o escríbelo, y toca «Siguiente».</li><li>Toca «Publicar».'+(p.pub?"":" Luego vuelve aquí y toca «Ya lo publiqué».")+'</li></ol>'+
     '<details><summary>Ver el índice ('+secs.length+' secciones)</summary><ol class="listeps">'+secs.map(s=>"<li>"+esc(s.replace(/^\d+\.\s*/,""))+"</li>").join("")+'</ol></details>'+
     '<details><summary>Leer el documento</summary><div class="reader">'+md(body)+'</div></details>'+
@@ -2981,6 +3070,128 @@ function docCard(t,p,sl,qi){const run=busy&&DOCRUN===t.id,nbI=nbInfo(p),gs=ghSta
     (p.docRev?'<details><summary>Ver la revisión de Claude</summary><div class="reader">'+md(p.docRev)+'</div></details>':"")+
     '<div class="row">'+(p.pub?"":'<button class="btn" data-act="pubtoday">Ya lo publiqué</button>')+'<button class="btn" data-act="dockit" data-v="re">Volver a revisar</button><button class="btn" data-act="dockit" data-v="new">Escribir de nuevo</button></div>'+
     (when?'<p class="hint">'+when+'</p>':"")+'</div>'}
+/* ---------- Diapositivas de NotebookLM: se suben en PDF o imágenes, Claude las lee y las revisa ---------- */
+let SLRUN="",SLSTEP="";const SLMAX=40,PDFJSV="3.11.174";let PDFJSP=null;
+function slidesGet(p){try{const s=p&&p.slides?JSON.parse(p.slides):null;return s&&Array.isArray(s.imgs)&&s.imgs.length?s:null}catch(e){return null}}
+function slidesKey(p){return p&&p.slides?hashStr(p.slides):""}
+function slidesOk(p){return !!(slidesGet(p)&&String(p.slidesTxt||"").trim()&&p.slidesOf===slidesKey(p))}
+function slidesParse(txt){const out={},re=/^###\s+Diapositiva\s+(\d+)\b\.?[ \t]*(.*)$/gm,idx=[];let m;
+  while((m=re.exec(txt)))idx.push({n:+m[1],title:m[2].replace(/^[:.\-–—\s]+/,"").replace(/[*_`#]/g,"").trim(),at:m.index,end:re.lastIndex});
+  idx.forEach((x,i)=>{const b=txt.slice(x.end,i+1<idx.length?idx[i+1].at:txt.length).split(/\n##\s/)[0];
+    const g=k=>{const mm=b.match(new RegExp("\\*\\*"+k+"\\.?\\*\\*\\.?:?\\s*([\\s\\S]*?)(?=\\n\\s*\\*\\*[A-ZÁÉÍÓÚÑ][^*\\n]{2,24}\\*\\*|$)"));return mm?mm[1].replace(/\s+/g," ").trim():""};
+    out[x.n]={title:x.title,cont:g("Contenido"),expl:g("Explicación"),rev:g("Revisión")}});
+  return out}
+function loadPdfJs(){if(window.pdfjsLib&&window.pdfjsWorker)return Promise.resolve(window.pdfjsLib);if(PDFJSP)return PDFJSP;
+  const base=["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/"+PDFJSV+"/","https://cdn.jsdelivr.net/npm/pdfjs-dist@"+PDFJSV+"/build/"];
+  const load=src=>new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.async=true;const to=setTimeout(()=>{s.onload=s.onerror=null;ko(new Error("tiempo"))},40000);
+    s.onload=()=>{clearTimeout(to);ok()};s.onerror=()=>{clearTimeout(to);ko(new Error("red"))};document.head.appendChild(s)});
+  PDFJSP=(async()=>{for(const b of base){try{if(!window.pdfjsLib)await load(b+"pdf.min.js");if(!window.pdfjsWorker)await load(b+"pdf.worker.min.js");
+      if(window.pdfjsLib&&window.pdfjsWorker){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=b+"pdf.worker.min.js"}catch(e){}return window.pdfjsLib}}catch(e){}}
+    PDFJSP=null;throw {message:"no pude cargar el lector de PDF. Revisa tu conexión o sube las diapositivas como imágenes (capturas de cada una)"}})();
+  return PDFJSP}
+async function slidesRender(files,onp){const pdf=files.find(f=>/pdf/i.test(f.type)||/\.pdf$/i.test(f.name));
+  if(pdf){const lib=await loadPdfJs(),doc=await lib.getDocument({data:new Uint8Array(await pdf.arrayBuffer()),isEvalSupported:false}).promise,total=doc.numPages,n=Math.min(total,SLMAX),imgs=[];
+    try{for(let i=1;i<=n;i++){if(onp)onp(i,n);const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(4,1600/Math.max(v1.width,v1.height))}),c=document.createElement("canvas");
+        c.width=Math.max(1,Math.round(v.width));c.height=Math.max(1,Math.round(v.height));const g=c.getContext("2d");g.fillStyle="#ffffff";g.fillRect(0,0,c.width,c.height);
+        await pg.render({canvasContext:g,viewport:v}).promise;imgs.push({blob:await new Promise(r=>c.toBlob(r,"image/jpeg",0.88)),w:c.width,h:c.height});try{pg.cleanup()}catch(e){}}}
+    finally{try{doc.destroy()}catch(e){}}
+    return {imgs,pdf,name:pdf.name,total}}
+  const ims=files.filter(f=>/^image\//.test(f.type)).sort((a,b)=>a.name.localeCompare(b.name,"es",{numeric:true})),imgs=[];
+  if(!ims.length)throw {message:"sube el PDF de las diapositivas o sus imágenes (PNG o JPG)"};
+  for(let i=0;i<Math.min(ims.length,SLMAX);i++){if(onp)onp(i+1,Math.min(ims.length,SLMAX));const u=URL.createObjectURL(ims[i]);
+    try{const im=await loadImg(u),s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));
+      const g=c.getContext("2d");g.fillStyle="#ffffff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);imgs.push({blob:await new Promise(r=>c.toBlob(r,"image/jpeg",0.88)),w:c.width,h:c.height})}
+    finally{URL.revokeObjectURL(u)}}
+  return {imgs,pdf:null,name:ims.length===1?ims[0].name:ims.length+" imágenes",total:ims.length}}
+async function slidesUpload(t,files){if(busy)return;SLRUN=t.id;
+  await guarded(async()=>{const as=await use("assets");if(!as)throw {message:"esta vista no permite guardar archivos: abre la plataforma desde claude.ai o la app de Claude"};
+    const step=x=>{SLSTEP=x;note(x)};step("Preparando las diapositivas…");render();
+    const r=await slidesRender(files,(i,n)=>step("Preparando la diapositiva "+i+" de "+n+"…"));if(!r.imgs.length)throw {message:"el archivo no tiene páginas"};
+    const ids=[];let pdfId="";
+    if(r.pdf){step("Guardando el PDF original…");pdfId=(await as.upload(new File([r.pdf],"diapositivas-notebooklm.pdf",{type:"application/pdf"}))).id}
+    for(let i=0;i<r.imgs.length;i++){step("Guardando la diapositiva "+(i+1)+" de "+r.imgs.length+"…");const x=r.imgs[i],u=await as.upload(new File([x.blob],"diapositiva-"+String(i+1).padStart(2,"0")+".jpg",{type:"image/jpeg"}));ids.push({id:u.id,w:x.w,h:x.h})}
+    const q=T(t.id),old=slidesGet(q);q.slides=JSON.stringify({v:1,name:r.name,pdf:pdfId,total:r.total,imgs:ids,at:Date.now()});q.slidesTxt="";q.slidesOf="";q.slidesDraft="";touch(t.id);
+    if(old)for(const id of [old.pdf,...old.imgs.map(x=>x.id)].filter(Boolean)){try{await as.delete(id)}catch(e){}}
+    note("Guardé "+ids.length+" diapositivas"+(r.total>ids.length?" (de "+r.total+"; el máximo es "+SLMAX+")":"")+". Toca «Leer y revisar con Claude», o Claude las lee al armar el documento.")});
+  SLRUN="";SLSTEP="";renderKeep()}
+function slidesPrompt(t,a,b,N){const p=peek(t.id);
+  return REGLAS+"\n\nTEMA: «"+ttl(t)+"» (ámbito "+t.an+": "+t.aName+").\n"+(p.leccion.trim()?"LECCIÓN VERIFICADA POR CLAUDE (para contrastar):\n"+p.leccion.slice(0,12000)+"\n":ctx(t).slice(0,16000)+"\n")+
+    "IMÁGENES ADJUNTAS: las diapositivas "+a+" a "+b+" de "+N+", en orden, de la presentación que NotebookLM generó con las fuentes del cuaderno.\n"+
+    "TAREA: lee las diapositivas adjuntas y, para cada una, escribe en Markdown:\n### Diapositiva <número>. <título de la diapositiva>\n**Contenido.** todo lo que dice la diapositiva, completo y en orden: textos, viñetas, fórmulas en texto plano con símbolos Unicode (nunca LaTeX) y lo que muestran sus gráficos o diagramas.\n**Explicación.** qué significa y por qué importa, en lenguaje sencillo, de 50 a 90 palabras.\n**Revisión.** si algo es incorrecto, impreciso o incompleto frente a la lección y tu conocimiento verificado, di qué y cuál es la corrección; si está bien, escribe «Correcta.».\n"+
+    "Usa el número real de cada diapositiva, del "+a+" al "+b+". Sin introducción ni cierre: devuelve solo las secciones."}
+function slidesGenPrompt(t,all,N){return REGLAS+"\n\nTEMA: «"+ttl(t)+"».\nTRANSCRIPCIÓN DE LAS "+N+" DIAPOSITIVAS DE NOTEBOOKLM, CON LA REVISIÓN DE CADA UNA:\n\"\"\"\n"+all.slice(0,30000)+"\n\"\"\"\n"+
+  "TAREA: escribe la revisión general de estas diapositivas como «## Revisión general», de 120 a 200 palabras: qué explican bien, qué errores o vacíos importantes tienen (con la corrección) y qué conviene reforzar al estudiarlas. Devuelve solo esa sección."}
+async function slidesReadCore(t,step){const p=peek(t.id),sl=slidesGet(p);if(!sl)return "";
+  const key=slidesKey(p),N=sl.imgs.length,cap=await imgCaps();let d=null;try{d=p.slidesDraft?JSON.parse(p.slidesDraft):null}catch(e){}
+  if(!d||d.key!==key||!Array.isArray(d.parts))d={key,B:Math.max(1,Math.min((cap&&cap.maxCount)||4,6)),parts:[]};const B=d.B||4;
+  for(let a=d.parts.length*B;a<N;a+=B){const b=Math.min(N,a+B);if(step)step("Claude lee y revisa las diapositivas "+(a+1)+" a "+b+" de "+N+"…");
+    const imgs=[];for(let i=a;i<b;i++){const v=await visionSet("/_blob/"+sl.imgs[i].id,1);if(v.imgs[0])imgs.push(v.imgs[0])}
+    if(!imgs.length)throw {message:"esta vista no puede mostrarle imágenes a Claude: abre la plataforma desde claude.ai o la app de Claude"};
+    const r=await ask(slidesPrompt(t,a+1,b,N),{tier:"complex",images:imgs});
+    if(r.truncated)throw {message:"la lectura de las diapositivas "+(a+1)+" a "+b+" se cortó. Toca el botón otra vez y sigue desde ahí"};
+    d.parts.push(r.text.trim());const q=T(t.id);q.slidesDraft=JSON.stringify(d);touch(t.id)}
+  if(step)step("Claude escribe la revisión general de las diapositivas…");
+  const all=d.parts.join("\n\n"),g=await ask(slidesGenPrompt(t,all,N),{tier:"complex"}),q=T(t.id);
+  q.slidesTxt="# Diapositivas de NotebookLM: "+ttl(t)+"\n\n"+N+" diapositivas generadas por NotebookLM con las fuentes del cuaderno del ámbito "+t.an+" ("+t.aName+"), transcritas, explicadas y revisadas por Claude.\n\n"+g.text.trim()+"\n\n## Diapositiva por diapositiva\n\n"+all;
+  q.slidesOf=key;q.slidesDraft="";touch(t.id);return "leí y revisé las "+N+" diapositivas"}
+async function slidesRead(t,again){if(busy)return;if(again){const q=T(t.id);q.slidesOf="";q.slidesDraft="";touch(t.id)}SLRUN=t.id;
+  await guarded(async()=>{const m=await slidesReadCore(t,x=>{SLSTEP=x;note(x);render()});if(m)note("Listo: "+m+". Ya entran al documento en APA y a su apéndice.")});
+  SLRUN="";SLSTEP="";renderKeep()}
+async function slidesPdfBlob(sl){if(sl.pdf)return await srcBlob("/_blob/"+sl.pdf);const list=[];
+  for(const x of sl.imgs){const bl=await srcBlob("/_blob/"+x.id);list.push({bytes:new Uint8Array(await bl.arrayBuffer()),w:x.w,h:x.h})}
+  const f=list[0];return pdfFromJpegs(list,792,Math.round(792*f.h/f.w),"Diapositivas de NotebookLM",docAuthor())}
+function slidesBox(t,p){const sl=slidesGet(p),run=SLRUN===t.id||(busy&&DOCRUN===t.id&&/diapositiva/i.test(DOCSTEP)),inp='<input type="file" id="f-slidesfile" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" multiple class="vh">';
+  const spin=run?'<div class="ghline"><span class="pill"><span class="spin"></span>'+esc(SLSTEP||DOCSTEP||"Trabajando…")+'</span></div>':"";
+  if(!sl)return '<p class="hint">Pídela con el prompt «Diapositivas» de la sección 1. Cuando NotebookLM la termine, toca los tres puntos de la presentación → «Descargar documento PDF» y súbela aquí (también sirven capturas de cada diapositiva). Claude lee cada una, la explica y la revisa; todo eso entra al documento en APA, que además las muestra en un apéndice, y se sube a GitHub.</p>'+
+    (run?spin:'<div class="row"><label class="btn p" for="f-slidesfile">Subir diapositivas (PDF o imágenes)</label>'+inp+'</div>');
+  const ok=slidesOk(p),n=sl.imgs.length;
+  return '<div class="slthumbs">'+sl.imgs.slice(0,8).map((x,i)=>'<img src="/_blob/'+esc(x.id)+'" alt="Diapositiva '+(i+1)+'" loading="lazy">').join("")+(n>8?'<span class="hint">+'+(n-8)+' más</span>':"")+'</div>'+
+    '<div class="ghline"><span class="pill">'+n+' diapositivas'+(sl.pdf?" · PDF":"")+'</span>'+(ok?'<span class="pill pl">Leídas y revisadas por Claude</span>':'<span class="pill pe">Sin leer</span>')+'</div>'+
+    (run?spin:'<div class="row">'+(ok?"":'<button class="btn p" data-act="slidesread">Leer y revisar con Claude</button>')+'<label class="btn s" for="f-slidesfile">Cambiar</label>'+inp+(ok?'<button class="btn s" data-act="slidesread" data-v="re">Leer de nuevo</button><button class="btn s" data-act="dlslidesmd">Descargar .md</button>':"")+'<button class="btn s" data-act="slidesdel">Quitar</button></div>')+
+    (ok?'<details><summary>Ver la transcripción y la revisión de Claude</summary><div class="reader">'+md(p.slidesTxt)+'</div></details>':'<p class="hint">Si no las lees ahora, Claude las lee al armar el documento en la pestaña LinkedIn.</p>')}
+/* ---------- Subida a GitHub de todos los archivos del tema (la hace la tarea de Claude) ---------- */
+let DSRUN="";const DST={};
+const DOCSMARK={"informe-notebooklm.md":"inf","infografia-notebooklm.png":"ig1","leccion-claude.md":"lec","infografia-claude.png":"ig2","resumen-claude.md":"res","linkedin.html":"doc","documento-apa.pdf":"apa","documento-apa.md":"apamd","diapositivas-notebooklm.pdf":"sld","diapositivas.md":"sldmd"};
+function docsOn(){return !!(ghTrig()&&S.cfg.ghDocs)}
+function docsReq(p){try{return p.docsGhReq?JSON.parse(p.docsGhReq):null}catch(e){return null}}
+function docsGhInfo(p){try{return p.docsGh?JSON.parse(p.docsGh):null}catch(e){return null}}
+function docsKey(t,p){return hashStr([hashStr(p.fuente||""),hashStr(p.html||""),liImgKey(t,p),hashStr(p.leccion||""),hashStr(p.resumen||""),hashStr(p.post||""),p.docFmt===DOCFMT?docSaveKey(t,p):"",slidesKey(p),hashStr(p.slidesTxt||"")].join("|"))}
+function docsState(t,p){const r=docsReq(p),g=docsGhInfo(p);if(r){if(r.err)return "err";return Date.now()-Date.parse(r.at)<45*60000?"run":"slow"}if(!g)return "none";return g.key===docsKey(t,p)?"ok":"old"}
+async function sha256Hex(bl){const h=await crypto.subtle.digest("SHA-256",await bl.arrayBuffer());return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function docsFileList(t){const L=[];
+  for(const f of await topicFiles(t,true)){if(f.name==="practica.ipynb")continue;const bl=f.data instanceof Blob?f.data:new Blob([f.data],{type:"text/plain"});L.push({nombre:f.name,mark:DOCSMARK[f.name]||(/\.html$/.test(f.name)?"htm":""),blob:bl})}
+  return L}
+async function docsAuto(t){const p=peek(t.id),st=docsState(t,p);if(!docsOn()||st==="ok"||st==="run")return;await docsSync(t,false)}
+async function docsSync(t,manual){if(busy||DSRUN)return false;const tg=ghTrig();
+  if(!tg){if(manual)note("Falta la tarea de Claude que sube a GitHub. Créala desde la pestaña Repositorio (notebook de práctica).",true);return false}
+  if(!S.cfg.ghDocs){if(manual)note("La tarea de Claude que sube a GitHub todavía no sabe subir los documentos: falta aprobar su actualización en el chat con Claude.",true);return false}
+  const as=await use("assets"),m=await use("mcp");if(!as||!m){if(manual)note("Esta vista no puede subir a GitHub: abre la plataforma desde claude.ai o la app de Claude.",true);return false}
+  let ok=false;DSRUN=t.id;render();
+  await guarded(async()=>{const old=docsReq(peek(t.id)),tmp=[];
+    if(old&&old.tmp)for(const id of old.tmp){try{await as.delete(id)}catch(e){}}
+    if(old){const q=T(t.id);q.docsGhReq="";touch(t.id)}
+    try{note("Preparando los archivos para GitHub…");const L=await docsFileList(t);if(!L.length)throw {message:"todavía no hay archivos del tema para subir"};
+      const files=[],marks={};
+      for(const f of L){note("Preparando los archivos para GitHub ("+(files.length+1)+" de "+L.length+")…");const sha=await sha256Hex(f.blob),r=await as.upload(new File([f.blob],f.nombre,{type:"application/octet-stream"}));
+        tmp.push(r.id);files.push({nombre:f.nombre,asset:r.id,sha,bytes:f.blob.size});if(f.mark)marks[f.nombre]=f.mark}
+      const req={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),tipo:"docs",at:new Date().toISOString(),tema:t.id,nombre:ttl(t),carpeta:folder(t),files};
+      const q=T(t.id);q.docsGhReq=JSON.stringify(Object.assign({},req,{tmp,marks,key:docsKey(t,peek(t.id))}));touch(t.id);
+      try{await m.callTool("Claude Code Remote","fire_trigger",{trigger_id:tg,text:JSON.stringify(req)})}
+      catch(e){const q2=T(t.id),r=docsReq(q2);if(e&&(e.code==="server_unavailable"||e.code==="upstream_error"||e.code==="cancelled")){ok=true;note("No se pudo confirmar que la subida a GitHub empezó. Si en unos minutos no cambia, toca «Subir de nuevo».",true);docsSchedule(t.id,90000);return}
+        for(const id of tmp){try{await as.delete(id)}catch(x){}}const why=ghWhy(e).replace("sube el notebook","sube los archivos");if(r){delete r.tmp;r.err=why;q2.docsGhReq=JSON.stringify(r);touch(t.id)}throw {message:"no se pudo iniciar la subida a GitHub: "+why}}
+      ok=true;note((manual?"":"PDF guardado. ")+"Subiendo "+files.length+" archivos a GitHub: Claude los verifica y los sube (tarda unos minutos; puedes cerrar la plataforma)."+(manual?"":" Mientras, publica: toca «Abrir LinkedIn con el texto copiado»."));docsSchedule(t.id,90000)}
+    catch(e){if(!docsReq(peek(t.id)))for(const id of tmp){try{await as.delete(id)}catch(x){}}throw e}});
+  DSRUN="";renderKeep();return ok}
+function docsSchedule(id,ms){clearTimeout(DST[id]);DST[id]=setTimeout(()=>{delete DST[id];docsPoll(id)},ms)}
+async function docsPoll(id){const t=allTopics().find(x=>x.id===id);if(!t||!root)return;const r=docsReq(peek(id));if(!r||r.err)return;
+  try{const s=await root.collection("gh").doc(id+"-docs").get();if(s.exists){const d=s.data();if(d&&d.req===r.id){await docsAdopt(t,d);return}}}catch(e){}
+  if(document.visibilityState==="visible"&&S.cfg.sel===id&&!DST[id]&&Date.now()-Date.parse(r.at)<3*3600000)docsSchedule(id,30000)}
+async function docsAdopt(t,d){const q=T(t.id),r=docsReq(q)||{},as=await use("assets"),names=(r.files||[]).map(f=>f.nombre);
+  if(as&&Array.isArray(r.tmp))for(const id of r.tmp){try{await as.delete(id)}catch(e){}}
+  if(d.ok){const marks={};for(const n of names){const mk=(r.marks||{})[n];if(mk)marks[mk]=true}
+    q.docsGh=JSON.stringify({at:d.at||new Date().toISOString(),sha:d.sha||"",key:r.key||"",files:names});q.docsGhReq="";q.files=Object.assign({},q.files,marks);touch(t.id);
+    if(!busy)render();note("Listo: "+names.length+" archivos del tema ya están en GitHub"+(d.sha?" (commit "+d.sha+")":"")+".")}
+  else{delete r.tmp;r.err=String(d.msg||"Claude no pudo subirlos");q.docsGhReq=JSON.stringify(r);touch(t.id);if(!busy)render();note("No se pudo subir a GitHub: "+r.err,true)}}
 function genPost(){stream("post",postPrompt(current()),"default")}
 function genGuion(){const t=current(),p=peek(t.id);
   stream("guion",REGLAS+"\n\n"+ctx(t)+(p.resumen.trim()?"\nRESUMEN YA REDACTADO:\n"+p.resumen.slice(0,16000)+"\n":"")+"\nTAREA: escribe el guion de una infografía de 13 láminas en formato 16:9 para la serie «Fabrishio · Ciencia de Datos». Láminas: 1 Portada; 2 Introducción; 3 a 9 desarrollo del tema (concepto, cómo funciona, pasos, comparaciones, riesgos técnicos); 10 Aplicaciones por industria con minería y banca destacadas; 11 Síntesis; 12 Conclusión; 13 Cierre. Por lámina: título de máximo 8 palabras y hasta 3 puntos de máximo 14 palabras. En la lámina 10 no inventes casos: escribe [caso real por verificar] donde haga falta buscar uno. Texto plano, una lámina por bloque.","default")}
@@ -3182,6 +3393,12 @@ document.addEventListener("click",async e=>{
   if(act==="lifmt"){S.cfg.liFormat=["doc","art","post"].includes(b.dataset.v)?b.dataset.v:"doc";touch("cfg");render();return}
   if(act==="artkit"){artBuild(b.dataset.v==="re","art");return}
   if(act==="dockit"){docBuild(b.dataset.v||"");return}
+  if(act==="slidesread"){slidesRead(t,b.dataset.v==="re");return}
+  if(act==="dlslidesmd"){save("diapositivas.md",peek(t.id).slidesTxt);return}
+  if(act==="slidesdel"){if(!b.dataset.armed){b.dataset.armed="1";const o=b.textContent;b.textContent="Toca otra vez para quitarlas";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=o}},4000);return}
+    const q=T(t.id),old=slidesGet(q);q.slides="";q.slidesTxt="";q.slidesOf="";q.slidesDraft="";touch(t.id);render();note("Diapositivas quitadas.");
+    if(old)use("assets").then(as=>{if(as)for(const id of [old.pdf,...old.imgs.map(x=>x.id)].filter(Boolean))as.delete(id).catch(()=>{})}).catch(()=>{});return}
+  if(act==="docsgh"){docsSync(t,true);return}
   if(act==="unpub"){T(t.id).pub="";touch(t.id);render();note("Lo marqué como no publicado.");return}
   if(act==="docsave"){docSave(t);return}
   if(act==="doccopy"){copyText(artTitle(peek(t.id))||ttl(t));return}
@@ -3222,7 +3439,10 @@ document.addEventListener("click",async e=>{
       if(k==="ig1"){let bl=await imgBlob(nbPostSrc(q));if(!/png/.test(bl.type))bl=await toPng(bl);await save("infografia-notebooklm.png",bl)}
       else if(k==="ig2")await save("infografia-claude.png",await imgBlob(infoClSrc(q)));
       else if(k==="lec")await save("leccion-claude.md",q.leccion);
-      else if(k==="doc")await liDoc(t,"linkedin.html")});return}
+      else if(k==="doc")await liDoc(t,"linkedin.html");
+      else if(k==="apamd")await save("documento-apa.md",q.docTxt);
+      else if(k==="sld"){const sl=slidesGet(q);if(sl)await save("diapositivas-notebooklm.pdf",await slidesPdfBlob(sl))}
+      else if(k==="sldmd")await save("diapositivas.md",q.slidesTxt)});return}
   if(act==="dllec"){const q=peek(t.id);if(!q.leccion.trim()){note("Todavía no hay lección escrita por Claude en la pestaña Leer.",true);return}save("leccion-claude-"+slug(t.name)+".md",q.leccion);return}
   if(act==="infopng"){guarded(async()=>{const bl=await svgPng(cleanSvg(peek(t.id).infoClaude),2);await save("infografia-claude-"+slug(t.name)+".png",bl)});return}
   if(act==="infosvg"){save("infografia-claude-"+slug(t.name)+".svg",peek(t.id).infoClaude);return}
@@ -3336,6 +3556,7 @@ document.addEventListener("change",e=>{
       if(as){try{const r=await as.upload(f);const q=T(t.id),old=q.info;q.info=r.id;q.infoData="";done=true;if(old&&old!==r.id){try{await as.delete(old)}catch(e){}}}catch(e){}}
       if(!done){const url=await shrink(f,1400,0.82);if(url.length>700000)throw {message:"la imagen pesa demasiado para guardarla; súbela más pequeña"};const q=T(t.id);q.infoData=url;q.info=""}
       touch(t.id);render();note("Infografía de NotebookLM guardada. Ya aparece en la pestaña LinkedIn.")})}
+  else if(el.id==="f-slidesfile"&&el.files&&el.files.length){const fs=[...el.files],t=current();el.value="";slidesUpload(t,fs)}
   else if((el.id==="f-htmlfile"||el.id==="f-fuentefile")&&el.files&&el.files[0]){const f=el.files[0],isH=el.id==="f-htmlfile",t=current();el.value="";
     if(f.size>(isH?150000:200000)){note("El archivo «"+f.name+"» pesa "+Math.round(f.size/1024)+" KB y supera el máximo de "+(isH?150:200)+" KB.",true);return}
     f.text().then(s=>{const p=T(t.id);if(isH){if(!nbHtml({html:s})){note("«"+f.name+"» no parece una página HTML.",true);return}p.html=s;delete NBR[t.id]}else{p.fuente=s;if(p.st===0)p.st=1}
