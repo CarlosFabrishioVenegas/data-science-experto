@@ -431,7 +431,7 @@ function md(src){src=String(src||"").split(/(```[\s\S]*?(?:```|$))/).map((s,i)=>
 
 
 /* ---------- estado ---------- */
-const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:"",nbDraft:"",nbProjGh:"",nbProjGhReq:"",postRevOf:"",liKit:"",liSaved:"",artRev:"",artRevOf:"",artMeta:"",artKit:"",artSaved:"",docSaved:"",docTxt:"",docDraft:"",docRev:"",docRevOf:"",docNota:"",docNotaOf:"",docFmt:"",docAt:0,docSlidesOf:"",slides:"",slidesTxt:"",slidesOf:"",slidesDraft:"",docsGh:"",docsGhReq:""});
+const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:"",nbDraft:"",nbProjGh:"",nbProjGhReq:"",postRevOf:"",liKit:"",liSaved:"",artRev:"",artRevOf:"",artMeta:"",artKit:"",artSaved:"",docSaved:"",docTxt:"",docDraft:"",docRev:"",docRevOf:"",docNota:"",docNotaOf:"",docDiag:"",docDiagOf:"",docFmt:"",docAt:0,docSlidesOf:"",slides:"",slidesTxt:"",slidesOf:"",slidesDraft:"",docsGh:"",docsGhReq:""});
 let S={cfg:{repo:"https://github.com/CarlosFabrishioVenegas/data-science-experto",branch:"main",nb:"",sel:"m01-t01",tab:"leer",custom:{},hideBase:{},open:{m01:true},liFmt:"art"},t:{},ul:{}};
 const vget=k=>k==="cfg"?S.cfg:k.startsWith("ul-")?S.ul[k]:S.t[k];
 const peek=id=>S.t[id]||DEF;
@@ -470,7 +470,7 @@ function mergeIn(k,srv){const cur=vget(k);
   const base=k==="cfg"||k.startsWith("ul-")?(SYNC[k]||LBASE[k]||{}):{...DEF,...(SYNC[k]||LBASE[k]||{})},out={...srv};
   for(const f of Object.keys(cur))if(J(cur[f])!==J(base[f]))out[f]=cur[f];
   setDoc(k,out)}
-const BIGF=["html","fuente","docTxt","docDraft","docRev","slidesTxt","slidesDraft"],LEG={};
+const BIGF=["html","fuente","docTxt","docDraft","docRev","docDiag","slidesTxt","slidesDraft"],LEG={};
 const fref=(k,f)=>root.collection("campos").doc(k+"--"+f);
 async function saveTopic(k,v){const cv=clone(v),base=SYNC[k]?{...DEF,...SYNC[k]}:null,leg=LEG[k]||new Set(),str=x=>x==null?"":x;
   for(const f of BIGF){const val=str(cv[f]);if(!leg.has(f)&&(base?J(val)===J(str(base[f])):!val))continue;await fref(k,f).set({v:val})}
@@ -2766,9 +2766,12 @@ function liFmtBar(){const f=liFormat(),H={doc:"Documento PDF en formato APA, con
 function pubBanner(p){return p.pub?'<div class="pubban"><span class="pill pl">Publicado el '+esc(fdate(new Date(p.pub+"T12:00:00")))+'</span>'+(p.pubUrl?'<a class="btn s" href="'+esc(p.pubUrl)+'" rel="noopener">Ver la publicación</a>':"")+'<button class="btn s" data-act="unpub">Marcar como no publicado</button></div>':""}
 /* ---------- Documento PDF en formato APA para LinkedIn ---------- */
 let DOCRUN="",DOCSTEP="";const DOCBLOB={};
-const DOCW=1080,DOCH=1398,DOCV="3",DOCREV="2",DOCMIN=20,DOCFMT="apa1";
+const DOCW=1080,DOCH=1398,DOCV="4",DOCREV="2",DOCMIN=20,DOCFMT="apa1";
 const DOCF='"Times New Roman", Tinos, "Liberation Serif", "Noto Serif", Georgia, serif',DOCSANS="Helvetica, Arial, sans-serif";
-const AP={M:127,TOP:127,BOT:1306,BS:42,LH:84,IND:64,NS:36,NLH:54,TS:38,TLH:64};
+const AP={M:127,TOP:127,BOT:1306,IND:64},DOCPTS=[12,13,14,15];
+function docPt(){const v=+S.cfg.docPt;return DOCPTS.includes(v)?v:14}
+function apSet(){const b=Math.round(docPt()*DOCW/612);Object.assign(AP,{BS:b,LH:2*b,NS:Math.round(b*0.88),NLH:Math.round(b*0.88*1.5),TS:Math.round(b*0.95),TLH:Math.round(b*1.6),HS:Math.max(18,Math.round(b*0.8)),CS:Math.round(b*0.74),QS:Math.round(b*0.95)})}
+apSet();
 const DOCPARTS=[
   ["Inicio","# un título de como mucho 70 caracteres que diga la idea principal; ## Resumen: un solo párrafo de 150 a 220 palabras, sin viñetas ni citas, con el objetivo del documento, lo que explica y la conclusión principal, y debajo, en una línea aparte, «*Palabras clave:*» seguido de 4 a 6 términos en minúscula separados por comas; ## Introducción: el problema que resuelve el tema, por qué importa en la práctica, el objetivo del documento y cómo está organizado, con un ### Ideas clave del documento de 6 a 8 viñetas de una o dos frases; ## Fundamentos, con ### Lo que necesitas saber antes (los prerrequisitos, explicados en breve) y ### La idea central (la intuición antes que la fórmula, con una analogía de planta o de banca)",900,1200],
   ["Conceptos clave","## Conceptos clave: un ### por cada concepto esencial del tema, de lo básico a lo avanzado (entre 5 y 8 conceptos), con el nombre del concepto como título. En cada uno, en este orden y con la etiqueta en negrita al inicio del párrafo: **Qué es.** la definición precisa; **Cómo funciona.** el mecanismo paso a paso; un recuadro «> **Fórmula:**» en texto plano con símbolos Unicode y lo que significa cada símbolo; **Ejemplo.** un ejemplo numérico corto resuelto paso a paso; **Cuándo falla.** supuestos y límites",1500,1900],
@@ -2779,11 +2782,19 @@ function mdBody(s){return String(s||"").replace(/^\s*#\s+.+(\n|$)/,"").trim()}
 function mdLead(s){const b=mdBody(s),i=b.search(/\n#{1,6}\s/);return (i>=0?b.slice(0,i):b).replace(/[*_`>#]/g,"").replace(/\s+/g," ").trim()}
 function docTitle(t,p){return mdTitle(p.docTxt)||artTitle(p)||ttl(t)}
 function docRevOk(t,p){const s=p.docTxt.trim();return !!(s&&p.docFmt===DOCFMT&&p.docRevOf===hashStr(s)+":d"+DOCREV)}
-function docReady(t,p){const s=p.docTxt.trim();return !!(s&&docRevOk(t,p)&&p.docNota.trim()&&p.docNotaOf===hashStr(s))}
+function docReady(t,p){const s=p.docTxt.trim();return !!(s&&docRevOk(t,p)&&docDiagOk(p)&&p.docNota.trim()&&p.docNotaOf===hashStr(s))}
+function docDiagOk(p){return p.docDiagOf===hashStr(p.docTxt.trim())+":"+slidesKey(p)}
+function docDiags(p){try{const a=JSON.parse(p.docDiag||"[]");return Array.isArray(a)?a.filter(x=>x&&x.svg):[]}catch(e){return []}}
+function docDiagPrompt(t){const p=peek(t.id),P=pal(t.an),heads=p.docTxt.split("\n").filter(l=>/^#{2,4}\s/.test(l)).map(l=>l.replace(/^#+\s+/,"").trim());
+  return REGLAS+"\n\nDOCUMENTO EN APA SOBRE «"+ttl(t)+"» (Markdown):\n\"\"\"\n"+docPrev([p.docTxt])+"\n\"\"\"\n"+(p.slidesTxt.trim()?"DIAPOSITIVAS DEL TEMA, TRANSCRITAS POR CLAUDE:\n"+p.slidesTxt.slice(0,9000)+"\n":"")+
+  "TÍTULOS DEL DOCUMENTO (para «despues_de», copia uno tal cual): "+heads.join(" | ")+"\n"+
+  "TAREA: diseña los diagramas que harían el documento más fácil de entender: de 4 a 6, donde el texto explica un proceso, una arquitectura, un flujo de datos, una comparación o una relación entre conceptos, y sobre todo donde el texto o una diapositiva menciona o describe un diagrama. Cada diagrama es un SVG propio, exacto respecto del texto, nada decorativo. Reglas del SVG: viewBox=\"0 0 1600 1000\", fondo blanco, font-family Helvetica, Arial, sans-serif, textos de 30 px o más y en español, como mucho 12 cajas con esquinas redondeadas, flechas con marker, colores solo #0e1a3c (tinta), "+P.acc+" (acento) y "+P.soft+" (relleno suave), sin imágenes, scripts, enlaces ni fuentes externas, y como mucho 20 000 caracteres. Devuelve SOLO un JSON válido, sin texto antes ni después ni bloques de código: {\"diagramas\": [{\"despues_de\": título exacto de la lista, \"titulo\": título corto del diagrama, \"nota\": una frase que diga qué muestra, \"llamada\": frase que lo presenta en el texto, en presente y sin número, por ejemplo «muestra el flujo completo de RAG, de la consulta a la respuesta», \"diapositiva\": número de la diapositiva que complementa o null, \"svg\": \"<svg …>…</svg>\"}]}."}
+function docDiagParse(text){let j=null;try{const a=text.indexOf("{"),b=text.lastIndexOf("}");j=JSON.parse(text.slice(a,b+1))}catch(e){}
+  return (j&&Array.isArray(j.diagramas)?j.diagramas:[]).slice(0,8).map(x=>({after:String(x.despues_de||""),title:String(x.titulo||"Diagrama"),note:String(x.nota||""),call:String(x.llamada||"muestra el proceso descrito en esta sección").replace(/^la figura \S+\s*/i,"").replace(/\.$/,""),slide:+x.diapositiva||0,svg:cleanSvg(String(x.svg||""))})).filter(x=>x.svg&&x.svg.length<40000)}
 function docDraftGet(p){try{const d=p.docDraft?JSON.parse(p.docDraft):null;if(d&&d.v===DOCREV&&Array.isArray(d.parts))return d}catch(e){}return {v:DOCREV,parts:[]}}
 function docNeedTxt(p){return !p.docTxt.trim()||p.docFmt!==DOCFMT}
 function docPostText(t,p){return p.docNota.trim()?withNbLink(t,p.docNota):""}
-function docSaveKey(t,p){return hashStr(["d",DOCV,liImgKey(t,p),hashStr(p.docTxt.trim()),slidesKey(p),hashStr(p.slidesTxt||""),S.cfg.nlName||"",S.cfg.liName||"",S.cfg.liHead||"",docAuthor(),p.docAt||""].join("|"))}
+function docSaveKey(t,p){return hashStr(["d",DOCV,docPt(),hashStr(p.docDiag||""),liImgKey(t,p),hashStr(p.docTxt.trim()),slidesKey(p),hashStr(p.slidesTxt||""),S.cfg.nlName||"",S.cfg.liName||"",S.cfg.liHead||"",docAuthor(),p.docAt||""].join("|"))}
 function docSavedInfo(p){const a=String(p.docSaved||"").split("|");return {k:a[0]||"",pages:+a[1]||0,mb:a[2]||""}}
 function docFileName(t,p){const s=docTitle(t,p).normalize("NFC").replace(/[^\p{L}\p{N} ,.()-]/gu," ").replace(/\s+/g," ").trim().slice(0,90).trim();return (s||slug(t.name))+".pdf"}
 function docAuthor(){return String(S.cfg.docAuthor||"").trim()||"Carlos Fabrishio Venegas Arana"}
@@ -2795,6 +2806,7 @@ function docTodo(t,p){const a=[],sl=slidesGet(p);
   if(sl&&!slidesOk(p))a.push("Lee las "+sl.imgs.length+" diapositivas de NotebookLM: transcribe, explica y revisa cada una.");
   if(docNeedTxt(p))a.push("Analiza todo el material del tema (informe y teoría de NotebookLM"+(sl?", diapositivas":"")+", lección, artículo, tarjetas, cuestionario y notebook) y escribe el documento en formato APA, en "+DOCPARTS.length+" partes: resumen y palabras clave, introducción, fundamentos, conceptos uno por uno con fórmulas y ejemplos, método, ejemplo resuelto, código en Python, aplicaciones, errores comunes, preguntas de repaso, glosario, conclusiones y referencias.");
   if(!docRevOk(t,p))a.push("Revisa el documento (exactitud, cuentas de los ejemplos, citas y referencias APA, coherencia con las infografías) y aplica las correcciones.");
+  if(!docDiagOk(p))a.push("Dibuja de 4 a 6 diagramas (procesos, arquitectura, flujos y comparaciones) donde el texto o las diapositivas los piden, y los pone como figuras.");
   if(!p.docNota.trim()||p.docNotaOf!==hashStr(p.docTxt.trim()))a.push("Escribe el texto del post, con el enlace del notebook.");
   a.push("Arma el PDF con letra grande: portada llamativa, resumen, índice, el documento en APA, las infografías como figuras"+(sl?" y las diapositivas en un apéndice":"")+", y lo guarda en tu dispositivo.");
   if(docsOn())a.push("Sube a GitHub el PDF, su texto"+(sl?", las diapositivas":"")+" y los demás archivos del tema.");
@@ -2852,11 +2864,17 @@ function docHtml(t,p){const F=docFigs(t,p);
   r.querySelectorAll("div.note").forEach(x=>{const q=d.createElement("blockquote");q.innerHTML=x.innerHTML;x.replaceWith(q)});
   r.querySelectorAll("span.mk").forEach(x=>x.replaceWith(d.createTextNode(x.textContent)));
   const h2=[...r.querySelectorAll("h2")],ix=h2.findIndex(h=>/^introducci/i.test(h.textContent.trim()));
-  const put=(f,i,g)=>{const pa=d.createElement("p");pa.textContent="La Figura "+i+" "+f.call+".";const fi=d.createElement("figure");fi.dataset.n=String(i);fi.dataset.title=f.title;fi.dataset.note=f.note;fi.dataset.src=f.src;
+  const put=(f,i,g)=>{const pa=d.createElement("p");pa.dataset.call=f.call;const fi=d.createElement("figure");fi.dataset.title=f.title;fi.dataset.note=f.note;fi.dataset.src=f.src;
     if(g){g.before(pa);g.before(fi)}else{r.appendChild(pa);r.appendChild(fi)}};
   let i=0;
+  const heads=[...r.querySelectorAll("h2,h3,h4")],norm=x=>x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  for(const g of docDiags(p)){const k=heads.findIndex(h=>norm(h.textContent)===norm(g.after)),lv=k>=0?+heads[k].tagName[1]:0;
+    const nx=k>=0?heads.slice(k+1).find(h=>+h.tagName[1]<=lv)||null:null;
+    put({src:"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(g.svg),title:g.title,note:"Diagrama elaborado por Claude. "+g.note,call:g.call},0,k>=0?nx:(h2[h2.length-1]||null))}
   if(F[0]){i++;put(F[0],i,h2[ix>=0?ix+1:2]||null)}
   if(F[1]){i++;put(F[1],i,h2.find(h=>/^m[eé]todo/i.test(h.textContent.trim()))||h2[Math.max(3,Math.floor(h2.length/2))]||null)}
+  let n=0;for(const fi of r.querySelectorAll("figure"))fi.dataset.n=String(++n);
+  for(const pa of r.querySelectorAll("p[data-call]")){const fi=pa.nextElementSibling;pa.textContent="La Figura "+(fi&&fi.dataset.n||"")+" "+pa.dataset.call+".";pa.removeAttribute("data-call")}
   return r.innerHTML}
 /* portada: llamativa en el feed y con los datos de la página de título APA */
 function docHero(p){const sl=slidesGet(p);if(sl){const a=sl.imgs[0];return {src:"/_blob/"+a.id,wide:a.w>=a.h*1.15,ar:a.w/Math.max(1,a.h)}}const n=nbPostSrc(p);if(n)return {src:n,wide:false};const c=infoClSrc(p);return c?{src:c,wide:false}:null}
@@ -2927,7 +2945,7 @@ function docFlow(P,mc){const W=DOCW-2*AP.M,F={pages:[],pg:null,y:0};
   return F}
 function docFigSlices(mc,src,title,note,maxNote,ar){const W=DOCW-2*AP.M,tl=docWrap(mc,[{t:title,st:{i:1}}],AP.BS,W).length,nl=note?Math.min(maxNote,docWrap(mc,[{t:"Nota. ",st:{i:1}},{t:note,st:{}}],AP.NS,W).length):0;
   const ah=AP.BOT-(AP.TOP+AP.LH*(1+tl)+14)-(nl?nl*AP.NLH+30:0);return Math.max(1,Math.min(5,Math.ceil(ar*W/Math.max(200,ah)-0.06)))}
-async function docLayout(t,p){const P=pal(t.an),W=DOCW-2*AP.M,mc=document.createElement("canvas").getContext("2d");
+async function docLayout(t,p){apSet();const P=pal(t.an),W=DOCW-2*AP.M,mc=document.createElement("canvas").getContext("2d");
   const root=new DOMParser().parseFromString('<div id="r">'+docHtml(t,p)+'</div>',"text/html").getElementById("r");
   const front=docFlow(P,mc),body=docFlow(P,mc),toc=[];let sec="",started=false;
   const head=(F,tx,l)=>{if(F===body)toc.push({t:tx,l,pg:body.pages.length-1})};
@@ -2948,8 +2966,8 @@ async function docLayout(t,p){const P=pal(t.an),W=DOCW-2*AP.M,mc=document.create
       const n=docFigSlices(mc,src,title,note,4,ar);for(let k=0;k<n;k++)body.pages.push({kind:"fig",src,num,title,note:k===n-1?note:"",maxNote:4,k,n,cont:k>0});body.pg=null;continue}
     if(sec==="ref"){if(tg==="UL"||tg==="OL"){for(const li of el.children)if(li.tagName==="LI")body.par(docRuns(li,{},[]),{hang:AP.IND})}else if(tx)body.par(docRuns(el,{},[]),{hang:AP.IND});continue}
     if(tg==="UL"||tg==="OL"){body.list(el,0);continue}
-    if(tg==="BLOCKQUOTE"){body.box(docWrap(mc,docRuns(el,{},[]),40,W-56),40,64,"#f1f2f4");continue}
-    if(tg==="PRE"){body.box(docWrapCode(mc,el.textContent.replace(/\n+$/,""),28,W-56),28,42,"#eef1f5");continue}
+    if(tg==="BLOCKQUOTE"){body.box(docWrap(mc,docRuns(el,{},[]),AP.QS,W-56),AP.QS,Math.round(AP.QS*1.6),"#f1f2f4");continue}
+    if(tg==="PRE"){body.box(docWrapCode(mc,el.textContent.replace(/\n+$/,""),AP.CS,W-56),AP.CS,Math.round(AP.CS*1.5),"#eef1f5");continue}
     if(tg==="HR")continue;
     if(tx)body.par(docRuns(el,{},[]),{ind:AP.IND})}
   const sl=slidesGet(p);
@@ -2974,10 +2992,10 @@ async function docFigDraw(ctx,pg){const W=DOCW-2*AP.M,bl=(y,lh,s)=>y+Math.round(
     ctx.drawImage(bm,0,sy,iw,sh,AP.M+(W-w)/2,top,w,h);ctx.strokeStyle="#d5d9e0";ctx.lineWidth=2;ctx.strokeRect(AP.M+(W-w)/2,top,w,h);ny=top+h+22;if(bm.close)bm.close()}
   catch(e){ctx.font=docFont({},AP.NS);ctx.fillText("No pude cargar esta imagen.",AP.M,top+40);ny=top+80}
   ctx.fillStyle="#111111";for(const l of nl){let x=AP.M;for(const sg of l){ctx.font=docFont(sg.st,AP.NS);ctx.fillText(sg.t,x,bl(ny,AP.NLH,AP.NS));x+=sg.w}ny+=AP.NLH}}
-async function docRender(t,p,pages,onp){const cv=document.createElement("canvas");cv.width=DOCW;cv.height=DOCH;const ctx=cv.getContext("2d"),N=pages.length,out=[],rh=docRunHead(t),bl=(y,lh,s)=>y+Math.round(lh/2+s*0.34);
+async function docRender(t,p,pages,onp){apSet();const cv=document.createElement("canvas");cv.width=DOCW;cv.height=DOCH;const ctx=cv.getContext("2d"),N=pages.length,out=[],rh=docRunHead(t),bl=(y,lh,s)=>y+Math.round(lh/2+s*0.34);
   for(let i=0;i<N;i++){const pg=pages[i];if(onp)onp(i+1,N);ctx.textBaseline="alphabetic";ctx.fillStyle="#ffffff";ctx.fillRect(0,0,DOCW,DOCH);
     if(pg.kind==="cover")await docCoverDraw(ctx,t,p,N);
-    else{ctx.fillStyle="#111111";ctx.font=docFont({},28);const pn=String(i+1),pw=ctx.measureText(pn).width;ctx.fillText(pn,DOCW-AP.M-pw,84);ctx.fillText(docClip(ctx,rh,DOCW-2*AP.M-pw-40),AP.M,84);
+    else{ctx.fillStyle="#111111";ctx.font=docFont({},AP.HS);const pn=String(i+1),pw=ctx.measureText(pn).width;ctx.fillText(pn,DOCW-AP.M-pw,84);ctx.fillText(docClip(ctx,rh,DOCW-2*AP.M-pw-40),AP.M,84);
       if(pg.kind==="toc"){let y=AP.TOP;if(pg.first){ctx.font=docFont({b:1},AP.BS);const tw=ctx.measureText("Índice").width;ctx.fillText("Índice",(DOCW-tw)/2,bl(y,AP.LH,AP.BS));y+=AP.LH+16}
         for(const x of pg.items){const b=bl(y,AP.TLH,AP.TS),xi=AP.M+(x.l>1?48:0);ctx.font=docFont(x.l>1?{}:{b:1},AP.TS);const num=String(x.n),nw=ctx.measureText(num).width;ctx.fillStyle="#111111";ctx.fillText(num,DOCW-AP.M-nw,b);
           const title=docClip(ctx,x.t,DOCW-AP.M-nw-40-xi),tw=ctx.measureText(title).width;ctx.fillText(title,xi,b);
@@ -3020,7 +3038,7 @@ async function docBuild(mode){const t=current();if(busy)return;
   let ok="";DOCRUN=t.id;
   const step=x=>{DOCSTEP=x;note(x);render()};
   await guarded(async()=>{const done=[],p0=peek(t.id),mkNb=!nbInfo(p0)&&hasStudy(t,p0),rdSl=!!slidesGet(p0)&&!slidesOk(p0),needTxt=!p0.docTxt.trim(),rev=mode==="re"||needTxt||!docRevOk(t,p0);
-    const n=(p0.infoClaude?0:1)+(mkNb?1:0)+(rdSl?1:0)+(needTxt?1:0)+(rev?1:0)+((rev||!p0.docNota.trim()||p0.docNotaOf!==hashStr(p0.docTxt.trim()))?1:0);let i=0;
+    const n=(p0.infoClaude?0:1)+(mkNb?1:0)+(rdSl?1:0)+(needTxt?1:0)+(rev?1:0)+((rev||!docDiagOk(p0))?1:0)+((rev||!p0.docNota.trim()||p0.docNotaOf!==hashStr(p0.docTxt.trim()))?1:0);let i=0;
     if(!peek(t.id).infoClaude){step("Paso "+(++i)+" de "+n+": Claude diseña la infografía (tarda unos minutos)…");await infoClaudeCore(t,"");done.push("diseñé la infografía de Claude")}
     await ensurePng(t.id,"infoClaude",true);if(nbFixFresh(peek(t.id)))await ensurePng(t.id,"infoNbFix");
     if(mkNb&&!nbInfo(peek(t.id))){step("Paso "+(++i)+" de "+n+": Claude crea el notebook de práctica (el paso más largo)…");await nbProjCore(t,false);
@@ -3039,6 +3057,8 @@ async function docBuild(mode){const t=current();if(busy)return;
       done.push("escribí el documento en APA ("+words(peek(t.id).docTxt)+" palabras)")}
     if(mode==="re"||!docRevOk(t,peek(t.id))){step("Paso "+(++i)+" de "+n+": Claude revisa el documento (exactitud, cuentas, citas APA e infografías)…");
       const a=await docRevInput(t),r=await ask(a.prompt,{tier:"complex",images:a.imgs});done.push(docApplyRev(t,r.text))}
+    if(!docDiagOk(peek(t.id))){step("Paso "+(++i)+" de "+n+": Claude dibuja los diagramas del documento…");const r=await ask(docDiagPrompt(t),{tier:"complex"}),g=docDiagParse(r.text||""),q=T(t.id);
+      q.docDiag=JSON.stringify(g);q.docDiagOf=hashStr(q.docTxt.trim())+":"+slidesKey(q);touch(t.id);done.push(g.length?"dibujé "+g.length+" diagramas":"no salieron diagramas válidos")}
     const p1=peek(t.id);
     if(!p1.docNota.trim()||p1.docNotaOf!==hashStr(p1.docTxt.trim())){step("Paso "+(++i)+" de "+n+": Claude escribe el texto del post…");const r=await ask(docNotaPrompt(t),{});
       const q=T(t.id);q.docNota=r.text.trim();q.docNotaOf=hashStr(q.docTxt.trim());touch(t.id);done.push("escribí el texto del post")}
@@ -3068,12 +3088,13 @@ function docCard(t,p,sl,qi){const run=busy&&DOCRUN===t.id,nbI=nbInfo(p),gs=ghSta
     :"El notebook todavía no está en GitHub, así que el enlace del post no funciona. Súbelo desde la pestaña Repositorio.";
   const secs=body.split("\n").filter(l=>/^##\s/.test(l)).map(l=>l.replace(/^##\s+/,""));
   return '<div class="box likit"><h3>Documento en APA listo para LinkedIn</h3>'+pubBanner(p)+'<div class="docpv">'+docCoverSvg(t,p,saved?si.pages:0)+'</div>'+
-    '<div class="ghline"><span class="pill pl">Formato APA 7</span><span class="pill pl">Revisado por Claude</span><span class="pill pl">'+w+' palabras · '+secs.length+' secciones</span>'+(saved&&si.pages?'<span class="pill '+(si.pages>=DOCMIN?"pl":"pi")+'">'+si.pages+' páginas · '+esc(si.mb)+' MB</span>':"")+(sld?'<span class="pill '+(slidesOk(p)?"pl":"pe")+'">'+sld.imgs.length+' diapositivas'+(slidesOk(p)?" en el apéndice":" sin leer")+'</span>':"")+nbPill+(saved?'<span class="pill pl">Guardado en tu dispositivo</span>':"")+'</div>'+
+    '<div class="ghline"><span class="pill pl">Formato APA 7</span><span class="pill pl">Revisado por Claude</span>'+(docDiags(p).length?'<span class="pill pl">'+docDiags(p).length+' diagramas</span>':"")+'<span class="pill pl">'+w+' palabras · '+secs.length+' secciones</span>'+(saved&&si.pages?'<span class="pill '+(si.pages>=DOCMIN?"pl":"pi")+'">'+si.pages+' páginas · '+esc(si.mb)+' MB</span>':"")+(sld?'<span class="pill '+(slidesOk(p)?"pl":"pe")+'">'+sld.imgs.length+' diapositivas'+(slidesOk(p)?" en el apéndice":" sin leer")+'</span>':"")+nbPill+(saved?'<span class="pill pl">Guardado en tu dispositivo</span>':"")+'</div>'+
     (pend?warn("El documento todavía tiene una marca para completar ([tu observación aquí] o [verificar]). Toca «Volver a revisar» y Claude la resuelve."):"")+
     (sld&&!slidesOk(p)?warn("Las diapositivas todavía no están leídas: toca «Volver a revisar» y Claude las lee, las revisa y arma el apéndice."):sld&&p.docSlidesOf!==slidesKey(p)?warn("Subiste diapositivas después de escribir el documento: el apéndice ya las trae, pero para que su contenido entre al texto toca «Escribir de nuevo»."):"")+
     (saved&&si.pages&&si.pages<DOCMIN?warn("El PDF quedó con "+si.pages+" páginas, menos de las "+DOCMIN+" que buscas. Toca «Escribir de nuevo» para que Claude lo amplíe."):"")+
     (cu&&txt&&!txt.includes(cu)?warn("El texto del post no tiene el enlace del notebook. Toca «Volver a revisar»."):"")+
     (nbWarn?warn(nbWarn):"")+(gs==="old"?'<p class="hint">El enlace abre la versión anterior del notebook. Si quieres la última, súbela de nuevo desde la pestaña Repositorio.</p>':"")+
+    '<div class="row"><span class="hint">Letra del PDF:</span><div class="seg" role="group" aria-label="Tamaño de letra">'+DOCPTS.map(x=>'<button data-act="docpt" data-v="'+x+'" aria-pressed="'+(docPt()===x)+'">'+x+' pt</button>').join("")+'</div></div>'+
     '<div class="row"><button class="btn'+(saved?"":" p")+'" data-act="docsave">'+(saved?"Guardar el PDF de nuevo":"1 · Guardar el PDF")+'</button>'+
     '<a class="btn'+(saved?" p":"")+'" data-act="copyopen" data-v="doc" href="'+esc(liUrl(txt))+'" rel="noopener">'+(saved?"":"2 · ")+'Abrir LinkedIn con el texto copiado</a>'+
     '<button class="btn" data-act="doccopy">Copiar título del documento</button></div>'+
@@ -3180,7 +3201,7 @@ function paneDiapositivas(t,p){const sl=slidesGet(p),ok=slidesOk(p),pr=nbPrompts
   h+='<div><h2>3. Diapositiva por diapositiva</h2><p class="hint">'+(ok?N+" diapositivas · "+(bad?bad+(bad===1?" con corrección":" con correcciones")+" de Claude":"todas correctas según Claude")+". Debajo de cada una: lo que dice, la explicación y la revisión.":"Toca «Leer y revisar con Claude» para ver debajo de cada una lo que dice, la explicación y la revisión.")+'</p>'+(gen?'<div class="box reader">'+md("## Revisión general\n\n"+gen)+'</div>':"")+
     sl.imgs.map((im,i)=>{const x=info[i+1]||{},fix=x.rev&&!/^correct[ao]/i.test(x.rev);
       return '<div class="box slide" id="sl-'+(i+1)+'"><div class="row" style="justify-content:space-between"><h3>'+(i+1)+'. '+esc(x.title||"Diapositiva "+(i+1))+'</h3>'+(ok?(fix?'<span class="pill pi">Con corrección</span>':'<span class="pill pl">Correcta</span>'):"")+'</div>'+
-        '<img class="slimg" src="/_blob/'+esc(im.id)+'" alt="Diapositiva '+(i+1)+(x.title?": "+esc(x.title):"")+'" loading="lazy">'+(sec[i+1]?'<div class="reader">'+md(sec[i+1])+'</div>':"")+'</div>'}).join("")+'</div>';
+        '<img class="slimg" src="/_blob/'+esc(im.id)+'" alt="Diapositiva '+(i+1)+(x.title?": "+esc(x.title):"")+'" loading="lazy">'+(sec[i+1]?'<div class="reader">'+md(sec[i+1])+'</div>':"")+docDiags(p).filter(g=>g.slide===i+1).map(g=>'<p class="hint"><b>Diagrama de Claude:</b> '+esc(g.title)+'</p><img class="slimg" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(g.svg)+'" alt="'+esc(g.title)+'">').join("")+'</div>'}).join("")+'</div>';
   return h}
 /* ---------- Subida a GitHub de todos los archivos del tema (la hace la tarea de Claude) ---------- */
 let DSRUN="";const DST={};
@@ -3432,6 +3453,7 @@ document.addEventListener("click",async e=>{
     const q=T(t.id),old=slidesGet(q);q.slides="";q.slidesTxt="";q.slidesOf="";q.slidesDraft="";touch(t.id);render();note("Diapositivas quitadas.");
     if(old)use("assets").then(as=>{if(as)for(const id of [old.pdf,...old.imgs.map(x=>x.id)].filter(Boolean))as.delete(id).catch(()=>{})}).catch(()=>{});return}
   if(act==="docsgh"){docsSync(t,true);return}
+  if(act==="docpt"){S.cfg.docPt=+b.dataset.v;touch("cfg");render();note("Letra del PDF: "+b.dataset.v+" pt. Toca «Guardar el PDF de nuevo».");return}
   if(act==="unpub"){T(t.id).pub="";touch(t.id);render();note("Lo marqué como no publicado.");return}
   if(act==="docsave"){docSave(t);return}
   if(act==="doccopy"){copyText(artTitle(peek(t.id))||ttl(t));return}
