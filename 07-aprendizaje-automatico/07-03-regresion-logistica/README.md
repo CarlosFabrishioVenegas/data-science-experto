@@ -4,7 +4,7 @@
 
 | Archivo | Estado |
 |---|---|
-| [`practica.ipynb`](practica.ipynb) | Plantilla; se reemplaza por el proyecto resuelto que crea la plataforma (pestaña Repositorio) |
+| [`practica.ipynb`](practica.ipynb) | Proyecto resuelto (105 celdas; datos de Kaggle «laotse/credit-risk-dataset» con respaldo); ejecutado de principio a fin con Python sin errores · [Abrir en Colab](https://colab.research.google.com/github/CarlosFabrishioVenegas/data-science-experto/blob/main/07-aprendizaje-automatico/07-03-regresion-logistica/practica.ipynb) |
 | `informe-notebooklm.md` | Por subir |
 | `07-03-regresion-logistica.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |
