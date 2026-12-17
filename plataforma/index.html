@@ -431,7 +431,7 @@ function md(src){src=String(src||"").split(/(```[\s\S]*?(?:```|$))/).map((s,i)=>
 
 
 /* ---------- estado ---------- */
-const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:"",nbDraft:"",nbProjGh:"",nbProjGhReq:"",postRevOf:"",liKit:"",liSaved:"",artRev:"",artRevOf:"",artMeta:"",artKit:"",artSaved:"",docSaved:"",docTxt:"",docDraft:"",docRev:"",docRevOf:"",docNota:"",docNotaOf:"",docDiag:"",docDiagOf:"",docFmt:"",docAt:0,docSlidesOf:"",slides:"",slidesTxt:"",slidesOf:"",slidesDraft:"",docsGh:"",docsGhReq:""});
+const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:"",nbDraft:"",nbProjGh:"",nbProjGhReq:"",postRevOf:"",liKit:"",liSaved:"",artRev:"",artRevOf:"",artMeta:"",artKit:"",artSaved:"",docSaved:"",docTxt:"",docDraft:"",docRev:"",docRevOf:"",docNota:"",docNotaOf:"",docDiag:"",docDiagOf:"",docFmt:"",docAt:0,docSlidesOf:"",slides:"",slidesTxt:"",slidesOf:"",slidesDraft:"",slidesPlan:"",docsGh:"",docsGhReq:""});
 let S={cfg:{repo:"https://github.com/CarlosFabrishioVenegas/data-science-experto",branch:"main",nb:"",sel:"m01-t01",tab:"leer",custom:{},hideBase:{},open:{m01:true},liFmt:"art"},t:{},ul:{}};
 const vget=k=>k==="cfg"?S.cfg:k.startsWith("ul-")?S.ul[k]:S.t[k];
 const peek=id=>S.t[id]||DEF;
@@ -470,7 +470,7 @@ function mergeIn(k,srv){const cur=vget(k);
   const base=k==="cfg"||k.startsWith("ul-")?(SYNC[k]||LBASE[k]||{}):{...DEF,...(SYNC[k]||LBASE[k]||{})},out={...srv};
   for(const f of Object.keys(cur))if(J(cur[f])!==J(base[f]))out[f]=cur[f];
   setDoc(k,out)}
-const BIGF=["html","fuente","docTxt","docDraft","docRev","docDiag","slidesTxt","slidesDraft"],LEG={};
+const BIGF=["html","fuente","docTxt","docDraft","docRev","docDiag","slidesTxt","slidesDraft","slidesPlan"],LEG={};
 const fref=(k,f)=>root.collection("campos").doc(k+"--"+f);
 async function saveTopic(k,v){const cv=clone(v),base=SYNC[k]?{...DEF,...SYNC[k]}:null,leg=LEG[k]||new Set(),str=x=>x==null?"":x;
   for(const f of BIGF){const val=str(cv[f]);if(!leg.has(f)&&(base?J(val)===J(str(base[f])):!val))continue;await fref(k,f).set({v:val})}
@@ -612,8 +612,7 @@ function nbPrompts(t){
    ["Cuestionario","nb-cuestionario",base+"\n\nGenera el cuestionario más completo que las fuentes permitan, sin número fijo de preguntas. Mezcla opción múltiple, verdadero o falso con justificación y problemas de cálculo. Ordénalo por niveles, de N0 a N4, e incluye la solución explicada de cada pregunta.","Dónde pegarlo: en el panel Studio abre «Cuestionario», toca el lápiz para personalizar y pega este texto en el cuadro de instrucciones."],
    ["Teoría interactiva en HTML","nb-html","Crea en Studio una página web interactiva con la teoría completa de «"+ttl(t)+"» (ámbito "+t.an+": "+t.aName+"), para abrirla en el visor de Studio. No me respondas con el código en el chat: construye la página.\n\nUsa solo las fuentes de este cuaderno. Si las fuentes no cubren un punto, dilo de forma explícita en vez de completarlo. Nivel de cero a experto, en español. La página es un único documento HTML autocontenido.\n\nTÍTULO: <title> y <h1> dicen exactamente «"+ttl(t)+"»; debajo, «Fabrishio · Ciencia de Datos · Ámbito "+pad(t.an)+": "+t.aName+"».\n\nINTERACTIVIDAD (JavaScript puro dentro de <script> al final del <body>, sin librerías ni recursos externos):\n- Al menos cinco elementos interactivos propios del tema: deslizadores que cambian parámetros y redibujan al instante un gráfico en <canvas> o SVG; una calculadora de la fórmula principal donde el lector ingresa sus propios datos; una simulación paso a paso con botones «Siguiente paso» y «Reiniciar»; el desarrollo matemático revelable paso a paso; y un cuestionario de 10 preguntas con retroalimentación inmediata, explicación y puntaje.\n- Cada interactivo lleva un recuadro «Qué observar» que dice qué mover y qué debería pasar, y valores iniciales razonables.\n\nLÓGICA VERIFICABLE:\n- Cada fórmula del código debe ser la misma que aparece en el texto; usa nombres de variables iguales a los símbolos.\n- Para datos simulados usa un generador pseudoaleatorio con semilla fija (por ejemplo mulberry32), nunca Math.random sin semilla, para que los resultados sean reproducibles.\n- Valida las entradas: si el lector escribe un valor inválido, muestra un aviso y no rompas la página.\n- Incluye al final una sección «Comprobaciones» con al menos 8 pruebas automáticas que se ejecutan al cargar: comparan la implementación con un ejemplo resuelto a mano, verifican propiedades que deben cumplirse (por ejemplo, probabilidades que suman 1, varianzas no negativas, que la simulación converge al valor teórico con su tolerancia) y que la opción correcta de cada pregunta coincide con su explicación. Guarda los resultados en window.verificaciones = [{prueba: \"…\", ok: true o false, detalle: \"valor obtenido frente a esperado\"}] y muéstralos en la página en verde o rojo.\n\nCONTENIDO, de cero a experto, en este orden y con un id en cada sección: título y resumen de tres líneas; índice con enlaces internos; intuición con una analogía de planta o de banca; definiciones formales; desarrollo matemático paso a paso; algoritmo o procedimiento numerado; supuestos y qué pasa si se incumplen; hiperparámetros o decisiones clave y su efecto, en una tabla; ejemplo numérico resuelto; código Python comentado; aplicación en minería o cemento; aplicación en banca; errores comunes; glosario; cuestionario; comprobaciones; fuentes del cuaderno usadas en cada sección.\n\nFORMATO: todo el CSS dentro de <style>; sin alert, prompt, localStorage ni fetch; fórmulas con HTML y Unicode (<sup>, <sub>, Σ, √, ∂, ≤), sin LaTeX ni MathJax; código Python en <pre><code>; tablas con encabezado. Diseño: ancho máximo de 820 px, tipografía del sistema, 17 px, interlineado 1,6, títulos en azul marino #0e1a3c, acentos en "+pal(t.an).acc+" (color del ámbito "+pad(t.an)+"), cajas grises claras para definiciones y ejemplos, controles grandes y cómodos en celular.\n\nSi no cabe todo en una respuesta, prioriza en este orden: interactivos, comprobaciones, desarrollo matemático, cuestionario; acorta el glosario y el texto de relleno.","Dónde pegarlo: en el chat de tu cuaderno. La primera línea le pide construir la página en Studio. Si aun así responde con código en el chat, copia ese código y pégalo aquí en el paso 3. Si la página queda en Studio, ábrela, descárgala como .html y súbela con «Cargar archivo .html»."],
    ["Resumen en audio","nb-audio","Audio de estudio sobre «"+ttl(t)+"» (ámbito "+t.an+": "+t.aName+"). Usa solo las fuentes de este cuaderno; si no cubren un punto, dilo en voz alta en vez de completarlo.\n\nOyente: Fabrishio, ingeniero industrial y científico de datos en banca, con experiencia en cemento y minería. Lo escucha mientras se traslada, sin ver pantalla, así que todo debe entenderse solo de oído. Español latinoamericano neutro, nivel posgrado, sin relleno ni elogios a las fuentes.\n\nOrden:\n1) Para qué sirve el tema y qué problema resuelve, en un minuto.\n2) La intuición, con una analogía de planta o de banco.\n3) Las definiciones exactas.\n4) Cómo funciona paso a paso. Di cada fórmula en palabras (por ejemplo, «la suma de los errores al cuadrado dividida entre n») y explica qué representa cada término y qué pasa si crece o disminuye.\n5) Supuestos, hiperparámetros y su efecto, si el tema los tiene.\n6) Errores comunes y cómo detectarlos en la práctica.\n7) Un ejemplo en minería o cemento y otro en banca, solo si las fuentes lo permiten; si no, dilo.\n8) Un caso en el que el método falla o no conviene, y qué usar en su lugar.\n\nUn presentador hace las preguntas de un estudiante exigente y el otro responde con precisión. Si alguno simplifica algo que pueda llevar a error, el otro lo corrige en el momento. Nombra el libro o la fuente que sustenta cada idea importante.\n\nCierra con las cinco ideas clave y tres preguntas de repaso, cada una con una pausa breve antes de la respuesta.","Dónde pegarlo: en el panel Studio de tu cuaderno abre «Resumen en audio» (Audio Overview) y toca el lápiz para personalizar. Elige el formato de análisis profundo (Deep Dive), idioma español y la duración más larga que te ofrezca, y pega este texto en el cuadro de instrucciones. Para un repaso corto usa el formato Breve; para escuchar ventajas y límites del método, Debate."],
-   ["Infografía","nb-infografia","Infografía de estudio sobre «"+ttl(t)+"» (ámbito "+t.an+": "+t.aName+"), parte de una serie con el mismo diseño para todos los temas. Usa solo las fuentes de este cuaderno; no inventes cifras ni casos, y si las fuentes no cubren algo, déjalo fuera.\n\nESTILO FIJO DE LA SERIE, igual en todas las infografías: sketchnote dibujado a mano, muy detallado, como el cuaderno de apuntes de un ingeniero. Fondo de papel color hueso con cuadrícula tenue; trazos de tinta gris oscuro con línea irregular de rotulador; letra manuscrita clara y legible; flechas, recuadros, llamadas y pequeños iconos dibujados a mano. Un solo color de acento, "+pal(t.an).acc+" (color del ámbito "+t.an+"), para títulos, flechas clave y resaltados; nada de degradados, fotos ni estética 3D.\n\nESTRUCTURA FIJA, de arriba abajo:\n1) Cabecera: arriba, en pequeño, «Fabrishio · Ciencia de Datos · Ámbito "+pad(t.an)+"»; debajo, el título «"+ttl(t)+"» en grande.\n2) La idea en una frase, dentro de un recuadro.\n3) Intuición: un dibujo o analogía que explique el concepto.\n4) Cómo funciona: los pasos numerados con flechas y la fórmula principal escrita a mano, con una nota que explique cada término.\n5) Un gráfico dibujado a mano que muestre el comportamiento clave (curva, frontera, distribución o diagrama, según el tema), con ejes rotulados.\n6) Supuestos e hiperparámetros con su efecto, si el tema los tiene.\n7) Errores comunes, marcados con una señal de advertencia.\n8) Dos viñetas de aplicación: una de minería o cemento y otra de banca, solo si las fuentes las sustentan.\n9) Pie: tres ideas para recordar.\n\nTodo el texto en español, con la ortografía y los símbolos matemáticos correctos. Prioriza la exactitud sobre la decoración.","Dónde pegarlo: en el panel Studio abre «Infografía» y toca el lápiz para personalizar. Elige idioma español, nivel de detalle Detallado, orientación Vertical y, si te aparece la opción de estilo, Sketch Note. Pega este texto en el cuadro de instrucciones. Usa siempre la misma configuración para que toda la serie se vea igual. Después súbela al repositorio del tema como infografia-notebooklm.png."],
-   ["Diapositivas","nb-diapositivas",base+"\n\nCrea una presentación detallada que explique el tema de cero a experto siguiendo la ruta N0 a N4 en orden, con una idea por diapositiva: portada con el título del tema; la idea en una frase; prerrequisitos; intuición con una analogía de planta o de banca; definiciones; el desarrollo de la fórmula principal paso a paso, con cada símbolo explicado; el algoritmo en pasos numerados; un ejemplo numérico resuelto; cómo se implementa en Python; supuestos y qué pasa si fallan; hiperparámetros y su efecto; comparación con alternativas; una aplicación en minería o cemento y otra en banca, solo si las fuentes las sustentan; errores comunes; y un cierre con cinco ideas para recordar. Texto completo y legible en cada diapositiva, fórmulas con los símbolos matemáticos correctos y diagramas que expliquen, no que decoren. Todo en español.","Dónde pegarlo: en el panel Studio toca el lápiz de «Presentación» (Slide Deck) para personalizarla: formato «Presentación detallada», extensión larga e idioma español, y pega este texto en las instrucciones. Cuando termine, toca los tres puntos de la presentación → «Descargar documento PDF» y súbelo en la pestaña Diapositivas."]
+   ["Infografía","nb-infografia","Infografía de estudio sobre «"+ttl(t)+"» (ámbito "+t.an+": "+t.aName+"), parte de una serie con el mismo diseño para todos los temas. Usa solo las fuentes de este cuaderno; no inventes cifras ni casos, y si las fuentes no cubren algo, déjalo fuera.\n\nESTILO FIJO DE LA SERIE, igual en todas las infografías: sketchnote dibujado a mano, muy detallado, como el cuaderno de apuntes de un ingeniero. Fondo de papel color hueso con cuadrícula tenue; trazos de tinta gris oscuro con línea irregular de rotulador; letra manuscrita clara y legible; flechas, recuadros, llamadas y pequeños iconos dibujados a mano. Un solo color de acento, "+pal(t.an).acc+" (color del ámbito "+t.an+"), para títulos, flechas clave y resaltados; nada de degradados, fotos ni estética 3D.\n\nESTRUCTURA FIJA, de arriba abajo:\n1) Cabecera: arriba, en pequeño, «Fabrishio · Ciencia de Datos · Ámbito "+pad(t.an)+"»; debajo, el título «"+ttl(t)+"» en grande.\n2) La idea en una frase, dentro de un recuadro.\n3) Intuición: un dibujo o analogía que explique el concepto.\n4) Cómo funciona: los pasos numerados con flechas y la fórmula principal escrita a mano, con una nota que explique cada término.\n5) Un gráfico dibujado a mano que muestre el comportamiento clave (curva, frontera, distribución o diagrama, según el tema), con ejes rotulados.\n6) Supuestos e hiperparámetros con su efecto, si el tema los tiene.\n7) Errores comunes, marcados con una señal de advertencia.\n8) Dos viñetas de aplicación: una de minería o cemento y otra de banca, solo si las fuentes las sustentan.\n9) Pie: tres ideas para recordar.\n\nTodo el texto en español, con la ortografía y los símbolos matemáticos correctos. Prioriza la exactitud sobre la decoración.","Dónde pegarlo: en el panel Studio abre «Infografía» y toca el lápiz para personalizar. Elige idioma español, nivel de detalle Detallado, orientación Vertical y, si te aparece la opción de estilo, Sketch Note. Pega este texto en el cuadro de instrucciones. Usa siempre la misma configuración para que toda la serie se vea igual. Después súbela al repositorio del tema como infografia-notebooklm.png."]
   ];
 }
 
@@ -637,7 +636,7 @@ function sidebar(){
   '<div class="legend"><span><i class="dot"></i>Pendiente</span><span><i class="dot s1"></i>En estudio</span><span><i class="dot s2"></i>Estudiado</span><span><i class="dot s3"></i>Publicado</span></div></aside>';
 }
 const TABS=[["leer","Leer"],["estudiar","NotebookLM"],["diapositivas","Diapositivas"],["consultar","Consultar"],["practicar","Practicar"],["graficos","Gráficos"],["resumen","Resumen"],["linkedin","LinkedIn"],["repo","Repositorio"]];
-function isDone(tab,p,t){return tab==="diapositivas"?slidesOk(p):tab==="leer"?!!(p.leccion.trim()||p.fuente.trim()||nbHtml(p)):tab==="estudiar"?!!((p.fuente.trim()||(t&&NBLEC[t.id]))&&nbHtml(p)&&infoSrc(p)):tab==="consultar"?p.chat.length>0:tab==="practicar"?p.best!=null:tab==="graficos"?(p.charts.length>0||!!p.infoClaude):tab==="resumen"?!!p.resumen.trim():tab==="linkedin"?!!p.pub:FILES.every(f=>p.files[f[0]])}
+function isDone(tab,p,t){return tab==="diapositivas"?slidesClaude(p)&&slidesOk(p):tab==="leer"?!!(p.leccion.trim()||p.fuente.trim()||nbHtml(p)):tab==="estudiar"?!!((p.fuente.trim()||(t&&NBLEC[t.id]))&&nbHtml(p)&&infoSrc(p)):tab==="consultar"?p.chat.length>0:tab==="practicar"?p.best!=null:tab==="graficos"?(p.charts.length>0||!!p.infoClaude):tab==="resumen"?!!p.resumen.trim():tab==="linkedin"?!!p.pub:FILES.every(f=>p.files[f[0]])}
 function viewEstudio(){
   const t=current(),p=peek(t.id),tab=S.cfg.tab;
   const all=allTopics(),ix=all.findIndex(x=>x.id===t.id),nd=TABS.filter(x=>isDone(x[0],p,t)).length,prev=all[ix-1],next=all[ix+1];
@@ -660,7 +659,7 @@ function cumple(t,p){const r=p.ruta||{},raw=!!(p.fuente.trim()||NBLEC[t.id]),as=
   return '<div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Flujo del tema, paso a paso</h2><span class="pill">'+n+' de '+it.length+'</span></div><ul class="chk2">'+it.map(x=>'<li class="'+(x[0]?"ok":"no")+'">'+(x[0]?"✓ ":"• ")+esc(x[1])+' <button class="lnk" '+(x[2]==="audit"?'data-act="sheetopen"':'data-act="tab" data-v="'+x[2]+'"')+'>'+esc(x[3])+'</button></li>').join("")+'</ul></div>'}
 function paneEstudiar(t,p){ensurePngs(t.id);
   const nb=p.nb||t.nbUrl;
-  return cumple(t,p)+'<div class="grid2"><div class="box"><h2>1. Pide el material a NotebookLM</h2><p class="hint">Siete prompts separados para este tema: informe, tarjetas, cuestionario, la teoría como página HTML interactiva, un resumen en audio para escuchar, una infografía en boceto con el estilo fijo de la serie y una presentación de diapositivas. Cópialos en tu cuaderno, que ya tiene los libros cargados.</p>'+
+  return cumple(t,p)+'<div class="grid2"><div class="box"><h2>1. Pide el material a NotebookLM</h2><p class="hint">Seis prompts separados para este tema: informe, tarjetas, cuestionario, la teoría como página HTML interactiva, un resumen en audio para escuchar y una infografía en boceto con el estilo fijo de la serie. Cópialos en tu cuaderno, que ya tiene los libros cargados.</p>'+
     nbPrompts(t).map(x=>'<div><div class="row" style="justify-content:space-between"><h3>'+x[0]+'</h3><button class="btn s" data-act="copy" data-from="'+x[1]+'">Copiar</button></div>'+'<p class="hint">'+(x[3]?esc(x[3])+' ':'')+x[2].length.toLocaleString("es")+' caracteres (máximo 4 000).</p>'+'<pre id="'+x[1]+'">'+esc(x[2])+'</pre></div>').join("")+
     '<label class="l" for="f-nb">Otro cuaderno para este tema (opcional)<input class="in" id="f-nb" data-f="nb" type="url" placeholder="https://notebooklm.google.com/notebook/…" value="'+esc(p.nb)+'"></label>'+
     '<div class="row"><a class="btn p" href="'+esc(nb)+'" rel="noopener">Abrir el cuaderno de este ámbito</a><button class="btn s" data-act="copylink" data-v="'+esc(nb)+'">Copiar enlace</button></div><p class="hint">Si el botón no abre nada en la app, copia el enlace y pégalo en tu navegador o en la app de NotebookLM.</p></div>'+
@@ -668,8 +667,8 @@ function paneEstudiar(t,p){ensurePngs(t.id);
     '<div class="row"><label class="btn" for="f-fuentefile">Cargar informe (.md o .txt)</label><input type="file" id="f-fuentefile" accept=".md,.txt,.markdown,text/plain,text/markdown" class="vh"><span class="hint">o pégalo abajo</span></div><textarea id="f-fuente" data-f="fuente" rows="14" placeholder="Pega el informe completo de NotebookLM">'+esc(p.fuente)+'</textarea><div class="msg" id="cnt-fuente">'+words(p.fuente)+' palabras</div>'+
     '<h2>3. Carga o pega la teoría interactiva en HTML</h2><p class="hint">Copia el bloque de código que te devuelva NotebookLM con el prompt «Teoría interactiva en HTML». En la pestaña Leer se ejecuta con sus controles, se revisan sus errores y comprobaciones, y Claude puede auditar su lógica.</p><div class="row"><label class="btn p" for="f-htmlfile">Cargar archivo .html</label><input type="file" id="f-htmlfile" accept=".html,.htm,.txt,text/html,text/plain" class="vh"><span class="hint">o pega el código abajo</span></div><textarea class="mono" id="f-html" data-f="html" rows="7" spellcheck="false" placeholder="<!DOCTYPE html> …">'+esc(p.html)+'</textarea><div class="msg" id="cnt-html">'+(p.html?Math.round(p.html.length/1024)+" KB":"Vacío")+'</div>'+(p.html?'<div class="row"><button class="btn s" data-act="tab" data-v="leer">Ver en Leer</button><button class="btn s" data-act="dlnbhtml">Descargar .html</button></div>':"")+
     '<h2>4. Sube la infografía de NotebookLM</h2>'+nbInfoBox(t,p,"estudiar")+
-    '<h2>5. Diapositivas de NotebookLM</h2>'+slidesMini(t,p)+'<h2>6. Resumen en audio</h2><label class="chk"><input type="checkbox" data-act="ruta" data-v="audio"'+((p.ruta||{}).audio?" checked":"")+'> Ya escuché el resumen en audio de este tema</label>'+
-    '<h2>7. Tus notas</h2><textarea id="f-notas" data-f="notas" rows="6" placeholder="Dudas, ideas propias, observaciones de planta o de banca para el post">'+esc(p.notas)+'</textarea></div></div>';
+    '<h2>5. Resumen en audio</h2><label class="chk"><input type="checkbox" data-act="ruta" data-v="audio"'+((p.ruta||{}).audio?" checked":"")+'> Ya escuché el resumen en audio de este tema</label>'+
+    '<h2>6. Tus notas</h2><textarea id="f-notas" data-f="notas" rows="6" placeholder="Dudas, ideas propias, observaciones de planta o de banca para el post">'+esc(p.notas)+'</textarea></div></div>';
 }
 const QCHAT=["Explícame la intuición antes de la fórmula","¿Qué errores comunes debo evitar?","Dame un ejemplo en minería o cemento y otro en banca","Hazme 5 preguntas de examen y corrígeme","¿Qué debería practicar en el notebook?"];
 function bubbles(p){return p.chat.map(m=>'<div class="bub '+(m.role==="user"?"u":"a")+'">'+(m.role==="user"?esc(m.content):md(m.content))+'</div>').join("")}
@@ -819,7 +818,7 @@ function paneLinkedin(t,p){ensurePngs(t.id);
     '<details><summary>Guion de infografía para tu plantilla de 13 láminas</summary><div class="row"><button class="btn" data-act="genguion">'+(p.guion.trim()?"Volver a generar":"Generar guion con Claude")+'</button><button class="btn" data-act="copy" data-from="f-guion">Copiar</button></div>'+
     '<textarea id="f-guion" data-f="guion" rows="9" placeholder="Título y puntos de cada lámina">'+esc(p.guion)+'</textarea></details></div></div>';
 }
-const FILES=[["nb","Proyecto en notebook","practica.ipynb"],["inf","Informe de NotebookLM","informe-notebooklm.md"],["htm","Teoría HTML de NotebookLM","teoria.html"],["ig1","Infografía de NotebookLM","infografia-notebooklm.png"],["lec","Lección de Claude","leccion-claude.md"],["ig2","Infografía de Claude","infografia-claude.png"],["res","Resumen de Claude","resumen-claude.md"],["doc","Documento para LinkedIn","linkedin.html"],["apa","Documento en formato APA (PDF)","documento-apa.pdf"],["apamd","Texto del documento en APA","documento-apa.md"],["sld","Diapositivas de NotebookLM (PDF)","diapositivas-notebooklm.pdf"],["sldmd","Diapositivas revisadas por Claude","diapositivas.md"]];
+const FILES=[["nb","Proyecto en notebook","practica.ipynb"],["inf","Informe de NotebookLM","informe-notebooklm.md"],["htm","Teoría HTML de NotebookLM","teoria.html"],["ig1","Infografía de NotebookLM","infografia-notebooklm.png"],["lec","Lección de Claude","leccion-claude.md"],["ig2","Infografía de Claude","infografia-claude.png"],["res","Resumen de Claude","resumen-claude.md"],["doc","Documento para LinkedIn","linkedin.html"],["apa","Documento en formato APA (PDF)","documento-apa.pdf"],["apamd","Texto del documento en APA","documento-apa.md"],["sld","Diapositivas de Claude (PDF)","diapositivas.pdf"],["sldmd","Diapositivas con su explicación","diapositivas.md"]];
 function paneRepo(t,p){ensurePngs(t.id);
   const repo=S.cfg.repo.replace(/\/+$/,""),br=S.cfg.branch||"main",f=folder(t);
   const gh=repo.match(/github\.com\/([^/]+\/[^/]+)/);
@@ -837,7 +836,7 @@ function paneRepo(t,p){ensurePngs(t.id);
       (x[0]==="doc"?(p.post.trim()?'<button class="btn s" data-act="rdl" data-v="doc">Descargar</button>':'<button class="btn s" data-act="tab" data-v="linkedin">Redactar el post primero</button>'):"")+
       (x[0]==="apa"?(docReady(t,p)?'<button class="btn s" data-act="docsave">Descargar</button>':'<button class="btn s" data-act="tab" data-v="linkedin">Armarlo primero</button>'):"")+
       (x[0]==="apamd"&&p.docTxt.trim()&&p.docFmt===DOCFMT?'<button class="btn s" data-act="rdl" data-v="apamd">Descargar</button>':"")+
-      (x[0]==="sld"?(slidesGet(p)?'<button class="btn s" data-act="rdl" data-v="sld">Descargar</button>':'<button class="btn s" data-act="tab" data-v="estudiar">Subirlas primero</button>'):"")+
+      (x[0]==="sld"?(slidesGet(p)?'<button class="btn s" data-act="rdl" data-v="sld">Descargar</button>':'<button class="btn s" data-act="tab" data-v="diapositivas">Crearlas primero</button>'):"")+
       (x[0]==="sldmd"&&slidesOk(p)?'<button class="btn s" data-act="rdl" data-v="sldmd">Descargar</button>':"")+
       '</div></div>').join("")+'</div>'+
     '<div class="row"><a class="btn" href="'+esc(repo+"/tree/"+br+"/"+f)+'" rel="noopener">Ver carpeta del tema</a><a class="btn" href="'+esc(repo)+'" rel="noopener">Abrir repositorio</a><a class="btn" href="#ajustes">Cambiar repositorio</a></div>';
@@ -2312,7 +2311,7 @@ async function topicFiles(t,noNb){const p=peek(t.id),out=[];
   if(p.resumen.trim())out.push({name:"resumen-claude.md",data:p.resumen});
   if(p.post.trim()||p.resumen.trim()||p.leccion.trim()){try{out.push({name:"linkedin.html",data:await liDoc(t,"",true)})}catch(e){}}
   if(p.docTxt.trim()&&p.docFmt===DOCFMT){try{const k=docSaveKey(t,p),c=DOCBLOB[t.id];out.push({name:"documento-apa.pdf",data:c&&c.k===k?c.blob:(await docPdf(t)).blob})}catch(e){}out.push({name:"documento-apa.md",data:docMdFull(t,p)})}
-  {const sl=slidesGet(p);if(sl){try{out.push({name:"diapositivas-notebooklm.pdf",data:await slidesPdfBlob(sl)})}catch(e){}}}
+  {const sl=slidesGet(p);if(sl){try{out.push({name:slidesPdfName(sl),data:await slidesPdfBlob(sl)})}catch(e){}}}
   if(String(p.slidesTxt||"").trim())out.push({name:"diapositivas.md",data:p.slidesTxt});
   return out}
 function nbViewHtml(t,nb){const P=pal(t.an),A=x=>[].concat(x||[]).join("");
@@ -2785,10 +2784,10 @@ function mdLead(s){const b=mdBody(s),i=b.search(/\n#{1,6}\s/);return (i>=0?b.sli
 function docTitle(t,p){return mdTitle(p.docTxt)||artTitle(p)||ttl(t)}
 function docRevOk(t,p){const s=p.docTxt.trim();return !!(s&&p.docFmt===DOCFMT&&p.docRevOf===hashStr(s)+":d"+DOCREV)}
 function docReady(t,p){const s=p.docTxt.trim();return !!(s&&docRevOk(t,p)&&docDiagOk(p)&&p.docNota.trim()&&p.docNotaOf===hashStr(s))}
-function docDiagOk(p){return p.docDiagOf===hashStr(p.docTxt.trim())+":"+slidesKey(p)}
+function docDiagOk(p){return String(p.docDiagOf||"").startsWith(hashStr(p.docTxt.trim())+":")}
 function docDiags(p){try{const a=JSON.parse(p.docDiag||"[]");return Array.isArray(a)?a.filter(x=>x&&x.svg):[]}catch(e){return []}}
 function docDiagPrompt(t){const p=peek(t.id),P=pal(t.an),heads=p.docTxt.split("\n").filter(l=>/^#{2,4}\s/.test(l)).map(l=>l.replace(/^#+\s+/,"").trim());
-  return REGLAS+"\n\nDOCUMENTO EN APA SOBRE «"+ttl(t)+"» (Markdown):\n\"\"\"\n"+p.docTxt.slice(0,70000)+"\n\"\"\"\n"+(p.slidesTxt.trim()?"DIAPOSITIVAS DEL TEMA, TRANSCRITAS POR CLAUDE:\n"+p.slidesTxt.slice(0,9000)+"\n":"")+
+  return REGLAS+"\n\nDOCUMENTO EN APA SOBRE «"+ttl(t)+"» (Markdown):\n\"\"\"\n"+p.docTxt.slice(0,70000)+"\n\"\"\"\n"+(p.slidesTxt.trim()&&!slidesClaude(p)?"DIAPOSITIVAS DEL TEMA, TRANSCRITAS POR CLAUDE:\n"+p.slidesTxt.slice(0,9000)+"\n":"")+
   "TÍTULOS DEL DOCUMENTO (para «despues_de», copia uno tal cual): "+heads.join(" | ")+"\n"+
   "TAREA: diseña los diagramas que harían el documento más fácil de entender: de 4 a 6, donde el texto explica un proceso, una arquitectura, un flujo de datos, una comparación o una relación entre conceptos, y sobre todo donde el texto o una diapositiva menciona o describe un diagrama. Cada diagrama es un SVG propio, exacto respecto del texto, nada decorativo. Reglas del SVG: viewBox=\"0 0 1600 1000\", fondo blanco, font-family Helvetica, Arial, sans-serif, textos de 30 px o más y en español, como mucho 12 cajas con esquinas redondeadas, flechas con marker, colores solo #0e1a3c (tinta), "+P.acc+" (acento) y "+P.soft+" (relleno suave), sin imágenes, scripts, enlaces ni fuentes externas, y como mucho 20 000 caracteres. Devuelve SOLO un JSON válido, sin texto antes ni después ni bloques de código: {\"diagramas\": [{\"despues_de\": título exacto de la lista, \"titulo\": título corto del diagrama, \"nota\": una frase que diga qué muestra, \"llamada\": frase que lo presenta en el texto, en presente y sin número, por ejemplo «muestra el flujo completo de RAG, de la consulta a la respuesta», \"diapositiva\": número de la diapositiva que complementa o null, \"svg\": \"<svg …>…</svg>\"}]}."}
 function docDiagParse(text){let j=null;try{const a=text.indexOf("{"),b=text.lastIndexOf("}");j=JSON.parse(text.slice(a,b+1))}catch(e){}
@@ -2805,11 +2804,12 @@ function docRunHead(t){const s=t.name.toUpperCase();return s.length>50?s.slice(0
 function docTodo(t,p){const a=[],sl=slidesGet(p);
   if(!p.infoClaude)a.push("Diseña la infografía de Claude (tarda unos minutos).");
   if(!nbInfo(p)&&hasStudy(t,p))a.push("Crea el notebook de práctica y lo manda a probar con Python y subir a GitHub, para tener su enlace (es el paso más largo).");
-  if(sl&&!slidesOk(p))a.push("Lee las "+sl.imgs.length+" diapositivas de NotebookLM: transcribe, explica y revisa cada una.");
-  if(docNeedTxt(p))a.push("Analiza todo el material del tema (informe y teoría de NotebookLM"+(sl?", diapositivas":"")+", lección, artículo, tarjetas, cuestionario y notebook) y escribe el documento en formato APA, en "+DOCPARTS.length+" partes (unas 10 000 palabras): resumen y palabras clave, introducción, fundamentos e historia, de 7 a 9 conceptos con fórmula, por qué funcionan y ejemplo resuelto, variantes, comparación con alternativas, método, hiperparámetros, ejemplo resuelto, código en Python explicado, cómo se evalúa, casos de estudio en minería, cemento y banca, ejercicios resueltos, errores comunes, preguntas de repaso, glosario, conclusiones y referencias.");
+  
+  if(docNeedTxt(p))a.push("Analiza todo el material del tema (informe y teoría de NotebookLM"+(sl&&!slidesClaude(peek(t.id))?", diapositivas":"")+", lección, artículo, tarjetas, cuestionario y notebook) y escribe el documento en formato APA, en "+DOCPARTS.length+" partes (unas 10 000 palabras): resumen y palabras clave, introducción, fundamentos e historia, de 7 a 9 conceptos con fórmula, por qué funcionan y ejemplo resuelto, variantes, comparación con alternativas, método, hiperparámetros, ejemplo resuelto, código en Python explicado, cómo se evalúa, casos de estudio en minería, cemento y banca, ejercicios resueltos, errores comunes, preguntas de repaso, glosario, conclusiones y referencias.");
   if(!docRevOk(t,p))a.push("Revisa el documento (exactitud, cuentas de los ejemplos, citas y referencias APA, coherencia con las infografías) y aplica las correcciones.");
   if(!docDiagOk(p))a.push("Dibuja de 4 a 6 diagramas (procesos, arquitectura, flujos y comparaciones) donde el texto o las diapositivas los piden, y los pone como figuras.");
   if(!p.docNota.trim()||p.docNotaOf!==hashStr(p.docTxt.trim()))a.push("Escribe el texto del post, con el enlace del notebook.");
+  if(!slidesClaude(p))a.push("Crea de 16 a 22 diapositivas con el contenido del documento y sus diagramas, para el apéndice y GitHub.");
   a.push("Arma el PDF con letra grande: portada llamativa, resumen, índice, el documento en APA, las infografías como figuras"+(sl?" y las diapositivas en un apéndice":"")+", y lo guarda en tu dispositivo.");
   if(docsOn())a.push("Sube a GitHub el PDF, su texto"+(sl?", las diapositivas":"")+" y los demás archivos del tema.");
   return a}
@@ -2821,7 +2821,7 @@ function docBase(t){const p=peek(t.id),nbI=nbInfo(p),it=x=>typeof x==="string"?x
   const quiz=(Array.isArray(p.quiz)?p.quiz:[]).slice(0,20).map(q=>"- "+(q.q||q.p||"")+(Array.isArray(q.o)&&q.o[q.c]!=null?" Respuesta: "+q.o[q.c]+".":"")+(q.e?" "+q.e:"")).join("\n");
   return REGLAS+"\n\n"+ctx(t)+guiaCtx(t)+
     (p.leccion.trim()?"\nLECCIÓN VERIFICADA POR CLAUDE (base técnica):\n"+p.leccion.slice(0,16000)+"\n":"")+
-    (p.slidesTxt.trim()?"\nDIAPOSITIVAS DE NOTEBOOKLM DEL TEMA, TRANSCRITAS Y REVISADAS POR CLAUDE (usa su contenido y respeta sus correcciones):\n"+p.slidesTxt.slice(0,16000)+"\n":"")+
+    (p.slidesTxt.trim()&&!slidesClaude(p)?"\nDIAPOSITIVAS DE NOTEBOOKLM DEL TEMA, TRANSCRITAS Y REVISADAS POR CLAUDE (usa su contenido y respeta sus correcciones):\n"+p.slidesTxt.slice(0,16000)+"\n":"")+
     (p.resumen.trim()?"\nARTÍCULO YA REDACTADO DEL TEMA:\n"+p.resumen.slice(0,10000)+"\n":"")+
     (cards?"\nTARJETAS DE ESTUDIO DEL TEMA:\n"+cards.slice(0,5000)+"\n":"")+
     (quiz?"\nCUESTIONARIO DEL TEMA:\n"+quiz.slice(0,5000)+"\n":"")+
@@ -2829,8 +2829,8 @@ function docBase(t){const p=peek(t.id),nbI=nbInfo(p),it=x=>typeof x==="string"?x
     (nbUsesFix(p)&&p.infoNbFixRev?"\nLO QUE CLAUDE COMPLETÓ EN LA INFOGRAFÍA DE NOTEBOOKLM:\n"+p.infoNbFixRev.slice(0,3000)+"\n":"")+docSrcRule(t)}
 function docPrev(parts){const all=parts.join("\n\n");if(all.length<=18000)return all;
   return "ÍNDICE DE LO YA ESCRITO:\n"+all.split("\n").filter(l=>/^#{1,3}\s/.test(l)).join("\n")+"\n\nFINAL DE LO YA ESCRITO:\n"+all.slice(-9000)}
-function docPartPrompt(t,k,prev){const P=DOCPARTS[k],nl=liNbLine(t),last=k===DOCPARTS.length-1,sl=!!slidesGet(peek(t.id));
-  return docBase(t)+"\nTAREA: escribe la parte "+(k+1)+" de "+DOCPARTS.length+" («"+P[0]+"») de un documento académico en formato APA 7 (edición en español) sobre «"+ttl(t)+"», que se publica en LinkedIn como documento PDF. El documento explica el tema con mucho detalle y de forma muy estructurada, en lenguaje sencillo: quien lo lea debe entender cada concepto sin abrir nada más. Analiza todo el material de arriba (informe y teoría de NotebookLM"+(sl?", diapositivas":"")+", lección, artículo, tarjetas, cuestionario y notebook), aprovecha todo lo que aporte y no afirmes nada que no esté respaldado por ese material o por tu conocimiento verificado.\n"+
+function docPartPrompt(t,k,prev){const P=DOCPARTS[k],nl=liNbLine(t),last=k===DOCPARTS.length-1,sl=!!slidesGet(peek(t.id))&&!slidesClaude(peek(t.id));
+  return docBase(t)+"\nTAREA: escribe la parte "+(k+1)+" de "+DOCPARTS.length+" («"+P[0]+"») de un documento académico en formato APA 7 (edición en español) sobre «"+ttl(t)+"», que se publica en LinkedIn como documento PDF. El documento explica el tema con mucho detalle y de forma muy estructurada, en lenguaje sencillo: quien lo lea debe entender cada concepto sin abrir nada más. Analiza todo el material de arriba (informe y teoría de NotebookLM"+(sl&&!slidesClaude(peek(t.id))?", diapositivas":"")+", lección, artículo, tarjetas, cuestionario y notebook), aprovecha todo lo que aporte y no afirmes nada que no esté respaldado por ese material o por tu conocimiento verificado.\n"+
     (prev?"PARTES YA ESCRITAS (no repitas lo que ya dicen):\n\"\"\"\n"+prev+"\n\"\"\"\n":"")+
     "ESTA PARTE CONTIENE: "+P[1]+".\nExtensión de esta parte: entre "+P[2]+" y "+P[3]+" palabras.\n"+
     (last?(nl?"En «## Notebook de práctica» incluye esta línea exactamente igual: «"+nl+"». ":"")+"Cierra con «## Referencias» según las normas APA de arriba.\n":"No escribas la sección de referencias: va en la última parte. Sí cita en el texto con autor y año cuando corresponda.\n")+
@@ -2840,7 +2840,7 @@ function docMorePrompt(t,n){const p=peek(t.id);
 function docInsertMore(txt,more){const L=txt.split("\n"),k=L.findIndex(l=>/^##\s+(11\.|errores comunes)/i.test(l));if(k<0)return txt.trim()+"\n\n"+more.trim();L.splice(k,0,more.trim(),"");return L.join("\n")}
 async function docRevInput(t){const p=peek(t.id),list=postImgs(t,p);let imgs=[];
   try{for(const x of list){const v=await visionSet(x[0],1);imgs.push(...v.imgs)}const cap=await imgCaps();if(cap&&imgs.length>cap.maxCount)imgs=imgs.slice(0,cap.maxCount)}catch(e){imgs=[]}
-  return {imgs,prompt:REGLAS+"\n\n"+(p.leccion.trim()?"LECCIÓN VERIFICADA POR CLAUDE:\n"+p.leccion.slice(0,16000)+"\n":"")+ctx(t).slice(0,40000)+(p.slidesTxt.trim()?"\nDIAPOSITIVAS REVISADAS:\n"+p.slidesTxt.slice(0,8000)+"\n":"")+CITAS+"\nTÍTULOS DE LAS FUENTES DEL CUADERNO DE ESTE ÁMBITO: "+srcTitles(t)+"\nDOCUMENTO A REVISAR (Markdown):\n\"\"\"\n"+p.docTxt+"\n\"\"\"\n"+
+  return {imgs,prompt:REGLAS+"\n\n"+(p.leccion.trim()?"LECCIÓN VERIFICADA POR CLAUDE:\n"+p.leccion.slice(0,16000)+"\n":"")+ctx(t).slice(0,40000)+(p.slidesTxt.trim()&&!slidesClaude(p)?"\nDIAPOSITIVAS REVISADAS:\n"+p.slidesTxt.slice(0,8000)+"\n":"")+CITAS+"\nTÍTULOS DE LAS FUENTES DEL CUADERNO DE ESTE ÁMBITO: "+srcTitles(t)+"\nDOCUMENTO A REVISAR (Markdown):\n\"\"\"\n"+p.docTxt+"\n\"\"\"\n"+
     (imgs.length?"IMÁGENES ADJUNTAS: "+(imgs.length>1?"la 1 es la infografía del cuaderno de NotebookLM y la 2 la infografía de Claude; las dos van dentro del documento como figuras.":"la infografía que va dentro del documento como figura.")+"\n":"")+
     "TAREA: revisa el documento como editor técnico exigente antes de publicarlo como PDF en LinkedIn: exactitud de cada afirmación, fórmula y número frente a la lección y el material; cuentas de los ejemplos bien hechas; coherencia con las infografías; formato APA 7 (cada cita en el texto con su entrada en «Referencias», referencias completas, sin viñetas y en orden alfabético, títulos sin numerar); citas y referencias verificables; nada inventado; sin marcas para completar. Devuelve SOLO un objeto JSON válido, sin texto antes ni después y sin bloques de código, con esta forma: {\"veredicto\": string, \"correcciones\": [{\"buscar\": string, \"reemplazar\": string, \"motivo\": string}]}. «buscar» debe ser un fragmento EXACTO y único del documento, copiado tal cual, de 20 a 300 caracteres; «reemplazar» es el texto corregido que va en su lugar; «motivo», una frase corta. Como mucho 20 correcciones; si no hace falta ninguna, devuelve la lista vacía."}}
 function docApplyRev(t,text){const q=T(t.id);let txt=q.docTxt,j=null;try{const a=text.indexOf("{"),b=text.lastIndexOf("}");j=JSON.parse(text.slice(a,b+1))}catch(e){}
@@ -2896,13 +2896,13 @@ function docFigNums(t,p){const o={nb:[],cl:[],dg:[]};try{const d=new DOMParser()
   for(const f of d.querySelectorAll("figure")){const n=+f.dataset.n,nt=f.dataset.note||"";if(/^Diagrama elaborado por Claude/.test(nt))o.dg.push(n);else if(/^Infografía generada por NotebookLM/.test(nt))o.nb.push(n);else o.cl.push(n)}}catch(e){}return o}
 function docFigList(a){return a.length===1?"la Figura "+a[0]:"las Figuras "+a.slice(0,-1).join(", ")+" y "+a[a.length-1]}
 function docAiDecl(t,p){const sl=slidesGet(p),f=docFigNums(t,p),y=docYear(p),m=docModel(),ns=(t.src||[]).filter(s=>!/~\d|^\d+$/.test(s)).length;
-  const made=[p.fuente.trim()?"el informe del tema":"",htmlText(p)?"la teoría interactiva":"",f.nb.length?"la infografía de "+docFigList(f.nb):"",sl?"la presentación de diapositivas del Apéndice A":""].filter(Boolean);
+  const made=[p.fuente.trim()?"el informe del tema":"",htmlText(p)?"la teoría interactiva":"",f.nb.length?"la infografía de "+docFigList(f.nb):"",sl&&sl.src!=="claude"?"la presentación de diapositivas del Apéndice A":""].filter(Boolean);
   const lst=a=>a.length>1?a.slice(0,-1).join(", ")+" y "+a[a.length-1]:a[0]||"";
   const cl=["analizó todo el material del tema"+(p.leccion.trim()?", incluida la lección que antes había verificado,":"")+" y redactó este documento en "+DOCPARTS.length+" partes",
     "lo revisó como editor técnico contra la lección y el material del cuaderno, y aplicó las correcciones de esa revisión"];
   if(f.dg.length)cl.push("dibujó los diagramas de "+docFigList(f.dg));
   if(f.cl.length)cl.push("diseñó la infografía de "+docFigList(f.cl));
-  if(slidesOk(p))cl.push("leyó, explicó y revisó cada diapositiva del Apéndice A, y las notas de esas figuras resumen su revisión");
+  if(sl&&sl.src==="claude")cl.push("diseñó las "+sl.imgs.length+" diapositivas del Apéndice A, con su contenido, sus diagramas y la explicación de cada una");else if(slidesOk(p))cl.push("leyó, explicó y revisó cada diapositiva del Apéndice A, y las notas de esas figuras resumen su revisión");
   return [
     {lab:"",txt:"Este documento se elaboró con herramientas de inteligencia artificial generativa. Siguiendo la recomendación de APA de describir cómo se usaron y citarlas (McAdoo et al., 2025), esta sección detalla de dónde sale la información, qué hizo cada herramienta y qué verificaciones se aplicaron."},
     {lab:"Fuentes de información.",txt:"La información parte de un cuaderno de NotebookLM (Google, "+y+") del ámbito "+t.an+", "+t.aName+(ns?", con "+ns+" fuentes que el autor seleccionó":"")+"."+(made.length?" Con esas fuentes, NotebookLM generó "+lst(made)+".":"")+" Claude completó con su propia investigación lo que el cuaderno no cubría; las obras que respaldan esas partes figuran en las referencias."},
@@ -2914,7 +2914,7 @@ function docMdFull(t,p){let s=p.docTxt.trim();const refs=docAiRefs(p).filter(h=>
   if(refs.length){const L=s.split("\n"),k=L.findIndex(l=>/^#{2,3}\s+(\d+[.)]\s*)?referencias/i.test(l));if(k>=0){let e=L.findIndex((l,i)=>i>k&&/^##\s/.test(l));if(e<0)e=L.length;L.splice(e,0,...refs.flatMap(r=>[r,""]));s=L.join("\n")}else s+="\n\n## Referencias\n\n"+refs.join("\n\n")}
   return s+"\n\n## Declaración de uso de inteligencia artificial\n\n"+docAiDecl(t,p).map(x=>(x.lab?"**"+x.lab+"** ":"")+x.txt).join("\n\n")+"\n"}
 /* portada: llamativa en el feed y con los datos de la página de título APA */
-function docHero(p){const sl=slidesGet(p);if(sl){const a=sl.imgs[0];return {src:"/_blob/"+a.id,wide:a.w>=a.h*1.15,ar:a.w/Math.max(1,a.h)}}const n=nbPostSrc(p);if(n)return {src:n,wide:false};const c=infoClSrc(p);return c?{src:c,wide:false}:null}
+function docHero(p){const sl=slidesGet(p);if(sl&&sl.src==="claude"&&sl.hero>=0&&sl.imgs[sl.hero]){const a=sl.imgs[sl.hero];return {src:"/_blob/"+a.id,wide:true,ar:a.w/Math.max(1,a.h)}}if(sl&&sl.src!=="claude"){const a=sl.imgs[0];return {src:"/_blob/"+a.id,wide:a.w>=a.h*1.15,ar:a.w/Math.max(1,a.h)}}const n=nbPostSrc(p);if(n)return {src:n,wide:false};const c=infoClSrc(p);return c?{src:c,wide:false}:null}
 function docChips(t,p){const sl=slidesGet(p),a=["Conceptos y fórmulas","Ejemplos resueltos","Código en Python","Minería, cemento y banca"];if(sl)a.push(sl.imgs.length+" diapositivas");if(nbInfo(p))a.push("Notebook en Colab");return a}
 function docCoverGeo(t,p){const ti=docTitle(t,p),fs=ti.length>80?64:ti.length>56?74:ti.length>34?84:96,lh=Math.round(fs*1.14),L=wrapTxt(ti,Math.max(10,Math.floor(900/(fs*0.56)))).slice(0,5);
   const yT=300,yS=yT+(L.length-1)*lh+70,panel=Math.max(640,yS+58),hy=panel+12,hh=Math.max(260,1112-hy),hero=docHero(p),fh=hh-52,fw=hero&&hero.wide&&hero.ar?Math.min(900,Math.round(fh*hero.ar)):900;
@@ -3012,11 +3012,11 @@ async function docLayout(t,p){apSet();const P=pal(t.an),W=DOCW-2*AP.M,mc=documen
     if(tg==="HR")continue;
     if(tx)body.par(docRuns(el,{},[]),{ind:AP.IND})}
   const sl=slidesGet(p);
-  if(sl){const info=slidesParse(p.slidesTxt||""),N=sl.imgs.length;body.np();head(body,"Apéndice A. Diapositivas de NotebookLM",1);
-    body.ctr([{t:"Apéndice A",st:{b:1}}]);body.ctr([{t:"Diapositivas de NotebookLM",st:{b:1}}]);
-    body.par([{t:"Este apéndice reúne las "+N+" diapositivas que NotebookLM generó con las fuentes del cuaderno del tema. "+(p.slidesTxt.trim()?"La nota de cada figura resume la explicación de Claude y, cuando hizo falta, su corrección. La transcripción completa está en el archivo diapositivas.md de la carpeta del tema en GitHub.":"Cada figura muestra una diapositiva en el orden original."),st:{}}],{ind:AP.IND});
-    sl.imgs.forEach((im,k)=>{const x=info[k+1]||{},rv=x.rev&&!/^correct[ao]/i.test(x.rev)?" Corrección de Claude: "+x.rev:"";
-      body.fig("/_blob/"+im.id,im.h/Math.max(1,im.w),"Figura A"+(k+1),"Diapositiva "+(k+1)+(x.title?": "+x.title:""),("Diapositiva generada por NotebookLM. "+(x.expl||"")+rv).trim(),7)})}
+  if(sl){const info=slidesParse(p.slidesTxt||""),N=sl.imgs.length,cl=sl.src==="claude",lb=cl?"Diapositivas del tema":"Diapositivas de NotebookLM";body.np();head(body,"Apéndice A. "+lb,1);
+    body.ctr([{t:"Apéndice A",st:{b:1}}]);body.ctr([{t:lb,st:{b:1}}]);
+    body.par([{t:cl?"Este apéndice reúne las "+N+" diapositivas que Claude elaboró con el material del tema para presentarlo y repasarlo. La nota de cada figura resume su explicación; el texto completo está en el archivo diapositivas.md de la carpeta del tema en GitHub.":"Este apéndice reúne las "+N+" diapositivas que NotebookLM generó con las fuentes del cuaderno del tema. "+(p.slidesTxt.trim()?"La nota de cada figura resume la explicación de Claude y, cuando hizo falta, su corrección. La transcripción completa está en el archivo diapositivas.md de la carpeta del tema en GitHub.":"Cada figura muestra una diapositiva en el orden original."),st:{}}],{ind:AP.IND});
+    sl.imgs.forEach((im,k)=>{const x=info[k+1]||{},rv=!cl&&x.rev&&!/^correct[ao]/i.test(x.rev)?" Corrección de Claude: "+x.rev:"";
+      body.fig("/_blob/"+im.id,im.h/Math.max(1,im.w),"Figura A"+(k+1),"Diapositiva "+(k+1)+(x.title?": "+x.title:""),((cl?"Diapositiva elaborada por Claude. ":"Diapositiva generada por NotebookLM. ")+(x.expl||"")+rv).trim(),cl?5:7)})}
   if(started){body.np();head(body,"Declaración de uso de inteligencia artificial",1);body.ctr([{t:"Declaración de uso de inteligencia artificial",st:{b:1}}]);
     for(const x of docAiDecl(t,p))body.par(x.lab?[{t:x.lab+" ",st:{b:1}},{t:x.txt,st:{}}]:[{t:x.txt,st:{}}],{ind:AP.IND})}
   const plan=docTocPlan(mc,toc),off=1+front.pages.length+plan.pages.length;
@@ -3098,14 +3098,13 @@ async function docBuild(mode){const t=current();if(busy)return;
   if(!mode&&docReady(t,peek(t.id))){const p=peek(t.id);let saved=docSavedInfo(p).k===docSaveKey(t,p);if(!saved)saved=!!(await docSave(t));if(saved)await docsAuto(t);return}
   let ok="";DOCRUN=t.id;
   const step=x=>{DOCSTEP=x;note(x);render()};
-  await guarded(async()=>{const done=[],p0=peek(t.id),mkNb=!nbInfo(p0)&&hasStudy(t,p0),rdSl=!!slidesGet(p0)&&!slidesOk(p0),needTxt=!p0.docTxt.trim(),rev=mode==="re"||needTxt||!docRevOk(t,p0);
-    const n=(p0.infoClaude?0:1)+(mkNb?1:0)+(rdSl?1:0)+(needTxt?1:0)+(rev?1:0)+((rev||!docDiagOk(p0))?1:0)+((rev||!p0.docNota.trim()||p0.docNotaOf!==hashStr(p0.docTxt.trim()))?1:0);let i=0;
+  await guarded(async()=>{const done=[],p0=peek(t.id),mkNb=!nbInfo(p0)&&hasStudy(t,p0),mkSl=!slidesClaude(p0),needTxt=!p0.docTxt.trim(),rev=mode==="re"||needTxt||!docRevOk(t,p0);
+    const n=(p0.infoClaude?0:1)+(mkNb?1:0)+(mkSl?1:0)+(needTxt?1:0)+(rev?1:0)+((rev||!docDiagOk(p0))?1:0)+((rev||!p0.docNota.trim()||p0.docNotaOf!==hashStr(p0.docTxt.trim()))?1:0);let i=0;
     if(!peek(t.id).infoClaude){step("Paso "+(++i)+" de "+n+": Claude diseña la infografía (tarda unos minutos)…");await infoClaudeCore(t,"");done.push("diseñé la infografía de Claude")}
     await ensurePng(t.id,"infoClaude",true);if(nbFixFresh(peek(t.id)))await ensurePng(t.id,"infoNbFix");
     if(mkNb&&!nbInfo(peek(t.id))){step("Paso "+(++i)+" de "+n+": Claude crea el notebook de práctica (el paso más largo)…");await nbProjCore(t,false);
       if(!nbInfo(peek(t.id)))throw {message:"el notebook de práctica no se terminó de guardar. Toca el botón otra vez y sigue desde donde quedó"};
       done.push("creé el notebook de práctica y pedí que se suba a GitHub")}
-    if(rdSl&&!slidesOk(peek(t.id))){const k=++i;done.push(await slidesReadCore(t,x=>step("Paso "+k+" de "+n+": "+x)))}
     if(!peek(t.id).docTxt.trim()){++i;const d=docDraftGet(peek(t.id));
       for(let k=d.parts.length;k<DOCPARTS.length;k++){step("Paso "+i+" de "+n+": Claude escribe el documento en APA, parte "+(k+1)+" de "+DOCPARTS.length+" ("+DOCPARTS[k][0].toLowerCase()+")…");
         const r=await ask(docPartPrompt(t,k,docPrev(d.parts)),{tier:"complex",onText:({text})=>{const el=$("#live-doc");if(el&&current().id===t.id)el.innerHTML=md(text)}});
@@ -3119,7 +3118,8 @@ async function docBuild(mode){const t=current();if(busy)return;
     if(mode==="re"||!docRevOk(t,peek(t.id))){step("Paso "+(++i)+" de "+n+": Claude revisa el documento (exactitud, cuentas, citas APA e infografías)…");
       const a=await docRevInput(t),r=await ask(a.prompt,{tier:"complex",images:a.imgs});done.push(docApplyRev(t,r.text))}
     if(!docDiagOk(peek(t.id))){step("Paso "+(++i)+" de "+n+": Claude dibuja los diagramas del documento…");const r=await ask(docDiagPrompt(t),{tier:"complex"}),g=docDiagParse(r.text||""),q=T(t.id);
-      q.docDiag=JSON.stringify(g);q.docDiagOf=hashStr(q.docTxt.trim())+":"+slidesKey(q);touch(t.id);done.push(g.length?"dibujé "+g.length+" diagramas":"no salieron diagramas válidos")}
+      q.docDiag=JSON.stringify(g);q.docDiagOf=hashStr(q.docTxt.trim())+":";touch(t.id);done.push(g.length?"dibujé "+g.length+" diagramas":"no salieron diagramas válidos")}
+    if(mkSl&&!slidesClaude(peek(t.id))){const k=++i;try{done.push(await slidesMakeCore(t,x=>step("Paso "+k+" de "+n+": "+x),false))}catch(e){if(e&&e.code==="none")throw e;done.push("no pude crear las diapositivas ("+(e&&e.message||"error")+"); puedes crearlas en la pestaña Diapositivas")}}
     const p1=peek(t.id);
     if(!p1.docNota.trim()||p1.docNotaOf!==hashStr(p1.docTxt.trim())){step("Paso "+(++i)+" de "+n+": Claude escribe el texto del post…");const r=await ask(docNotaPrompt(t),{});
       const q=T(t.id);q.docNota=r.text.trim();q.docNotaOf=hashStr(q.docTxt.trim());touch(t.id);done.push("escribí el texto del post")}
@@ -3139,7 +3139,6 @@ function docCard(t,p,sl,qi){const run=busy&&DOCRUN===t.id,nbI=nbInfo(p),gs=ghSta
   if(!docReady(t,p))return '<div class="box likit"><h3>Documento PDF en formato APA para LinkedIn</h3>'+pubBanner(p)+(old?'<p class="hint">El documento de este tema tiene el formato anterior. Claude lo escribe de nuevo en APA, con letra más grande y todo el material del tema.</p>':"")+'<p class="hint">Toca el botón y Claude hace esto, en orden:</p><ol class="listeps">'+docTodo(t,p).map(x=>"<li>"+x+"</li>").join("")+'</ol><p class="hint">Al terminar te quedan el PDF y el texto del post, listos para publicar desde el celular.'+(when?" "+when:"")+'</p>'+
     (run?'<div class="ghline"><span class="pill"><span class="spin"></span>'+esc(DOCSTEP||"Armando…")+'</span></div><p class="hint">Deja la pantalla encendida mientras trabaja. Cada parte se guarda al terminar: si se corta, toca el botón otra vez y sigue desde ahí.</p><details><summary>Ver el documento mientras se escribe</summary><div class="reader" id="live-doc"></div></details>'
       :'<div class="row"><button class="btn p" data-act="dockit">'+(old?"Escribirlo en APA":body?"Revisar y armar el PDF":d.parts.length?"Seguir con el documento ("+d.parts.length+" de "+DOCPARTS.length+" partes listas)":"Armar el documento")+'</button></div>')+
-    (!sld?'<p class="hint">Para más información, sube antes las diapositivas de NotebookLM en la pestaña Diapositivas: Claude las lee, las revisa y las suma al documento y a su apéndice.</p><div class="row"><button class="btn s" data-act="tab" data-v="diapositivas">Ir a Diapositivas</button></div>':"")+
     (!infoSrc(p)?'<p class="hint">Sin infografía de NotebookLM el documento sale solo con la de Claude. Si quieres las dos, súbela antes en la pestaña NotebookLM.</p>':"")+
     (!hasStudy(t,p)?'<p class="hint warn">Este tema todavía no tiene material de estudio (informe de NotebookLM o lección). Agrégalo antes para que el documento tenga de dónde salir.</p>':"")+'</div>';
   const si=docSavedInfo(p),saved=si.k===docSaveKey(t,p),w=words(body),pend=/\[(tu observación aquí|verificar)/i.test(body),ti=docTitle(t,p),txt=docPostText(t,p),cu=colabUrl(t);
@@ -3149,9 +3148,9 @@ function docCard(t,p,sl,qi){const run=busy&&DOCRUN===t.id,nbI=nbInfo(p),gs=ghSta
     :"El notebook todavía no está en GitHub, así que el enlace del post no funciona. Súbelo desde la pestaña Repositorio.";
   const secs=body.split("\n").filter(l=>/^##\s/.test(l)).map(l=>l.replace(/^##\s+/,""));
   return '<div class="box likit"><h3>Documento en APA listo para LinkedIn</h3>'+pubBanner(p)+'<div class="docpv">'+docCoverSvg(t,p,saved?si.pages:0)+'</div>'+
-    '<div class="ghline"><span class="pill pl">Formato APA 7</span><span class="pill pl">Revisado por Claude</span>'+(docDiags(p).length?'<span class="pill pl">'+docDiags(p).length+' diagramas</span>':"")+'<span class="pill pl">'+w+' palabras · '+secs.length+' secciones</span>'+(saved&&si.pages?'<span class="pill '+(si.pages>=DOCMIN?"pl":"pi")+'">'+si.pages+' páginas · '+esc(si.mb)+' MB</span>':"")+(sld?'<span class="pill '+(slidesOk(p)?"pl":"pe")+'">'+sld.imgs.length+' diapositivas'+(slidesOk(p)?" en el apéndice":" sin leer")+'</span>':"")+nbPill+(saved?'<span class="pill pl">Guardado en tu dispositivo</span>':"")+'</div>'+
+    '<div class="ghline"><span class="pill pl">Formato APA 7</span><span class="pill pl">Revisado por Claude</span>'+(docDiags(p).length?'<span class="pill pl">'+docDiags(p).length+' diagramas</span>':"")+'<span class="pill pl">'+w+' palabras · '+secs.length+' secciones</span>'+(saved&&si.pages?'<span class="pill '+(si.pages>=DOCMIN?"pl":"pi")+'">'+si.pages+' páginas · '+esc(si.mb)+' MB</span>':"")+(sld?'<span class="pill pl">'+sld.imgs.length+' diapositivas'+(sld.src==="claude"?" de Claude":" de NotebookLM")+'</span>':"")+nbPill+(saved?'<span class="pill pl">Guardado en tu dispositivo</span>':"")+'</div>'+
     (pend?warn("El documento todavía tiene una marca para completar ([tu observación aquí] o [verificar]). Toca «Volver a revisar» y Claude la resuelve."):"")+
-    (sld&&!slidesOk(p)?warn("Las diapositivas todavía no están leídas: toca «Volver a revisar» y Claude las lee, las revisa y arma el apéndice."):sld&&p.docSlidesOf!==slidesKey(p)?warn("Subiste diapositivas después de escribir el documento: el apéndice ya las trae, pero para que su contenido entre al texto toca «Escribir de nuevo»."):"")+
+    (!slidesClaude(p)?warn("Todavía no hay diapositivas de Claude para el apéndice. Créalas y luego guarda el PDF de nuevo.")+'<div class="row"><button class="btn" data-act="slidesmake">Crear las diapositivas</button><button class="btn s" data-act="tab" data-v="diapositivas">Ver la pestaña Diapositivas</button></div>':"")+
     (saved&&si.pages&&si.pages<DOCMIN?warn("El PDF quedó con "+si.pages+" páginas, menos de las "+DOCMIN+" que buscas. Toca «Escribir de nuevo» para que Claude lo amplíe."):"")+
     (cu&&txt&&!txt.includes(cu)?warn("El texto del post no tiene el enlace del notebook. Toca «Volver a revisar»."):"")+
     (nbWarn?warn(nbWarn):"")+(gs==="old"?'<p class="hint">El enlace abre la versión anterior del notebook. Si quieres la última, súbela de nuevo desde la pestaña Repositorio.</p>':"")+
@@ -3166,106 +3165,160 @@ function docCard(t,p,sl,qi){const run=busy&&DOCRUN===t.id,nbI=nbInfo(p),gs=ghSta
     (p.docRev?'<details><summary>Ver la revisión de Claude</summary><div class="reader">'+md(p.docRev)+'</div></details>':"")+
     '<div class="row">'+(p.pub?"":'<button class="btn" data-act="pubtoday">Ya lo publiqué</button>')+'<button class="btn" data-act="dockit" data-v="re">Volver a revisar</button><button class="btn" data-act="dockit" data-v="new">Escribir de nuevo</button></div>'+
     (when?'<p class="hint">'+when+'</p>':"")+'</div>'}
-/* ---------- Diapositivas de NotebookLM: se suben en PDF o imágenes, Claude las lee y las revisa ---------- */
-let SLRUN="",SLSTEP="";const SLMAX=40,PDFJSV="3.11.174";let PDFJSP=null;
+/* ---------- Diapositivas de Claude: Claude escribe el contenido y dibuja los diagramas; la plataforma las arma con un diseño fijo ---------- */
+let SLRUN="",SLSTEP="";const SLW=1600,SLH=900,SLV="1",SLCB=806,SLTYPES=["portada","seccion","puntos","formula","ejemplo","codigo","comparacion","diagrama","cierre"];
 function slidesGet(p){try{const s=p&&p.slides?JSON.parse(p.slides):null;return s&&Array.isArray(s.imgs)&&s.imgs.length?s:null}catch(e){return null}}
 function slidesKey(p){return p&&p.slides?hashStr(p.slides):""}
 function slidesOk(p){return !!(slidesGet(p)&&String(p.slidesTxt||"").trim()&&p.slidesOf===slidesKey(p))}
+function slidesClaude(p){const s=slidesGet(p);return !!(s&&s.src==="claude")}
+function slidesPdfName(sl){return sl&&sl.src==="claude"?"diapositivas.pdf":"diapositivas-notebooklm.pdf"}
+function slidesPlanGet(p){try{const d=p&&p.slidesPlan?JSON.parse(p.slidesPlan):null;return d&&d.v===SLV&&Array.isArray(d.plan)&&d.plan.length?d:null}catch(e){return null}}
 function slidesParse(txt){const out={},re=/^###\s+Diapositiva\s+(\d+)\b\.?[ \t]*(.*)$/gm,idx=[];let m;
   while((m=re.exec(txt)))idx.push({n:+m[1],title:m[2].replace(/^[:.\-–—\s]+/,"").replace(/[*_`#]/g,"").trim(),at:m.index,end:re.lastIndex});
   idx.forEach((x,i)=>{const b=txt.slice(x.end,i+1<idx.length?idx[i+1].at:txt.length).split(/\n##\s/)[0];
     const g=k=>{const mm=b.match(new RegExp("\\*\\*"+k+"\\.?\\*\\*\\.?:?\\s*([\\s\\S]*?)(?=\\n\\s*\\*\\*[A-ZÁÉÍÓÚÑ][^*\\n]{2,24}\\*\\*|$)"));return mm?mm[1].replace(/\s+/g," ").trim():""};
     out[x.n]={title:x.title,cont:g("Contenido"),expl:g("Explicación"),rev:g("Revisión")}});
   return out}
-function loadPdfJs(){if(window.pdfjsLib&&window.pdfjsWorker)return Promise.resolve(window.pdfjsLib);if(PDFJSP)return PDFJSP;
-  const base=["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/"+PDFJSV+"/","https://cdn.jsdelivr.net/npm/pdfjs-dist@"+PDFJSV+"/build/"];
-  const load=src=>new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.async=true;const to=setTimeout(()=>{s.onload=s.onerror=null;ko(new Error("tiempo"))},40000);
-    s.onload=()=>{clearTimeout(to);ok()};s.onerror=()=>{clearTimeout(to);ko(new Error("red"))};document.head.appendChild(s)});
-  PDFJSP=(async()=>{for(const b of base){try{if(!window.pdfjsLib)await load(b+"pdf.min.js");if(!window.pdfjsWorker)await load(b+"pdf.worker.min.js");
-      if(window.pdfjsLib&&window.pdfjsWorker){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=b+"pdf.worker.min.js"}catch(e){}return window.pdfjsLib}}catch(e){}}
-    PDFJSP=null;throw {message:"no pude cargar el lector de PDF. Revisa tu conexión o sube las diapositivas como imágenes (capturas de cada una)"}})();
-  return PDFJSP}
-async function slidesRender(files,onp){const pdf=files.find(f=>/pdf/i.test(f.type)||/\.pdf$/i.test(f.name));
-  if(pdf){const lib=await loadPdfJs(),doc=await lib.getDocument({data:new Uint8Array(await pdf.arrayBuffer()),isEvalSupported:false}).promise,total=doc.numPages,n=Math.min(total,SLMAX),imgs=[];
-    try{for(let i=1;i<=n;i++){if(onp)onp(i,n);const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(4,1600/Math.max(v1.width,v1.height))}),c=document.createElement("canvas");
-        c.width=Math.max(1,Math.round(v.width));c.height=Math.max(1,Math.round(v.height));const g=c.getContext("2d");g.fillStyle="#ffffff";g.fillRect(0,0,c.width,c.height);
-        await pg.render({canvasContext:g,viewport:v}).promise;imgs.push({blob:await new Promise(r=>c.toBlob(r,"image/jpeg",0.88)),w:c.width,h:c.height});try{pg.cleanup()}catch(e){}}}
-    finally{try{doc.destroy()}catch(e){}}
-    return {imgs,pdf,name:pdf.name,total}}
-  const ims=files.filter(f=>/^image\//.test(f.type)).sort((a,b)=>a.name.localeCompare(b.name,"es",{numeric:true})),imgs=[];
-  if(!ims.length)throw {message:"sube el PDF de las diapositivas o sus imágenes (PNG o JPG)"};
-  for(let i=0;i<Math.min(ims.length,SLMAX);i++){if(onp)onp(i+1,Math.min(ims.length,SLMAX));const u=URL.createObjectURL(ims[i]);
-    try{const im=await loadImg(u),s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));
-      const g=c.getContext("2d");g.fillStyle="#ffffff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);imgs.push({blob:await new Promise(r=>c.toBlob(r,"image/jpeg",0.88)),w:c.width,h:c.height})}
-    finally{URL.revokeObjectURL(u)}}
-  return {imgs,pdf:null,name:ims.length===1?ims[0].name:ims.length+" imágenes",total:ims.length}}
-async function slidesUpload(t,files){if(busy)return;SLRUN=t.id;
-  await guarded(async()=>{const as=await use("assets");if(!as)throw {message:"esta vista no permite guardar archivos: abre la plataforma desde claude.ai o la app de Claude"};
-    const step=x=>{SLSTEP=x;note(x)};step("Preparando las diapositivas…");render();
-    const r=await slidesRender(files,(i,n)=>step("Preparando la diapositiva "+i+" de "+n+"…"));if(!r.imgs.length)throw {message:"el archivo no tiene páginas"};
-    const ids=[];let pdfId="";
-    if(r.pdf){step("Guardando el PDF original…");pdfId=(await as.upload(new File([r.pdf],"diapositivas-notebooklm.pdf",{type:"application/pdf"}))).id}
-    for(let i=0;i<r.imgs.length;i++){step("Guardando la diapositiva "+(i+1)+" de "+r.imgs.length+"…");const x=r.imgs[i],u=await as.upload(new File([x.blob],"diapositiva-"+String(i+1).padStart(2,"0")+".jpg",{type:"image/jpeg"}));ids.push({id:u.id,w:x.w,h:x.h})}
-    const q=T(t.id),old=slidesGet(q);q.slides=JSON.stringify({v:1,name:r.name,pdf:pdfId,total:r.total,imgs:ids,at:Date.now()});q.slidesTxt="";q.slidesOf="";q.slidesDraft="";touch(t.id);
-    if(old)for(const id of [old.pdf,...old.imgs.map(x=>x.id)].filter(Boolean)){try{await as.delete(id)}catch(e){}}
-    note("Guardé "+ids.length+" diapositivas"+(r.total>ids.length?" (de "+r.total+"; el máximo es "+SLMAX+")":"")+". Toca «Leer y revisar con Claude», o Claude las lee al armar el documento.")});
-  SLRUN="";SLSTEP="";renderKeep()}
-function slidesPrompt(t,a,b,N){const p=peek(t.id);
-  return REGLAS+"\n\nTEMA: «"+ttl(t)+"» (ámbito "+t.an+": "+t.aName+").\n"+(p.leccion.trim()?"LECCIÓN VERIFICADA POR CLAUDE (para contrastar):\n"+p.leccion.slice(0,12000)+"\n":ctx(t).slice(0,16000)+"\n")+
-    "IMÁGENES ADJUNTAS: las diapositivas "+a+" a "+b+" de "+N+", en orden, de la presentación que NotebookLM generó con las fuentes del cuaderno.\n"+
-    "TAREA: lee las diapositivas adjuntas y, para cada una, escribe en Markdown:\n### Diapositiva <número>. <título de la diapositiva>\n**Contenido.** todo lo que dice la diapositiva, completo y en orden: textos, viñetas, fórmulas en texto plano con símbolos Unicode (nunca LaTeX) y lo que muestran sus gráficos o diagramas.\n**Explicación.** qué significa y por qué importa, en lenguaje sencillo, de 50 a 90 palabras.\n**Revisión.** si algo es incorrecto, impreciso o incompleto frente a la lección y tu conocimiento verificado, di qué y cuál es la corrección; si está bien, escribe «Correcta.».\n"+
-    "Usa el número real de cada diapositiva, del "+a+" al "+b+". Sin introducción ni cierre: devuelve solo las secciones."}
-function slidesGenPrompt(t,all,N){return REGLAS+"\n\nTEMA: «"+ttl(t)+"».\nTRANSCRIPCIÓN DE LAS "+N+" DIAPOSITIVAS DE NOTEBOOKLM, CON LA REVISIÓN DE CADA UNA:\n\"\"\"\n"+all.slice(0,30000)+"\n\"\"\"\n"+
-  "TAREA: escribe la revisión general de estas diapositivas como «## Revisión general», de 120 a 200 palabras: qué explican bien, qué errores o vacíos importantes tienen (con la corrección) y qué conviene reforzar al estudiarlas. Devuelve solo esa sección."}
-async function slidesReadCore(t,step){const p=peek(t.id),sl=slidesGet(p);if(!sl)return "";
-  const key=slidesKey(p),N=sl.imgs.length,cap=await imgCaps();let d=null;try{d=p.slidesDraft?JSON.parse(p.slidesDraft):null}catch(e){}
-  if(!d||d.key!==key||!Array.isArray(d.parts))d={key,B:Math.max(1,Math.min((cap&&cap.maxCount)||4,6)),parts:[]};const B=d.B||4;
-  for(let a=d.parts.length*B;a<N;a+=B){const b=Math.min(N,a+B);if(step)step("Claude lee y revisa las diapositivas "+(a+1)+" a "+b+" de "+N+"…");
-    const imgs=[];for(let i=a;i<b;i++){const v=await visionSet("/_blob/"+sl.imgs[i].id,1);if(v.imgs[0])imgs.push(v.imgs[0])}
-    if(!imgs.length)throw {message:"esta vista no puede mostrarle imágenes a Claude: abre la plataforma desde claude.ai o la app de Claude"};
-    const r=await ask(slidesPrompt(t,a+1,b,N),{tier:"complex",images:imgs});
-    if(r.truncated)throw {message:"la lectura de las diapositivas "+(a+1)+" a "+b+" se cortó. Toca el botón otra vez y sigue desde ahí"};
-    d.parts.push(r.text.trim());const q=T(t.id);q.slidesDraft=JSON.stringify(d);touch(t.id)}
-  if(step)step("Claude escribe la revisión general de las diapositivas…");
-  const all=d.parts.join("\n\n"),g=await ask(slidesGenPrompt(t,all,N),{tier:"complex"}),q=T(t.id);
-  q.slidesTxt="# Diapositivas de NotebookLM: "+ttl(t)+"\n\n"+N+" diapositivas generadas por NotebookLM con las fuentes del cuaderno del ámbito "+t.an+" ("+t.aName+"), transcritas, explicadas y revisadas por Claude.\n\n"+g.text.trim()+"\n\n## Diapositiva por diapositiva\n\n"+all;
-  q.slidesOf=key;q.slidesDraft="";touch(t.id);return "leí y revisé las "+N+" diapositivas"}
-async function slidesRead(t,again){if(busy)return;if(again){const q=T(t.id);q.slidesOf="";q.slidesDraft="";touch(t.id)}SLRUN=t.id;
-  await guarded(async()=>{const m=await slidesReadCore(t,x=>{SLSTEP=x;note(x);render()});if(m)note("Listo: "+m+". Ya entran al documento en APA y a su apéndice.")});
-  SLRUN="";SLSTEP="";renderKeep()}
 async function slidesPdfBlob(sl){if(sl.pdf)return await srcBlob("/_blob/"+sl.pdf);const list=[];
   for(const x of sl.imgs){const bl=await srcBlob("/_blob/"+x.id);list.push({bytes:new Uint8Array(await bl.arrayBuffer()),w:x.w,h:x.h})}
-  const f=list[0];return pdfFromJpegs(list,792,Math.round(792*f.h/f.w),"Diapositivas de NotebookLM",docAuthor())}
-function slidesBox(t,p){const sl=slidesGet(p),run=SLRUN===t.id||(busy&&DOCRUN===t.id&&/diapositiva/i.test(DOCSTEP)),inp='<input type="file" id="f-slidesfile" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" multiple class="vh">';
-  const spin=run?'<div class="ghline"><span class="pill"><span class="spin"></span>'+esc(SLSTEP||DOCSTEP||"Trabajando…")+'</span></div>':"";
-  if(!sl)return '<p class="hint">Cuando NotebookLM termine la presentación, toca sus tres puntos → «Descargar documento PDF» y súbela aquí (también sirven capturas de cada diapositiva). Claude lee cada una, la explica y la revisa; todo eso entra al documento en APA, que además las muestra en un apéndice, y se sube a GitHub.</p>'+
-    (run?spin:'<div class="row"><label class="btn p" for="f-slidesfile">Subir diapositivas (PDF o imágenes)</label>'+inp+'</div>');
-  const ok=slidesOk(p),n=sl.imgs.length;
-  return '<div class="slthumbs">'+sl.imgs.slice(0,8).map((x,i)=>'<img src="/_blob/'+esc(x.id)+'" alt="Diapositiva '+(i+1)+'" loading="lazy">').join("")+(n>8?'<span class="hint">+'+(n-8)+' más</span>':"")+'</div>'+
-    '<div class="ghline"><span class="pill">'+n+' diapositivas'+(sl.pdf?" · PDF":"")+'</span>'+(ok?'<span class="pill pl">Leídas y revisadas por Claude</span>':'<span class="pill pe">Sin leer</span>')+'</div>'+
-    (run?spin:'<div class="row">'+(ok?"":'<button class="btn p" data-act="slidesread">Leer y revisar con Claude</button>')+'<label class="btn s" for="f-slidesfile">Cambiar</label>'+inp+(ok?'<button class="btn s" data-act="slidesread" data-v="re">Leer de nuevo</button><button class="btn s" data-act="dlslidesmd">Descargar .md</button>':"")+'<button class="btn s" data-act="slidesdel">Quitar</button></div>')+
-    (ok?'<details><summary>Ver la transcripción y la revisión de Claude</summary><div class="reader">'+md(p.slidesTxt)+'</div></details>':'<p class="hint">Si no las lees ahora, Claude las lee al armar el documento en la pestaña LinkedIn.</p>')}
-function slidesSecs(txt){const out={},re=/^###\s+Diapositiva\s+(\d+)\b.*$/gm,idx=[];let m;txt=String(txt||"");
-  while((m=re.exec(txt)))idx.push({n:+m[1],at:m.index,end:re.lastIndex});
-  idx.forEach((x,i)=>{let b=txt.slice(x.end,i+1<idx.length?idx[i+1].at:txt.length).split(/\n##\s/)[0].trim();
-    b=b.replace(/\n+(?=\*\*[A-ZÁÉÍÓÚÑ][^*\n]{2,24}\*\*)/g,"\n\n").replace(/^\*\*Revisión\.?\*\*\.?:?(?![ \t]*correct[ao])[ \t]*(.+)$/im,(m,r)=>"> **Revisión de Claude:** "+r);out[x.n]=b});return out}
-function slidesGeneral(txt){const m=String(txt||"").match(/^##\s+Revisión general\s*\n([\s\S]*?)(?=\n##\s|$)/m);return m?m[1].trim():""}
-function slidesMini(t,p){const sl=slidesGet(p);
-  return '<p class="hint">'+(sl?sl.imgs.length+" diapositivas subidas"+(slidesOk(p)?", leídas y revisadas por Claude.":", todavía sin leer."):"Pide la presentación con el prompt «Diapositivas» de la sección 1; luego súbela y revísala en la pestaña Diapositivas.")+'</p><div class="row"><button class="btn'+(sl?"":" p")+'" data-act="tab" data-v="diapositivas">Ir a Diapositivas</button></div>'}
-function paneDiapositivas(t,p){const sl=slidesGet(p),ok=slidesOk(p),pr=nbPrompts(t).find(x=>x[1]==="nb-diapositivas"),nb=p.nb||t.nbUrl;
-  let h='<div class="grid2"><div class="box"><h2>1. Pide la presentación a NotebookLM</h2>'+(pr?'<p class="hint">'+esc(pr[3])+'</p><div class="row" style="justify-content:space-between"><h3>Prompt de diapositivas</h3><button class="btn s" data-act="copy" data-from="nb-diapositivas">Copiar</button></div><pre id="nb-diapositivas">'+esc(pr[2])+'</pre>':"")+
-    '<div class="row"><a class="btn" href="'+esc(nb)+'" rel="noopener">Abrir el cuaderno de este ámbito</a><button class="btn s" data-act="copylink" data-v="'+esc(nb)+'">Copiar enlace</button></div></div>'+
-    '<div class="box"><h2>2. Súbela y revísala con Claude</h2>'+slidesBox(t,p)+'<p class="hint">Todo lo que Claude saca de las diapositivas entra al documento en APA de la pestaña LinkedIn, que además las muestra en un apéndice, y se sube a GitHub con los demás archivos del tema.</p></div></div>';
+  const f=list[0];return pdfFromJpegs(list,792,Math.round(792*f.h/f.w),"Diapositivas: "+String(sl.title||""),docAuthor())}
+/* contenido: Claude escribe un plan en JSON; los textos tienen largos máximos para que entren en el diseño */
+function slidesSrc(t){const p=peek(t.id);
+  if(p.docTxt.trim()&&p.docFmt===DOCFMT)return REGLAS+"\n\nDOCUMENTO EN APA DEL TEMA, YA REVISADO POR CLAUDE (base principal):\n\"\"\"\n"+p.docTxt.slice(0,60000)+"\n\"\"\"\n"+(p.leccion.trim()?"\nLECCIÓN VERIFICADA POR CLAUDE:\n"+p.leccion.slice(0,8000)+"\n":"");
+  return docBase(t)}
+function slidesPlanPrompt(t){const nb=!!nbInfo(peek(t.id));
+  return slidesSrc(t)+"\nTAREA: diseña una presentación de 16 a 22 diapositivas sobre «"+ttl(t)+"» que explique el tema de cero a experto, para estudiarlo y para compartirlo. Cada diapositiva debe entenderse sola, con texto claro y exacto; nada decorativo ni inventado.\n"+
+    "Orden: portada; la idea en una frase; lo que hay que saber antes; la intuición con una analogía de planta o de banca; una sección por bloque de conceptos, con una diapositiva de fórmula por cada fórmula importante; el algoritmo paso a paso; un ejemplo numérico resuelto; el código en Python; hiperparámetros y decisiones; comparación con alternativas; aplicaciones en minería o cemento y en banca; errores comunes; y el cierre. Entre 3 y 5 diapositivas deben llevar un diagrama.\n"+
+    "Devuelve SOLO un JSON válido, sin texto antes ni después ni bloques de código, con esta forma: {\"diapositivas\": [ … ]}. Cada diapositiva es un objeto con \"tipo\", \"titulo\" (como mucho 60 caracteres) y \"notas\" (la explicación que se lee debajo de la diapositiva, de 60 a 110 palabras, en lenguaje sencillo), más los campos de su tipo:\n"+
+    "- portada: \"subtitulo\" (como mucho 90 caracteres).\n- seccion: \"subtitulo\" (como mucho 90).\n- puntos: \"puntos\" (de 3 a 5 frases de como mucho 110 caracteres; puedes marcar una palabra clave con **) y, si un diagrama pequeño ayuda, \"visual\" (su descripción precisa).\n"+
+    "- formula: \"formula\" (texto plano con símbolos Unicode, como mucho 60 caracteres, nunca LaTeX), \"simbolos\" (de 2 a 5 objetos {\"s\": símbolo, \"d\": significado de como mucho 70 caracteres}) e \"idea\" (como mucho 120).\n"+
+    "- ejemplo: \"pasos\" (de 3 a 6 pasos de como mucho 100 caracteres, con números y cuentas) y \"resultado\" (como mucho 100).\n- codigo: \"codigo\" (como mucho 14 líneas de Python de como mucho 60 caracteres, con comentarios en español) y \"puntos\" (2 o 3 de como mucho 90).\n"+
+    "- comparacion: \"columnas\" (2 o 3 objetos {\"titulo\": como mucho 30 caracteres, \"puntos\": de 2 a 4 de como mucho 70}).\n- diagrama: \"visual\" (descripción precisa del diagrama: cajas, flechas, etiquetas y su orden) y \"pie\" (como mucho 120).\n"+
+    "- cierre: \"puntos\" (5 ideas para recordar, de como mucho 100 caracteres) y \"siguiente\" (como mucho 100"+(nb?"; invita a practicar con el notebook del tema":"")+").\nEspañol, sin LaTeX, sin marcas para completar."}
+function slidesSvgPrompt(t,plan,list){const P=pal(t.an);
+  return REGLAS+"\n\nTEMA: «"+ttl(t)+"».\nDIAPOSITIVAS DE LA PRESENTACIÓN (contexto):\n"+plan.map((s,i)=>(i+1)+". "+s.titulo).join("\n")+"\n"+
+    "TAREA: dibuja los diagramas de estas diapositivas, cada uno como un SVG propio y exacto respecto de su descripción:\n"+list.map(k=>{const s=plan[k];return "- n="+(k+1)+" («"+s.titulo+"»): "+s.visual+" · viewBox=\"0 0 "+(s.tipo==="diagrama"?"1420 560":"600 560")+"\""}).join("\n")+
+    "\nReglas del SVG: usa exactamente el viewBox indicado, font-family Helvetica, Arial, sans-serif, textos de 26 px o más y en español, como mucho 10 cajas con esquinas redondeadas, flechas con marker, colores solo #0e1a3c (tinta), "+P.acc+" (acento), "+P.soft+" (relleno suave) y #ffffff, sin imágenes, scripts, enlaces ni fuentes externas, y como mucho 15 000 caracteres por diagrama. Devuelve SOLO un JSON válido, sin texto antes ni después: {\"svgs\": [{\"n\": número de la diapositiva, \"svg\": \"<svg …>…</svg>\"}]}."}
+function slidesJson(text){try{const a=text.indexOf("{"),b=text.lastIndexOf("}");return JSON.parse(text.slice(a,b+1))}catch(e){return null}}
+function slidesClean(j){const A=x=>Array.isArray(x)?x:[],S=(x,n)=>String(x==null?"":x).replace(/\s+/g," ").trim().slice(0,n),out=[];
+  for(const s of A(j&&j.diapositivas)){if(!s||typeof s!=="object")continue;const tp=SLTYPES.includes(s.tipo)?s.tipo:"puntos",o={tipo:tp,titulo:S(s.titulo,90)||"Diapositiva",notas:S(s.notas,1400)};
+    if(tp==="portada"||tp==="seccion")o.subtitulo=S(s.subtitulo,140);
+    if(tp==="puntos"||tp==="cierre"||tp==="codigo")o.puntos=A(s.puntos).map(x=>S(x,160)).filter(Boolean).slice(0,tp==="cierre"?6:5);
+    if(tp==="puntos"&&s.visual)o.visual=S(s.visual,800);
+    if(tp==="formula"){o.formula=S(s.formula,90);o.simbolos=A(s.simbolos).map(x=>({s:S(x&&x.s,24),d:S(x&&x.d,110)})).filter(x=>x.s).slice(0,5);o.idea=S(s.idea,160)}
+    if(tp==="ejemplo"){o.pasos=A(s.pasos).map(x=>S(x,150)).filter(Boolean).slice(0,6);o.resultado=S(s.resultado,140)}
+    if(tp==="codigo")o.codigo=String(s.codigo||"").replace(/\r/g,"").replace(/^\n+|\n+$/g,"").split("\n").slice(0,16).map(l=>l.replace(/\t/g,"    ").slice(0,72)).join("\n");
+    if(tp==="comparacion"){o.columnas=A(s.columnas).slice(0,3).map(c=>({titulo:S(c&&c.titulo,40),puntos:A(c&&c.puntos).map(x=>S(x,110)).filter(Boolean).slice(0,4)})).filter(c=>c.titulo);
+      if(o.columnas.length<2){o.tipo="puntos";o.puntos=o.columnas.flatMap(c=>c.puntos).slice(0,5)}}
+    if(tp==="diagrama"){o.visual=S(s.visual,800);o.pie=S(s.pie,160)}
+    if(tp==="cierre")o.siguiente=S(s.siguiente,140);
+    out.push(o)}
+  return out.slice(0,26)}
+function slidesMd(t,plan){const c=s=>{const L=a=>(a||[]).map(x=>"- "+x).join("\n");
+    switch(s.tipo){case "portada":case "seccion":return s.subtitulo||"";case "puntos":return L(s.puntos);case "cierre":return L(s.puntos)+(s.siguiente?"\n\nSiguiente paso: "+s.siguiente:"");
+      case "formula":return "Fórmula: "+s.formula+"\n\n"+(s.simbolos||[]).map(x=>"- "+x.s+": "+x.d).join("\n")+(s.idea?"\n\n"+s.idea:"");
+      case "ejemplo":return (s.pasos||[]).map((x,i)=>(i+1)+". "+x).join("\n")+(s.resultado?"\n\nResultado: "+s.resultado:"");
+      case "codigo":return "```python\n"+(s.codigo||"")+"\n```\n\n"+L(s.puntos);
+      case "comparacion":return (s.columnas||[]).map(k=>k.titulo+":\n"+L(k.puntos)).join("\n\n");
+      case "diagrama":return "Diagrama: "+(s.pie||s.visual||"")}return ""};
+  return "# Diapositivas: "+ttl(t)+"\n\n"+plan.length+" diapositivas elaboradas por Claude con el material del tema.\n\n## Diapositiva por diapositiva\n\n"+
+    plan.map((s,i)=>"### Diapositiva "+(i+1)+". "+s.titulo+"\n\n**Contenido.**\n\n"+c(s)+"\n\n**Explicación.** "+s.notas).join("\n\n")+"\n"}
+/* diseño fijo de 1600 × 900 */
+function slRuns(s,base){const out=[];String(s||"").split(/(\*\*[^*]+\*\*)/).forEach(x=>{if(!x)return;const b=/^\*\*[^*]+\*\*$/.test(x);out.push({t:b?x.slice(2,-2):x,st:Object.assign({},base,b?{b:1}:{})})});return out}
+function slWrap(ctx,text,base,size,w){return docWrap(ctx,slRuns(text,base),size,w)}
+function slLine(ctx,ln,x,y,size,color){let xx=x;ctx.fillStyle=color;for(const sg of ln){ctx.font=docFont(sg.st,size);ctx.fillText(sg.t,xx,y);xx+=sg.w}}
+function slBullets(ctx,items,x,y0,y1,w,P,num,sizes){for(const size of sizes||[40,37,34,31,28,25,22]){const lh=Math.round(size*1.32),gap=Math.round(size*0.6),L=items.map(s=>slWrap(ctx,s,{s:1},size,w-48));
+    const h=L.reduce((a,l)=>a+l.length*lh,0)+gap*Math.max(0,L.length-1);if(h>y1-y0&&size>(sizes?sizes[sizes.length-1]:22))continue;let y=y0;
+    L.forEach((l,i)=>{const by=y+Math.round(lh*0.74);
+      if(num){ctx.fillStyle=P.acc;ctx.beginPath();ctx.arc(x+17,by-size*0.34,17,0,7);ctx.fill();ctx.fillStyle="#ffffff";ctx.font=docFont({s:1,b:1},19);const tw=ctx.measureText(String(i+1)).width;ctx.fillText(String(i+1),x+17-tw/2,by-size*0.34+7)}
+      else{ctx.fillStyle=P.acc;ctx.fillRect(x+4,by-Math.round(size*0.45),12,12)}
+      l.forEach((ln,k)=>slLine(ctx,ln,x+48,by+k*lh,size,"#1f2937"));y+=l.length*lh+gap});
+    return size}return 0}
+async function slSvg(ctx,svg,x,y,w,h){if(!svg)return false;try{const bm=await createImageBitmap(await svgPng(svg,2)),s=Math.min(w/bm.width,h/bm.height),dw=bm.width*s,dh=bm.height*s;ctx.drawImage(bm,x+(w-dw)/2,y+(h-dh)/2,dw,dh);if(bm.close)bm.close();return true}catch(e){return false}}
+function slFrame(ctx,t,s,k,N,P){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,SLW,SLH);ctx.fillStyle=P.acc;ctx.fillRect(0,0,SLW,10);
+  ctx.font=docFont({s:1,b:1},22);ctx.fillStyle=P.acc;ctx.fillText(docClip(ctx,("Tema "+t.an+"."+t.k+" · "+t.name).toUpperCase(),1420),90,72);
+  let size=54,L=slWrap(ctx,s.titulo,{b:1},size,1420);if(L.length>1){size=46;L=slWrap(ctx,s.titulo,{b:1},size,1420).slice(0,2)}
+  let y=146;L.forEach((ln,i)=>{slLine(ctx,ln,90,y,size,"#0e1a3c");if(i<L.length-1)y+=Math.round(size*1.16)});
+  ctx.fillStyle=P.acc;ctx.fillRect(90,y+26,90,6);
+  ctx.fillStyle="#e3e6ec";ctx.fillRect(90,836,1420,2);ctx.font=docFont({s:1},20);ctx.fillStyle="#8a93a6";ctx.fillText(docAuthor()+" · "+(S.cfg.nlName||NLDEF.name),90,874);
+  const pn=k+" / "+N,pw=ctx.measureText(pn).width;ctx.fillText(pn,1510-pw,874);return y+72}
+async function slideDraw(ctx,t,s,k,N,P,svg,sec){const nv="#0e1a3c";ctx.textBaseline="alphabetic";
+  if(s.tipo==="portada"){ctx.fillStyle=nv;ctx.fillRect(0,0,SLW,SLH);ctx.fillStyle=P.acc;ctx.fillRect(0,SLH-14,SLW,14);
+    ctx.font=docFont({s:1,b:1},24);ctx.fillStyle="#c9d1e3";ctx.fillText(docClip(ctx,((S.cfg.nlName||NLDEF.name)+" · Ámbito "+t.an+" · Tema "+t.an+"."+t.k).toUpperCase(),1380),110,120);ctx.fillStyle=P.acc;ctx.fillRect(110,150,120,8);
+    let size=78,L=slWrap(ctx,s.titulo,{b:1},size,1380);if(L.length>3){size=62;L=slWrap(ctx,s.titulo,{b:1},size,1380)}L=L.slice(0,4);let y=300;
+    for(const ln of L){slLine(ctx,ln,110,y,size,"#ffffff");y+=Math.round(size*1.13)}
+    if(s.subtitulo){y+=14;for(const ln of slWrap(ctx,s.subtitulo,{s:1},34,1380).slice(0,2)){slLine(ctx,ln,110,y,34,"#c9d1e3");y+=46}}
+    ctx.font=docFont({s:1},24);ctx.fillStyle="#9aa6c4";ctx.fillText(docAuthor()+" · Elaborado con Claude",110,830);return}
+  if(s.tipo==="seccion"){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,SLW,SLH);ctx.fillStyle=nv;ctx.fillRect(0,0,560,SLH);ctx.fillStyle=P.acc;ctx.fillRect(560,0,10,SLH);
+    ctx.font=docFont({s:1,b:1},24);ctx.fillStyle="#c9d1e3";ctx.fillText("SECCIÓN",96,330);ctx.font=docFont({b:1},200);ctx.fillStyle=P.acc;ctx.fillText(String(sec).padStart(2,"0"),84,540);
+    let y=380;for(const ln of slWrap(ctx,s.titulo,{b:1},62,860).slice(0,3)){slLine(ctx,ln,650,y,62,nv);y+=72}
+    if(s.subtitulo){y+=10;for(const ln of slWrap(ctx,s.subtitulo,{s:1},32,860).slice(0,3)){slLine(ctx,ln,650,y,32,"#5a6275");y+=44}}
+    ctx.font=docFont({s:1},20);ctx.fillStyle="#8a93a6";const pn=k+" / "+N,pw=ctx.measureText(pn).width;ctx.fillText(pn,1510-pw,874);return}
+  const CT=slFrame(ctx,t,s,k,N,P),W=1420;
+  if(s.tipo==="puntos"){if(svg){ctx.fillStyle=P.soft;docRRect(ctx,880,CT-14,630,SLCB-CT+14,18);ctx.fill();const ok=await slSvg(ctx,svg,896,CT,598,SLCB-CT-14);slBullets(ctx,s.puntos||[],90,CT,SLCB,ok?760:W,P,false)}
+    else slBullets(ctx,s.puntos||[],90,CT,SLCB,W,P,false);return}
+  if(s.tipo==="formula"){let y=CT;ctx.fillStyle=P.soft;docRRect(ctx,90,y,W,150,18);ctx.fill();let fs=56;ctx.font=docFont({b:1},fs);while(ctx.measureText(s.formula).width>W-80&&fs>26){fs-=4;ctx.font=docFont({b:1},fs)}
+    const fw=ctx.measureText(s.formula).width;ctx.fillStyle=nv;ctx.fillText(s.formula,90+(W-fw)/2,y+75+Math.round(fs*0.34));y+=196;
+    const idea=s.idea?slWrap(ctx,s.idea,{i:1},30,W-40).slice(0,2):[],ib=idea.length?idea.length*40+20:0;
+    for(const x of s.simbolos||[]){const L=slWrap(ctx,x.d,{s:1},28,W-260).slice(0,2);if(y+L.length*38>SLCB-ib)break;ctx.font=docFont({b:1},32);ctx.fillStyle=P.acc;ctx.fillText(docClip(ctx,x.s,200),110,y+30);L.forEach((ln,i)=>slLine(ctx,ln,330,y+30+i*38,28,"#1f2937"));y+=Math.max(L.length*38,44)+12}
+    if(idea.length){const iy=SLCB-ib;ctx.fillStyle=P.acc;ctx.fillRect(90,iy,6,ib-8);idea.forEach((ln,i)=>slLine(ctx,ln,114,iy+30+i*40,30,nv))}return}
+  if(s.tipo==="ejemplo"){let rb=0;if(s.resultado){let fs=30,L=slWrap(ctx,"**Resultado:** "+s.resultado,{s:1},fs,W-60);if(L.length>2){fs=26;L=slWrap(ctx,"**Resultado:** "+s.resultado,{s:1},fs,W-60).slice(0,2)}
+      rb=L.length*Math.round(fs*1.3)+36;ctx.fillStyle=nv;docRRect(ctx,90,SLCB-rb,W,rb,16);ctx.fill();L.forEach((ln,i)=>slLine(ctx,ln,120,SLCB-rb+18+Math.round(fs*1.05)+i*Math.round(fs*1.3),fs,"#ffffff"))}
+    slBullets(ctx,s.pasos||[],90,CT,SLCB-(rb?rb+24:0),W,P,true);return}
+  if(s.tipo==="codigo"){ctx.fillStyle=nv;docRRect(ctx,90,CT,930,SLCB-CT,16);ctx.fill();const lines=String(s.codigo||"").split("\n");let fs=24;ctx.font=docFont({m:1},fs);while(fs>18&&Math.max(...lines.map(l=>ctx.measureText(l).width))>890){fs-=2;ctx.font=docFont({m:1},fs)}
+    const lh=Math.round(fs*1.42),max=Math.floor((SLCB-CT-40)/lh);let y=CT+46;
+    for(const raw of lines.slice(0,max)){ctx.font=docFont({m:1},fs);const i=raw.search(/(^|\s)#/),code=i<0?raw:raw.slice(0,i),com=i<0?"":raw.slice(i);
+      ctx.fillStyle="#e6edf7";ctx.fillText(docClip(ctx,code,890),120,y);if(com){const cw=ctx.measureText(code).width;ctx.fillStyle="#9aa6c4";if(cw<850)ctx.fillText(docClip(ctx,com,890-cw),120+cw,y)}y+=lh}
+    slBullets(ctx,s.puntos||[],1060,CT,SLCB,450,P,false,[30,28,25,22]);return}
+  if(s.tipo==="comparacion"){const cols=s.columnas||[],n=Math.max(1,cols.length),gap=30,cw=(W-gap*(n-1))/n;
+    cols.forEach((c,i)=>{const x=90+i*(cw+gap);ctx.fillStyle=i%2?"#eef1f5":P.soft;docRRect(ctx,x,CT,cw,SLCB-CT,16);ctx.fill();let y=CT+50;
+      for(const ln of slWrap(ctx,c.titulo,{b:1},32,cw-52).slice(0,2)){slLine(ctx,ln,x+26,y,32,nv);y+=40}slBullets(ctx,c.puntos||[],x+18,y+6,SLCB-16,cw-36,P,false,[32,29,26,23,20])});return}
+  if(s.tipo==="diagrama"){const ph=s.pie?54:0,ok=await slSvg(ctx,svg,90,CT,W,SLCB-CT-ph);if(!ok)slBullets(ctx,[s.pie||s.visual||""],90,CT,SLCB-ph,W,P,false);
+    if(s.pie){ctx.font=docFont({s:1,i:1},24);ctx.fillStyle="#5a6275";const tt=docClip(ctx,s.pie,W),tw=ctx.measureText(tt).width;ctx.fillText(tt,90+(W-tw)/2,SLCB-10)}return}
+  if(s.tipo==="cierre"){let nb=0;if(s.siguiente){const L=slWrap(ctx,"**Siguiente paso:** "+s.siguiente,{s:1},28,W-60).slice(0,2);nb=L.length*37+34;ctx.fillStyle=P.soft;docRRect(ctx,90,SLCB-nb,W,nb,16);ctx.fill();L.forEach((ln,i)=>slLine(ctx,ln,120,SLCB-nb+17+29+i*37,28,nv))}
+    slBullets(ctx,s.puntos||[],90,CT,SLCB-(nb?nb+24:0),W,P,true);return}}
+async function slidesDrawAll(t,d,as,step){const P=pal(t.an),cv=document.createElement("canvas");cv.width=SLW;cv.height=SLH;const ctx=cv.getContext("2d"),N=d.plan.length,ids=[];let sec=0;
+  try{for(let k=0;k<N;k++){if(step)step("Dibujando la diapositiva "+(k+1)+" de "+N+"…");const s=d.plan[k];if(s.tipo==="seccion")sec++;
+      await slideDraw(ctx,t,s,k+1,N,P,(d.svgs||{})[k]||"",sec);
+      const bl=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej({message:"no pude dibujar la diapositiva "+(k+1)}),"image/jpeg",0.9));
+      const u=await as.upload(new File([bl],"diapositiva-"+String(k+1).padStart(2,"0")+".jpg",{type:"image/jpeg"}));ids.push({id:u.id,w:SLW,h:SLH})}}
+  catch(e){for(const x of ids){try{await as.delete(x.id)}catch(z){}}throw e}
+  return ids}
+async function slidesMakeCore(t,step,drawOnly){const as=await use("assets");if(!as)throw {message:"esta vista no permite guardar archivos: abre la plataforma desde claude.ai o la app de Claude"};
+  let d=slidesPlanGet(peek(t.id));
+  if(!d||(!drawOnly&&d.done)){if(step)step("Claude planifica las diapositivas y escribe su contenido…");const r=await ask(slidesPlanPrompt(t),{tier:"complex"});
+    if(r.truncated)throw {message:"el contenido de las diapositivas se cortó antes de terminar. Toca el botón otra vez"};
+    const plan=slidesClean(slidesJson(r.text||""));if(plan.length<6)throw {message:"Claude no devolvió diapositivas válidas. Toca el botón otra vez"};
+    d={v:SLV,plan,svgs:{},done:false};const q=T(t.id);q.slidesPlan=JSON.stringify(d);touch(t.id)}
+  if(!drawOnly){const need=d.plan.map((s,k)=>(s.tipo==="diagrama"||(s.tipo==="puntos"&&s.visual))&&!(k in d.svgs)?k:-1).filter(k=>k>=0);
+    for(let i=0;i<need.length;i+=3){const list=need.slice(i,i+3);if(step)step("Claude dibuja los diagramas de las diapositivas ("+Math.min(i+3,need.length)+" de "+need.length+")…");
+      let got=[];try{const r=await ask(slidesSvgPrompt(t,d.plan,list),{tier:"complex"}),j=slidesJson(r.text||"");got=j&&Array.isArray(j.svgs)?j.svgs:[]}catch(e){if(e&&e.code==="none")throw e}
+      for(const k of list){const g=got.find(x=>x&&+x.n===k+1);d.svgs[k]=g&&g.svg?cleanSvg(String(g.svg)).slice(0,40000):""}
+      const q=T(t.id);q.slidesPlan=JSON.stringify(d);touch(t.id)}}
+  const ids=await slidesDrawAll(t,d,as,step),q=T(t.id),old=slidesGet(q),hero=d.plan.findIndex((s,k)=>s.tipo==="diagrama"&&(d.svgs||{})[k]);
+  d.done=true;q.slidesPlan=JSON.stringify(d);
+  q.slides=JSON.stringify({v:2,src:"claude",title:ttl(t),name:"Diapositivas de Claude",pdf:"",total:ids.length,imgs:ids,hero,at:Date.now()});
+  q.slidesTxt=slidesMd(t,d.plan);q.slidesOf=slidesKey(q);q.slidesDraft="";touch(t.id);
+  if(old)for(const id of [old.pdf,...old.imgs.map(x=>x.id)].filter(Boolean)){try{await as.delete(id)}catch(e){}}
+  return "creé "+ids.length+" diapositivas"}
+async function slidesMake(t,mode){if(busy)return;SLRUN=t.id;
+  if(mode==="new"){const q=T(t.id);q.slidesPlan="";touch(t.id)}
+  await guarded(async()=>{const m=await slidesMakeCore(t,x=>{SLSTEP=x;note(x);render()},mode==="draw");if(m)note("Listo: "+m+". Van al apéndice del documento en APA: guarda el PDF de nuevo y actualízalo en GitHub.")});
+  SLRUN="";SLSTEP="";renderKeep()}
+function paneDiapositivas(t,p){const sl=slidesGet(p),cl=slidesClaude(p),d=slidesPlanGet(p),run=SLRUN===t.id||(busy&&DOCRUN===t.id&&/diapositiva/i.test(DOCSTEP));
+  const spin='<div class="ghline"><span class="pill"><span class="spin"></span>'+esc(SLSTEP||DOCSTEP||"Trabajando…")+'</span></div><p class="hint">Deja la pantalla encendida. Cada paso se guarda: si se corta, toca el botón otra vez y sigue desde ahí.</p>';
+  let h='<div class="box"><h2>Diapositivas de Claude</h2><p class="hint">Claude arma una presentación de 16 a 22 diapositivas con todo el material del tema'+(p.docTxt.trim()&&p.docFmt===DOCFMT?", sobre todo el documento en APA ya revisado":"")+': portada, la idea central, conceptos con sus fórmulas, diagramas, el algoritmo paso a paso, un ejemplo resuelto, código en Python, aplicaciones en minería, cemento y banca, errores comunes y cierre. Cada diapositiva trae su explicación. Van al apéndice del documento en APA y se suben a GitHub con los demás archivos.</p>'+
+    (sl&&!cl?'<p class="hint warn">Ahora tienes las diapositivas de NotebookLM. Las de Claude las reemplazan.</p>':"")+
+    (cl?'<div class="ghline"><span class="pill pl">'+sl.imgs.length+' diapositivas de Claude</span><span class="pill">Creadas el '+esc(fdate(new Date(sl.at||Date.now())))+'</span></div>':"")+
+    (run?spin:'<div class="row">'+(cl?'<button class="btn p" data-act="rdl" data-v="sld">Descargar PDF</button><button class="btn s" data-act="dlslidesmd">Descargar .md</button><button class="btn s" data-act="slidesmake" data-v="new">Crear de nuevo</button>'+(d?'<button class="btn s" data-act="slidesmake" data-v="draw">Volver a dibujarlas</button>':"")+'<button class="btn s" data-act="slidesdel">Quitar</button>'
+      :'<button class="btn p" data-act="slidesmake">'+(d&&!d.done?"Seguir con las diapositivas":"Crear las diapositivas")+'</button>')+'</div>')+'</div>';
   if(!sl)return h;
-  const info=slidesParse(p.slidesTxt||""),sec=slidesSecs(p.slidesTxt),gen=ok?slidesGeneral(p.slidesTxt):"",N=sl.imgs.length,bad=ok?Object.values(info).filter(x=>x.rev&&!/^correct[ao]/i.test(x.rev)).length:0;
-  h+='<div><h2>3. Diapositiva por diapositiva</h2><p class="hint">'+(ok?N+" diapositivas · "+(bad?bad+(bad===1?" con corrección":" con correcciones")+" de Claude":"todas correctas según Claude")+". Debajo de cada una: lo que dice, la explicación y la revisión.":"Toca «Leer y revisar con Claude» para ver debajo de cada una lo que dice, la explicación y la revisión.")+'</p>'+(gen?'<div class="box reader">'+md("## Revisión general\n\n"+gen)+'</div>':"")+
-    sl.imgs.map((im,i)=>{const x=info[i+1]||{},fix=x.rev&&!/^correct[ao]/i.test(x.rev);
-      return '<div class="box slide" id="sl-'+(i+1)+'"><div class="row" style="justify-content:space-between"><h3>'+(i+1)+'. '+esc(x.title||"Diapositiva "+(i+1))+'</h3>'+(ok?(fix?'<span class="pill pi">Con corrección</span>':'<span class="pill pl">Correcta</span>'):"")+'</div>'+
-        '<img class="slimg" src="/_blob/'+esc(im.id)+'" alt="Diapositiva '+(i+1)+(x.title?": "+esc(x.title):"")+'" loading="lazy">'+(sec[i+1]?'<div class="reader">'+md(sec[i+1])+'</div>':"")+docDiags(p).filter(g=>g.slide===i+1).map(g=>'<p class="hint"><b>Diagrama de Claude:</b> '+esc(g.title)+'</p><img class="slimg" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(g.svg)+'" alt="'+esc(g.title)+'">').join("")+'</div>'}).join("")+'</div>';
-  return h}
+  const info=slidesParse(p.slidesTxt||"");
+  return h+'<div><h2>'+(cl?"Diapositiva por diapositiva":"Diapositivas de NotebookLM")+'</h2>'+sl.imgs.map((im,i)=>{const x=info[i+1]||{};
+    return '<div class="box slide" id="sl-'+(i+1)+'"><h3>'+(i+1)+'. '+esc(x.title||"Diapositiva "+(i+1))+'</h3><img class="slimg" src="/_blob/'+esc(im.id)+'" alt="Diapositiva '+(i+1)+(x.title?": "+esc(x.title):"")+'" loading="lazy">'+(x.expl?'<div class="reader"><p><b>Explicación.</b> '+esc(x.expl)+'</p></div>':"")+'</div>'}).join("")+'</div>'}
 /* ---------- Subida a GitHub de todos los archivos del tema (la hace la tarea de Claude) ---------- */
 let DSRUN="";const DST={};
-const DOCSMARK={"informe-notebooklm.md":"inf","infografia-notebooklm.png":"ig1","leccion-claude.md":"lec","infografia-claude.png":"ig2","resumen-claude.md":"res","linkedin.html":"doc","documento-apa.pdf":"apa","documento-apa.md":"apamd","diapositivas-notebooklm.pdf":"sld","diapositivas.md":"sldmd"};
+const DOCSMARK={"informe-notebooklm.md":"inf","infografia-notebooklm.png":"ig1","leccion-claude.md":"lec","infografia-claude.png":"ig2","resumen-claude.md":"res","linkedin.html":"doc","documento-apa.pdf":"apa","documento-apa.md":"apamd","diapositivas-notebooklm.pdf":"sld","diapositivas.pdf":"sld","diapositivas.md":"sldmd"};
 function docsOn(){return !!(ghTrig()&&S.cfg.ghDocs)}
 function docsReq(p){try{return p.docsGhReq?JSON.parse(p.docsGhReq):null}catch(e){return null}}
 function docsGhInfo(p){try{return p.docsGh?JSON.parse(p.docsGh):null}catch(e){return null}}
@@ -3507,10 +3560,10 @@ document.addEventListener("click",async e=>{
   if(act==="lifmt"){S.cfg.liFormat=["doc","art","post"].includes(b.dataset.v)?b.dataset.v:"doc";touch("cfg");render();return}
   if(act==="artkit"){artBuild(b.dataset.v==="re","art");return}
   if(act==="dockit"){docBuild(b.dataset.v||"");return}
-  if(act==="slidesread"){slidesRead(t,b.dataset.v==="re");return}
+  if(act==="slidesmake"){slidesMake(t,b.dataset.v||"");return}
   if(act==="dlslidesmd"){save("diapositivas.md",peek(t.id).slidesTxt);return}
   if(act==="slidesdel"){if(!b.dataset.armed){b.dataset.armed="1";const o=b.textContent;b.textContent="Toca otra vez para quitarlas";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=o}},4000);return}
-    const q=T(t.id),old=slidesGet(q);q.slides="";q.slidesTxt="";q.slidesOf="";q.slidesDraft="";touch(t.id);render();note("Diapositivas quitadas.");
+    const q=T(t.id),old=slidesGet(q);q.slides="";q.slidesTxt="";q.slidesOf="";q.slidesDraft="";q.slidesPlan="";touch(t.id);render();note("Diapositivas quitadas.");
     if(old)use("assets").then(as=>{if(as)for(const id of [old.pdf,...old.imgs.map(x=>x.id)].filter(Boolean))as.delete(id).catch(()=>{})}).catch(()=>{});return}
   if(act==="docsgh"){docsSync(t,true);return}
   if(act==="docpt"){S.cfg.docPt=+b.dataset.v;touch("cfg");render();note("Letra del PDF: "+b.dataset.v+" pt. Toca «Guardar el PDF de nuevo».");return}
@@ -3556,7 +3609,7 @@ document.addEventListener("click",async e=>{
       else if(k==="lec")await save("leccion-claude.md",q.leccion);
       else if(k==="doc")await liDoc(t,"linkedin.html");
       else if(k==="apamd")await save("documento-apa.md",docMdFull(t,q));
-      else if(k==="sld"){const sl=slidesGet(q);if(sl)await save("diapositivas-notebooklm.pdf",await slidesPdfBlob(sl))}
+      else if(k==="sld"){const sl=slidesGet(q);if(sl)await save(slidesPdfName(sl),await slidesPdfBlob(sl))}
       else if(k==="sldmd")await save("diapositivas.md",q.slidesTxt)});return}
   if(act==="dllec"){const q=peek(t.id);if(!q.leccion.trim()){note("Todavía no hay lección escrita por Claude en la pestaña Leer.",true);return}save("leccion-claude-"+slug(t.name)+".md",q.leccion);return}
   if(act==="infopng"){guarded(async()=>{const bl=await svgPng(cleanSvg(peek(t.id).infoClaude),2);await save("infografia-claude-"+slug(t.name)+".png",bl)});return}
@@ -3671,7 +3724,6 @@ document.addEventListener("change",e=>{
       if(as){try{const r=await as.upload(f);const q=T(t.id),old=q.info;q.info=r.id;q.infoData="";done=true;if(old&&old!==r.id){try{await as.delete(old)}catch(e){}}}catch(e){}}
       if(!done){const url=await shrink(f,1400,0.82);if(url.length>700000)throw {message:"la imagen pesa demasiado para guardarla; súbela más pequeña"};const q=T(t.id);q.infoData=url;q.info=""}
       touch(t.id);render();note("Infografía de NotebookLM guardada. Ya aparece en la pestaña LinkedIn.")})}
-  else if(el.id==="f-slidesfile"&&el.files&&el.files.length){const fs=[...el.files],t=current();el.value="";slidesUpload(t,fs)}
   else if((el.id==="f-htmlfile"||el.id==="f-fuentefile")&&el.files&&el.files[0]){const f=el.files[0],isH=el.id==="f-htmlfile",t=current();el.value="";
     if(f.size>(isH?150000:200000)){note("El archivo «"+f.name+"» pesa "+Math.round(f.size/1024)+" KB y supera el máximo de "+(isH?150:200)+" KB.",true);return}
     f.text().then(s=>{const p=T(t.id);if(isH){if(!nbHtml({html:s})){note("«"+f.name+"» no parece una página HTML.",true);return}p.html=s;delete NBR[t.id]}else{p.fuente=s;if(p.st===0)p.st=1}

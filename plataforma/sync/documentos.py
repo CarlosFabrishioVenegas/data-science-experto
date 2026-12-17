@@ -25,7 +25,8 @@ DESC = {
     "documento-apa.pdf": "Documento del tema en formato APA (PDF)",
     "documento-apa.md": "Texto del documento en formato APA (Markdown)",
     "diapositivas-notebooklm.pdf": "Diapositivas de NotebookLM",
-    "diapositivas.md": "Diapositivas transcritas y revisadas por Claude",
+    "diapositivas.pdf": "Diapositivas del tema elaboradas por Claude (PDF)",
+    "diapositivas.md": "Diapositivas del tema con la explicación de cada una",
 }
 NB = re.compile(r"https?://(?:notebooklm|notebook)\.google\.com/notebook/[^\s)\"'<>\]]*")
 
