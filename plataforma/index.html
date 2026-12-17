@@ -2766,10 +2766,10 @@ function liFmtBar(){const f=liFormat(),H={doc:"Documento PDF en formato APA, con
 function pubBanner(p){return p.pub?'<div class="pubban"><span class="pill pl">Publicado el '+esc(fdate(new Date(p.pub+"T12:00:00")))+'</span>'+(p.pubUrl?'<a class="btn s" href="'+esc(p.pubUrl)+'" rel="noopener">Ver la publicación</a>':"")+'<button class="btn s" data-act="unpub">Marcar como no publicado</button></div>':""}
 /* ---------- Documento PDF en formato APA para LinkedIn ---------- */
 let DOCRUN="",DOCSTEP="";const DOCBLOB={};
-const DOCW=1080,DOCH=1398,DOCV="4",DOCREV="2",DOCMIN=20,DOCFMT="apa1";
+const DOCW=1080,DOCH=1398,DOCV="5",DOCREV="2",DOCMIN=20,DOCFMT="apa1";
 const DOCF='"Times New Roman", Tinos, "Liberation Serif", "Noto Serif", Georgia, serif',DOCSANS="Helvetica, Arial, sans-serif";
-const AP={M:127,TOP:127,BOT:1306,IND:64},DOCPTS=[12,13,14,15];
-function docPt(){const v=+S.cfg.docPt;return DOCPTS.includes(v)?v:14}
+const AP={M:127,TOP:127,BOT:1306,IND:64},DOCPTS=[10,11,12,13,14];
+function docPt(){const v=+S.cfg.docPt;return DOCPTS.includes(v)?v:12}
 function apSet(){const b=Math.round(docPt()*DOCW/612);Object.assign(AP,{BS:b,LH:2*b,NS:Math.round(b*0.88),NLH:Math.round(b*0.88*1.5),TS:Math.round(b*0.95),TLH:Math.round(b*1.6),HS:Math.max(18,Math.round(b*0.8)),CS:Math.round(b*0.74),QS:Math.round(b*0.95)})}
 apSet();
 const DOCPARTS=[
@@ -2936,9 +2936,14 @@ function docFlow(P,mc){const W=DOCW-2*AP.M,F={pages:[],pg:null,y:0};
   F.ln=(ln,x,size,color,lh)=>{F.room(lh);let xx=x;const b=base(F.y,lh,size);for(const sg of ln){F.pg.ops.push({t:sg.t,x:xx,y:b,f:docFont(sg.st,size),c:sg.st.a?P.ink:color,u:sg.st.a?1:0,w:sg.w});xx+=sg.w}F.y+=lh};
   F.par=(runs,o)=>{o=o||{};const size=o.size||AP.BS,lh=o.lh||AP.LH,i1=o.ind||0,i2=o.hang||0,L=docWrap(mc,runs,size,[W-i1,W-i2]);L.forEach((l,i)=>F.ln(l,AP.M+(i?i2:i1),size,"#111111",lh));return L.length};
   F.ctr=(runs,o)=>{o=o||{};const size=o.size||AP.BS,lh=o.lh||AP.LH;for(const l of docWrap(mc,runs,size,W)){const lw=l.reduce((a,b)=>a+b.w,0);F.ln(l,Math.round((DOCW-lw)/2),size,"#111111",lh)}};
-  F.box=(lines,size,lh,bg)=>{const pad=20,x=AP.M+28;for(let k=0;k<lines.length;k++){const f=k===0,l=k===lines.length-1,h=lh+(f?pad:0)+(l?pad:0);
+  F.box=(lines,size,lh,bg)=>{const pad=20,x=AP.M+28,tot=lines.length*lh+2*pad;if(tot<=AP.BOT-AP.TOP&&F.pg&&F.y+tot>AP.BOT)F.np();for(let k=0;k<lines.length;k++){const f=k===0,l=k===lines.length-1,h=lh+(f?pad:0)+(l?pad:0);
       if(!F.pg||F.y+h>AP.BOT)F.np();const top=F.y;F.pg.ops.push({r:[AP.M,top,W,h],c:bg});
       let xx=x;const b=base(top+(f?pad:0),lh,size);for(const sg of lines[k]){F.pg.ops.push({t:sg.t,x:xx,y:b,f:docFont(sg.st,size),c:"#111111",u:0,w:sg.w});xx+=sg.w}F.y=top+h}};
+  F.fig=(src,ar,num,title,note,maxNote)=>{const tl=docWrap(mc,[{t:title,st:{i:1}}],AP.BS,W);let nl=note?docWrap(mc,[{t:"Nota. ",st:{i:1}},{t:note,st:{}}],AP.NS,W):[];
+    if(nl.length>maxNote){nl=nl.slice(0,maxNote);const last=nl[nl.length-1];while(last.length>1&&last[last.length-1].t===" ")last.pop();const sg=last[last.length-1];mc.font=docFont(sg.st,AP.NS);sg.t=sg.t.replace(/[\s,;:.]*$/,"")+"…";sg.w=mc.measureText(sg.t).width}
+    const lab=AP.LH*(1+tl.length),nh=nl.length?nl.length*AP.NLH+12:0,mx=AP.BOT-AP.TOP-lab-nh-30;let iw=W,ih=W*ar;if(ih>mx){ih=mx;iw=ih/ar}
+    F.room(lab+ih+30+nh);F.ln([{t:num,st:{b:1},w:0}],AP.M,AP.BS,"#111111",AP.LH);for(const l of tl)F.ln(l,AP.M,AP.BS,"#111111",AP.LH);
+    F.pg.ops.push({im:src,x:Math.round(AP.M+(W-iw)/2),y:F.y+8,w:Math.round(iw),h:Math.round(ih),num,title,note});F.y+=ih+30;for(const l of nl)F.ln(l,AP.M,AP.NS,"#111111",AP.NLH);F.y+=AP.LH*0.3};
   F.list=(el,depth)=>{let i=0;for(const li of el.children){if(li.tagName!=="LI")continue;i++;const x=AP.M+AP.IND+depth*48,L=docWrap(mc,docRuns(li,{},[]),AP.BS,W-(x-AP.M));
       if(L.length){F.room(AP.LH);F.pg.ops.push({t:el.tagName==="OL"?i+".":"•",x:x-44,y:base(F.y,AP.LH,AP.BS),f:docFont({},AP.BS),c:"#111111",u:0,w:0});L.forEach(l=>F.ln(l,x,AP.BS,"#111111",AP.LH))}
       for(const sub of li.children)if(sub.tagName==="UL"||sub.tagName==="OL")F.list(sub,depth+1)}};
@@ -2963,7 +2968,7 @@ async function docLayout(t,p){apSet();const P=pal(t.an),W=DOCW-2*AP.M,mc=documen
     if(tg==="H3"||tg==="H4"){body.room(AP.LH*3);if(tg==="H3")head(body,tx,2);body.par(docRuns(el,tg==="H3"?{b:1}:{b:1,i:1},[]),{});continue}
     if(tg==="FIGURE"){const src=el.dataset.src,num="Figura "+el.dataset.n,title=el.dataset.title,note=el.dataset.note;let ar=0.75;
       try{const bm=await createImageBitmap(await imgBlob(src));ar=bm.height/bm.width;if(bm.close)bm.close()}catch(e){}
-      const n=docFigSlices(mc,src,title,note,4,ar);for(let k=0;k<n;k++)body.pages.push({kind:"fig",src,num,title,note:k===n-1?note:"",maxNote:4,k,n,cont:k>0});body.pg=null;continue}
+      body.fig(src,ar,num,title,note,4);continue}
     if(sec==="ref"){if(tg==="UL"||tg==="OL"){for(const li of el.children)if(li.tagName==="LI")body.par(docRuns(li,{},[]),{hang:AP.IND})}else if(tx)body.par(docRuns(el,{},[]),{hang:AP.IND});continue}
     if(tg==="UL"||tg==="OL"){body.list(el,0);continue}
     if(tg==="BLOCKQUOTE"){body.box(docWrap(mc,docRuns(el,{},[]),AP.QS,W-56),AP.QS,Math.round(AP.QS*1.6),"#f1f2f4");continue}
@@ -2975,7 +2980,7 @@ async function docLayout(t,p){apSet();const P=pal(t.an),W=DOCW-2*AP.M,mc=documen
     body.ctr([{t:"Apéndice A",st:{b:1}}]);body.ctr([{t:"Diapositivas de NotebookLM",st:{b:1}}]);
     body.par([{t:"Este apéndice reúne las "+N+" diapositivas que NotebookLM generó con las fuentes del cuaderno del tema. "+(p.slidesTxt.trim()?"La nota de cada figura resume la explicación de Claude y, cuando hizo falta, su corrección. La transcripción completa está en el archivo diapositivas.md de la carpeta del tema en GitHub.":"Cada figura muestra una diapositiva en el orden original."),st:{}}],{ind:AP.IND});
     sl.imgs.forEach((im,k)=>{const x=info[k+1]||{},rv=x.rev&&!/^correct[ao]/i.test(x.rev)?" Corrección de Claude: "+x.rev:"";
-      body.pages.push({kind:"fig",src:"/_blob/"+im.id,num:"Figura A"+(k+1),title:"Diapositiva "+(k+1)+(x.title?": "+x.title:""),note:((x.expl||"")+rv).trim(),maxNote:9,k:0,n:1})});body.pg=null}
+      body.fig("/_blob/"+im.id,im.h/Math.max(1,im.w),"Figura A"+(k+1),"Diapositiva "+(k+1)+(x.title?": "+x.title:""),((x.expl||"")+rv).trim(),7)})}
   const per=k=>k?17:16,tocPages=[];let left=toc.length,k=0;while(left>0||!tocPages.length){tocPages.push({kind:"toc",first:k===0,items:[]});left-=per(k);k++}
   const off=1+front.pages.length+tocPages.length;let pos=0;
   tocPages.forEach((tp,i)=>{tp.items=toc.slice(pos,pos+per(i)).map(x=>({t:x.t,l:x.l,n:off+x.pg+1}));pos+=per(i)});
@@ -3001,7 +3006,7 @@ async function docRender(t,p,pages,onp){apSet();const cv=document.createElement(
           const title=docClip(ctx,x.t,DOCW-AP.M-nw-40-xi),tw=ctx.measureText(title).width;ctx.fillText(title,xi,b);
           ctx.font=docFont({},AP.TS);const dw=ctx.measureText(" .").width,sp=DOCW-AP.M-nw-16-(xi+tw+12);if(sp>dw){ctx.fillStyle="#9aa0aa";ctx.fillText(" .".repeat(Math.floor(sp/dw)),xi+tw+8,b)}y+=AP.TLH}}
       else if(pg.kind==="fig")await docFigDraw(ctx,pg);
-      else for(const o of pg.ops){ctx.fillStyle=o.c;if(o.r){ctx.fillRect(o.r[0],o.r[1],o.r[2],o.r[3]);continue}ctx.font=o.f;ctx.fillText(o.t,o.x,o.y);if(o.u&&o.t.trim())ctx.fillRect(o.x,o.y+5,o.w,2)}}
+      else for(const o of pg.ops){if(o.im){try{const bm=await createImageBitmap(await imgBlob(o.im));ctx.drawImage(bm,o.x,o.y,o.w,o.h);if(bm.close)bm.close();ctx.strokeStyle="#d5d9e0";ctx.lineWidth=2;ctx.strokeRect(o.x,o.y,o.w,o.h)}catch(e){}continue}ctx.fillStyle=o.c;if(o.r){ctx.fillRect(o.r[0],o.r[1],o.r[2],o.r[3]);continue}ctx.font=o.f;ctx.fillText(o.t,o.x,o.y);if(o.u&&o.t.trim())ctx.fillRect(o.x,o.y+5,o.w,2)}}
     const jb=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej({message:"no pude crear la página "+(i+1)}),"image/jpeg",0.88));
     out.push({bytes:new Uint8Array(await jb.arrayBuffer()),w:DOCW,h:DOCH})}
   return out}
