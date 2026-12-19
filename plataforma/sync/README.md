@@ -12,6 +12,7 @@ Cuando la plataforma termina de crear el notebook de práctica de un tema, dispa
 | `publicar.py` | Escribe `practica.ipynb` sin salidas en la carpeta del tema y actualiza su README. |
 | `juntar.py` | Une las partes de un asset leído con `read_asset`, comprueba su sha256 y lo escribe en la carpeta del tema. |
 | `documentos.py` | Deja una fila por archivo subido en el README del tema y quita enlaces de cuadernos de NotebookLM de los `.md` y `.html`. |
+| `temas.py` | Crea las carpetas de los temas nuevos (README, `practica.ipynb` de plantilla y `graficos/`), agrega sus filas al README del ámbito, suma las fuentes nuevas a `fuentes.md` y actualiza los conteos del README del ámbito y del principal. |
 
 ## Pedido (lo manda la plataforma)
 
@@ -31,7 +32,7 @@ Con `ok: false`, `msg` explica en una frase por qué no se subió.
 
 ## Pedido de documentos (tipo `docs`)
 
-La plataforma lo manda después de armar el documento en APA, o con «Subir todo a GitHub». JSON con `id`, `tipo: "docs"`, `tema`, `nombre`, `carpeta` y `files`: una lista de `{nombre, asset, sha, bytes}` con el informe y la teoría de NotebookLM, las infografías, la lección, el artículo, `linkedin.html`, `documento-apa.pdf` y `documento-apa.md`, y las diapositivas (`diapositivas-notebooklm.pdf` y `diapositivas.md`). Cada asset es una copia binaria temporal: la plataforma la borra cuando ve el resultado.
+La plataforma lo manda después de armar el documento en APA, o con «Subir todo a GitHub». JSON con `id`, `tipo: "docs"`, `tema`, `nombre`, `carpeta` y `files`: una lista de `{nombre, asset, sha, bytes}` con el informe y la teoría de NotebookLM, las infografías, la lección, el artículo, `linkedin.html`, `documento-apa.pdf` y `documento-apa.md`, y las diapositivas que hace Claude (`diapositivas.pdf` y `diapositivas.md`). Cada asset es una copia binaria temporal: la plataforma la borra cuando ve el resultado.
 
 ```bash
 python3 -I plataforma/sync/juntar.py <sha> <carpeta> <nombre> <parte1> [<parte2> …]
@@ -42,6 +43,35 @@ Resultado en `data/users/<usuario>/espacio/gh/<tema>-docs`:
 
 ```json
 {"req": "<id del pedido>", "ok": true, "at": "<fecha ISO>", "sha": "<commit corto>", "files": ["documento-apa.pdf", "…"], "msg": ""}
+```
+
+## Pedido de temas nuevos (tipo `temas`)
+
+Cuando Fabrishio agrega libros a un cuaderno de NotebookLM, la plataforma reindexa ese ámbito (Ajustes → «Fuentes nuevas en tus cuadernos»): Claude une el inventario del cuaderno con la malla, agrega al menos 3 temas al final del ámbito y marca los temas actuales que las fuentes nuevas amplían. Después manda este pedido para crear las carpetas en el repositorio:
+
+```json
+{"id": "<id>", "tipo": "temas", "at": "<fecha ISO>",
+ "ambitos": [{"ambito": 14, "nombre": "Agentes de IA", "carpeta": "14-agentes-de-ia",
+   "temas": [{"num": "14.9", "nombre": "<nombre>", "carpeta": "14-agentes-de-ia/14-09-<nombre>", "alcance": "<alcance>"}],
+   "fuentes": ["<título exacto de la fuente nueva>"]}]}
+```
+
+```bash
+python3 -I plataforma/sync/temas.py --repo . pedido.json
+```
+
+Es idempotente: no toca las carpetas que ya existen ni repite fuentes. Resultado en `data/users/<usuario>/espacio/gh/temas`:
+
+```json
+{"req": "<id del pedido>", "ok": true, "at": "<fecha ISO>", "sha": "<commit corto>", "creados": ["14-agentes-de-ia/14-09-…"], "msg": ""}
+```
+
+## Carpeta nueva
+
+Si llega un pedido de notebook o de documentos de un tema cuya carpeta todavía no existe, la tarea la crea antes con el mismo script, pasándole ese pedido (toma la carpeta y el nombre, por ejemplo `14.13 Nombre del tema`):
+
+```bash
+python3 -I plataforma/sync/temas.py --repo . pedido.json
 ```
 
 ## Ejecutarlo a mano
