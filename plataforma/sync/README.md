@@ -47,14 +47,18 @@ Resultado en `data/users/<usuario>/espacio/gh/<tema>-docs`:
 
 ## Pedido de temas nuevos (tipo `temas`)
 
-Cuando Fabrishio agrega libros a un cuaderno de NotebookLM, la plataforma reindexa ese ámbito (Ajustes → «Fuentes nuevas en tus cuadernos»): Claude une el inventario del cuaderno con la malla, agrega al menos 3 temas al final del ámbito y marca los temas actuales que las fuentes nuevas amplían. Después manda este pedido para crear las carpetas en el repositorio:
+Cuando Fabrishio agrega libros a un cuaderno de NotebookLM, la plataforma reindexa ese ámbito (Ajustes → «Fuentes nuevas en tus cuadernos»): Claude une el inventario del cuaderno con la malla, agrega al menos 3 temas al final del ámbito, escribe sus lecciones y suma a las lecciones ya escritas una sección «Novedades de las fuentes nuevas». Después manda un solo pedido con las carpetas, las fuentes y las lecciones:
 
 ```json
 {"id": "<id>", "tipo": "temas", "at": "<fecha ISO>",
  "ambitos": [{"ambito": 14, "nombre": "Agentes de IA", "carpeta": "14-agentes-de-ia",
    "temas": [{"num": "14.9", "nombre": "<nombre>", "carpeta": "14-agentes-de-ia/14-09-<nombre>", "alcance": "<alcance>"}],
-   "fuentes": ["<título exacto de la fuente nueva>"]}]}
+   "fuentes": ["<título exacto de la fuente nueva>"]}],
+ "archivos": [{"tema": "m14-c…", "carpeta": "14-agentes-de-ia/14-09-<nombre>", "nombre": "14.9 <nombre>",
+   "files": [{"nombre": "leccion-claude.md", "asset": "<id>", "sha": "<sha256>", "bytes": 0}, {"nombre": "linkedin.html", "…": "…"}]}]}
 ```
+
+Las carpetas y las fuentes se crean con `temas.py`; cada archivo de `archivos` se escribe con `juntar.py` y su fila del README con `documentos.py`, igual que en el pedido de documentos.
 
 ```bash
 python3 -I plataforma/sync/temas.py --repo . pedido.json
@@ -63,7 +67,7 @@ python3 -I plataforma/sync/temas.py --repo . pedido.json
 Es idempotente: no toca las carpetas que ya existen ni repite fuentes. Resultado en `data/users/<usuario>/espacio/gh/temas`:
 
 ```json
-{"req": "<id del pedido>", "ok": true, "at": "<fecha ISO>", "sha": "<commit corto>", "creados": ["14-agentes-de-ia/14-09-…"], "msg": ""}
+{"req": "<id del pedido>", "ok": true, "at": "<fecha ISO>", "sha": "<commit corto>", "creados": ["14-agentes-de-ia/14-09-…"], "archivos": 2, "msg": ""}
 ```
 
 ## Carpeta nueva
