@@ -1,22 +1,22 @@
 # Malla completa
 
-211 temas en 14 ámbitos. De cada uno: qué cubre, qué se debe poder hacer al terminar, la práctica propuesta y el error más común de quien empieza. Es la misma ficha que usa la plataforma para escribir las lecciones y las preguntas.
+233 temas en 14 ámbitos. De cada uno: qué cubre, qué se debe poder hacer al terminar, la práctica propuesta y el error más común de quien empieza. Es la misma ficha que usa la plataforma para escribir las lecciones y las preguntas. Los temas de minería y cemento traen además casos reales con su fuente.
 
 ## Índice
 
 - [01 Matemáticas y Análisis](#01-matemáticas-y-análisis) · 16 temas
 - [02 Probabilidad](#02-probabilidad) · 11 temas
 - [03 Estadística e Inferencia](#03-estadística-e-inferencia) · 14 temas
-- [04 Inferencia Causal](#04-inferencia-causal) · 14 temas
+- [04 Inferencia Causal](#04-inferencia-causal) · 15 temas
 - [05 Métodos Bayesianos](#05-métodos-bayesianos) · 14 temas
-- [06 Ciencia de Datos y Preprocesamiento](#06-ciencia-de-datos-y-preprocesamiento) · 16 temas
+- [06 Ciencia de Datos y Preprocesamiento](#06-ciencia-de-datos-y-preprocesamiento) · 17 temas
 - [07 Aprendizaje Automático](#07-aprendizaje-automático) · 22 temas
-- [08 Aprendizaje Profundo](#08-aprendizaje-profundo) · 15 temas
+- [08 Aprendizaje Profundo](#08-aprendizaje-profundo) · 16 temas
 - [09 Series de Tiempo y Forecasting](#09-series-de-tiempo-y-forecasting) · 15 temas
-- [10 Cálculo Estocástico y Procesos](#10-cálculo-estocástico-y-procesos) · 15 temas
+- [10 Cálculo Estocástico y Procesos](#10-cálculo-estocástico-y-procesos) · 17 temas
 - [11 Visualización de Datos y Storytelling](#11-visualización-de-datos-y-storytelling) · 11 temas
-- [12 Aplicaciones Especializadas](#12-aplicaciones-especializadas) · 15 temas
-- [13 Ingeniería de Software y MLOps](#13-ingeniería-de-software-y-mlops) · 16 temas
+- [12 Aplicaciones Especializadas](#12-aplicaciones-especializadas) · 31 temas
+- [13 Ingeniería de Software y MLOps](#13-ingeniería-de-software-y-mlops) · 17 temas
 - [14 Agentes de IA](#14-agentes-de-ia) · 17 temas
 
 ## 01 Matemáticas y Análisis
@@ -259,7 +259,7 @@
 
 **Antes conviene:** 2.1 Espacios de probabilidad y variables aleatorias; 10.1 Procesos estocásticos y filtraciones.
 
-**Lecturas:** Cohn, Measure Theory.
+**Lecturas:** Cohn, Measure Theory (ya está en tu cuaderno).
 
 ## 02 Probabilidad
 
@@ -809,7 +809,7 @@
 
 **Antes conviene:** 4.5 Diferencias en diferencias.
 
-**Lecturas:** Cunningham, Causal Inference: The Mixtape; Abadie, Using Synthetic Controls (2021).
+**Lecturas:** Cunningham, Causal Inference: The Mixtape (ya está en tu cuaderno); Abadie, Using Synthetic Controls (2021).
 
 ### [4.12 Efectos heterogéneos: meta-learners y causal forest](../04-inferencia-causal/04-12-efectos-heterogeneos-meta-learners-y-causal-forest/)
 
@@ -845,7 +845,7 @@
 
 **Antes conviene:** 4.2 Grafos causales y criterio backdoor; 4.4 Propensity score y matching.
 
-**Lecturas:** Hernán y Robins, Causal Inference: What If; Rosenbaum, Causal Inference.
+**Lecturas:** Hernán y Robins, Causal Inference: What If; Rosenbaum, Causal Inference (ya está en tu cuaderno).
 
 ### [4.14 Experimentos avanzados: CUPED, secuenciales e interferencia](../04-inferencia-causal/04-14-experimentos-avanzados-cuped-secuenciales-e-interferenci/)
 
@@ -864,6 +864,29 @@
 **Antes conviene:** 4.3 Experimentos aleatorizados y pruebas A/B; 3.12 Potencia, tamaño de muestra y comparaciones múltiples.
 
 **Lecturas:** Kohavi, Tang y Xu, Trustworthy Online Controlled Experiments.
+
+### [4.15 Pruebas en planta: encendido, apagado y ahorro real](../04-inferencia-causal/04-15-pruebas-en-planta-encendido-apagado-y-ahorro-real/)
+
+**Cubre:** Por qué un antes y después engaña; diseño de encendido y apagado, bloques y orden al azar; duración del periodo, transición y datos descartados; autocorrelación y errores estándar por bloques; ajuste por mineral o clima; línea base y protocolo de medición y verificación; error del balance metalúrgico; beneficio neto y decisión de adopción.
+
+**Al terminar:**
+
+1. Diseñar una prueba de encendido y apagado y calcular cuántos periodos necesita.
+2. Estimar el efecto con su intervalo respetando la autocorrelación.
+3. Convertir el efecto en soles y descontar el costo del sistema.
+
+**Práctica:** Evaluar con 60 días simulados si un nuevo control baja el consumo de un molino, y compararlo con lo que diría un antes y después.
+
+**Error típico:** Declarar un ahorro que en realidad vino de un mineral más blando.
+
+**Casos reales:**
+
+- Ese mismo proyecto se comprobó alternando un mes con la IA encendida y un mes apagada. Un solo ciclo: conviene repetirlo antes de generalizar. [AI Agents for Manufacturing, 2026](https://aiagentsformanufacturing.com/companies/secil/), nota de prensa.
+- En Bagdad (Arizona), Freeport ajustó el molino con recomendaciones de un modelo: 5 % más cobre en los meses siguientes y, en un trimestre, 10 % más tonelaje y 1 punto más de recuperación. Lo cuenta la consultora que hizo el proyecto. [McKinsey Quarterly](https://mckinsey.com/capabilities/mckinsey-digital/our-insights/freeport-mcmoran-turns-data-into-value), dato de la empresa o su proveedor.
+
+**Antes conviene:** 4.3 Experimentos aleatorizados y pruebas A/B; 3.12 Potencia, tamaño de muestra y comparaciones múltiples; 4.14 Experimentos avanzados: CUPED, secuenciales e interferencia.
+
+**Lecturas:** Kohavi, Tang y Xu, Trustworthy Online Controlled Experiments (2020); Montgomery, Design and Analysis of Experiments; EVO, International Performance Measurement and Verification Protocol (IPMVP).
 
 ## 05 Métodos Bayesianos
 
@@ -993,6 +1016,11 @@
 
 **Error típico:** Usarla con funciones baratas o en decenas de dimensiones.
 
+**Casos reales:**
+
+- Meta, Amrize y la Universidad de Illinois hallaron con optimización bayesiana una mezcla de concreto que gana resistencia 43 % más rápido, con 35 % menos carbono. [Engineering News-Record, 2025](https://www.enr.com/articles/61140-amrize-meta-partner-on-low-carbon-concrete-for-minnesota-data-center), nota de prensa.
+- El modelo de esas mezclas (BOxCrete) y los datos con que se ajustó son abiertos. [Engineering at Meta, 2026](https://engineering.fb.com/2026/03/30/data-center-engineering/ai-for-american-produced-cement-and-concrete/), datos públicos.
+
 ### [5.10 Verificación y comparación de modelos bayesianos](../05-metodos-bayesianos/05-10-verificacion-y-comparacion-de-modelos-bayesianos/)
 
 **Cubre:** Flujo de trabajo: predictiva previa, ajuste, predictiva posterior y mejora; calibración por simulación; verosimilitud marginal y factores de Bayes; WAIC y validación dejando uno fuera con PSIS; ponderación de modelos; análisis de sensibilidad.
@@ -1045,7 +1073,7 @@
 
 **Antes conviene:** 2.4 Probabilidad condicional y teorema de Bayes; 4.2 Grafos causales y criterio backdoor.
 
-**Lecturas:** Koller y Friedman, Probabilistic Graphical Models; Neapolitan, Learning Bayesian Networks.
+**Lecturas:** Koller y Friedman, Probabilistic Graphical Models; Neapolitan, Learning Bayesian Networks (ya está en tu cuaderno).
 
 ### [5.13 Filtros de Kalman y de partículas](../05-metodos-bayesianos/05-13-filtros-de-kalman-y-de-particulas/)
 
@@ -1063,7 +1091,7 @@
 
 **Antes conviene:** 2.9 Normal multivariada y distribuciones t, χ² y F; 9.4 Suavizamiento exponencial (ETS).
 
-**Lecturas:** Särkkä, Bayesian Filtering and Smoothing.
+**Lecturas:** Särkkä, Bayesian Filtering and Smoothing (ya está en tu cuaderno).
 
 ### [5.14 Decisión bayesiana y bandits](../05-metodos-bayesianos/05-14-decision-bayesiana-y-bandits/)
 
@@ -1263,7 +1291,7 @@
 
 **Antes conviene:** 6.1 Análisis exploratorio de datos; 6.9 Fuga de datos y partición train/valid/test.
 
-**Lecturas:** Provost y Fawcett, Data Science for Business.
+**Lecturas:** Provost y Fawcett, Data Science for Business (ya está en tu cuaderno).
 
 ### [6.13 SQL para análisis: ventanas, CTE y rendimiento](../06-ciencia-de-datos-y-preprocesamiento/06-13-sql-para-analisis-ventanas-cte-y-rendimiento/)
 
@@ -1299,7 +1327,7 @@
 
 **Antes conviene:** 6.1 Análisis exploratorio de datos; 6.13 SQL para análisis: ventanas, CTE y rendimiento.
 
-**Lecturas:** McKinney, Python for Data Analysis.
+**Lecturas:** McKinney, Python for Data Analysis (ya está en tu cuaderno).
 
 ### [6.15 Datos masivos con Spark y Delta Lake](../06-ciencia-de-datos-y-preprocesamiento/06-15-datos-masivos-con-spark-y-delta-lake/)
 
@@ -1336,6 +1364,28 @@
 **Antes conviene:** 6.4 Codificación de variables categóricas; 7.3 Regresión logística.
 
 **Lecturas:** Jurafsky y Martin, Speech and Language Processing.
+
+### [6.17 Datos de planta: historiador, laboratorio y mantenimiento](../06-ciencia-de-datos-y-preprocesamiento/06-17-datos-de-planta-historiador-laboratorio-y-mantenimiento/)
+
+**Cubre:** De la señal al dato: sensor, PLC, DCS o SCADA e historiador; excepción y compresión; etiquetas y modelo de activos; sensores congelados y descalibrados; unir historiador, laboratorio, órdenes de trabajo y plan de producción; retardos y tiempo de residencia; ventanas y agregación; paradas y regímenes; seguridad entre la red industrial y la de oficina.
+
+**Al terminar:**
+
+1. Detectar señales congeladas, saltos y huecos antes de modelar.
+2. Alinear una muestra de laboratorio con las condiciones que la produjeron.
+3. Separar operación estable, arranque y parada.
+
+**Práctica:** Unir un año de datos de molino, laboratorio y órdenes de trabajo, y entregar una tabla horaria lista para modelar con su informe de calidad.
+
+**Error típico:** Promediar por hora sin quitar las paradas y modelar un equipo que estaba detenido.
+
+**Casos reales:**
+
+- Antamina describe que primero construyó la arquitectura de datos y después puso en operación los modelos. [Revista Minería 556, enero de 2024](https://revistamineria.com.pe/actualidad/mineria-del-futuro:-como-la-arquitectura-de-datos-potencia-el-machine-learning-y-la-ia), dato de la empresa o su proveedor.
+
+**Antes conviene:** 6.2 Calidad de datos y valores faltantes; 6.13 SQL para análisis: ventanas, CTE y rendimiento; 12.2 Soft sensors y calidad en línea.
+
+**Lecturas:** Reis y Housley, Fundamentals of Data Engineering; Norma ISA-95 (IEC 62264), integración de planta y empresa; Seborg et al., Process Dynamics and Control.
 
 ## 07 Aprendizaje Automático
 
@@ -1577,7 +1627,7 @@
 
 **Antes conviene:** 7.2 Regresión regularizada: Ridge, Lasso y Elastic Net; 7.12 Interpretabilidad con SHAP.
 
-**Lecturas:** Wood, Generalized Additive Models.
+**Lecturas:** Wood, Generalized Additive Models (ya está en tu cuaderno).
 
 ### [7.17 Visualización de alta dimensión: t-SNE y UMAP](../07-aprendizaje-automatico/07-17-visualizacion-de-alta-dimension-t-sne-y-umap/)
 
@@ -1685,7 +1735,7 @@
 
 **Antes conviene:** 7.12 Interpretabilidad con SHAP; 13.9 Gobierno y riesgo de modelos.
 
-**Lecturas:** Barocas, Hardt y Narayanan, Fairness and Machine Learning; O'Neil, Weapons of Math Destruction.
+**Lecturas:** Barocas, Hardt y Narayanan, Fairness and Machine Learning; O'Neil, Weapons of Math Destruction (en tu cuaderno 13).
 
 ## 08 Aprendizaje Profundo
 
@@ -1849,7 +1899,7 @@
 
 **Antes conviene:** 8.5 Redes convolucionales; 8.9 Transfer learning y fine-tuning.
 
-**Lecturas:** Prince, Understanding Deep Learning.
+**Lecturas:** Prince, Understanding Deep Learning (ya está en tu cuaderno).
 
 ### [8.12 Embeddings y aprendizaje autosupervisado](../08-aprendizaje-profundo/08-12-embeddings-y-aprendizaje-autosupervisado/)
 
@@ -1867,7 +1917,7 @@
 
 **Antes conviene:** 8.7 Atención y Transformers; 6.4 Codificación de variables categóricas.
 
-**Lecturas:** Goodfellow, Bengio y Courville, Deep Learning; Tomczak, Deep Generative Modeling.
+**Lecturas:** Goodfellow, Bengio y Courville, Deep Learning; Tomczak, Deep Generative Modeling (ya está en tu cuaderno).
 
 ### [8.13 Preentrenamiento de lenguaje: BERT, GPT y T5](../08-aprendizaje-profundo/08-13-preentrenamiento-de-lenguaje-bert-gpt-y-t5/)
 
@@ -1903,7 +1953,7 @@
 
 **Antes conviene:** 8.8 Autoencoders; 2.10 Teoría de la información: entropía, KL e información mutua.
 
-**Lecturas:** Tomczak, Deep Generative Modeling.
+**Lecturas:** Tomczak, Deep Generative Modeling (ya está en tu cuaderno).
 
 ### [8.15 Redes neuronales sobre grafos](../08-aprendizaje-profundo/08-15-redes-neuronales-sobre-grafos/)
 
@@ -1922,6 +1972,29 @@
 **Antes conviene:** 8.1 Perceptrón multicapa y retropropagación; 1.6 Autovalores, autovectores y diagonalización.
 
 **Lecturas:** W. Hamilton, Graph Representation Learning.
+
+### [8.16 Modelos híbridos: física, datos y redes informadas](../08-aprendizaje-profundo/08-16-modelos-hibridos-fisica-datos-y-redes-informadas/)
+
+**Cubre:** Caja blanca, gris y negra; balances de masa y energía como restricción; modelo físico con corrección aprendida del residuo; parámetros físicos estimados con datos; redes informadas por la física: pérdida de datos, de ecuación y de frontera; restricciones de monotonía; extrapolación; identificación de sistemas; cuándo basta la ecuación; gemelo digital.
+
+**Al terminar:**
+
+1. Corregir un modelo físico con un modelo del residuo.
+2. Escribir la pérdida de una red informada por una ecuación de balance.
+3. Probar un modelo fuera del rango de entrenamiento.
+
+**Práctica:** Modelar la potencia de un molino con la ley de Bond, con boosting y con un híbrido, y comparar los tres con un mineral más duro que todos los vistos.
+
+**Error típico:** Confiar en un modelo solo de datos para condiciones que la planta nunca tuvo.
+
+**Casos reales:**
+
+- KHD combinó ecuaciones y datos para una prensa de rodillos: el error del modelo pasó de 3,47 % a 0,38 %. [Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+- En Siggenthal (Suiza), Holcim usa un gemelo digital que combina física y datos, con explicaciones SHAP: entre 150 y 200 kJ menos por kg de clínker. [Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+
+**Antes conviene:** 8.1 Perceptrón multicapa y retropropagación; 12.4 Optimización de molienda y consumo energético; 7.6 Gradient Boosting: XGBoost, LightGBM y CatBoost.
+
+**Lecturas:** Brunton y Kutz, Data-Driven Science and Engineering; Raissi, Perdikaris y Karniadakis, Physics-Informed Neural Networks (2019).
 
 ## 09 Series de Tiempo y Forecasting
 
@@ -2099,7 +2172,7 @@
 
 **Antes conviene:** 9.1 Componentes, estacionariedad y raíz unitaria; 9.5 Modelos con variables exógenas.
 
-**Lecturas:** Hamilton, Time Series Analysis; Lütkepohl, New Introduction to Multiple Time Series Analysis.
+**Lecturas:** Hamilton, Time Series Analysis (ya está en tu cuaderno); Lütkepohl, New Introduction to Multiple Time Series Analysis.
 
 ### [9.13 Volatilidad: ARCH y GARCH](../09-series-de-tiempo-y-forecasting/09-13-volatilidad-arch-y-garch/)
 
@@ -2153,7 +2226,7 @@
 
 **Antes conviene:** 9.8 Deep learning para series de tiempo; 9.6 Validación temporal y backtesting.
 
-**Lecturas:** Time Series Forecasting Using Foundation Models.
+**Lecturas:** Time Series Forecasting Using Foundation Models (ya está en tu cuaderno).
 
 ## 10 Cálculo Estocástico y Procesos
 
@@ -2395,6 +2468,42 @@
 
 **Lecturas:** Comité de Basilea, Interest rate risk in the banking book (BCBS 368, 2016).
 
+### [10.16 Riesgo de liquidez: LCR, NSFR y flujo de caja](../10-calculo-estocastico-y-procesos/10-16-riesgo-de-liquidez-lcr-nsfr-y-flujo-de-caja/)
+
+**Cubre:** Liquidez de fondeo y de mercado; flujos contractuales y de comportamiento; brechas por plazo y horizonte de supervivencia; LCR: activos líquidos y salidas a 30 días; NSFR: fondeo estable; depósitos: parte estable, concentración y fuga; escenarios propio, de mercado y combinado; plan de contingencia; costo de la liquidez; norma local [verificar].
+
+**Al terminar:**
+
+1. Construir una escalera de vencimientos con supuestos de comportamiento.
+2. Calcular LCR y NSFR y decir qué los mueve.
+3. Diseñar un escenario de retiro y medir días de supervivencia.
+
+**Práctica:** Armar la escalera de un banco pequeño, calcular LCR y NSFR y hallar el retiro diario que agota sus activos en 30 días.
+
+**Error típico:** Tratar todos los depósitos a la vista como si se fueran mañana, o como si nunca se fueran.
+
+**Antes conviene:** 10.15 Riesgo de tasa del balance (ALM): ΔEVE, ΔNII y depósitos; 10.8 Medidas de riesgo: VaR y CVaR; 3.10 Supervivencia en crédito: Cox y riesgos competitivos.
+
+**Lecturas:** Comité de Basilea, normas LCR (2013) y NSFR (2014); Choudhry, The Principles of Banking.
+
+### [10.17 Precios de transferencia de fondos (FTP)](../10-calculo-estocastico-y-procesos/10-17-precios-de-transferencia-de-fondos-ftp/)
+
+**Cubre:** Para qué sirve: separar el margen comercial del margen de tesorería; curva base y prima de liquidez; fondeo casado por plazo y frecuencia de reprecio; productos sin vencimiento y con prepago; costo de las opciones; efecto en el precio y la rentabilidad por producto; incentivos y gobierno; relación con ΔNII, ΔEVE y liquidez.
+
+**Al terminar:**
+
+1. Asignar una tasa de transferencia a un crédito amortizable.
+2. Descomponer el margen de un producto en crédito, fondeo y tesorería.
+3. Detectar un incentivo equivocado de la curva.
+
+**Práctica:** Calcular el margen por producto de cinco carteras con curva única y con curva por plazo, y explicar quién gana y quién pierde.
+
+**Error típico:** Usar una sola tasa para todos los plazos y premiar el crédito largo fondeado a corto.
+
+**Antes conviene:** 10.13 Modelos de tasas de interés: Vasicek, CIR y Hull-White; 10.15 Riesgo de tasa del balance (ALM): ΔEVE, ΔNII y depósitos; 12.15 Precio por riesgo, RAROC y estrategia de corte.
+
+**Lecturas:** Choudhry, The Principles of Banking; Comité de Basilea, Principles for Sound Liquidity Risk Management (2008).
+
 ## 11 Visualización de Datos y Storytelling
 
 ### [11.1 Principios de percepción visual](../11-visualizacion-de-datos-y-storytelling/11-01-principios-de-percepcion-visual/)
@@ -2543,7 +2652,7 @@
 
 **Antes conviene:** 11.3 Diseño de dashboards; 6.13 SQL para análisis: ventanas, CTE y rendimiento.
 
-**Lecturas:** Kimball y Ross, The Data Warehouse Toolkit; Expert Data Modeling with Power BI.
+**Lecturas:** Kimball y Ross, The Data Warehouse Toolkit; Expert Data Modeling with Power BI (ya está en tu cuaderno).
 
 ### [11.11 DAX: contexto de fila, de filtro y medidas](../11-visualizacion-de-datos-y-storytelling/11-11-dax-contexto-de-fila-de-filtro-y-medidas/)
 
@@ -2561,7 +2670,7 @@
 
 **Antes conviene:** 11.10 Power BI: modelo estrella, relaciones y Power Query; 11.3 Diseño de dashboards.
 
-**Lecturas:** Russo y Ferrari, The Definitive Guide to DAX; Extreme DAX.
+**Lecturas:** Russo y Ferrari, The Definitive Guide to DAX; Extreme DAX (ya está en tu cuaderno).
 
 ## 12 Aplicaciones Especializadas
 
@@ -2579,6 +2688,11 @@
 
 **Error típico:** Incluir en el entrenamiento datos posteriores al inicio de la falla.
 
+**Casos reales:**
+
+- En Quellaveco, Anglo American empezó con cuatro bombas de molienda: el modelo avisa de posibles fallas con semanas de anticipación. [Anglo American Perú](https://peru.angloamerican.com/es-es/nuestras-historias/mina-digital/como-la-intelengencia-artificial-esta-revolucionando-la-minera-en-quellaveco), dato de la empresa o su proveedor.
+- Titan Cement lleva mantenimiento predictivo en sus 12 plantas, y Vigier (Suiza) reporta cientos de miles de euros en paradas evitadas. Cifras de los proveedores, sin verificación externa. [Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+
 ### [12.2 Soft sensors y calidad en línea](../12-aplicaciones-especializadas/12-02-soft-sensors-y-calidad-en-linea/)
 
 **Cubre:** Variable difícil de medir y variables auxiliares; alineación de tiempos y retardos; frecuencia de laboratorio; PLS, regresión regularizada y boosting; actualización por sesgo y ventanas móviles; validación por campañas; confianza, fallas de sensores y respaldo; uso en control.
@@ -2592,6 +2706,12 @@
 **Práctica:** Estimar la cal libre entre ensayos y comparar el modelo con repetir el último valor.
 
 **Error típico:** Validar con particiones aleatorias de datos minuto a minuto.
+
+**Casos reales:**
+
+- Cementos Pacasmayo estima la finura Blaine con un modelo que se aproxima en 95 %: el resultado llega en minutos y antes tomaba cerca de día y medio. [Revista Economía, noviembre de 2026](https://www.revistaeconomia.com/cementos-pacasmayo-multiplica-por-cinco-su-capacidad-de-prospeccion-comercial-con-inteligencia-artificial/), dato de la empresa o su proveedor.
+- Una cámara infrarroja en el cabezal del horno y una red temporal clasifican la cal libre con cerca de 3 % de error. [ci-tec, Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+- Revisión de sensores virtuales: con un sensor de cal libre se reportó hasta 9,3 % menos combustible en un horno. [Advancements in Soft-Sensor Technologies for Quality Control](https://rims.institutims.rs/bitstream/handle/123456789/1032/bitstream_2509.pdf?sequence=1), revisión académica.
 
 ### [12.3 Control estadístico de procesos](../12-aplicaciones-especializadas/12-03-control-estadistico-de-procesos/)
 
@@ -2621,6 +2741,12 @@
 
 **Error típico:** Atribuir al modelo un ahorro que vino de un clínker más blando.
 
+**Casos reales:**
+
+- En Bagdad (Arizona), Freeport ajustó el molino con recomendaciones de un modelo: 5 % más cobre en los meses siguientes y, en un trimestre, 10 % más tonelaje y 1 punto más de recuperación. Lo cuenta la consultora que hizo el proyecto. [McKinsey Quarterly](https://mckinsey.com/capabilities/mckinsey-digital/our-insights/freeport-mcmoran-turns-data-into-value), dato de la empresa o su proveedor.
+- Con datos de una mina de cobre de Chile, un modelo del molino SAG estimó 4,4 % más de producción al mejorar la fragmentación. Es una simulación, no una medición en planta. [Materials, 2023](https://doi.org/10.3390/ma16083220), artículo técnico.
+- Revisión sobre IA y electricidad en cemento: describe control predictivo en la mezcla de crudo y en la molienda, y gemelos de física y datos. [Sustainability, 2024](https://doi.org/10.3390/su16114798), revisión académica.
+
 ### [12.5 Predicción de calidad de clínker y cemento](../12-aplicaciones-especializadas/12-05-prediccion-de-calidad-de-clinker-y-cemento/)
 
 **Cubre:** Química del crudo: LSF, módulos de sílice y de alúmina; fases por Bogue y por difracción; cal libre, quemabilidad y enfriamiento; finura y distribución de tamaños; resistencia a 1, 3, 7 y 28 días; modelos con composición y proceso; control de dosificación; normas de cemento.
@@ -2634,6 +2760,11 @@
 **Práctica:** Construir un modelo de resistencia a 28 días y compararlo con la regla del laboratorio.
 
 **Error típico:** Usar variables que se conocen después del despacho.
+
+**Casos reales:**
+
+- Cementos Pacasmayo estima la finura Blaine con un modelo que se aproxima en 95 %: el resultado llega en minutos y antes tomaba cerca de día y medio. [Revista Economía, noviembre de 2026](https://www.revistaeconomia.com/cementos-pacasmayo-multiplica-por-cinco-su-capacidad-de-prospeccion-comercial-con-inteligencia-artificial/), dato de la empresa o su proveedor.
+- Un estudio con cementos de varios productores examina hasta dónde se puede predecir el desempeño con los ensayos de rutina. [arXiv 2607.22512, 2026](https://arxiv.org/pdf/2607.22512), preprint, sin revisión de pares.
 
 ### [12.6 Geometalurgia y modelo de bloques](../12-aplicaciones-especializadas/12-06-geometalurgia-y-modelo-de-bloques/)
 
@@ -2649,6 +2780,11 @@
 
 **Error típico:** Validar con partición aleatoria datos espacialmente correlacionados.
 
+**Casos reales:**
+
+- En Cerro Verde, modelos de Random Forest y gradient boosting sobre leyes, dureza, P80 y reactivos se asocian a 6,5 % más libras de cobre y 0,8 % más de recuperación. [Bedregal, Torres-Guerra y Soto-Juscamayta, 2025](https://www.iieta.org/download/file/fid/189668), artículo técnico.
+- Un reporte de Mind the Bridge y BHP menciona a Buenaventura por usar IA en la estimación de recursos y a Antamina por optimizar procesos. [Actualidad Minera, 2025](https://actualidadminera.com/peru-acelera-adopcion-de-ia-en-mineria-y-gana-presencia-en-el-ecosistema-global-de-innovacion/), nota de prensa.
+
 ### [12.7 Optimización de despacho y flota](../12-aplicaciones-especializadas/12-07-optimizacion-de-despacho-y-flota/)
 
 **Cubre:** Ciclo pala-camión, tiempos y factor de acoplamiento; asignación en dos etapas; programación lineal para flujos; colas y simulación; mezcla y restricciones de planta; indicadores de utilización; ruteo de vehículos en reparto; decisión en tiempo real y sus reglas.
@@ -2662,6 +2798,12 @@
 **Práctica:** Comparar asignación fija, por menor espera y óptima en una mina con 3 palas y 15 camiones.
 
 **Error típico:** Maximizar la utilización de camiones y crear colas en las palas.
+
+**Casos reales:**
+
+- Un despacho de camiones que aprende por refuerzo movió entre 18 % y 29 % más material por hora que el mismo sistema sin aprendizaje. Se probó en simulación con datos de una mina chilena. [Applied Sciences, 2026](https://www.mdpi.com/2076-3417/16/5/2343), artículo técnico.
+- Otra propuesta de aprendizaje por refuerzo reporta hasta 8,2 % más producción y 4,2 % menos emisiones en despacho. También en simulación. [Universidad de Beihang, Transportmetrica A, 2025](https://research.buaa.edu.cn/en/publications/hierarchical-multiagent-reinforcement-learning-for-sustainable-tr/), artículo técnico.
+- Revisión de 57 estudios en minería superficial: el carguío, el acarreo y la extracción siguen menos explorados que otras etapas. [Applied Sciences, 2026](https://doi.org/10.3390/app16073246), revisión académica.
 
 ### [12.8 Pronóstico de demanda eléctrica y despacho hidrotérmico](../12-aplicaciones-especializadas/12-08-pronostico-de-demanda-electrica-y-despacho-hidrotermico/)
 
@@ -2708,6 +2850,10 @@
 **Práctica:** Simular el despacho de cemento desde la llegada del camión hasta la salida y evaluar un carril más.
 
 **Error típico:** Sacar conclusiones de una sola corrida.
+
+**Casos reales:**
+
+- Revisión de gemelos digitales con IA en minería (2015 a 2025): la mayoría trata equipos, plantas y sistemas de operación. [Technologies, 2026](https://www.mdpi.com/2227-7080/14/5/269), revisión académica.
 
 **Antes conviene:** 10.11 Cadenas de Markov en tiempo continuo y colas; 2.8 Simulación Monte Carlo.
 
@@ -2802,6 +2948,373 @@
 **Antes conviene:** 7.13 Scorecard de crédito: de la logística al puntaje; 10.10 Capital por riesgo de crédito: Vasicek y Basilea.
 
 **Lecturas:** Thomas, Consumer Credit Models: Pricing, Profit and Portfolios; Phillips, Pricing Credit Products.
+
+### [12.16 Exploración mineral: mapas de prospectividad](../12-aplicaciones-especializadas/12-16-exploracion-mineral-mapas-de-prospectividad/)
+
+**Cubre:** Modelo de sistema mineral y variables indicadoras; geoquímica, geofísica, estructuras e imágenes satelitales; de puntos y mapas a una grilla común; pesos de evidencia, logística y bosques; pocos positivos y negativos que no se conocen; validación espacial por bloques; incertidumbre y valor de un sondaje; comparación con el criterio del geólogo.
+
+**Al terminar:**
+
+1. Construir una grilla con capas de distinta resolución.
+2. Validar por bloques espaciales y explicar por qué baja el desempeño.
+3. Elegir el próximo sondaje según probabilidad e incertidumbre.
+
+**Práctica:** Crear un mapa de prospectividad con datos simulados, validarlo al azar y por bloques, y explicar la diferencia.
+
+**Error típico:** Tratar las zonas sin perforar como si fueran estériles.
+
+**Casos reales:**
+
+- INGEMMET armó mapas de prospectividad con aprendizaje automático a partir de datos de más de 40 depósitos. [Gobierno Digital, sobre proEXPLO 2026](https://gobiernodigital.pe/noticias/peru-el-segundo-pais-de-latinoamerica-que-utiliza-inteligencia-artificial-en-area-minera/), nota de prensa.
+- KoBold y Stanford describen un agente que decide dónde perforar teniendo en cuenta cuánto se ignora del yacimiento; se usó en Mingomba (Zambia). El depósito ya se conocía antes de que KoBold entrara, y su producción futura es una proyección. [Intelligent Prospector v2.0, arXiv 2024](https://arxiv.org/pdf/2410.10610), preprint, sin revisión de pares.
+- Balance crítico de la exploración con IA: Mingomba es el mejor ejemplo público, pero no es un hallazgo desde cero. [Discovery Alert, diciembre de 2026](https://discoveryalert.com/analysis/ai-mineral-exploration-copper-december-2026/), nota de prensa.
+
+**Antes conviene:** 7.5 Random Forest; 5.8 Procesos gaussianos; 12.6 Geometalurgia y modelo de bloques.
+
+**Lecturas:** Carranza, Geochemical Anomaly and Mineral Prospectivity Mapping in GIS; Rossi y Deutsch, Mineral Resource Estimation.
+
+### [12.17 Muestreo de minerales y QA/QC: Gy y variograma](../12-aplicaciones-especializadas/12-17-muestreo-de-minerales-y-qa-qc-gy-y-variograma/)
+
+**Cubre:** Por qué la muestra suele ser el mayor error; teoría de Pierre Gy: error fundamental, segregación, delimitación y extracción; masa mínima según el tamaño de partícula; muestreo de fajas y pulpas; variograma de proceso e intervalo de muestreo; duplicados, blancos y estándares; precisión, sesgo y cartas de control; efecto en la ley, la conciliación y los modelos.
+
+**Al terminar:**
+
+1. Calcular el error fundamental y la masa mínima de una muestra.
+2. Leer un programa de QA/QC y decidir si se acepta el lote.
+3. Separar la variación del proceso de la del muestreo y el laboratorio.
+
+**Práctica:** Evaluar con duplicados, blancos y estándares simulados si un laboratorio tiene sesgo, y estimar cuánto del error viene del muestreo.
+
+**Error típico:** Afinar un modelo para bajar un error que en realidad viene de la muestra.
+
+**Antes conviene:** 3.6 ANOVA y diseño de experimentos; 12.3 Control estadístico de procesos; 12.6 Geometalurgia y modelo de bloques.
+
+**Lecturas:** Gy, Sampling for Analytical Purposes; Pitard, Theory of Sampling and Sampling Practice.
+
+### [12.18 Planeamiento de mina: tajo final, fases y secuencia](../12-aplicaciones-especializadas/12-18-planeamiento-de-mina-tajo-final-fases-y-secuencia/)
+
+**Cubre:** Valor económico de un bloque y ley de corte; precedencias y ángulo de talud; tajo final como corte mínimo, Lerchs-Grossmann y pseudoflujo; fases por factor de ingreso; secuencia con capacidad de mina y planta; valor presente y tasa; mezcla; escenarios geológicos y planeamiento estocástico; planes de largo, mediano y corto plazo.
+
+**Al terminar:**
+
+1. Calcular el valor de un bloque y su ley de corte.
+2. Hallar el tajo final de una sección con programación lineal o flujo máximo.
+3. Medir cuánto cambia el plan cuando cambia la ley simulada.
+
+**Práctica:** Resolver el tajo final y una secuencia de cuatro periodos en una sección de 300 bloques, con 20 escenarios de ley.
+
+**Error típico:** Optimizar con la ley promedio y presentar un solo valor presente, sin riesgo.
+
+**Casos reales:**
+
+- En una mina de hierro de la India, planear con varios escenarios geológicos dio 6 % más de valor presente que planear con uno solo. Es un resultado de cálculo sobre un caso, no de producción. [Application of Stochastic Mine Production Scheduling, 2022](https://www.researchgate.net/publication/362593695_The_Application_of_Stochastic_Mine_Production_Scheduling_in_the_Presence_of_Geological_Uncertainty), artículo técnico.
+- MineLib reúne problemas públicos de tajo final y secuencia; un trabajo de 2019 mejoró los resultados de 10 de ellos. [Jélvez, Morales y Nancel-Penard, MPES 2018](https://www.springerprofessional.de/en/open-pit-mine-production-scheduling-improvements-to-minelib-libr/16498446), artículo técnico.
+
+**Antes conviene:** 1.15 Programación lineal y entera; 12.6 Geometalurgia y modelo de bloques; 2.8 Simulación Monte Carlo.
+
+**Lecturas:** Hustrulid, Kuchta y Martin, Open Pit Mine Planning and Design; Dimitrakopoulos (ed.), Advances in Applied Strategic Mine Planning.
+
+### [12.19 Perforación, voladura y de la mina al molino](../12-aplicaciones-especializadas/12-19-perforacion-voladura-y-de-la-mina-al-molino/)
+
+**Cubre:** Malla, burden, espaciamiento, taco y factor de carga; datos que el equipo registra mientras perfora; dureza por taladro; fragmentación con Kuz-Ram y por imágenes; P80 y finos; vibraciones y distancia escalada; daño al talud; dilución por movimiento; efecto en palas, chancado y molino SAG; costo total de la mina al molino.
+
+**Al terminar:**
+
+1. Predecir la curva de fragmentación de una malla.
+2. Ajustar una ley de vibración y fijar la carga máxima por retardo.
+3. Elegir el factor de carga que minimiza el costo total y no solo el de voladura.
+
+**Práctica:** Comparar tres mallas por fragmentación, vibración y costo total hasta el molino.
+
+**Error típico:** Minimizar el costo de voladura y pagar la diferencia en energía de molienda.
+
+**Casos reales:**
+
+- En Porgera (Papúa Nueva Guinea), rediseñar la voladura para dar más finos subió 15 % el tonelaje del molino SAG. [Maximising SAG mill throughput at Porgera](https://www.academia.edu/21743957/Maximising_SAG_mill_throughput_at_Porgera_gold_mine_by_optimising_blast_fragmentation), artículo técnico.
+- Una revisión de proyectos de mina a molino reporta aumentos de tonelaje entre 5 % y 30 %, según la dureza del mineral. El autor es consultor en el tema. [Esen, 2013](https://www.esenmining.com/wp-content/uploads/2025/03/2.Esen-2013.pdf), artículo técnico.
+- Con datos de una mina de cobre de Chile, un modelo del molino SAG estimó 4,4 % más de producción al mejorar la fragmentación. Es una simulación, no una medición en planta. [Materials, 2023](https://doi.org/10.3390/ma16083220), artículo técnico.
+
+**Antes conviene:** 12.4 Optimización de molienda y consumo energético; 3.4 Regresión lineal y sus supuestos; 12.6 Geometalurgia y modelo de bloques.
+
+**Lecturas:** Hustrulid, Blasting Principles for Open Pit Mining; Darling (ed.), SME Mining Engineering Handbook.
+
+### [12.20 Clasificación de mineral con sensores (ore sorting)](../12-aplicaciones-especializadas/12-20-clasificacion-de-mineral-con-sensores-ore-sorting/)
+
+**Cubre:** Heterogeneidad y liberación gruesa; clasificar partículas, palas, camiones o fajas; sensores de rayos X, infrarrojo, láser, color y activación neutrónica; de la señal a la decisión por partícula; matriz de confusión y umbral; curva de ley, recuperación y masa; tamaño, humedad y capacidad; valor económico y desmonte que vuelve a ser mineral.
+
+**Al terminar:**
+
+1. Decidir con la heterogeneidad si un mineral se puede clasificar.
+2. Construir la curva de ley y recuperación al mover el umbral.
+3. Elegir el umbral por valor económico.
+
+**Práctica:** Clasificar partículas simuladas con dos sensores, dibujar la curva de ley y recuperación, y hallar el umbral que más gana.
+
+**Error típico:** Elegir el umbral por exactitud y descartar mineral valioso.
+
+**Casos reales:**
+
+- En San Rafael (Minsur, Puno), sensores de rayos X subieron la ley de estaño de 0,6 % a 2,76 % con 90,4 % de recuperación y solo 20 % del peso. [Rumbo Minero, 2018](https://www.rumbominero.com/peru/noticias/mineria/experiencia-del-ore-sorting-en-san-rafael-y-estudio-con-minerales-de-cobre-polimetalicos/), dato de la empresa o su proveedor.
+- Después de instalar esa clasificación, la recuperación de la planta principal de San Rafael pasó de 90,5 % a 92,5 %. [Minerals Engineering, 2019](https://www.academia.edu/99293322/X_ray_transmission_based_ore_sorting_at_the_San_Rafael_tin_mine), artículo técnico.
+- En una planta de cal de Alemania, cámaras sobre la faja permitieron aceptar 3 % más material para chancar. [OreScanner, Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+
+**Antes conviene:** 7.3 Regresión logística; 7.9 Métricas de clasificación y regresión; 12.6 Geometalurgia y modelo de bloques.
+
+**Lecturas:** Robben y Wotruba, Sensor-Based Ore Sorting Technology in Mining (Minerals, 2019); Wills y Finch, Wills' Mineral Processing Technology.
+
+### [12.21 Balance metalúrgico y reconciliación de datos](../12-aplicaciones-especializadas/12-21-balance-metalurgico-y-reconciliacion-de-datos/)
+
+**Cubre:** Balance de masa y de metal en un nodo y en un circuito; fórmulas de dos y tres productos; recuperación y su error; mediciones que no cierran; reconciliación por mínimos cuadrados ponderados con restricciones; detección de errores gruesos; redundancia y observabilidad; factores mina-planta; balance en línea y su uso como etiqueta de modelos.
+
+**Al terminar:**
+
+1. Cerrar el balance de un circuito de flotación con mediciones ruidosas.
+2. Detectar qué medidor tiene sesgo.
+3. Calcular el intervalo de la recuperación.
+
+**Práctica:** Reconciliar tonelajes y leyes de un circuito con siete flujos, encontrar el flujómetro con sesgo y reportar la recuperación con su intervalo.
+
+**Error típico:** Repartir el error por igual entre un pesómetro preciso y una muestra mala.
+
+**Antes conviene:** 3.4 Regresión lineal y sus supuestos; 1.12 Multiplicadores y relajación lagrangiana; 12.17 Muestreo de minerales y QA/QC: Gy y variograma.
+
+**Lecturas:** Narasimhan y Jordache, Data Reconciliation and Gross Error Detection; Wills y Finch, Wills' Mineral Processing Technology.
+
+### [12.22 Flotación: espuma, leyes y recuperación](../12-aplicaciones-especializadas/12-22-flotacion-espuma-leyes-y-recuperacion/)
+
+**Cubre:** Colector, espumante, pH, aire y nivel de espuma; cinética de primer orden y bancos de celdas; curva de ley y recuperación; arrastre y liberación; analizador en línea y sus retardos; sensores virtuales de ley; visión de la espuma: tamaño de burbuja, velocidad y textura; recomendación de consignas; control y límites que pone el operador.
+
+**Al terminar:**
+
+1. Ajustar una cinética de flotación y dimensionar un banco.
+2. Predecir la ley del concentrado respetando el retardo del laboratorio.
+3. Elegir el punto de operación por valor y no por recuperación.
+
+**Práctica:** Predecir la sílice del concentrado con los datos públicos de una planta de hierro, con validación en el tiempo.
+
+**Error típico:** Usar el hierro del concentrado para predecir su sílice, cuando ambos salen del mismo ensayo.
+
+**Casos reales:**
+
+- En Cerro Verde, modelos de Random Forest y gradient boosting sobre leyes, dureza, P80 y reactivos se asocian a 6,5 % más libras de cobre y 0,8 % más de recuperación. [Bedregal, Torres-Guerra y Soto-Juscamayta, 2025](https://www.iieta.org/download/file/fid/189668), artículo técnico.
+- Una revisión de 2026 concluye que la visión artificial de la espuma es la medición sin contacto más madura, y revisa qué necesita un modelo para funcionar como sensor industrial. [Multimodal Flotation Sensing, Sensors, 2026](https://www.mdpi.com/1424-8220/26/17/5560), revisión académica.
+- Revisión de una década de aprendizaje automático en flotación: predicción de ley y recuperación, importancia de variables e imágenes de espuma. [Minerals, 2024](https://www.mdpi.com/2075-163X/14/4/331), revisión académica.
+- Datos públicos de una planta real de flotación de hierro, para predecir la sílice del concentrado. [OpenML 43311 (también en Kaggle)](https://api.openml.org/d/43311), datos públicos.
+
+**Antes conviene:** 12.2 Soft sensors y calidad en línea; 9.6 Validación temporal y backtesting; 7.6 Gradient Boosting: XGBoost, LightGBM y CatBoost.
+
+**Lecturas:** Wills y Finch, Wills' Mineral Processing Technology; Fuerstenau, Jameson y Yoon (eds.), Froth Flotation: A Century of Innovation.
+
+### [12.23 Lixiviación, espesadores y agua](../12-aplicaciones-especializadas/12-23-lixiviacion-espesadores-y-agua/)
+
+**Cubre:** Lixiviación en pilas y tanques; reactivo, pH, riego, altura y tamaño; cinética de núcleo decreciente y curvas de recuperación; producción de una pila con celdas de distinta edad; recomendación de riego y de cianuro o ácido; espesadores: sedimentación, floculante y torque; agua recuperada y balance de agua; restricciones ambientales.
+
+**Al terminar:**
+
+1. Ajustar una curva de recuperación por celda y proyectar onzas o libras.
+2. Comparar un modelo cinético con uno de aprendizaje automático.
+3. Controlar un espesador con señales de torque y nivel.
+
+**Práctica:** Proyectar la producción de una pila con 12 celdas de distinta edad y comparar la ecuación cinética con un modelo de boosting.
+
+**Error típico:** Mezclar días de una misma celda entre entrenamiento y prueba.
+
+**Casos reales:**
+
+- En Pucamarca (Minsur), un recomendador para lixiviar oro llegó a una correlación de 0,81 contra 0,60 de la ecuación de Klimpel, con USD 1,4 millones de beneficio el primer año. El resumen llama R² a lo que el texto llama correlación. [Bedregal, Torres-Guerra y Soto-Juscamayta, 2025](https://www.iieta.org/download/file/fid/189668), artículo técnico.
+
+**Antes conviene:** 12.22 Flotación: espuma, leyes y recuperación; 7.6 Gradient Boosting: XGBoost, LightGBM y CatBoost; 3.14 Modelos mixtos y datos de panel.
+
+**Lecturas:** Marsden y House, The Chemistry of Gold Extraction; Schlesinger et al., Extractive Metallurgy of Copper.
+
+### [12.24 Crudo de cemento: LSF, módulos y dosificación](../12-aplicaciones-especializadas/12-24-crudo-de-cemento-lsf-modulos-y-dosificacion/)
+
+**Cubre:** Caliza, arcilla, arena y mineral de hierro; óxidos y módulos LSF, de sílice y de alúmina; mezcla como sistema lineal y como programa lineal; variabilidad de cantera y pila de prehomogeneización; factor de homogeneización; analizador en faja; control de dosificación con retardo; quemabilidad y costo; corrección por la ceniza del combustible.
+
+**Al terminar:**
+
+1. Calcular la mezcla de cuatro materias primas para un LSF y módulos objetivo.
+2. Minimizar el costo de la mezcla con restricciones químicas.
+3. Diseñar el control de LSF con un análisis por hora.
+
+**Práctica:** Dosificar cuatro materias primas con química variable durante una semana y comparar control fijo, proporcional y óptimo.
+
+**Error típico:** Corregir cada muestra por completo y hacer oscilar el LSF.
+
+**Casos reales:**
+
+- Revisión sobre IA y electricidad en cemento: describe control predictivo en la mezcla de crudo y en la molienda, y gemelos de física y datos. [Sustainability, 2024](https://doi.org/10.3390/su16114798), revisión académica.
+
+**Antes conviene:** 1.2 Sistemas de ecuaciones lineales y eliminación gaussiana; 1.15 Programación lineal y entera; 12.3 Control estadístico de procesos.
+
+**Lecturas:** Taylor, Cement Chemistry; Alsop, Cement Plant Operations Handbook.
+
+### [12.25 Horno de clínker: cal libre, calor y combustibles alternos](../12-aplicaciones-especializadas/12-25-horno-de-clinker-cal-libre-calor-y-combustibles-alternos/)
+
+**Cubre:** Precalentador, calcinador, horno y enfriador; balance térmico y kJ por kg de clínker; cal libre, zona de quemado, torque y NOx; oxígeno y CO; anillos y costra; temperatura de casco y refractario; sensores virtuales con laboratorio cada una o dos horas; combustibles alternos: humedad, poder calorífico y cloro; lógica difusa, control predictivo y autonomía supervisada.
+
+**Al terminar:**
+
+1. Hacer un balance térmico simple y hallar dónde se va el calor.
+2. Predecir la cal libre con retardos y con su incertidumbre.
+3. Estimar el efecto de un combustible alterno en calor, cal libre y CO₂.
+
+**Práctica:** Construir un sensor virtual de cal libre con datos simulados y medir cuánto calor se ahorra al operar más cerca del límite.
+
+**Error típico:** Quemar de más por miedo a la cal libre y llamarlo margen de seguridad.
+
+**Casos reales:**
+
+- En Mokrá (Chequia), Heidelberg Materials bajó 4 % el costo del combustible y 2 % las emisiones del combustible en el primer mes de operación continua con IA en el horno. [Trellis, 2026](https://trellis.net/article/how-companies-use-sustainability-goals/), nota de prensa.
+- Ese mismo proyecto se comprobó alternando un mes con la IA encendida y un mes apagada. Un solo ciclo: conviene repetirlo antes de generalizar. [AI Agents for Manufacturing, 2026](https://aiagentsformanufacturing.com/companies/secil/), nota de prensa.
+- En Siggenthal (Suiza), Holcim usa un gemelo digital que combina física y datos, con explicaciones SHAP: entre 150 y 200 kJ menos por kg de clínker. [Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+- En Els Monjos (España), sumar sensores virtuales al control del horno bajó 17 % la variación de la cal libre. [Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+- Con cámaras visibles e infrarrojas para estimar el poder calorífico, el combustible alterno sin quemar bajó de 6 % a 3 %. [Ripik.AI, Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+
+**Antes conviene:** 12.5 Predicción de calidad de clínker y cemento; 12.2 Soft sensors y calidad en línea; 12.24 Crudo de cemento: LSF, módulos y dosificación.
+
+**Lecturas:** Peray, The Rotary Cement Kiln; Alsop, Cement Plant Operations Handbook.
+
+### [12.26 Cementos con menos clínker y mezclas de concreto](../12-aplicaciones-especializadas/12-26-cementos-con-menos-clinker-y-mezclas-de-concreto/)
+
+**Cubre:** Factor clínker y CO₂ por tonelada; caliza, puzolana, escoria, ceniza y arcilla calcinada; reactividad, finura y agua; resistencia a distintas edades; diseño de mezclas con restricciones; superficie de respuesta y optimización bayesiana con varios objetivos; frontera entre resistencia, costo y CO₂; norma, durabilidad y ensayos de validación.
+
+**Al terminar:**
+
+1. Estimar el CO₂ de un cemento según su composición.
+2. Proponer la siguiente mezcla con optimización bayesiana.
+3. Leer una frontera de Pareto y defender un punto.
+
+**Práctica:** Hallar en 25 ensayos simulados una mezcla con 30 % menos CO₂ que cumpla la resistencia a 28 días.
+
+**Error típico:** Extrapolar a una adición que no estaba en los ensayos.
+
+**Casos reales:**
+
+- Meta, Amrize y la Universidad de Illinois hallaron con optimización bayesiana una mezcla de concreto que gana resistencia 43 % más rápido, con 35 % menos carbono. [Engineering News-Record, 2025](https://www.enr.com/articles/61140-amrize-meta-partner-on-low-carbon-concrete-for-minnesota-data-center), nota de prensa.
+- El modelo de esas mezclas (BOxCrete) y los datos con que se ajustó son abiertos. [Engineering at Meta, 2026](https://engineering.fb.com/2026/03/30/data-center-engineering/ai-for-american-produced-cement-and-concrete/), datos públicos.
+- Un estudio con cementos de varios productores examina hasta dónde se puede predecir el desempeño con los ensayos de rutina. [arXiv 2607.22512, 2026](https://arxiv.org/pdf/2607.22512), preprint, sin revisión de pares.
+
+**Antes conviene:** 5.9 Optimización bayesiana; 12.5 Predicción de calidad de clínker y cemento; 3.6 ANOVA y diseño de experimentos.
+
+**Lecturas:** Hewlett y Liska (eds.), Lea's Chemistry of Cement and Concrete; Scrivener et al., Calcined Clay Limestone Cements (2018).
+
+### [12.27 Control avanzado: del PID al control predictivo](../12-aplicaciones-especializadas/12-27-control-avanzado-del-pid-al-control-predictivo/)
+
+**Cubre:** Lazo de control, ganancia, constante de tiempo y retardo; PID y sintonía; identificación con pruebas de escalón; razón y cascada; sistemas expertos y lógica difusa; control predictivo: modelo, horizonte, restricciones y función objetivo; optimizador en tiempo real; operar cerca del límite; modelos aprendidos dentro del control; horas en automático y mantenimiento del controlador.
+
+**Al terminar:**
+
+1. Identificar un modelo de primer orden con retardo a partir de un escalón.
+2. Sintonizar un PID y reconocer cuándo no alcanza.
+3. Programar un control predictivo pequeño con restricciones.
+
+**Práctica:** Controlar un molino simulado con PID y con control predictivo, y comparar variación, tonelaje y violaciones de límite.
+
+**Error típico:** Instalar control avanzado sobre válvulas, sensores y lazos básicos que no funcionan.
+
+**Casos reales:**
+
+- En Els Monjos (España), sumar sensores virtuales al control del horno bajó 17 % la variación de la cal libre. [Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+- Un estudio diseñó un controlador predictivo para moler cemento en un molino de bolas, con un modelo obtenido de pruebas de escalón. Se hizo sobre un simulador industrial. [Scientific Reports, 2024](https://www.nature.com/articles/s41598-024-82708-w), artículo técnico.
+- En esa conferencia varios expositores advirtieron que un control basado solo en datos puede ser riesgoso, y que primero hay que estabilizar el proceso. [Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+
+**Antes conviene:** 12.3 Control estadístico de procesos; 12.4 Optimización de molienda y consumo energético; 1.10 Optimización convexa y condiciones KKT.
+
+**Lecturas:** Seborg et al., Process Dynamics and Control; Camacho y Bordons, Model Predictive Control.
+
+### [12.28 Geotecnia y relaves: taludes, radar e InSAR](../12-aplicaciones-especializadas/12-28-geotecnia-y-relaves-taludes-radar-e-insar/)
+
+**Cubre:** Factor de seguridad y probabilidad de falla; cohesión, fricción y presión de agua; variabilidad y simulación; radar de talud, prismas, piezómetros y satélite; velocidad inversa y tiempo de falla; umbrales y plan de respuesta; presas de relaves: piezometría, borde libre y drenaje; alertas con pocos eventos; costo de una falsa alarma y de una alerta perdida.
+
+**Al terminar:**
+
+1. Calcular la probabilidad de falla de un talud por simulación.
+2. Estimar el tiempo de falla con velocidad inversa y su incertidumbre.
+3. Definir umbrales con un plan de respuesta.
+
+**Práctica:** Analizar una serie de desplazamiento, proyectar la falla con datos hasta tres días antes y medir cuánto cambia el pronóstico cada día.
+
+**Error típico:** Reportar la fecha de falla sin su intervalo, o esperar a tener certeza para evacuar.
+
+**Casos reales:**
+
+- Cerro Verde usa aprendizaje automático para estimar el potencial de deslizamiento de taludes dentro del tajo. [Minergy](https://minergy.pe/la-revolucion-silenciosa-como-la-inteligencia-artificial-esta-transformando-el-sector-minero-energetico-peruano/), nota de prensa.
+- El radar satelital sirve sobre todo para deformaciones lentas y progresivas, porque pasa pocas veces sobre el mismo punto. [Sebothoma, ISSMGE](https://www.issmge.org/uploads/publications/51/135/21._L_Sebothoma.pdf), artículo técnico.
+- Un equipo unió radar satelital, un modelo geomecánico y aprendizaje profundo para dar alerta temprana en un depósito de relaves. [Artículo en PubMed Central, 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13385925/), artículo técnico.
+- Revisión de monitoreo de relaves: 32 % de los estudios experimentales no cuantifica su incertidumbre. [Geomatics, 2026](https://www.mdpi.com/2673-7418/6/5/124), revisión académica.
+
+**Antes conviene:** 2.8 Simulación Monte Carlo; 9.10 Detección de anomalías en series; 12.9 Confiabilidad: Weibull, MTBF y análisis RAM.
+
+**Lecturas:** Read y Stacey (eds.), Guidelines for Open Pit Slope Design; Estándar Global de Gestión de Relaves (GISTM, 2020).
+
+### [12.29 Seguridad operacional: fatiga, EPP y proximidad](../12-aplicaciones-especializadas/12-29-seguridad-operacional-fatiga-epp-y-proximidad/)
+
+**Cubre:** Jerarquía de controles y lugar de la analítica; detección de casco, chaleco y personas; fatiga por ojos, bostezos y conducción; proximidad entre equipos y peatones; falsas alarmas y cansancio de alertas; iluminación, polvo y sesgo entre personas; eventos raros: tasas, Poisson y comparación justa; series interrumpidas; privacidad y acuerdo con los trabajadores.
+
+**Al terminar:**
+
+1. Fijar el umbral de una alerta según sus falsas alarmas por turno.
+2. Comparar tasas de incidentes con exposición distinta.
+3. Evaluar si una medida redujo incidentes con un grupo de control.
+
+**Práctica:** Evaluar con datos simulados un sistema de fatiga: alertas por turno, eventos perdidos y efecto en incidentes con y sin grupo de control.
+
+**Error típico:** Celebrar una baja de incidentes que solo es regreso a la media.
+
+**Casos reales:**
+
+- Con puntos faciales y redes ligeras, un estudio en minas peruanas detectó más de 72 % de los síntomas de fatiga en conductores de camiones. [IEEE, 2022](https://ieeexplore.ieee.org/document/9870046/), artículo técnico.
+- Una mina comparó 9 meses antes y 9 después de instalar cámaras con IA, revisión humana y descansos para bajar incidentes por fatiga. Sin grupo de control: no separa el efecto de la cámara del de los descansos. [Zenodo, 2026](https://zenodo.org/records/23061917), preprint, sin revisión de pares.
+
+**Antes conviene:** 8.11 Arquitecturas visuales: ResNet, detección y segmentación; 4.5 Diferencias en diferencias; 2.2 Distribuciones discretas y continuas.
+
+**Lecturas:** Reason, Managing the Risks of Organizational Accidents; Szeliski, Computer Vision: Algorithms and Applications.
+
+### [12.30 Energía y CO2 en planta: medir, pronosticar y reducir](../12-aplicaciones-especializadas/12-30-energia-y-co2-en-planta-medir-pronosticar-y-reducir/)
+
+**Cubre:** Alcances 1, 2 y 3; CO₂ de proceso y de combustible en cemento; factor clínker y calor específico; electricidad por etapa; línea base normalizada por producción y dureza; hora punta, máxima demanda y contratos; desplazamiento de carga de molinos; pronóstico; curva de costo de reducción; captura; reporte y verificación.
+
+**Al terminar:**
+
+1. Calcular el CO₂ por tonelada de cemento separando proceso y combustible.
+2. Construir una línea base de energía que descuente producción y dureza.
+3. Programar molinos fuera de hora punta sin vaciar los silos.
+
+**Práctica:** Programar una semana de molienda con tarifa horaria, silos y demanda, y calcular el ahorro en soles.
+
+**Error típico:** Comparar el consumo por tonelada de dos meses con producción distinta.
+
+**Casos reales:**
+
+- En Mokrá (Chequia), Heidelberg Materials bajó 4 % el costo del combustible y 2 % las emisiones del combustible en el primer mes de operación continua con IA en el horno. [Trellis, 2026](https://trellis.net/article/how-companies-use-sustainability-goals/), nota de prensa.
+- Meta, Amrize y la Universidad de Illinois hallaron con optimización bayesiana una mezcla de concreto que gana resistencia 43 % más rápido, con 35 % menos carbono. [Engineering News-Record, 2025](https://www.enr.com/articles/61140-amrize-meta-partner-on-low-carbon-concrete-for-minnesota-data-center), nota de prensa.
+
+**Antes conviene:** 12.8 Pronóstico de demanda eléctrica y despacho hidrotérmico; 1.15 Programación lineal y entera; 12.4 Optimización de molienda y consumo energético.
+
+**Lecturas:** IEA, Technology Roadmap: Low-Carbon Transition in the Cement Industry (2018); GCCA, Cement CO₂ and Energy Protocol.
+
+### [12.31 Telemetría de flota: combustible, neumáticos y autonomía](../12-aplicaciones-especializadas/12-31-telemetria-de-flota-combustible-neumaticos-y-autonomia/)
+
+**Cubre:** Señales del camión: carga, velocidad, pendiente, frenado y temperatura; limpieza de GPS, tramos y pendientes; combustible por tonelada-kilómetro y su modelo físico; hábitos de operación; vida de neumáticos y TKPH; rutas y estado de la vía; transporte autónomo: qué cambia en productividad y en datos; electrificación.
+
+**Al terminar:**
+
+1. Limpiar trayectorias GPS y hallar tramos y pendientes.
+2. Separar en el consumo la ruta, la carga y el operador.
+3. Estimar la vida de un neumático con datos incompletos.
+
+**Práctica:** Modelar el combustible por viaje con física y con boosting, y comparar operadores descontando ruta y carga.
+
+**Error típico:** Comparar operadores por litros por hora sin mirar la ruta que les tocó.
+
+**Casos reales:**
+
+- Revisión de 57 estudios en minería superficial: el carguío, el acarreo y la extracción siguen menos explorados que otras etapas. [Applied Sciences, 2026](https://doi.org/10.3390/app16073246), revisión académica.
+
+**Antes conviene:** 12.7 Optimización de despacho y flota; 3.14 Modelos mixtos y datos de panel; 8.16 Modelos híbridos: física, datos y redes informadas.
+
+**Lecturas:** Darling (ed.), SME Mining Engineering Handbook; Hustrulid, Kuchta y Martin, Open Pit Mine Planning and Design.
 
 ## 13 Ingeniería de Software y MLOps
 
@@ -3037,7 +3550,7 @@
 
 **Antes conviene:** 13.5 Despliegue de modelos: API y batch; 6.12 Del problema de negocio a la variable objetivo.
 
-**Lecturas:** Huyen, Designing Machine Learning Systems.
+**Lecturas:** Huyen, Designing Machine Learning Systems (ya está en tu cuaderno).
 
 ### [13.16 Privacidad y seguridad de datos en ML](../13-ingenieria-de-software-y-mlops/13-16-privacidad-y-seguridad-de-datos-en-ml/)
 
@@ -3056,6 +3569,24 @@
 **Antes conviene:** 13.9 Gobierno y riesgo de modelos; 7.22 Equidad algorítmica y sesgo en modelos.
 
 **Lecturas:** Dwork y Roth, The Algorithmic Foundations of Differential Privacy.
+
+### [13.17 Réplica independiente y modelo retador](../13-ingenieria-de-software-y-mlops/13-17-replica-independiente-y-modelo-retador/)
+
+**Cubre:** Por qué replicar: de la documentación al mismo número; réplica de datos, variables, ajuste y salida; tolerancias y causas de diferencia; revisión de código y de supuestos; modelo retador más simple, más complejo y de otra familia; pruebas de estrés y casos límite; modelos de proveedores sin código; evidencia, versión y semilla; conclusión del validador.
+
+**Al terminar:**
+
+1. Replicar un modelo desde su ficha y explicar cada diferencia.
+2. Elegir un retador que ponga a prueba el supuesto central.
+3. Escribir qué se replicó, qué no y con qué tolerancia.
+
+**Práctica:** Replicar una scorecard solo con su documento, y enfrentarla a un retador de boosting y a uno de tres variables.
+
+**Error típico:** Volver a correr el código del desarrollador y llamarlo réplica.
+
+**Antes conviene:** 13.10 Validación de modelos de crédito: Gini, KS, PSI y backtesting; 13.9 Gobierno y riesgo de modelos; 13.2 Código limpio, pruebas y empaquetado.
+
+**Lecturas:** SR 11-7, Guidance on Model Risk Management; Siddiqi, Intelligent Credit Scoring.
 
 ## 14 Agentes de IA
 
@@ -3319,4 +3850,4 @@
 
 **Antes conviene:** 14.2 RAG: recuperación y generación aumentada; 14.10 Ingeniería de datos para RAG: fragmentación, indexación vectorial y CDC.
 
-**Lecturas:** Essential GraphRAG; Hogan et al., Knowledge Graphs (2021).
+**Lecturas:** Essential GraphRAG (está en tu cuaderno 08); Hogan et al., Knowledge Graphs (2021).

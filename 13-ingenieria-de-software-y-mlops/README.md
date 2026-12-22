@@ -20,3 +20,4 @@ Cuaderno de NotebookLM: `13_Ingeniería de Software y MLOps` · 10 fuentes ([lis
 | 13.14 ML en la nube: Azure ML y Databricks | [`13-14-ml-en-la-nube-azure-ml-y-databricks`](13-14-ml-en-la-nube-azure-ml-y-databricks/) | [practica.ipynb](13-14-ml-en-la-nube-azure-ml-y-databricks/practica.ipynb) |
 | 13.15 Diseño de sistemas de ML | [`13-15-diseno-de-sistemas-de-ml`](13-15-diseno-de-sistemas-de-ml/) | [practica.ipynb](13-15-diseno-de-sistemas-de-ml/practica.ipynb) |
 | 13.16 Privacidad y seguridad de datos en ML | [`13-16-privacidad-y-seguridad-de-datos-en-ml`](13-16-privacidad-y-seguridad-de-datos-en-ml/) | [practica.ipynb](13-16-privacidad-y-seguridad-de-datos-en-ml/practica.ipynb) |
+| 13.17 Réplica independiente y modelo retador | [`13-17-replica-independiente-y-modelo-retador`](13-17-replica-independiente-y-modelo-retador/) | [practica.ipynb](13-17-replica-independiente-y-modelo-retador/practica.ipynb) |
