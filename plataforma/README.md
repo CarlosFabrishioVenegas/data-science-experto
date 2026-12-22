@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v52.1 · Minería y cemento queda con sus 41 lecciones escritas y comprobadas: 40 nuevas, cada una con un ejemplo resuelto a mano, código que se ejecutó, casos con su fuente cuando los hay, práctica y preguntas de entrevista. En las lecciones, las fuentes se ven como enlaces y «US$» conserva su signo.
 - v52 · Cuatro especializaciones nuevas: Minería y cemento (41 temas), Validación de modelos (27), Mercado y ALM (19) y MLOps y nube (20). Se crearon 22 temas (233 en total). Minería y cemento nace de una investigación con 47 casos y estudios con su fuente, que se lee en la plataforma y en `guia/mineria-y-cemento.md`. Los temas propios de ese sector llevan un icono, muestran sus casos reales y Claude los usa al escribir la lección. En el celular las especializaciones se recorren de lado.
 - v51.1 · La lista de Credit Risk queda con sus 34 lecciones escritas y comprobadas (las 15 que faltaban: valores faltantes, fuga de datos, Bayes, GLM, selección de variables, desbalance, gradient boosting, métricas, calibración, SHAP, estacionariedad, variables exógenas, cadenas de Markov, monitoreo y gobierno de modelos). Los nombres de archivo largos ya no ensanchan la pantalla en el celular y la primera línea de los bloques de código queda alineada con las demás. La copia de este repositorio deja de llevar los enlaces de los cuadernos.
 - v51 · Malla a nivel experto: 67 temas nuevos en los 14 ámbitos (211 en total), agregados al final de cada uno para que los números que ya existían no cambien. Además:
