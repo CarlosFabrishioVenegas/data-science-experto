@@ -1,6 +1,6 @@
 # Fuentes del ámbito 14 · Agentes de IA
 
-16 fuentes cargadas en el cuaderno de NotebookLM de este ámbito. Los títulos aparecen tal como figuran en el cuaderno; los archivos no están en este repositorio.
+20 fuentes cargadas en el cuaderno de NotebookLM de este ámbito. Los títulos aparecen tal como figuran en el cuaderno; los archivos no están en este repositorio.
 
 1. 281-GE~1
 2. 1790084709265
@@ -18,3 +18,7 @@
 14. Investigacion gpt Rag
 15. llmengineershandbooks
 16. VIRF Agent_ Arquitectura LLM más RAG con Validación y Ciclo de F.md
+17. Building applications with AI Agents.pdf
+18. 1795333363661.pdf
+19. 1797712798896.pdf
+20. 1797713144976.pdf

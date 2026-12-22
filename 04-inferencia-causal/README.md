@@ -13,3 +13,8 @@ Cuaderno de NotebookLM: `04_Inferencia Causal` · 7 fuentes ([lista](fuentes.md)
 | 4.7 Regresión discontinua | [`04-07-regresion-discontinua`](04-07-regresion-discontinua/) | [practica.ipynb](04-07-regresion-discontinua/practica.ipynb) |
 | 4.8 Uplift modeling | [`04-08-uplift-modeling`](04-08-uplift-modeling/) | [practica.ipynb](04-08-uplift-modeling/practica.ipynb) |
 | 4.9 Double machine learning | [`04-09-double-machine-learning`](04-09-double-machine-learning/) | [practica.ipynb](04-09-double-machine-learning/practica.ipynb) |
+| 4.10 Inferencia de rechazados y sesgo de selección | [`04-10-inferencia-de-rechazados-y-sesgo-de-seleccion`](04-10-inferencia-de-rechazados-y-sesgo-de-seleccion/) | [practica.ipynb](04-10-inferencia-de-rechazados-y-sesgo-de-seleccion/practica.ipynb) |
+| 4.11 Control sintético | [`04-11-control-sintetico`](04-11-control-sintetico/) | [practica.ipynb](04-11-control-sintetico/practica.ipynb) |
+| 4.12 Efectos heterogéneos: meta-learners y causal forest | [`04-12-efectos-heterogeneos-meta-learners-y-causal-forest`](04-12-efectos-heterogeneos-meta-learners-y-causal-forest/) | [practica.ipynb](04-12-efectos-heterogeneos-meta-learners-y-causal-forest/practica.ipynb) |
+| 4.13 Sensibilidad, mediación y confusión no observada | [`04-13-sensibilidad-mediacion-y-confusion-no-observada`](04-13-sensibilidad-mediacion-y-confusion-no-observada/) | [practica.ipynb](04-13-sensibilidad-mediacion-y-confusion-no-observada/practica.ipynb) |
+| 4.14 Experimentos avanzados: CUPED, secuenciales e interferencia | [`04-14-experimentos-avanzados-cuped-secuenciales-e-interferenci`](04-14-experimentos-avanzados-cuped-secuenciales-e-interferenci/) | [practica.ipynb](04-14-experimentos-avanzados-cuped-secuenciales-e-interferenci/practica.ipynb) |

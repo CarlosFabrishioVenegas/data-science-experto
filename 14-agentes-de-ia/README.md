@@ -1,6 +1,6 @@
 # Ámbito 14 · Agentes de IA
 
-Cuaderno de NotebookLM: `14_Agentes de IA` · 16 fuentes ([lista](fuentes.md)).
+Cuaderno de NotebookLM: `14_Agentes de IA` · 20 fuentes ([lista](fuentes.md)).
 
 | Tema | Carpeta | Notebook |
 |---|---|---|
@@ -12,3 +12,12 @@ Cuaderno de NotebookLM: `14_Agentes de IA` · 16 fuentes ([lista](fuentes.md)).
 | 14.6 Seguridad de agentes y defensa ante inyección de prompts | [`14-06-seguridad-de-agentes-y-defensa-ante-inyeccion-de-prompts`](14-06-seguridad-de-agentes-y-defensa-ante-inyeccion-de-prompts/) | [practica.ipynb](14-06-seguridad-de-agentes-y-defensa-ante-inyeccion-de-prompts/practica.ipynb) |
 | 14.7 Evaluación y observabilidad de agentes | [`14-07-evaluacion-y-observabilidad-de-agentes`](14-07-evaluacion-y-observabilidad-de-agentes/) | [practica.ipynb](14-07-evaluacion-y-observabilidad-de-agentes/practica.ipynb) |
 | 14.8 Agentes en banca y en operaciones industriales | [`14-08-agentes-en-banca-y-en-operaciones-industriales`](14-08-agentes-en-banca-y-en-operaciones-industriales/) | [practica.ipynb](14-08-agentes-en-banca-y-en-operaciones-industriales/practica.ipynb) |
+| 14.9 Diseño de experiencia de usuario e interacción humano-agente | [`14-09-diseno-de-experiencia-de-usuario-e-interaccion-humano-ag`](14-09-diseno-de-experiencia-de-usuario-e-interaccion-humano-ag/) | [practica.ipynb](14-09-diseno-de-experiencia-de-usuario-e-interaccion-humano-ag/practica.ipynb) |
+| 14.10 Ingeniería de datos para RAG: fragmentación, indexación vectorial y CDC | [`14-10-ingenieria-de-datos-para-rag-fragmentacion-indexacion-ve`](14-10-ingenieria-de-datos-para-rag-fragmentacion-indexacion-ve/) | [practica.ipynb](14-10-ingenieria-de-datos-para-rag-fragmentacion-indexacion-ve/practica.ipynb) |
+| 14.11 Agentes de ciencia de datos, generación de código y uso de computadora | [`14-11-agentes-de-ciencia-de-datos-generacion-de-codigo-y-uso-d`](14-11-agentes-de-ciencia-de-datos-generacion-de-codigo-y-uso-d/) | [practica.ipynb](14-11-agentes-de-ciencia-de-datos-generacion-de-codigo-y-uso-d/practica.ipynb) |
+| 14.12 Sistemas multi-agente y patrones de coordinación | [`14-12-sistemas-multi-agente-y-patrones-de-coordinacion`](14-12-sistemas-multi-agente-y-patrones-de-coordinacion/) | [practica.ipynb](14-12-sistemas-multi-agente-y-patrones-de-coordinacion/practica.ipynb) |
+| 14.13 Optimización de inferencia de LLM: memoria, latencia y costo | [`14-13-optimizacion-de-inferencia-de-llm-memoria-latencia-y-cos`](14-13-optimizacion-de-inferencia-de-llm-memoria-latencia-y-cos/) | [practica.ipynb](14-13-optimizacion-de-inferencia-de-llm-memoria-latencia-y-cos/practica.ipynb) |
+| 14.14 Alineamiento por preferencias y aprendizaje por refuerzo en agentes | [`14-14-alineamiento-por-preferencias-y-aprendizaje-por-refuerzo`](14-14-alineamiento-por-preferencias-y-aprendizaje-por-refuerzo/) | [practica.ipynb](14-14-alineamiento-por-preferencias-y-aprendizaje-por-refuerzo/practica.ipynb) |
+| 14.15 Protocolo MCP, llamadas a funciones y salidas estructuradas | [`14-15-protocolo-mcp-llamadas-a-funciones-y-salidas-estructurad`](14-15-protocolo-mcp-llamadas-a-funciones-y-salidas-estructurad/) | [practica.ipynb](14-15-protocolo-mcp-llamadas-a-funciones-y-salidas-estructurad/practica.ipynb) |
+| 14.16 Ajuste eficiente de LLM: LoRA, QLoRA y destilación | [`14-16-ajuste-eficiente-de-llm-lora-qlora-y-destilacion`](14-16-ajuste-eficiente-de-llm-lora-qlora-y-destilacion/) | [practica.ipynb](14-16-ajuste-eficiente-de-llm-lora-qlora-y-destilacion/practica.ipynb) |
+| 14.17 Grafos de conocimiento y GraphRAG | [`14-17-grafos-de-conocimiento-y-graphrag`](14-17-grafos-de-conocimiento-y-graphrag/) | [practica.ipynb](14-17-grafos-de-conocimiento-y-graphrag/practica.ipynb) |

@@ -24,22 +24,24 @@ Ruta de un tema: `NN-ambito/NN-KK-tema/`, por ejemplo `07-aprendizaje-automatico
 
 El orden y los nombres siguen los 14 cuadernos de NotebookLM.
 
+La [malla completa](guia/malla-completa.md) reúne los 211 temas con su alcance, lo que se debe poder hacer al terminar, una práctica y el error más común.
+
 | N.º | Ámbito | Temas | Fuentes en NotebookLM |
 |---|---|---|---|
-| 01 | [Matemáticas y Análisis](01-matematicas-y-analisis/) | 12 | [34](01-matematicas-y-analisis/fuentes.md) |
-| 02 | [Probabilidad](02-probabilidad/) | 8 | [16](02-probabilidad/fuentes.md) |
-| 03 | [Estadística e Inferencia](03-estadistica-e-inferencia/) | 8 | [16](03-estadistica-e-inferencia/fuentes.md) |
-| 04 | [Inferencia Causal](04-inferencia-causal/) | 9 | [7](04-inferencia-causal/fuentes.md) |
-| 05 | [Métodos Bayesianos](05-metodos-bayesianos/) | 9 | [17](05-metodos-bayesianos/fuentes.md) |
-| 06 | [Ciencia de Datos y Preprocesamiento](06-ciencia-de-datos-y-preprocesamiento/) | 9 | [27](06-ciencia-de-datos-y-preprocesamiento/fuentes.md) |
-| 07 | [Aprendizaje Automático](07-aprendizaje-automatico/) | 12 | [15](07-aprendizaje-automatico/fuentes.md) |
-| 08 | [Aprendizaje Profundo](08-aprendizaje-profundo/) | 9 | [18](08-aprendizaje-profundo/fuentes.md) |
-| 09 | [Series de Tiempo y Forecasting](09-series-de-tiempo-y-forecasting/) | 10 | [30](09-series-de-tiempo-y-forecasting/fuentes.md) |
-| 10 | [Cálculo Estocástico y Procesos](10-calculo-estocastico-y-procesos/) | 8 | [24](10-calculo-estocastico-y-procesos/fuentes.md) |
-| 11 | [Visualización de Datos y Storytelling](11-visualizacion-de-datos-y-storytelling/) | 8 | [38](11-visualizacion-de-datos-y-storytelling/fuentes.md) |
-| 12 | [Aplicaciones Especializadas](12-aplicaciones-especializadas/) | 8 | [10](12-aplicaciones-especializadas/fuentes.md) |
-| 13 | [Ingeniería de Software y MLOps](13-ingenieria-de-software-y-mlops/) | 9 | [10](13-ingenieria-de-software-y-mlops/fuentes.md) |
-| 14 | [Agentes de IA](14-agentes-de-ia/) | 8 | [16](14-agentes-de-ia/fuentes.md) |
+| 01 | [Matemáticas y Análisis](01-matematicas-y-analisis/) | 16 | [34](01-matematicas-y-analisis/fuentes.md) |
+| 02 | [Probabilidad](02-probabilidad/) | 11 | [16](02-probabilidad/fuentes.md) |
+| 03 | [Estadística e Inferencia](03-estadistica-e-inferencia/) | 14 | [16](03-estadistica-e-inferencia/fuentes.md) |
+| 04 | [Inferencia Causal](04-inferencia-causal/) | 14 | [7](04-inferencia-causal/fuentes.md) |
+| 05 | [Métodos Bayesianos](05-metodos-bayesianos/) | 14 | [17](05-metodos-bayesianos/fuentes.md) |
+| 06 | [Ciencia de Datos y Preprocesamiento](06-ciencia-de-datos-y-preprocesamiento/) | 16 | [27](06-ciencia-de-datos-y-preprocesamiento/fuentes.md) |
+| 07 | [Aprendizaje Automático](07-aprendizaje-automatico/) | 22 | [15](07-aprendizaje-automatico/fuentes.md) |
+| 08 | [Aprendizaje Profundo](08-aprendizaje-profundo/) | 15 | [18](08-aprendizaje-profundo/fuentes.md) |
+| 09 | [Series de Tiempo y Forecasting](09-series-de-tiempo-y-forecasting/) | 15 | [30](09-series-de-tiempo-y-forecasting/fuentes.md) |
+| 10 | [Cálculo Estocástico y Procesos](10-calculo-estocastico-y-procesos/) | 15 | [24](10-calculo-estocastico-y-procesos/fuentes.md) |
+| 11 | [Visualización de Datos y Storytelling](11-visualizacion-de-datos-y-storytelling/) | 11 | [38](11-visualizacion-de-datos-y-storytelling/fuentes.md) |
+| 12 | [Aplicaciones Especializadas](12-aplicaciones-especializadas/) | 15 | [10](12-aplicaciones-especializadas/fuentes.md) |
+| 13 | [Ingeniería de Software y MLOps](13-ingenieria-de-software-y-mlops/) | 16 | [10](13-ingenieria-de-software-y-mlops/fuentes.md) |
+| 14 | [Agentes de IA](14-agentes-de-ia/) | 17 | [20](14-agentes-de-ia/fuentes.md) |
 
 ## Colores por ámbito
 

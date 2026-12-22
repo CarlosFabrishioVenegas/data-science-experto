@@ -1,0 +1,17 @@
+# 2.11 Cópulas y valores extremos
+
+Ámbito 2 · Probabilidad
+
+Alcance: Teorema de Sklar; cópulas gaussiana, t y arquimedianas; dependencia de cola; estimación por pseudo-observaciones; máximos por bloques y distribución generalizada de valores extremos; excesos sobre un umbral y Pareto generalizada; vida media residual; niveles de retorno.
+
+| Archivo | Estado |
+|---|---|
+| [`practica.ipynb`](practica.ipynb) | Plantilla; se reemplaza por el proyecto resuelto que crea la plataforma (pestaña Repositorio) |
+| `informe-notebooklm.md` | Por subir |
+| `02-11-copulas-y-valores-extremos.html` | Por subir: teoría interactiva con el título del tema |
+| `infografia-notebooklm.png` | Por subir |
+| `leccion-claude.md` | Por subir: lección revisada por Claude |
+| `infografia-claude.png` | Por subir |
+| `resumen-claude.md` | Por subir |
+| `linkedin.html` | Por subir: documento completo del post de LinkedIn |
+| `graficos/` | Gráficos exportados desde la plataforma |

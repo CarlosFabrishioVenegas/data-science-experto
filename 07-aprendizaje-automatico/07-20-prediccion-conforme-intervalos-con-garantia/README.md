@@ -1,0 +1,17 @@
+# 7.20 Predicción conforme: intervalos con garantía
+
+Ámbito 7 · Aprendizaje Automático
+
+Alcance: Intercambiabilidad y cobertura marginal; método dividido y su demostración; puntuaciones para regresión y clasificación; regresión cuantílica conforme; versiones Jackknife+ y por grupos; cobertura condicional; datos temporales y cambio de distribución; uso para derivar casos a revisión.
+
+| Archivo | Estado |
+|---|---|
+| [`practica.ipynb`](practica.ipynb) | Plantilla; se reemplaza por el proyecto resuelto que crea la plataforma (pestaña Repositorio) |
+| `informe-notebooklm.md` | Por subir |
+| `07-20-prediccion-conforme-intervalos-con-garantia.html` | Por subir: teoría interactiva con el título del tema |
+| `infografia-notebooklm.png` | Por subir |
+| `leccion-claude.md` | Por subir: lección revisada por Claude |
+| `infografia-claude.png` | Por subir |
+| `resumen-claude.md` | Por subir |
+| `linkedin.html` | Por subir: documento completo del post de LinkedIn |
+| `graficos/` | Gráficos exportados desde la plataforma |

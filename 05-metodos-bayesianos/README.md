@@ -13,3 +13,8 @@ Cuaderno de NotebookLM: `05_Métodos Bayesianos` · 17 fuentes ([lista](fuentes.
 | 5.7 Regresión bayesiana | [`05-07-regresion-bayesiana`](05-07-regresion-bayesiana/) | [practica.ipynb](05-07-regresion-bayesiana/practica.ipynb) |
 | 5.8 Procesos gaussianos | [`05-08-procesos-gaussianos`](05-08-procesos-gaussianos/) | [practica.ipynb](05-08-procesos-gaussianos/practica.ipynb) |
 | 5.9 Optimización bayesiana | [`05-09-optimizacion-bayesiana`](05-09-optimizacion-bayesiana/) | [practica.ipynb](05-09-optimizacion-bayesiana/practica.ipynb) |
+| 5.10 Verificación y comparación de modelos bayesianos | [`05-10-verificacion-y-comparacion-de-modelos-bayesianos`](05-10-verificacion-y-comparacion-de-modelos-bayesianos/) | [practica.ipynb](05-10-verificacion-y-comparacion-de-modelos-bayesianos/practica.ipynb) |
+| 5.11 Modelos de mezcla y algoritmo EM | [`05-11-modelos-de-mezcla-y-algoritmo-em`](05-11-modelos-de-mezcla-y-algoritmo-em/) | [practica.ipynb](05-11-modelos-de-mezcla-y-algoritmo-em/practica.ipynb) |
+| 5.12 Redes bayesianas y modelos gráficos | [`05-12-redes-bayesianas-y-modelos-graficos`](05-12-redes-bayesianas-y-modelos-graficos/) | [practica.ipynb](05-12-redes-bayesianas-y-modelos-graficos/practica.ipynb) |
+| 5.13 Filtros de Kalman y de partículas | [`05-13-filtros-de-kalman-y-de-particulas`](05-13-filtros-de-kalman-y-de-particulas/) | [practica.ipynb](05-13-filtros-de-kalman-y-de-particulas/practica.ipynb) |
+| 5.14 Decisión bayesiana y bandits | [`05-14-decision-bayesiana-y-bandits`](05-14-decision-bayesiana-y-bandits/) | [practica.ipynb](05-14-decision-bayesiana-y-bandits/practica.ipynb) |
