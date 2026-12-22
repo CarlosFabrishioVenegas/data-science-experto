@@ -1,9 +1,10 @@
 # Plataforma de estudio
 
-`index.html` es la plataforma Data Science Experto en un solo archivo. El chat, los gráficos, la práctica y el guardado en la cuenta funcionan al abrirla como artefacto en claude.ai.
+`index.html` es la plataforma Data Science Experto en un solo archivo. El chat, los gráficos, la práctica y el guardado en la cuenta funcionan al abrirla como artefacto en claude.ai. Esta copia no lleva los enlaces de los cuadernos de NotebookLM, porque el repositorio es público: aquí «Abrir cuaderno» va a la página principal de NotebookLM. La versión con los enlaces es la del artefacto.
 
 ## Cambios
 
+- v51.1 · La lista de Credit Risk queda con sus 34 lecciones escritas y comprobadas (las 15 que faltaban: valores faltantes, fuga de datos, Bayes, GLM, selección de variables, desbalance, gradient boosting, métricas, calibración, SHAP, estacionariedad, variables exógenas, cadenas de Markov, monitoreo y gobierno de modelos). Los nombres de archivo largos ya no ensanchan la pantalla en el celular y la primera línea de los bloques de código queda alineada con las demás. La copia de este repositorio deja de llevar los enlaces de los cuadernos.
 - v51 · Malla a nivel experto: 67 temas nuevos en los 14 ámbitos (211 en total), agregados al final de cada uno para que los números que ya existían no cambien. Además:
   - Cada tema tiene su ficha: qué cubre, tres cosas que se deben poder hacer al terminar, una práctica y el error típico. Un tema sin lección abre con ella y con el botón para escribirla; con lección, queda plegada arriba. La lección, la práctica y los prompts de NotebookLM se piden con esa ficha, y las lecciones suman una sección de práctica guiada. Los temas que nazcan al reindexar también la traen. La malla completa está en `guia/malla-completa.md`.
   - Lecciones escritas y comprobadas (el código de cada una se ejecutó y las cifras del texto salen de él) para la lista de Credit Risk.
