@@ -162,7 +162,7 @@ for q, c in [("supone datos independientes", 1), ("corregida por autocorrelació
 ## En minería y cemento
 
 - **Molinos, fajas, bombas:** potencia, presión, temperatura. Empieza con las tres reglas del ejemplo antes de comprar nada.
-- **Relaves y taludes.** Aquí el retraso puede costar vidas. El umbral lo fija el ingeniero responsable con criterios de seguridad, y el modelo avisa **además**, nunca en reemplazo (temas 12.20 y 12.28).
+- **Relaves y taludes.** Aquí el retraso puede costar vidas. El umbral lo fija el ingeniero responsable con criterios de seguridad, y el modelo avisa **además**, nunca en reemplazo (temas 12.28 y 12.29).
 - **Sensores.** Muchas alarmas son el instrumento y no el proceso. Una regla de «no se mueve» y otra de «salto imposible» limpian el resto.
 - **Antes del mantenimiento predictivo.** Cuando no hay fallas etiquetadas, este es el camino (tema 12.1).
 
