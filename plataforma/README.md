@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v49 · Vuelve el diseño anterior: Inicio, nueve pestañas y práctica simple. De la v47 y la v48 quedan las rutas (como tarjetas en Inicio), los temas de riesgo de crédito, el guardado corregido, la búsqueda en el contenido y la copia de seguridad al final de Ajustes. Los temas de banca llevan un ícono de banco en cada ámbito. Se retiran la pantalla «Hoy», el repaso y la comprobación para marcar un tema como estudiado.
 - v48 · Riesgo de crédito: diez temas nuevos repartidos en los ámbitos 03, 04, 06, 07, 09, 10 y 13 (definición de default y cosechas, WoE e IV, inferencia de rechazados, scorecard, LGD y EAD, supervivencia, PD PIT y TTC, NIIF 9, capital de Vasicek y validación), cada uno con su alcance y las fuentes que conviene agregar a su cuaderno. Ruta «Riesgo de crédito» de 29 temas. Sus lecciones entran a la cola de «Continuar la actualización».
 - v47 · Corrige una falla de guardado: los chats, los días de estudio, los gráficos, las casillas de archivos y los temas agregados a mano se veían en pantalla, pero no llegaban a la cuenta, porque los datos en uso compartían memoria con la copia con la que se decide qué guardar. Los chats y gráficos se guardan ahora en la colección `campos`. Además:
   - «Hoy» reemplaza al inicio: plan de 15, 25 o 45 minutos con repaso, tema del día, alternativas y pendientes.
