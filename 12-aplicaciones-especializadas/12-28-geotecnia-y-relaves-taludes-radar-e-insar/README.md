@@ -10,7 +10,7 @@ Alcance: Factor de seguridad y probabilidad de falla; cohesión, fricción y pre
 | `informe-notebooklm.md` | Por subir |
 | `12-28-geotecnia-y-relaves-taludes-radar-e-insar.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |
-| `leccion-claude.md` | Por subir: lección revisada por Claude |
+| [`leccion-claude.md`](leccion-claude.md) | Lección revisada por Claude · subido el 2026-12-22 |
 | `infografia-claude.png` | Por subir |
 | `resumen-claude.md` | Por subir |
 | `linkedin.html` | Por subir: documento completo del post de LinkedIn |
