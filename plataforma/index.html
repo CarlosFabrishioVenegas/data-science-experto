@@ -429,7 +429,8 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const words=s=>(s.trim().match(/\S+/g)||[]).length;
 const SUP={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","n":"ⁿ","T":"ᵀ","i":"ⁱ","k":"ᵏ","m":"ᵐ","p":"ᵖ","d":"ᵈ","-":"⁻","+":"⁺","=":"⁼"},SUB={"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉","i":"ᵢ","j":"ⱼ","k":"ₖ","n":"ₙ","m":"ₘ","t":"ₜ","p":"ₚ","-":"₋","+":"₊","=":"₌"};
 const GRK={alpha:"α",beta:"β",gamma:"γ",delta:"δ",epsilon:"ε",varepsilon:"ε",theta:"θ",lambda:"λ",mu:"μ",sigma:"σ",tau:"τ",phi:"φ",varphi:"φ",pi:"π",rho:"ρ",omega:"ω",eta:"η",xi:"ξ",kappa:"κ",chi:"χ",psi:"ψ",Sigma:"Σ",Delta:"Δ",Lambda:"Λ",Omega:"Ω",Phi:"Φ",Gamma:"Γ",Theta:"Θ",Pi:"Π",sum:"Σ",prod:"Π",in:"∈",notin:"∉",cdot:"·",times:"×",leq:"≤",le:"≤",geq:"≥",ge:"≥",neq:"≠",ne:"≠",approx:"≈",infty:"∞",to:"→",rightarrow:"→",Rightarrow:"⇒",leftarrow:"←",iff:"⇔",partial:"∂",nabla:"∇",forall:"∀",exists:"∃",subset:"⊂",subseteq:"⊆",cup:"∪",cap:"∩",pm:"±",top:"ᵀ",ldots:"…",cdots:"⋯",dots:"…",perp:"⊥",sim:"∼",propto:"∝",int:"∫",langle:"⟨",rangle:"⟩",mid:"|",quad:" ",qquad:"  ",lVert:"‖",rVert:"‖",Vert:"‖",emptyset:"∅",circ:"∘",otimes:"⊗",oplus:"⊕"};
-function unlatex(s){if(!/\\[a-zA-Z]|\$|[\^_]\{/.test(s))return s;let o=s.replace(/\^\s*\\top\b/g,"ᵀ"),i=0;
+function unlatex(s){if(/US\$/.test(s))return unlatex(s.replace(/US\$/g,"US\uE000")).replace(/\uE000/g,"$");
+  if(!/\\[a-zA-Z]|\$|[\^_]\{/.test(s))return s;let o=s.replace(/\^\s*\\top\b/g,"ᵀ"),i=0;
   const sc=(t,M)=>[...t].every(c=>M[c])?[...t].map(c=>M[c]).join(""):null;
   while(i++<4){const b=o;o=o.replace(/\\(?:mathbb|Bbb)\{([A-Z])\}/g,(m,c)=>({R:"ℝ",N:"ℕ",Z:"ℤ",Q:"ℚ",C:"ℂ",E:"𝔼",P:"ℙ"}[c]||c))
    .replace(/\\(?:mathbf|boldsymbol|mathrm|mathit|text|textbf|operatorname|mathcal|bm)\{([^{}]*)\}/g,"$1").replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,(m,a,b)=>(a.length>1?"("+a+")":a)+"/"+(b.length>1?"("+b+")":b))
@@ -442,9 +443,9 @@ function nbFormat(s){s=String(s||"").replace(/\r/g,"");if(/^\s*#{1,3}\s/m.test(s
     if(first){first=false;if(x.length<140&&!/[.;]$/.test(x))return "# "+x}
     if(/^(\d+(\.\d+)*\.?|[IVX]+\.)\s+\S/.test(x)&&x.length<100&&!/[.;,]$/.test(x))return (/^\d+\.\d+/.test(x)?"### ":"## ")+x;
     return l}).join("\n")}
-function md(src){src=String(src||"").split(/(```[\s\S]*?(?:```|$))/).map((s,i)=>i%2?s:s.split(/(`[^`\n]*`)/).map((x,j)=>j%2?x:unlatex(x)).join("")).join("");
+function md(src){src=String(src||"").split(/(```[\s\S]*?(?:```|$))/).map((s,i)=>i%2?s:s.split(/(`[^`\n]*`|\]\(https?:\/\/[^\s]+\))/).map((x,j)=>j%2?x:unlatex(x)).join("")).join("");
   const KM={"vacío del cuaderno":"vac","corregido":"acl","aclaración":"acl","conocimiento de claude":"cc","verificar":"ver","tu observación aquí":"obs"};
-  const inl=s0=>{const K=[],s=s0.replace(/`([^`]+)`/g,(m,c)=>"\u0001"+(K.push(c)-1)+"\u0002");return s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>").replace(/\[(vacío del cuaderno|corregido|aclaración|conocimiento de Claude|verificar|tu observación aquí)((?::|\s)[^\]]*)?\]/gi,(m,k,r)=>{const c=KM[k.toLowerCase()];return c==="acl"?'<span class="mk mk-acl">'+(r||"").replace(/^[:\s]+/,"")+'</span>':'<span class="mk mk-'+c+'">'+m.slice(1,-1)+'</span>'}).replace(/\u0001(\d+)\u0002/g,(m,i)=>"<code>"+K[i]+"</code>")};
+  const inl=s0=>{const K=[],U=[],s=s0.replace(/`([^`]+)`/g,(m,c)=>"\u0001"+(K.push(c)-1)+"\u0002").replace(/\[([^\[\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g,(m,t,u)=>"\u0003"+(U.push('<a href="'+u+'" rel="noopener">'+t+"</a>")-1)+"\u0004");return s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>").replace(/\[(vacío del cuaderno|corregido|aclaración|conocimiento de Claude|verificar|tu observación aquí)((?::|\s)[^\]]*)?\]/gi,(m,k,r)=>{const c=KM[k.toLowerCase()];return c==="acl"?'<span class="mk mk-acl">'+(r||"").replace(/^[:\s]+/,"")+'</span>':'<span class="mk mk-'+c+'">'+m.slice(1,-1)+'</span>'}).replace(/\u0003(\d+)\u0004/g,(m,i)=>U[i]).replace(/\u0001(\d+)\u0002/g,(m,i)=>"<code>"+K[i]+"</code>")};
   let out="",list=null,code=false,para=[];
   const fp=()=>{if(para.length){out+="<p>"+inl(para.join(" "))+"</p>";para=[]}};
   const cl=()=>{if(list){out+="</"+list+">";list=null}};
