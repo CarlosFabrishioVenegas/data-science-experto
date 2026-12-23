@@ -21,3 +21,4 @@ Cuaderno de NotebookLM: `13_Ingeniería de Software y MLOps` · 10 fuentes ([lis
 | 13.15 Diseño de sistemas de ML | [`13-15-diseno-de-sistemas-de-ml`](13-15-diseno-de-sistemas-de-ml/) | [practica.ipynb](13-15-diseno-de-sistemas-de-ml/practica.ipynb) |
 | 13.16 Privacidad y seguridad de datos en ML | [`13-16-privacidad-y-seguridad-de-datos-en-ml`](13-16-privacidad-y-seguridad-de-datos-en-ml/) | [practica.ipynb](13-16-privacidad-y-seguridad-de-datos-en-ml/practica.ipynb) |
 | 13.17 Réplica independiente y modelo retador | [`13-17-replica-independiente-y-modelo-retador`](13-17-replica-independiente-y-modelo-retador/) | [practica.ipynb](13-17-replica-independiente-y-modelo-retador/practica.ipynb) |
+| 13.18 De SAS a Python: leer y migrar código de riesgo | [`13-18-de-sas-a-python-leer-y-migrar-codigo-de-riesgo`](13-18-de-sas-a-python-leer-y-migrar-codigo-de-riesgo/) | [practica.ipynb](13-18-de-sas-a-python-leer-y-migrar-codigo-de-riesgo/practica.ipynb) |
