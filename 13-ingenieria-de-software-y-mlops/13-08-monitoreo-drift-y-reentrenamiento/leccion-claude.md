@@ -170,7 +170,7 @@ for n in (200, 1000, 5000):
 - **Informe mensual de una página:** estado (verde, ámbar, rojo) por capa, qué cambió, causa probable, acción, responsable y fecha.
 - **Segmentos.** El total puede estar bien y un canal nuevo muy mal.
 - **Eventos externos.** Reprogramaciones masivas o retiros de fondos alteran la mora observada sin cambiar el riesgo. Márcalos.
-- **Norma.** El seguimiento de modelos forma parte de la gestión de riesgos de modelo [verificar lo que exige el reglamento vigente de la SBS a tu entidad].
+- **Norma.** El [reglamento de la SBS](https://busquedas.elperuano.pe/dispositivo/NL/2141173-1) (Resolución N.° 00053-2023) pide seguimiento con umbrales y alertas, y un informe al menos anual (art. 21 y 22) [verificar el texto vigente].
 - **Trazabilidad.** Cada recalibración es una versión nueva, con aprobación y fecha.
 
 ## Errores comunes

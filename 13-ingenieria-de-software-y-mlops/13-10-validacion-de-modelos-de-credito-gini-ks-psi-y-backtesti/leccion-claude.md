@@ -151,7 +151,7 @@ Un modelo que predice la resistencia a 28 días se valida con las mismas tres pr
 ## En banca
 
 - **Backtesting de LGD y EAD.** Compara por segmento lo estimado y lo realizado. Para LGD, espera a que los casos cierren o usa curvas parciales.
-- **Gobierno.** La validación es independiente del desarrollo. En Perú, la gestión de riesgos de modelo tiene reglamento propio de la SBS (Resolución N.° 00053-2023 y sus modificaciones) [verificar la versión vigente y qué exige según el tipo de entidad].
+- **Gobierno.** La validación es independiente del desarrollo. En Perú lo fija el [Reglamento de Gestión de Riesgos de Modelo](https://busquedas.elperuano.pe/dispositivo/NL/2141173-1) (Resolución SBS N.° 00053-2023). Pide validación al inicio y periódica, con análisis de sensibilidad, comparación con un modelo de referencia y backtesting, y réplica completa en las categorías más altas (art. 20). Para riesgo de crédito rige desde el 30 de junio de 2024 en los niveles más altos y desde el 31 de mayo de 2025 en los demás, según la [Resolución N.° 03884-2024](https://intranet2.sbs.gob.pe/dv_int_cn/2452/v1.0/Adjuntos/3884-2024.R.pdf) [verificar el texto vigente].
 - **Frecuencia.** Seguimiento trimestral o mensual de PSI y Gini; validación completa anual o según criticidad.
 - **El informe.** Una página de dictamen, una de hallazgos y el detalle en anexos. Quien decide lee la primera.
 

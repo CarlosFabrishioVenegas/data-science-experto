@@ -3432,7 +3432,7 @@
 
 ### [13.9 Gobierno y riesgo de modelos](../13-ingenieria-de-software-y-mlops/13-09-gobierno-y-riesgo-de-modelos/)
 
-**Cubre:** Ciclo de vida y tres líneas de defensa; inventario y criticidad; documentación y supuestos; validación independiente, hallazgos y planes; aprobación y uso; modelos de terceros y de IA; explicabilidad y equidad; Resolución SBS N.° 00053-2023 y sus modificaciones, SR 11-7 y Basilea [verificar versión vigente].
+**Cubre:** Ciclo de vida y tres líneas de defensa; inventario y criticidad; documentación y supuestos; validación independiente, hallazgos y planes; aprobación y uso; modelos de terceros y de IA; explicabilidad y equidad; Resolución SBS N.° 00053-2023 y sus modificaciones, SR 26-2 (reemplazó a SR 11-7 en 2026) y Basilea [verificar versión vigente].
 
 **Al terminar:**
 
@@ -3586,7 +3586,7 @@
 
 **Antes conviene:** 13.10 Validación de modelos de crédito: Gini, KS, PSI y backtesting; 13.9 Gobierno y riesgo de modelos; 13.2 Código limpio, pruebas y empaquetado.
 
-**Lecturas:** SR 11-7, Guidance on Model Risk Management; Siddiqi, Intelligent Credit Scoring.
+**Lecturas:** Reglamento de Gestión de Riesgos de Modelo, Resolución SBS N.° 00053-2023; SR 26-2 de la Reserva Federal (2026), que reemplazó a SR 11-7; Siddiqi, Intelligent Credit Scoring.
 
 ## 14 Agentes de IA
 

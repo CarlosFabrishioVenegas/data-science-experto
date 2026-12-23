@@ -10,7 +10,7 @@ Alcance: Discriminación: AUC, Gini, KS y su intervalo de confianza. Calibració
 | `informe-notebooklm.md` | Por subir |
 | `13-10-validacion-de-modelos-de-credito-gini-ks-psi-y-backtesti.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |
-| [`leccion-claude.md`](leccion-claude.md) | Lección revisada por Claude · subido el 2026-12-21 |
+| [`leccion-claude.md`](leccion-claude.md) | Lección revisada por Claude · subido el 2026-12-22 |
 | `infografia-claude.png` | Por subir |
 | `resumen-claude.md` | Por subir |
 | `linkedin.html` | Por subir: documento completo del post de LinkedIn |

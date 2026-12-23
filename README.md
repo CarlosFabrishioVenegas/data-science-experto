@@ -26,6 +26,8 @@ El orden y los nombres siguen los 14 cuadernos de NotebookLM.
 
 La [malla completa](guia/malla-completa.md) reúne los 233 temas con su alcance, lo que se debe poder hacer al terminar, una práctica y el error más común.
 
+[Las cuatro especializaciones](guia/especializaciones.md) dan el orden de estudio de Agentes, Risk Analytics, Minería y cemento, y Validación de modelos de riesgo, con enlace a cada lección.
+
 [Ciencia de datos en minería y cemento](guia/mineria-y-cemento.md) resume qué se ha hecho en la industria, con la fuente de cada caso, y qué estudiar para trabajar en eso.
 
 | N.º | Ámbito | Temas | Fuentes en NotebookLM |

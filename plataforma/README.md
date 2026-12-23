@@ -4,6 +4,7 @@
 
 ## Cambios
 
+- v53.1 · Las cuatro especializaciones quedan con todas sus lecciones escritas (101 temas distintos, enlazados en `guia/especializaciones.md`): 25 nuevas de validación de modelos y de agentes, y tres de Risk Analytics (3.9, 7.1 y 10.8) completadas con segunda parte, práctica y preguntas. Los temas de gobierno de modelos citan los artículos del reglamento de la SBS y la guía SR 26-2, que en 2026 reemplazó a SR 11-7.
 - v53 · Quedan cuatro especializaciones: Agentes, Risk Analytics (antes Credit Risk), Minería y cemento, y Validación de modelos de riesgo. Se retiran Mercado y ALM y MLOps y nube; sus temas siguen en sus ámbitos.
 - v52.1 · Minería y cemento queda con sus 41 lecciones escritas y comprobadas: 40 nuevas, cada una con un ejemplo resuelto a mano, código que se ejecutó, casos con su fuente cuando los hay, práctica y preguntas de entrevista. En las lecciones, las fuentes se ven como enlaces y «US$» conserva su signo.
 - v52 · Cuatro especializaciones nuevas: Minería y cemento (41 temas), Validación de modelos (27), Mercado y ALM (19) y MLOps y nube (20). Se crearon 22 temas (233 en total). Minería y cemento nace de una investigación con 47 casos y estudios con su fuente, que se lee en la plataforma y en `guia/mineria-y-cemento.md`. Los temas propios de ese sector llevan un icono, muestran sus casos reales y Claude los usa al escribir la lección. En el celular las especializaciones se recorren de lado.

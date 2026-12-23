@@ -28,7 +28,17 @@ El gobierno parece papeleo hasta el día en que alguien pregunta por qué se rec
 
 **Criticidad:** nivel de exigencia según impacto y complejidad.
 
-**Referencias:** SR 11-7 de la Reserva Federal (2011), principios del Comité de Basilea y, en Perú, el Reglamento de Gestión de Riesgos de Modelo de la SBS, Resolución N.° 00053-2023 y sus modificaciones [verificar versión, alcance y plazos vigentes].
+**La norma peruana:** el [Reglamento de Gestión de Riesgos de Modelo](https://busquedas.elperuano.pe/dispositivo/NL/2141173-1) de la SBS, Resolución N.° 00053-2023. En corto:
+
+- Inventario actualizado (art. 5) y categorías por materialidad, uso y complejidad (art. 6).
+- Quien valida es independiente de quien desarrolla, usa e implementa (art. 12.3).
+- Cambiar variables, supuestos o parámetros es una modificación y vuelve a aprobación (art. 17).
+- Validación al inicio y periódica, con réplica completa en las categorías más altas (art. 20).
+- Seguimiento con umbrales y alertas, e informe al menos anual (art. 21 y 22).
+
+Los plazos se ajustaron con la [Resolución N.° 03884-2024](https://intranet2.sbs.gob.pe/dv_int_cn/2452/v1.0/Adjuntos/3884-2024.R.pdf): crédito rige desde el 30 de junio de 2024 en los niveles más altos y desde el 31 de mayo de 2025 en los demás [verificar el texto vigente].
+
+**Afuera:** en Estados Unidos, la guía [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm) de abril de 2026 reemplazó a la conocida SR 11-7 de 2011. Mantiene el enfoque por riesgo y deja fuera de su alcance a la IA generativa y a los agentes. A eso se suman los principios del Comité de Basilea.
 
 ## Desarrollo paso a paso
 
@@ -143,6 +153,7 @@ Los modelos que mueven setpoints, estiman reservas o deciden mantenimiento tambi
 
 - **Validaciones periódicas.** Arranca por qué cambió desde la última: datos, uso, desempeño, hallazgos cerrados y supuestos que ya no valen. No repitas el informe anterior con otra fecha.
 - **Automatización.** Controles de datos, réplica de métricas y cuadros se pueden generar con código o agentes. El juicio, la severidad y la firma son de una persona. Registra qué hizo cada uno.
+- **Modelos de IA.** El reglamento les pide, además, atender su interpretabilidad, sus hiperparámetros y la validación cruzada (art. 16.2).
 - **Datos personales.** La Ley 29733 y su reglamento (D.S. 016-2024-JUS) alcanzan a los modelos que usan datos de personas [verificar obligaciones].
 - **Relación con el negocio.** Un validador que solo dice «no» termina siendo evitado. Uno que dice «sí, hasta aquí y con esto» cambia las decisiones.
 
@@ -181,7 +192,7 @@ Quedó bien si alguien que no te conoce puede decidir si usarlo, y si al menos u
 
 - *282 - Introducing MLOps (2020) - Mark Treveil et al.*: por su título, para gobierno y ciclo de vida.
 - *217 - Weapons of Math Destruction (2016) - Cathy O'Neil*: por su título, para el daño que causan modelos sin control.
-- Conviene agregar SR 11-7 (*Guidance on Model Risk Management*) y el reglamento vigente de la SBS.
+- Conviene agregar: el [reglamento de la SBS](https://busquedas.elperuano.pe/dispositivo/NL/2141173-1) y la guía [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm) con su anexo.
 
 ## Comprueba que lo entendiste
 
