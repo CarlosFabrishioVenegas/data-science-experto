@@ -10,7 +10,7 @@ Alcance: De un piloto a decenas de plantas; un modelo por planta, uno para todas
 | `informe-notebooklm.md` | Por subir |
 | `13-20-escalar-un-modelo-a-muchas-plantas-y-equipos.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |
-| `leccion-claude.md` | Por subir: lección revisada por Claude |
+| [`leccion-claude.md`](leccion-claude.md) | Lección revisada por Claude · subido el 2026-12-23 |
 | `infografia-claude.png` | Por subir |
 | `resumen-claude.md` | Por subir |
 | `linkedin.html` | Por subir: documento completo del post de LinkedIn |

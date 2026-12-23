@@ -1,6 +1,6 @@
 # Las cuatro especializaciones
 
-Cuatro listas de estudio armadas con temas de los 14 ámbitos. Son 137 temas distintos, porque varios sirven en más de una lista. 125 tienen lección: teoría, ejemplo resuelto a mano, código que se ejecutó, práctica y preguntas de entrevista. La de RAG (14.2) está en la plataforma; en su carpeta va el notebook resuelto. Los números de los ejemplos son simulados, salvo cuando se cita una fuente.
+Cuatro listas de estudio armadas con temas de los 14 ámbitos. Son 137 temas distintos, porque varios sirven en más de una lista. 130 tienen lección: teoría, ejemplo resuelto a mano, código que se ejecutó, práctica y preguntas de entrevista. La de RAG (14.2) está en la plataforma; en su carpeta va el notebook resuelto. Los números de los ejemplos son simulados, salvo cuando se cita una fuente.
 
 ## Índice
 
@@ -156,7 +156,7 @@ Qué se ha hecho en la industria está en [minería y cemento](mineria-y-cemento
 
 - [6.17 Datos de planta: historiador, laboratorio y mantenimiento](../06-ciencia-de-datos-y-preprocesamiento/06-17-datos-de-planta-historiador-laboratorio-y-mantenimiento/leccion-claude.md). Juntar historiador, laboratorio y mantenimiento en una tabla confiable.
 - [6.13 SQL para análisis: ventanas, CTE y rendimiento](../06-ciencia-de-datos-y-preprocesamiento/06-13-sql-para-analisis-ventanas-cte-y-rendimiento/leccion-claude.md). Sacar turnos, tonelajes y paradas de la base sin pedir ayuda.
-- [13.19 Datos industriales en tiempo real: OPC UA, MQTT y borde](../13-ingenieria-de-software-y-mlops/13-19-datos-industriales-en-tiempo-real-opc-ua-mqtt-y-borde/). Del sensor a la nube sin perder ni duplicar datos.
+- [13.19 Datos industriales en tiempo real: OPC UA, MQTT y borde](../13-ingenieria-de-software-y-mlops/13-19-datos-industriales-en-tiempo-real-opc-ua-mqtt-y-borde/leccion-claude.md). Del sensor a la nube sin perder ni duplicar datos.
 - [12.17 Muestreo de minerales y QA/QC: Gy y variograma](../12-aplicaciones-especializadas/12-17-muestreo-de-minerales-y-qa-qc-gy-y-variograma/leccion-claude.md). Saber cuánto del error viene de la muestra y no del proceso.
 - [12.21 Balance metalúrgico y reconciliación de datos](../12-aplicaciones-especializadas/12-21-balance-metalurgico-y-reconciliacion-de-datos/leccion-claude.md). Cerrar el balance de metal y hallar el medidor con sesgo.
 - [12.3 Control estadístico de procesos](../12-aplicaciones-especializadas/12-03-control-estadistico-de-procesos/leccion-claude.md). Separar el ruido de un cambio real en la planta.
@@ -166,7 +166,7 @@ Qué se ha hecho en la industria está en [minería y cemento](mineria-y-cemento
 - [11.10 Power BI: modelo estrella, relaciones y Power Query](../11-visualizacion-de-datos-y-storytelling/11-10-power-bi-modelo-estrella-relaciones-y-power-query/). Un modelo de datos que responde por equipo, turno y material.
 - [11.11 DAX: contexto de fila, de filtro y medidas](../11-visualizacion-de-datos-y-storytelling/11-11-dax-contexto-de-fila-de-filtro-y-medidas/). Medidas de disponibilidad, ley ponderada y acumulado del mes.
 - [12.39 Centro integrado: tiempos, OEE y control por intervalos](../12-aplicaciones-especializadas/12-39-centro-integrado-tiempos-oee-y-control-por-intervalos/leccion-claude.md). Decidir a mitad del turno, cuando todavía se puede recuperar.
-- [12.40 Gestión de alarmas: avalanchas, ruido y secuencias](../12-aplicaciones-especializadas/12-40-gestion-de-alarmas-avalanchas-ruido-y-secuencias/). Que suene lo que exige una acción y calle lo demás.
+- [12.40 Gestión de alarmas: avalanchas, ruido y secuencias](../12-aplicaciones-especializadas/12-40-gestion-de-alarmas-avalanchas-ruido-y-secuencias/leccion-claude.md). Que suene lo que exige una acción y calle lo demás.
 
 **Etapa 3. Geología y plan de mina**
 
@@ -174,7 +174,7 @@ Qué se ha hecho en la industria está en [minería y cemento](mineria-y-cemento
 - [12.6 Geometalurgia y modelo de bloques](../12-aplicaciones-especializadas/12-06-geometalurgia-y-modelo-de-bloques/leccion-claude.md). Del sondaje al modelo de bloques: ley, dureza y recuperación.
 - [5.8 Procesos gaussianos](../05-metodos-bayesianos/05-08-procesos-gaussianos/leccion-claude.md). La base del kriging: estimar entre puntos con su incertidumbre.
 - [12.37 Simulación geoestadística y clasificación de recursos](../12-aplicaciones-especializadas/12-37-simulacion-geoestadistica-y-clasificacion-de-recursos/). Cien versiones del yacimiento para saber cuánto riesgo hay.
-- [12.36 Control de leyes y reconciliación de la mina a la planta](../12-aplicaciones-especializadas/12-36-control-de-leyes-y-reconciliacion-de-la-mina-a-la-planta/). Mineral o desmonte: cuánto cuesta equivocarse y dónde nace el error.
+- [12.36 Control de leyes y reconciliación de la mina a la planta](../12-aplicaciones-especializadas/12-36-control-de-leyes-y-reconciliacion-de-la-mina-a-la-planta/leccion-claude.md). Mineral o desmonte: cuánto cuesta equivocarse y dónde nace el error.
 - [1.15 Programación lineal y entera](../01-matematicas-y-analisis/01-15-programacion-lineal-y-entera/leccion-claude.md). Escribir mezclas, turnos y secuencias como un problema con restricciones.
 - [12.18 Planeamiento de mina: tajo final, fases y secuencia](../12-aplicaciones-especializadas/12-18-planeamiento-de-mina-tajo-final-fases-y-secuencia/leccion-claude.md). Qué extraer, en qué orden y con cuánto riesgo.
 
@@ -225,7 +225,7 @@ Qué se ha hecho en la industria está en [minería y cemento](mineria-y-cemento
 - [12.1 Mantenimiento predictivo](../12-aplicaciones-especializadas/12-01-mantenimiento-predictivo/leccion-claude.md). Avisar la falla con tiempo para programar la parada.
 - [9.14 Análisis espectral y estacionalidad múltiple](../09-series-de-tiempo-y-forecasting/09-14-analisis-espectral-y-estacionalidad-multiple/leccion-claude.md). Leer una vibración en frecuencia.
 - [9.10 Detección de anomalías en series](../09-series-de-tiempo-y-forecasting/09-10-deteccion-de-anomalias-en-series/leccion-claude.md). Detectar comportamientos raros sin ejemplos de falla.
-- [12.44 Vida útil restante: degradación y cuándo intervenir](../12-aplicaciones-especializadas/12-44-vida-util-restante-degradacion-y-cuando-intervenir/). Cuánto le queda a la pieza y en qué parada cambiarla.
+- [12.44 Vida útil restante: degradación y cuándo intervenir](../12-aplicaciones-especializadas/12-44-vida-util-restante-degradacion-y-cuando-intervenir/leccion-claude.md). Cuánto le queda a la pieza y en qué parada cambiarla.
 - [12.9 Confiabilidad: Weibull, MTBF y análisis RAM](../12-aplicaciones-especializadas/12-09-confiabilidad-weibull-mtbf-y-analisis-ram/leccion-claude.md). Weibull, disponibilidad y cuándo reemplazar.
 - [12.45 Causa raíz con datos: eventos y modos de falla](../12-aplicaciones-especializadas/12-45-causa-raiz-con-datos-eventos-y-modos-de-falla/leccion-claude.md). Encontrar la causa y demostrar que la corrección funcionó.
 - [12.46 Paradas de planta: ruta crítica, recursos y riesgo](../12-aplicaciones-especializadas/12-46-paradas-de-planta-ruta-critica-recursos-y-riesgo/). Prometer una fecha de término que se cumpla.
@@ -247,7 +247,7 @@ Qué se ha hecho en la industria está en [minería y cemento](mineria-y-cemento
 - [13.4 Seguimiento de experimentos](../13-ingenieria-de-software-y-mlops/13-04-seguimiento-de-experimentos/). Saber qué datos y qué parámetros dieron cada modelo.
 - [13.5 Despliegue de modelos: API y batch](../13-ingenieria-de-software-y-mlops/13-05-despliegue-de-modelos-api-y-batch/leccion-claude.md). Poner el modelo al servicio del operador.
 - [13.8 Monitoreo, drift y reentrenamiento](../13-ingenieria-de-software-y-mlops/13-08-monitoreo-drift-y-reentrenamiento/leccion-claude.md). Notar cuándo cambió el mineral o el sensor.
-- [13.20 Escalar un modelo a muchas plantas y equipos](../13-ingenieria-de-software-y-mlops/13-20-escalar-un-modelo-a-muchas-plantas-y-equipos/). Llevar el modelo de una planta a trece sin empezar de cero.
+- [13.20 Escalar un modelo a muchas plantas y equipos](../13-ingenieria-de-software-y-mlops/13-20-escalar-un-modelo-a-muchas-plantas-y-equipos/leccion-claude.md). Llevar el modelo de una planta a trece sin empezar de cero.
 - [14.2 RAG: recuperación y generación aumentada](../14-agentes-de-ia/14-02-rag-recuperacion-y-generacion-aumentada/). Preguntarle a los manuales, los reportes de turno y las órdenes de trabajo.
 - [14.8 Agentes en banca y en operaciones industriales](../14-agentes-de-ia/14-08-agentes-en-banca-y-en-operaciones-industriales/leccion-claude.md). Dónde ayuda un agente en mantenimiento y operación.
 

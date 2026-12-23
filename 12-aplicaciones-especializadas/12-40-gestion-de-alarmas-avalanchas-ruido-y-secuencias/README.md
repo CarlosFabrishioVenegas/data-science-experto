@@ -10,7 +10,7 @@ Alcance: Qué es y qué no es una alarma: acción, consecuencia y tiempo de resp
 | `informe-notebooklm.md` | Por subir |
 | `12-40-gestion-de-alarmas-avalanchas-ruido-y-secuencias.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |
-| `leccion-claude.md` | Por subir: lección revisada por Claude |
+| [`leccion-claude.md`](leccion-claude.md) | Lección revisada por Claude · subido el 2026-12-23 |
 | `infografia-claude.png` | Por subir |
 | `resumen-claude.md` | Por subir |
 | `linkedin.html` | Por subir: documento completo del post de LinkedIn |
