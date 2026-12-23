@@ -1,6 +1,6 @@
 # Malla completa
 
-247 temas en 14 ámbitos. De cada uno: qué cubre, qué se debe poder hacer al terminar, la práctica propuesta y el error más común de quien empieza. Es la misma ficha que usa la plataforma para escribir las lecciones y las preguntas. Los temas de minería y cemento, y algunos de crédito, traen además casos o normas con su fuente.
+261 temas en 14 ámbitos. De cada uno: qué cubre, qué se debe poder hacer al terminar, la práctica propuesta y el error más común de quien empieza. Es la misma ficha que usa la plataforma para escribir las lecciones y las preguntas. Los temas de minería y cemento, y algunos de crédito, traen además casos o normas con su fuente.
 
 ## Índice
 
@@ -15,8 +15,8 @@
 - [09 Series de Tiempo y Forecasting](#09-series-de-tiempo-y-forecasting) · 15 temas
 - [10 Cálculo Estocástico y Procesos](#10-cálculo-estocástico-y-procesos) · 23 temas
 - [11 Visualización de Datos y Storytelling](#11-visualización-de-datos-y-storytelling) · 11 temas
-- [12 Aplicaciones Especializadas](#12-aplicaciones-especializadas) · 35 temas
-- [13 Ingeniería de Software y MLOps](#13-ingeniería-de-software-y-mlops) · 18 temas
+- [12 Aplicaciones Especializadas](#12-aplicaciones-especializadas) · 47 temas
+- [13 Ingeniería de Software y MLOps](#13-ingeniería-de-software-y-mlops) · 20 temas
 - [14 Agentes de IA](#14-agentes-de-ia) · 17 temas
 
 ## 01 Matemáticas y Análisis
@@ -2649,7 +2649,7 @@
 
 **Error típico:** Mover solo la mora y dejar igual la LGD, el margen y el crecimiento.
 
-**Casos y normas:**
+**Casos reales:**
 
 - Desde diciembre de 2026, bancos, financieras y cajas deben evaluar cada año si su capital alcanza para los tres años siguientes en un escenario base, uno de estrés y uno de estrés severo. El primer informe se presenta en abril de 2027. Resolución SBS N.° 02387-2026. Lee el texto oficial antes de aplicarla. [Infobae, 30 de setiembre de 2026](https://www.infobae.com/peru/2026/09/30/sbs-exigira-a-bancos-cajas-y-financieras-demostrar-desde-2027-si-tienen-capital-suficiente-para-resistir-tres-anos-de-crisis/), nota de prensa.
 
@@ -2917,6 +2917,7 @@
 - En Bagdad (Arizona), Freeport ajustó el molino con recomendaciones de un modelo: 5 % más cobre en los meses siguientes y, en un trimestre, 10 % más tonelaje y 1 punto más de recuperación. Lo cuenta la consultora que hizo el proyecto. [McKinsey Quarterly](https://mckinsey.com/capabilities/mckinsey-digital/our-insights/freeport-mcmoran-turns-data-into-value), dato de la empresa o su proveedor.
 - Con datos de una mina de cobre de Chile, un modelo del molino SAG estimó 4,4 % más de producción al mejorar la fragmentación. Es una simulación, no una medición en planta. [Materials, 2023](https://doi.org/10.3390/ma16083220), artículo técnico.
 - Revisión sobre IA y electricidad en cemento: describe control predictivo en la mezcla de crudo y en la molienda, y gemelos de física y datos. [Sustainability, 2024](https://doi.org/10.3390/su16114798), revisión académica.
+- TITAN tiene optimizadores en tiempo real en más de 80 % de sus hornos y molinos. Informa entre 5 % y 15 % más producción y entre 5 % y 10 % menos energía por tonelada. [ONUDI, mayo de 2026, p. 26](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
 
 ### [12.5 Predicción de calidad de clínker y cemento](../12-aplicaciones-especializadas/12-05-prediccion-de-calidad-de-clinker-y-cemento/)
 
@@ -2936,6 +2937,7 @@
 
 - Cementos Pacasmayo estima la finura Blaine con un modelo que se aproxima en 95 %: el resultado llega en minutos y antes tomaba cerca de día y medio. [Revista Economía, noviembre de 2026](https://www.revistaeconomia.com/cementos-pacasmayo-multiplica-por-cinco-su-capacidad-de-prospeccion-comercial-con-inteligencia-artificial/), dato de la empresa o su proveedor.
 - Un estudio con cementos de varios productores examina hasta dónde se puede predecir el desempeño con los ensayos de rutina. [arXiv 2607.22512, 2026](https://arxiv.org/pdf/2607.22512), preprint, sin revisión de pares.
+- Cementos Molins predijo la resistencia en una planta de Barcelona y bajó casi 2 % la proporción de clínker. En sus hornos informa entre 2 % y 2,5 % menos consumo térmico y 4 % más producción. [ONUDI, mayo de 2026, p. 22 y 31](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
 
 ### [12.6 Geometalurgia y modelo de bloques](../12-aplicaciones-especializadas/12-06-geometalurgia-y-modelo-de-bloques/)
 
@@ -3341,6 +3343,7 @@
 - En Siggenthal (Suiza), Holcim usa un gemelo digital que combina física y datos, con explicaciones SHAP: entre 150 y 200 kJ menos por kg de clínker. [Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
 - En Els Monjos (España), sumar sensores virtuales al control del horno bajó 17 % la variación de la cal libre. [Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
 - Con cámaras visibles e infrarrojas para estimar el poder calorífico, el combustible alterno sin quemar bajó de 6 % a 3 %. [Ripik.AI, Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+- En un horno de 5 000 t/día en Wuhu (China), Conch informa 18,5 % menos variación de la cal libre y 1,5 % menos carbón después de ocho meses. [ONUDI, mayo de 2026, p. 32](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
 
 **Antes conviene:** 12.5 Predicción de calidad de clínker y cemento; 12.2 Soft sensors y calidad en línea; 12.24 Crudo de cemento: LSF, módulos y dosificación.
 
@@ -3389,6 +3392,7 @@
 - En Els Monjos (España), sumar sensores virtuales al control del horno bajó 17 % la variación de la cal libre. [Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
 - Un estudio diseñó un controlador predictivo para moler cemento en un molino de bolas, con un modelo obtenido de pruebas de escalón. Se hizo sobre un simulador industrial. [Scientific Reports, 2024](https://www.nature.com/articles/s41598-024-82708-w), artículo técnico.
 - En esa conferencia varios expositores advirtieron que un control basado solo en datos puede ser riesgoso, y que primero hay que estabilizar el proceso. [Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+- Cementos Argos informa 38 lazos automáticos en 6 plantas y 5 moliendas, con hasta 5 % menos clínker y hasta 6 % menos energía por tonelada. [ONUDI, mayo de 2026, p. 30](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
 
 **Antes conviene:** 12.3 Control estadístico de procesos; 12.4 Optimización de molienda y consumo energético; 1.10 Optimización convexa y condiciones KKT.
 
@@ -3408,12 +3412,13 @@
 
 **Error típico:** Reportar la fecha de falla sin su intervalo, o esperar a tener certeza para evacuar.
 
-**Casos reales:**
+**Casos y normas:**
 
 - Cerro Verde usa aprendizaje automático para estimar el potencial de deslizamiento de taludes dentro del tajo. [Minergy](https://minergy.pe/la-revolucion-silenciosa-como-la-inteligencia-artificial-esta-transformando-el-sector-minero-energetico-peruano/), nota de prensa.
 - El radar satelital sirve sobre todo para deformaciones lentas y progresivas, porque pasa pocas veces sobre el mismo punto. [Sebothoma, ISSMGE](https://www.issmge.org/uploads/publications/51/135/21._L_Sebothoma.pdf), artículo técnico.
 - Un equipo unió radar satelital, un modelo geomecánico y aprendizaje profundo para dar alerta temprana en un depósito de relaves. [Artículo en PubMed Central, 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13385925/), artículo técnico.
 - Revisión de monitoreo de relaves: 32 % de los estudios experimentales no cuantifica su incertidumbre. [Geomatics, 2026](https://www.mdpi.com/2673-7418/6/5/124), revisión académica.
+- La versión de 2026 del reglamento peruano de seguridad minera trae un anexo sobre monitoreo geotécnico de los depósitos de relaves. Es el anexo 43. Revisa el texto vigente. [D.S. N.° 024-2016-EM y modificatorias, Gobierno del Perú](https://cdn.www.gob.pe/uploads/document/file/6437172/5631689-rsso-reglamento-2026.pdf?v=1774646092), norma o proyecto de norma.
 
 **Antes conviene:** 2.8 Simulación Monte Carlo; 9.10 Detección de anomalías en series; 12.9 Confiabilidad: Weibull, MTBF y análisis RAM.
 
@@ -3558,6 +3563,261 @@
 **Antes conviene:** 6.10 Definición de default, ventanas y cosechas; 2.7 Cadenas de Markov; 13.8 Monitoreo, drift y reentrenamiento.
 
 **Lecturas:** Breeden, Reinventing Retail Lending Analytics; Siddiqi, Intelligent Credit Scoring.
+
+### [12.36 Control de leyes y reconciliación de la mina a la planta](../12-aplicaciones-especializadas/12-36-control-de-leyes-y-reconciliacion-de-la-mina-a-la-planta/)
+
+**Cubre:** Del modelo de recursos al polígono de minado: pozos de voladura, muestreo y ley de corte; error de clasificación, dilución y pérdida; valor de clasificar bien; desplazamiento por la voladura; sensores en pala y en faja, calibrados contra ensayos; factores F1, F2 y F3; reconciliar por mes y por zona; errores que se compensan; qué corregir primero.
+
+**Al terminar:**
+
+1. Calcular dilución, pérdida y valor de un polígono con la ley verdadera simulada.
+2. Medir cuánto vale una muestra mejor o un sensor en pala.
+3. Leer los factores F1, F2 y F3 y ubicar el error.
+
+**Práctica:** Clasificar en mineral y desmonte 40 bancos simulados con pozos de voladura y con sensor en pala, y armar la reconciliación de seis meses.
+
+**Error típico:** Celebrar que el factor del mes salió 1,00 cuando dos errores se cancelaron.
+
+**Casos reales:**
+
+- Un reporte de Mind the Bridge y BHP menciona a Buenaventura por usar IA en la estimación de recursos y a Antamina por optimizar procesos. [Actualidad Minera, 2025](https://actualidadminera.com/peru-acelera-adopcion-de-ia-en-mineria-y-gana-presencia-en-el-ecosistema-global-de-innovacion/), nota de prensa.
+
+**Antes conviene:** 12.17 Muestreo de minerales y QA/QC: Gy y variograma; 12.6 Geometalurgia y modelo de bloques; 12.21 Balance metalúrgico y reconciliación de datos.
+
+**Lecturas:** Rossi y Deutsch, Mineral Resource Estimation; Verly, Grade Control Classification of Ore and Waste (2005); Parker, Reconciliation Principles for the Mining Industry (2012).
+
+### [12.37 Simulación geoestadística y clasificación de recursos](../12-aplicaciones-especializadas/12-37-simulacion-geoestadistica-y-clasificacion-de-recursos/)
+
+**Cubre:** Por qué el kriging suaviza y qué error causa con una ley de corte; transformación a normal y variograma; simulación por descomposición y secuencial; verificar histograma y variograma; cambio de soporte; probabilidad de superar la ley de corte; riesgo por periodo; malla de sondajes y confianza; medidos, indicados e inferidos según JORC y NI 43-101.
+
+**Al terminar:**
+
+1. Simular cien versiones de un yacimiento que respeten datos y variograma.
+2. Comparar tonelaje y metal de kriging y simulación sobre una ley de corte.
+3. Decidir cuánto cerrar la malla para un error dado.
+
+**Práctica:** Simular 100 veces un banco con 40 sondajes, comparar con kriging y hallar la malla que da 15 % de error trimestral con 90 % de confianza.
+
+**Error típico:** Usar el mapa de kriging para contar toneladas sobre la ley de corte.
+
+**Antes conviene:** 5.8 Procesos gaussianos; 12.6 Geometalurgia y modelo de bloques; 2.8 Simulación Monte Carlo.
+
+**Lecturas:** Goovaerts, Geostatistics for Natural Resources Evaluation; Chilès y Delfiner, Geostatistics: Modeling Spatial Uncertainty; CRIRSCO, International Reporting Template.
+
+### [12.38 Minería subterránea: ventilación, ciclos y reingreso](../12-aplicaciones-especializadas/12-38-mineria-subterranea-ventilacion-ciclos-y-reingreso/)
+
+**Cubre:** Métodos y ciclo: perforar, volar, ventilar, limpiar, sostener y acarrear; cuello de botella por labor; demanda de aire por personas, equipos diésel y altitud según norma; velocidad mínima; dilución de gases y tiempo de reingreso; ventilación a demanda y ley cúbica del ventilador; ubicación de personas y equipos; radio y datos con cortes.
+
+**Al terminar:**
+
+1. Calcular el aire que exige una mina con la norma peruana.
+2. Estimar el tiempo de reingreso con lecturas de gas y su incertidumbre.
+3. Medir el ahorro de ventilar a demanda sin romper el mínimo.
+
+**Práctica:** Calcular el aire de una mina a 4 200 m con 12 labores, programar los ventiladores por hora y estimar cuándo se puede volver a entrar tras la voladura.
+
+**Error típico:** Bajar el aire por promedio y dejar una labor por debajo del mínimo legal.
+
+**Norma:**
+
+- El reglamento peruano pide al menos 3 m³/min de aire por persona hasta 1 500 m de altitud, 3 m³/min por cada HP diésel y una velocidad de 20 a 250 m/min en las labores de explotación. Sobre los 1 500 m la exigencia por persona sube. Revisa el texto vigente. [D.S. N.° 024-2016-EM, artículos 247, 248 y 254](https://lpderecho.pe/reglamento-de-seguridad-y-salud-ocupacional-en-mineria-ds-024-2016-em/), norma o proyecto de norma.
+
+**Antes conviene:** 12.10 Simulación de eventos discretos y gemelos digitales; 1.15 Programación lineal y entera; 12.29 Seguridad operacional: fatiga, EPP y proximidad.
+
+**Lecturas:** McPherson, Subsurface Ventilation Engineering; Hustrulid y Bullock, Underground Mining Methods; Reglamento de Seguridad y Salud Ocupacional en Minería, D.S. N.° 024-2016-EM y sus modificatorias.
+
+### [12.39 Centro integrado: tiempos, OEE y control por intervalos](../12-aplicaciones-especializadas/12-39-centro-integrado-tiempos-oee-y-control-por-intervalos/)
+
+**Cubre:** Modelo de tiempos: calendario, disponible, operativo y efectivo; disponibilidad, utilización y OEE; de los estados del equipo a las pérdidas; cascada del plan al real; cuello de botella; control cada dos o cuatro horas con pronóstico de cierre; desviación o ruido; reglas de decisión y escalamiento; qué se gana al juntar mina, planta y mantenimiento.
+
+**Al terminar:**
+
+1. Convertir un registro de estados en tiempos, OEE y toneladas perdidas.
+2. Pronosticar el cierre del turno con su intervalo desde la hora cuatro.
+3. Separar una desviación real del ruido y decidir quién actúa.
+
+**Práctica:** Con un mes simulado de cuatro equipos, armar la cascada del plan al real y medir cuánto se recupera si se decide a la mitad del turno.
+
+**Error típico:** Perseguir el equipo con peor OEE aunque no sea el cuello de botella.
+
+**Casos reales:**
+
+- Chinalco Perú dice que dirige desde Lima, con un centro integrado, toda la cadena de su mina Toromocho. [Desde Adentro, mayo de 2026](https://www.desdeadentro.pe/2026/05/mineria-digital-el-salto-hacia-la-operacion-integrada-y-autonoma/), dato de la empresa o su proveedor.
+- Quellaveco opera con camiones y perforadoras autónomos y un centro integrado de operaciones. [Energiminas, julio de 2026](https://digital.energiminas.com/edicion/128), nota de prensa.
+
+**Antes conviene:** 12.3 Control estadístico de procesos; 12.10 Simulación de eventos discretos y gemelos digitales; 12.7 Optimización de despacho y flota.
+
+**Lecturas:** Global Mining Guidelines Group, A Standardized Time Classification Framework for Mobile Equipment in Surface Mining; ISO 22400-2, indicadores para la gestión de la manufactura; Hopp y Spearman, Factory Physics.
+
+### [12.40 Gestión de alarmas: avalanchas, ruido y secuencias](../12-aplicaciones-especializadas/12-40-gestion-de-alarmas-avalanchas-ruido-y-secuencias/)
+
+**Cubre:** Qué es y qué no es una alarma: acción, consecuencia y tiempo de respuesta; registro de eventos; tasa por operador, avalanchas, alarmas que parpadean, permanentes y las diez peores; banda muerta y retardo; racionalización y prioridades; supresión por estado del equipo; secuencias que se repiten y primera causa; alarmas de un modelo junto a las del control.
+
+**Al terminar:**
+
+1. Calcular tasa, avalanchas y las diez peores desde un registro.
+2. Elegir banda muerta y retardo sin perder eventos reales.
+3. Encontrar secuencias que se repiten y su primer evento.
+
+**Práctica:** Auditar un mes de alarmas simuladas de un molino, bajar la carga a menos de seis por hora y demostrar que no se perdió ningún evento real.
+
+**Error típico:** Subir el límite de la alarma para que deje de sonar.
+
+**Casos reales:**
+
+- En esa conferencia varios expositores advirtieron que un control basado solo en datos puede ser riesgoso, y que primero hay que estabilizar el proceso. [Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+
+**Antes conviene:** 9.10 Detección de anomalías en series; 12.3 Control estadístico de procesos; 12.27 Control avanzado: del PID al control predictivo.
+
+**Lecturas:** ANSI/ISA-18.2, Management of Alarm Systems for the Process Industries; EEMUA 191, Alarm Systems: A Guide to Design, Management and Procurement; Hollifield y Habibi, The Alarm Management Handbook.
+
+### [12.41 Simular el circuito: molienda, ciclones y flotación](../12-aplicaciones-especializadas/12-41-simular-el-circuito-molienda-ciclones-y-flotacion/)
+
+**Cubre:** Distribución de tamaños y P80; balance poblacional: selección y fractura; tiempo de residencia; hidrociclón: curva de partición, d50 y cortocircuito; circuito cerrado y carga circulante; calibrar con un muestreo reconciliado; simular más tonelaje o mineral más duro; cinética de flotación por tamaño; simuladores comerciales: qué hacen por dentro y dónde fallan.
+
+**Al terminar:**
+
+1. Programar un molino de bolas en circuito cerrado con ciclones.
+2. Calibrar el modelo con un muestreo y medir su error en otro.
+3. Decir qué escenario se puede simular y cuál no.
+
+**Práctica:** Calibrar un circuito con un muestreo simulado, predecir P80 y carga circulante con 10 % más de tonelaje y comparar con la planta verdadera.
+
+**Error típico:** Calibrar todos los parámetros con un solo muestreo y creerle fuera de ese punto.
+
+**Casos reales:**
+
+- La revista del Instituto de Ingenieros de Minas del Perú revisó dos casos peruanos de gemelos digitales en plantas de minerales. Los retos que señala: unir la red de planta con la de oficina, la calidad del dato, la ciberseguridad y el cambio en la organización. [Revista Minería 586, julio de 2026](https://revistamineria.com.pe/mineria/586/61/), artículo técnico.
+- Revisión de gemelos digitales con IA en minería (2015 a 2025): la mayoría trata equipos, plantas y sistemas de operación. [Technologies, 2026](https://www.mdpi.com/2227-7080/14/5/269), revisión académica.
+
+**Antes conviene:** 12.4 Optimización de molienda y consumo energético; 12.21 Balance metalúrgico y reconciliación de datos; 12.22 Flotación: espuma, leyes y recuperación.
+
+**Lecturas:** Napier-Munn et al., Mineral Comminution Circuits: Their Operation and Optimisation; King, Modeling and Simulation of Mineral Processing Systems; Wills y Finch, Wills' Mineral Processing Technology.
+
+### [12.42 Recomendador de consignas: del modelo al operador](../12-aplicaciones-especializadas/12-42-recomendador-de-consignas-del-modelo-al-operador/)
+
+**Cubre:** Del pronóstico a la recomendación; historia en lazo cerrado: el modelo aprende al operador y no al proceso; perturbaciones medidas y pruebas de escalón; función objetivo en dólares por hora; límites, tasa de cambio y zona conocida; incertidumbre; códigos de razón; aceptar, rechazar y registrar; modo sombra, lazo abierto y lazo cerrado; medir el beneficio.
+
+**Al terminar:**
+
+1. Demostrar con datos que el signo aprendido está invertido y corregirlo.
+2. Optimizar dentro de límites y de la zona con datos.
+3. Medir aceptación y beneficio con encendido y apagado.
+
+**Práctica:** Aprender de un año simulado de un molino operado por personas, recomendar agua y velocidad, y medir el beneficio con 40 bloques al azar.
+
+**Error típico:** Optimizar un modelo entrenado con historia sin preguntar por qué se movió cada variable.
+
+**Casos reales:**
+
+- TITAN tiene optimizadores en tiempo real en más de 80 % de sus hornos y molinos. Informa entre 5 % y 15 % más producción y entre 5 % y 10 % menos energía por tonelada. [ONUDI, mayo de 2026, p. 26](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
+- En Bagdad (Arizona), Freeport ajustó el molino con recomendaciones de un modelo: 5 % más cobre en los meses siguientes y, en un trimestre, 10 % más tonelaje y 1 punto más de recuperación. Lo cuenta la consultora que hizo el proyecto. [McKinsey Quarterly](https://mckinsey.com/capabilities/mckinsey-digital/our-insights/freeport-mcmoran-turns-data-into-value), dato de la empresa o su proveedor.
+- En Cerro Verde, modelos de Random Forest y gradient boosting sobre leyes, dureza, P80 y reactivos se asocian a 6,5 % más libras de cobre y 0,8 % más de recuperación. [Bedregal, Torres-Guerra y Soto-Juscamayta, 2025](https://www.iieta.org/download/file/fid/189668), artículo técnico.
+- En un horno de 5 000 t/día en Wuhu (China), Conch informa 18,5 % menos variación de la cal libre y 1,5 % menos carbón después de ocho meses. [ONUDI, mayo de 2026, p. 32](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
+
+**Antes conviene:** 12.27 Control avanzado: del PID al control predictivo; 4.15 Pruebas en planta: encendido, apagado y ahorro real; 8.16 Modelos híbridos: física, datos y redes informadas.
+
+**Lecturas:** Seborg et al., Process Dynamics and Control; Ljung, System Identification: Theory for the User; Skogestad, Plantwide Control: The Search for the Self-optimizing Control Structure (2000).
+
+### [12.43 Horno de cemento: anillos, costras y atascos de ciclones](../12-aplicaciones-especializadas/12-43-horno-de-cemento-anillos-costras-y-atascos-de-ciclones/)
+
+**Cubre:** Ciclo de cloro, azufre y álcalis; relación entre azufre y álcalis; dónde se forman costras, anillos y bolas; señales: presión por ciclón, torque, temperatura del casco, CO y tiro; evento raro: ventana de aviso y evaluación por evento; costo de limpiar, de parar y de avisar en falso; cañones de aire, limpieza y purga de gases con cloro.
+
+**Al terminar:**
+
+1. Calcular cloro, azufre y su relación en la harina caliente.
+2. Evaluar un aviso por evento, con su anticipación y sus falsas alarmas por semana.
+3. Fijar el umbral con el costo de parar y el de limpiar.
+
+**Práctica:** Avisar atascos de ciclón con 180 días simulados y 14 eventos, y elegir el umbral que cuesta menos.
+
+**Error típico:** Presumir 99,8 % de exactitud por minuto cuando casi nunca hay atasco.
+
+**Antes conviene:** 12.25 Horno de clínker: cal libre, calor y combustibles alternos; 6.8 Desbalance de clases; 9.10 Detección de anomalías en series.
+
+**Lecturas:** Chatterjee, Cement Production Technology: Principles and Practice; Peray, The Rotary Cement Kiln; Duda, Cement Data-Book.
+
+### [12.44 Vida útil restante: degradación y cuándo intervenir](../12-aplicaciones-especializadas/12-44-vida-util-restante-degradacion-y-cuando-intervenir/)
+
+**Cubre:** De la probabilidad de falla al tiempo que queda; indicador de salud; tendencia con efecto por unidad y proceso de Wiener; actualizar con cada medición; distribución y no un solo número; datos censurados; error que cuesta más: tarde que temprano; evaluar según la anticipación; decidir junto con la próxima parada; revestimientos, neumáticos y rodamientos.
+
+**Al terminar:**
+
+1. Ajustar una degradación con diferencias entre unidades.
+2. Actualizar la vida restante con mediciones nuevas y dar su intervalo.
+3. Elegir entre cambiar en esta parada o esperar a la siguiente.
+
+**Práctica:** Pronosticar el desgaste de 30 revestimientos de molino y decidir en qué parada cambiar cada uno al menor costo esperado.
+
+**Error típico:** Dar un solo número de días y esconder que el intervalo cubre dos paradas.
+
+**Casos reales:**
+
+- En Quellaveco, Anglo American empezó con cuatro bombas de molienda: el modelo avisa de posibles fallas con semanas de anticipación. [Anglo American Perú](https://peru.angloamerican.com/es-es/nuestras-historias/mina-digital/como-la-intelengencia-artificial-esta-revolucionando-la-minera-en-quellaveco), dato de la empresa o su proveedor.
+- Holcim vigila más de 800 máquinas críticas en más de 80 plantas con 3 100 modelos. [ONUDI, mayo de 2026, p. 25](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
+
+**Antes conviene:** 12.1 Mantenimiento predictivo; 12.9 Confiabilidad: Weibull, MTBF y análisis RAM; 5.2 Priors conjugados.
+
+**Lecturas:** Meeker y Escobar, Statistical Methods for Reliability Data; Si et al., Remaining Useful Life Estimation: A Review on the Statistical Data Driven Approaches (2011); Saxena et al., Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation (2008).
+
+### [12.45 Causa raíz con datos: eventos y modos de falla](../12-aplicaciones-especializadas/12-45-causa-raiz-con-datos-eventos-y-modos-de-falla/)
+
+**Cubre:** Definir el problema con su pérdida; línea de tiempo que une historiador, alarmas y órdenes; Pareto por horas y gráfico de frecuencia contra duración; crónico o agudo; cinco porqués, espina de pescado y árbol de fallas; modos de falla y sus límites; contrastar hipótesis comparando con turnos sin falla; acción correctiva y prueba de que funcionó.
+
+**Al terminar:**
+
+1. Separar fallas crónicas de agudas y elegir por dónde empezar.
+2. Contrastar tres causas candidatas con casos y controles.
+3. Comprobar que la corrección redujo la tasa y no fue azar.
+
+**Práctica:** Investigar 180 paradas simuladas de una faja, descartar dos causas que parecían obvias y demostrar la verdadera.
+
+**Error típico:** Quedarse con la causa que coincide en el tiempo sin mirar los turnos en que también estaba y no hubo falla.
+
+**Antes conviene:** 12.9 Confiabilidad: Weibull, MTBF y análisis RAM; 3.3 Pruebas de hipótesis y p-valor; 4.1 Resultados potenciales y efecto promedio del tratamiento.
+
+**Lecturas:** IEC 62740, Root Cause Analysis; Knights, Rethinking Pareto Analysis: Maintenance Applications of Logarithmic Scatterplots (2001); Moubray, Reliability-centred Maintenance.
+
+### [12.46 Paradas de planta: ruta crítica, recursos y riesgo](../12-aplicaciones-especializadas/12-46-paradas-de-planta-ruta-critica-recursos-y-riesgo/)
+
+**Cubre:** Alcance congelado y lista de trabajos; red de precedencias, ruta crítica y holgura; duración incierta y sesgo de rutas que se juntan; simulación del término; cuadrillas y grúas limitadas; reserva; costo de cada hora; qué trabajo entra y cuál espera; hallazgos al abrir el equipo; avance por turno y pronóstico de cierre; lecciones para la próxima.
+
+**Al terminar:**
+
+1. Calcular ruta crítica y holgura de una red de trabajos.
+2. Simular el término y prometer una fecha con probabilidad conocida.
+3. Programar con cuadrillas limitadas y ver cuánto se alarga.
+
+**Práctica:** Planificar una parada de horno de 25 trabajos, simular 10 000 veces su duración y decidir la reserva y dos trabajos que salen.
+
+**Error típico:** Prometer la duración de la ruta crítica como si fuera el promedio.
+
+**Antes conviene:** 2.8 Simulación Monte Carlo; 1.15 Programación lineal y entera; 12.9 Confiabilidad: Weibull, MTBF y análisis RAM.
+
+**Lecturas:** Lenahan, Turnaround, Shutdown and Outage Management; Pinedo, Scheduling: Theory, Algorithms, and Systems; Goldratt, Cadena crítica.
+
+### [12.47 Caso de negocio en planta: valor, costo y riesgo](../12-aplicaciones-especializadas/12-47-caso-de-negocio-en-planta-valor-costo-y-riesgo/)
+
+**Cubre:** Cuánto vale un punto de recuperación o una tonelada más; ingreso neto de fundición; cuello de botella: ahorro o producción; costo fijo, variable y evitado; línea base; rampa de adopción; inversión, operación y modelo que se degrada; valor actual neto, periodo de recuperación y sensibilidad; simulación; beneficios contados dos veces; revisar después de invertir.
+
+**Al terminar:**
+
+1. Convertir una mejora técnica en dólares por año con sus supuestos.
+2. Calcular valor actual neto, recuperación y gráfico de tornado.
+3. Detectar un beneficio contado dos veces o que no se cobra.
+
+**Práctica:** Evaluar tres proyectos de datos con presupuesto para uno solo, simular su valor y recomendar con su probabilidad de perder.
+
+**Error típico:** Valorar cada tonelada extra al margen promedio cuando la planta no es el cuello de botella.
+
+**Casos reales:**
+
+- En Bagdad (Arizona), Freeport ajustó el molino con recomendaciones de un modelo: 5 % más cobre en los meses siguientes y, en un trimestre, 10 % más tonelaje y 1 punto más de recuperación. Lo cuenta la consultora que hizo el proyecto. [McKinsey Quarterly](https://mckinsey.com/capabilities/mckinsey-digital/our-insights/freeport-mcmoran-turns-data-into-value), dato de la empresa o su proveedor.
+- Cementos Molins predijo la resistencia en una planta de Barcelona y bajó casi 2 % la proporción de clínker. En sus hornos informa entre 2 % y 2,5 % menos consumo térmico y 4 % más producción. [ONUDI, mayo de 2026, p. 22 y 31](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
+
+**Antes conviene:** 4.15 Pruebas en planta: encendido, apagado y ahorro real; 2.8 Simulación Monte Carlo; 11.7 Comunicación para audiencias ejecutivas.
+
+**Lecturas:** Rudenno, The Mining Valuation Handbook; Runge, Mining Economics and Strategy; Sapag, Preparación y evaluación de proyectos.
 
 ## 13 Ingeniería de Software y MLOps
 
@@ -3848,6 +4108,54 @@
 **Antes conviene:** 13.17 Réplica independiente y modelo retador; 6.13 SQL para análisis: ventanas, CTE y rendimiento; 13.2 Código limpio, pruebas y empaquetado.
 
 **Lecturas:** Baesens, Roesch y Scheule, Credit Risk Analytics: Measurement Techniques, Applications, and Examples in SAS; Documentación oficial de pandas: Comparison with SAS.
+
+### [13.19 Datos industriales en tiempo real: OPC UA, MQTT y borde](../13-ingenieria-de-software-y-mlops/13-19-datos-industriales-en-tiempo-real-opc-ua-mqtt-y-borde/)
+
+**Cubre:** Niveles de la planta: sensor, PLC, DCS, historiador y nube; OPC UA y MQTT: qué resuelve cada uno; nombres de etiquetas y contrato de datos; compresión del historiador y lo que borra; eventos tardíos, desorden y ventanas; calidad del dato; guardar y reenviar; calcular en el borde o en la nube; zonas de red y ciberseguridad.
+
+**Al terminar:**
+
+1. Medir qué pierde una señal con la compresión del historiador.
+2. Calcular ventanas con datos tardíos sin contar doble.
+3. Decidir qué corre en el borde y qué en la nube.
+
+**Práctica:** Procesar una semana simulada de vibración y temperatura con cortes de red, datos tardíos y repetidos, y entregar indicadores por minuto correctos.
+
+**Error típico:** Entrenar con datos limpios del historiador y servir con datos crudos del borde.
+
+**Casos reales:**
+
+- Antamina describe que primero construyó la arquitectura de datos y después puso en operación los modelos. [Revista Minería 556, enero de 2024](https://revistamineria.com.pe/actualidad/mineria-del-futuro:-como-la-arquitectura-de-datos-potencia-el-machine-learning-y-la-ia), dato de la empresa o su proveedor.
+- Para 400 directivos del sector, operar algo cada vez más complejo es el primer riesgo de 2027. La ciberseguridad entró entre los diez primeros: solo 18 % dice ver completos sus sistemas de control industrial. [EY, riesgos y oportunidades en minería y metales 2027](https://www.ey.com/en_sg/insights/mining-metals/risks-opportunities), encuesta.
+- La revista del Instituto de Ingenieros de Minas del Perú revisó dos casos peruanos de gemelos digitales en plantas de minerales. Los retos que señala: unir la red de planta con la de oficina, la calidad del dato, la ciberseguridad y el cambio en la organización. [Revista Minería 586, julio de 2026](https://revistamineria.com.pe/mineria/586/61/), artículo técnico.
+
+**Antes conviene:** 6.17 Datos de planta: historiador, laboratorio y mantenimiento; 13.5 Despliegue de modelos: API y batch; 13.16 Privacidad y seguridad de datos en ML.
+
+**Lecturas:** OPC Foundation, OPC Unified Architecture (IEC 62541); OASIS, MQTT 5.0; IEC 62443, seguridad para la automatización industrial; Akidau, Chernyak y Lax, Streaming Systems.
+
+### [13.20 Escalar un modelo a muchas plantas y equipos](../13-ingenieria-de-software-y-mlops/13-20-escalar-un-modelo-a-muchas-plantas-y-equipos/)
+
+**Cubre:** De un piloto a decenas de plantas; un modelo por planta, uno para todas o uno intermedio con efectos por planta; arranque en frío; mapa de etiquetas y configuración en lugar de copias de código; validar dejando una planta fuera; vigilar cientos de modelos: falsas alarmas y prioridades; dueño, versión y retiro; preparación de cada planta.
+
+**Al terminar:**
+
+1. Comparar modelo común, por planta e intermedio con pocos datos.
+2. Estimar cuántos datos necesita una planta nueva.
+3. Vigilar cientos de modelos sin ahogarse en falsas alarmas.
+
+**Práctica:** Predecir consumo de energía en 13 plantas simuladas, incorporar una nueva con dos semanas de datos y vigilar 300 modelos durante un año.
+
+**Error típico:** Copiar el cuaderno del piloto y cambiarle los nombres de las etiquetas en cada planta.
+
+**Casos reales:**
+
+- Holcim vigila más de 800 máquinas críticas en más de 80 plantas con 3 100 modelos. [ONUDI, mayo de 2026, p. 25](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
+- Cementos Argos informa 38 lazos automáticos en 6 plantas y 5 moliendas, con hasta 5 % menos clínker y hasta 6 % menos energía por tonelada. [ONUDI, mayo de 2026, p. 30](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
+- TITAN tiene optimizadores en tiempo real en más de 80 % de sus hornos y molinos. Informa entre 5 % y 15 % más producción y entre 5 % y 10 % menos energía por tonelada. [ONUDI, mayo de 2026, p. 26](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
+
+**Antes conviene:** 13.8 Monitoreo, drift y reentrenamiento; 3.14 Modelos mixtos y datos de panel; 13.9 Gobierno y riesgo de modelos.
+
+**Lecturas:** Gelman y Hill, Data Analysis Using Regression and Multilevel/Hierarchical Models; Benjamini y Hochberg, Controlling the False Discovery Rate (1995); Sculley et al., Hidden Technical Debt in Machine Learning Systems (2015).
 
 ## 14 Agentes de IA
 

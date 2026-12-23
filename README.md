@@ -24,11 +24,11 @@ Ruta de un tema: `NN-ambito/NN-KK-tema/`, por ejemplo `07-aprendizaje-automatico
 
 El orden y los nombres siguen los 14 cuadernos de NotebookLM.
 
-La [malla completa](guia/malla-completa.md) reúne los 247 temas con su alcance, lo que se debe poder hacer al terminar, una práctica y el error más común.
+La [malla completa](guia/malla-completa.md) reúne los 261 temas con su alcance, lo que se debe poder hacer al terminar, una práctica y el error más común.
 
 [Las cuatro especializaciones](guia/especializaciones.md) dan el orden de estudio de Agentes, Risk Analytics, Minería y cemento, y Validación de modelos de riesgo, con enlace a cada lección.
 
-[Qué pide el mercado en riesgo de crédito](guia/risk-analytics.md) compara 33 anuncios de empleo con la lista de Risk Analytics y dice qué tema cubre cada pedido.
+[Qué pide el mercado en riesgo de crédito](guia/risk-analytics.md) compara 33 anuncios de empleo con la lista de Risk Analytics y dice qué tema cubre cada pedido. [Qué pide el mercado en minería y cemento](guia/mercado-mineria-y-cemento.md) hace lo mismo con 37.
 
 [Ciencia de datos en minería y cemento](guia/mineria-y-cemento.md) resume qué se ha hecho en la industria, con la fuente de cada caso, y qué estudiar para trabajar en eso.
 
@@ -45,8 +45,8 @@ La [malla completa](guia/malla-completa.md) reúne los 247 temas con su alcance,
 | 09 | [Series de Tiempo y Forecasting](09-series-de-tiempo-y-forecasting/) | 15 | [30](09-series-de-tiempo-y-forecasting/fuentes.md) |
 | 10 | [Cálculo Estocástico y Procesos](10-calculo-estocastico-y-procesos/) | 23 | [24](10-calculo-estocastico-y-procesos/fuentes.md) |
 | 11 | [Visualización de Datos y Storytelling](11-visualizacion-de-datos-y-storytelling/) | 11 | [38](11-visualizacion-de-datos-y-storytelling/fuentes.md) |
-| 12 | [Aplicaciones Especializadas](12-aplicaciones-especializadas/) | 35 | [10](12-aplicaciones-especializadas/fuentes.md) |
-| 13 | [Ingeniería de Software y MLOps](13-ingenieria-de-software-y-mlops/) | 18 | [10](13-ingenieria-de-software-y-mlops/fuentes.md) |
+| 12 | [Aplicaciones Especializadas](12-aplicaciones-especializadas/) | 47 | [10](12-aplicaciones-especializadas/fuentes.md) |
+| 13 | [Ingeniería de Software y MLOps](13-ingenieria-de-software-y-mlops/) | 20 | [10](13-ingenieria-de-software-y-mlops/fuentes.md) |
 | 14 | [Agentes de IA](14-agentes-de-ia/) | 17 | [20](14-agentes-de-ia/fuentes.md) |
 
 ## Colores por ámbito

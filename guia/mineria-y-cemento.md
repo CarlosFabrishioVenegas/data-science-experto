@@ -1,6 +1,6 @@
 # Ciencia de datos en minería y cemento: qué se ha hecho
 
-Investigación del 22 de diciembre de 2026 para armar la especialización Minería y cemento de la plataforma. Reúne 47 casos y estudios con su fuente, y dice de cada uno quién da el dato.
+Investigación del 22 de diciembre de 2026, ampliada el 23, para armar la especialización Minería y cemento de la plataforma. Reúne 54 casos y estudios con su fuente, y dice de cada uno quién da el dato.
 
 ## La pregunta
 
@@ -38,6 +38,11 @@ Investigación del 22 de diciembre de 2026 para armar la especialización Miner�
 - Con datos de una mina de cobre de Chile, un modelo del molino SAG estimó 4,4 % más de producción al mejorar la fragmentación. Es una simulación, no una medición en planta. [Materials, 2023](https://doi.org/10.3390/ma16083220), artículo técnico.
 - Una revisión de 2026 concluye que la visión artificial de la espuma es la medición sin contacto más madura, y revisa qué necesita un modelo para funcionar como sensor industrial. [Multimodal Flotation Sensing, Sensors, 2026](https://www.mdpi.com/1424-8220/26/17/5560), revisión académica.
 
+### Operación integrada
+
+- Chinalco Perú dice que dirige desde Lima, con un centro integrado, toda la cadena de su mina Toromocho. [Desde Adentro, mayo de 2026](https://www.desdeadentro.pe/2026/05/mineria-digital-el-salto-hacia-la-operacion-integrada-y-autonoma/), dato de la empresa o su proveedor.
+- Quellaveco opera con camiones y perforadoras autónomos y un centro integrado de operaciones. [Energiminas, julio de 2026](https://digital.energiminas.com/edicion/128), nota de prensa.
+
 ### Cemento y concreto
 
 - Cementos Pacasmayo estima la finura Blaine con un modelo que se aproxima en 95 %: el resultado llega en minutos y antes tomaba cerca de día y medio. [Revista Economía, noviembre de 2026](https://www.revistaeconomia.com/cementos-pacasmayo-multiplica-por-cinco-su-capacidad-de-prospeccion-comercial-con-inteligencia-artificial/), dato de la empresa o su proveedor.
@@ -51,11 +56,16 @@ Investigación del 22 de diciembre de 2026 para armar la especialización Miner�
 - En una planta de cal de Alemania, cámaras sobre la faja permitieron aceptar 3 % más material para chancar. [OreScanner, Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
 - Un estudio diseñó un controlador predictivo para moler cemento en un molino de bolas, con un modelo obtenido de pruebas de escalón. Se hizo sobre un simulador industrial. [Scientific Reports, 2024](https://www.nature.com/articles/s41598-024-82708-w), artículo técnico.
 - Meta, Amrize y la Universidad de Illinois hallaron con optimización bayesiana una mezcla de concreto que gana resistencia 43 % más rápido, con 35 % menos carbono. [Engineering News-Record, 2025](https://www.enr.com/articles/61140-amrize-meta-partner-on-low-carbon-concrete-for-minnesota-data-center), nota de prensa.
+- Cementos Molins predijo la resistencia en una planta de Barcelona y bajó casi 2 % la proporción de clínker. En sus hornos informa entre 2 % y 2,5 % menos consumo térmico y 4 % más producción. [ONUDI, mayo de 2026, p. 22 y 31](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
+- TITAN tiene optimizadores en tiempo real en más de 80 % de sus hornos y molinos. Informa entre 5 % y 15 % más producción y entre 5 % y 10 % menos energía por tonelada. [ONUDI, mayo de 2026, p. 26](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
+- Cementos Argos informa 38 lazos automáticos en 6 plantas y 5 moliendas, con hasta 5 % menos clínker y hasta 6 % menos energía por tonelada. [ONUDI, mayo de 2026, p. 30](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
+- En un horno de 5 000 t/día en Wuhu (China), Conch informa 18,5 % menos variación de la cal libre y 1,5 % menos carbón después de ocho meses. [ONUDI, mayo de 2026, p. 32](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
 
 ### Equipos y mantenimiento
 
 - En Quellaveco, Anglo American empezó con cuatro bombas de molienda: el modelo avisa de posibles fallas con semanas de anticipación. [Anglo American Perú](https://peru.angloamerican.com/es-es/nuestras-historias/mina-digital/como-la-intelengencia-artificial-esta-revolucionando-la-minera-en-quellaveco), dato de la empresa o su proveedor.
 - Titan Cement lleva mantenimiento predictivo en sus 12 plantas, y Vigier (Suiza) reporta cientos de miles de euros en paradas evitadas. Cifras de los proveedores, sin verificación externa. [Global CementAI 2026](https://www.globalcement.com/conferences/cementai/previous/review-2026), dato de la empresa o su proveedor.
+- Holcim vigila más de 800 máquinas críticas en más de 80 plantas con 3 100 modelos. [ONUDI, mayo de 2026, p. 25](https://decarbonization.unido.org/wp-content/uploads/2026/05/2026514-ai-in-the-cement-industry.pdf), dato de la empresa o su proveedor.
 
 ### Taludes, relaves y seguridad
 
@@ -92,79 +102,12 @@ Investigación del 22 de diciembre de 2026 para armar la especialización Miner�
 
 ## Qué estudiar
 
-La especialización tiene 41 temas en 9 etapas. Los marcados con (nuevo) se crearon a partir de esta investigación. Todos tienen lección: teoría, un ejemplo resuelto a mano, código que se ejecutó, casos con su fuente cuando los hay, práctica y preguntas de entrevista.
-
-### Etapa 1. Datos y medición
-
-- [6.17 Datos de planta: historiador, laboratorio y mantenimiento](../06-ciencia-de-datos-y-preprocesamiento/06-17-datos-de-planta-historiador-laboratorio-y-mantenimiento/leccion-claude.md) (nuevo). Juntar historiador, laboratorio y mantenimiento en una tabla confiable.
-- [12.17 Muestreo de minerales y QA/QC: Gy y variograma](../12-aplicaciones-especializadas/12-17-muestreo-de-minerales-y-qa-qc-gy-y-variograma/leccion-claude.md) (nuevo). Saber cuánto del error viene de la muestra y no del proceso.
-- [12.21 Balance metalúrgico y reconciliación de datos](../12-aplicaciones-especializadas/12-21-balance-metalurgico-y-reconciliacion-de-datos/leccion-claude.md) (nuevo). Cerrar el balance de metal y hallar el medidor con sesgo.
-- [12.3 Control estadístico de procesos](../12-aplicaciones-especializadas/12-03-control-estadistico-de-procesos/leccion-claude.md). Separar el ruido de un cambio real en la planta.
-
-### Etapa 2. Geología y plan de mina
-
-- [12.16 Exploración mineral: mapas de prospectividad](../12-aplicaciones-especializadas/12-16-exploracion-mineral-mapas-de-prospectividad/leccion-claude.md) (nuevo). Dónde perforar primero y con cuánta certeza.
-- [12.6 Geometalurgia y modelo de bloques](../12-aplicaciones-especializadas/12-06-geometalurgia-y-modelo-de-bloques/leccion-claude.md). Del sondaje al modelo de bloques: ley, dureza y recuperación.
-- [5.8 Procesos gaussianos](../05-metodos-bayesianos/05-08-procesos-gaussianos/leccion-claude.md). La base del kriging: estimar entre puntos con su incertidumbre.
-- [1.15 Programación lineal y entera](../01-matematicas-y-analisis/01-15-programacion-lineal-y-entera/leccion-claude.md). Escribir mezclas, turnos y secuencias como un problema con restricciones.
-- [12.18 Planeamiento de mina: tajo final, fases y secuencia](../12-aplicaciones-especializadas/12-18-planeamiento-de-mina-tajo-final-fases-y-secuencia/leccion-claude.md) (nuevo). Qué extraer, en qué orden y con cuánto riesgo.
-
-### Etapa 3. Operación de mina
-
-- [12.19 Perforación, voladura y de la mina al molino](../12-aplicaciones-especializadas/12-19-perforacion-voladura-y-de-la-mina-al-molino/leccion-claude.md) (nuevo). Romper la roca pensando en el molino y no solo en la voladura.
-- [12.20 Clasificación de mineral con sensores (ore sorting)](../12-aplicaciones-especializadas/12-20-clasificacion-de-mineral-con-sensores-ore-sorting/leccion-claude.md) (nuevo). Separar el desmonte antes de gastar energía en molerlo.
-- [12.7 Optimización de despacho y flota](../12-aplicaciones-especializadas/12-07-optimizacion-de-despacho-y-flota/leccion-claude.md). Asignar camiones a palas sin crear colas.
-- [12.31 Telemetría de flota: combustible, neumáticos y autonomía](../12-aplicaciones-especializadas/12-31-telemetria-de-flota-combustible-neumaticos-y-autonomia/leccion-claude.md) (nuevo). Explicar combustible y neumáticos descontando la ruta.
-- [12.10 Simulación de eventos discretos y gemelos digitales](../12-aplicaciones-especializadas/12-10-simulacion-de-eventos-discretos-y-gemelos-digitales/leccion-claude.md). Probar cambios en una mina o un despacho simulados.
-
-### Etapa 4. Planta concentradora
-
-- [12.4 Optimización de molienda y consumo energético](../12-aplicaciones-especializadas/12-04-optimizacion-de-molienda-y-consumo-energetico/leccion-claude.md). Energía por tonelada, carga circulante y dureza del mineral.
-- [12.22 Flotación: espuma, leyes y recuperación](../12-aplicaciones-especializadas/12-22-flotacion-espuma-leyes-y-recuperacion/leccion-claude.md) (nuevo). Ley contra recuperación: el punto de operación que más vale.
-- [12.23 Lixiviación, espesadores y agua](../12-aplicaciones-especializadas/12-23-lixiviacion-espesadores-y-agua/leccion-claude.md) (nuevo). Proyectar la producción de una pila y recuperar agua.
-- [12.2 Soft sensors y calidad en línea](../12-aplicaciones-especializadas/12-02-soft-sensors-y-calidad-en-linea/leccion-claude.md). Estimar en minutos lo que el laboratorio tarda horas.
-
-### Etapa 5. Cemento
-
-- [12.24 Crudo de cemento: LSF, módulos y dosificación](../12-aplicaciones-especializadas/12-24-crudo-de-cemento-lsf-modulos-y-dosificacion/leccion-claude.md) (nuevo). Dosificar caliza, arcilla, arena y hierro para un LSF estable.
-- [12.25 Horno de clínker: cal libre, calor y combustibles alternos](../12-aplicaciones-especializadas/12-25-horno-de-clinker-cal-libre-calor-y-combustibles-alternos/leccion-claude.md) (nuevo). Cal libre, calor y combustibles alternos en el horno.
-- [12.5 Predicción de calidad de clínker y cemento](../12-aplicaciones-especializadas/12-05-prediccion-de-calidad-de-clinker-y-cemento/leccion-claude.md). Predecir clínker, finura y resistencia a 28 días.
-- [5.9 Optimización bayesiana](../05-metodos-bayesianos/05-09-optimizacion-bayesiana/leccion-claude.md). Elegir el siguiente ensayo cuando cada uno tarda 28 días.
-- [12.26 Cementos con menos clínker y mezclas de concreto](../12-aplicaciones-especializadas/12-26-cementos-con-menos-clinker-y-mezclas-de-concreto/leccion-claude.md) (nuevo). Bajar el clínker sin perder resistencia.
-
-### Etapa 6. Control y optimización
-
-- [3.6 ANOVA y diseño de experimentos](../03-estadistica-e-inferencia/03-06-anova-y-diseno-de-experimentos/leccion-claude.md). Mover varias variables a la vez y aprender de cada prueba.
-- [12.27 Control avanzado: del PID al control predictivo](../12-aplicaciones-especializadas/12-27-control-avanzado-del-pid-al-control-predictivo/leccion-claude.md) (nuevo). Del PID al controlador que anticipa y respeta límites.
-- [8.16 Modelos híbridos: física, datos y redes informadas](../08-aprendizaje-profundo/08-16-modelos-hibridos-fisica-datos-y-redes-informadas/leccion-claude.md) (nuevo). Unir las ecuaciones de la planta con lo que dicen los datos.
-- [4.15 Pruebas en planta: encendido, apagado y ahorro real](../04-inferencia-causal/04-15-pruebas-en-planta-encendido-apagado-y-ahorro-real/leccion-claude.md) (nuevo). Demostrar que el ahorro es real y no un mineral más blando.
-
-### Etapa 7. Equipos y mantenimiento
-
-- [12.1 Mantenimiento predictivo](../12-aplicaciones-especializadas/12-01-mantenimiento-predictivo/leccion-claude.md). Avisar la falla con tiempo para programar la parada.
-- [9.14 Análisis espectral y estacionalidad múltiple](../09-series-de-tiempo-y-forecasting/09-14-analisis-espectral-y-estacionalidad-multiple/leccion-claude.md). Leer una vibración en frecuencia.
-- [9.10 Detección de anomalías en series](../09-series-de-tiempo-y-forecasting/09-10-deteccion-de-anomalias-en-series/leccion-claude.md). Detectar comportamientos raros sin ejemplos de falla.
-- [12.9 Confiabilidad: Weibull, MTBF y análisis RAM](../12-aplicaciones-especializadas/12-09-confiabilidad-weibull-mtbf-y-analisis-ram/leccion-claude.md). Weibull, disponibilidad y cuándo reemplazar.
-- [12.11 Inventarios, repuestos y demanda intermitente](../12-aplicaciones-especializadas/12-11-inventarios-repuestos-y-demanda-intermitente/leccion-claude.md). Qué repuestos tener y cuántos.
-
-### Etapa 8. Energía, relaves y seguridad
-
-- [12.8 Pronóstico de demanda eléctrica y despacho hidrotérmico](../12-aplicaciones-especializadas/12-08-pronostico-de-demanda-electrica-y-despacho-hidrotermico/leccion-claude.md). Pronosticar la demanda y entender el costo de la energía.
-- [12.30 Energía y CO2 en planta: medir, pronosticar y reducir](../12-aplicaciones-especializadas/12-30-energia-y-co2-en-planta-medir-pronosticar-y-reducir/leccion-claude.md) (nuevo). Medir el CO₂ y mover carga fuera de la hora punta.
-- [12.28 Geotecnia y relaves: taludes, radar e InSAR](../12-aplicaciones-especializadas/12-28-geotecnia-y-relaves-taludes-radar-e-insar/leccion-claude.md) (nuevo). Vigilar taludes y relaves con umbrales que se cumplen.
-- [8.5 Redes convolucionales](../08-aprendizaje-profundo/08-05-redes-convolucionales/leccion-claude.md). La base de la visión: filtros que aprenden.
-- [8.11 Arquitecturas visuales: ResNet, detección y segmentación](../08-aprendizaje-profundo/08-11-arquitecturas-visuales-resnet-deteccion-y-segmentacion/leccion-claude.md). Detectar objetos y separar regiones en una imagen.
-- [12.29 Seguridad operacional: fatiga, EPP y proximidad](../12-aplicaciones-especializadas/12-29-seguridad-operacional-fatiga-epp-y-proximidad/leccion-claude.md) (nuevo). Fatiga, EPP y proximidad sin inundar de alertas.
-
-### Etapa 9. Llevarlo a la planta
-
-- [13.5 Despliegue de modelos: API y batch](../13-ingenieria-de-software-y-mlops/13-05-despliegue-de-modelos-api-y-batch/leccion-claude.md). Poner el modelo al servicio del operador.
-- [13.8 Monitoreo, drift y reentrenamiento](../13-ingenieria-de-software-y-mlops/13-08-monitoreo-drift-y-reentrenamiento/leccion-claude.md). Notar cuándo cambió el mineral o el sensor.
-- [14.8 Agentes en banca y en operaciones industriales](../14-agentes-de-ia/14-08-agentes-en-banca-y-en-operaciones-industriales/leccion-claude.md). Dónde ayuda un agente en mantenimiento y operación.
+La especialización tiene 66 temas en 11 etapas. El orden está en [las cuatro especializaciones](especializaciones.md#minería-y-cemento). Qué piden los anuncios de empleo y qué tema cubre cada pedido está en [qué pide el mercado en minería y cemento](mercado-mineria-y-cemento.md).
 
 ## Cómo se buscó
 
 - Búsqueda web en inglés y español, con 17 consultas y 3 páginas leídas completas: revisiones de aprendizaje automático en minería y en cemento, exploración, planeamiento, voladura, clasificación con sensores, despacho, flotación, control de hornos y molinos, relaves, fatiga, mezclas de concreto, datos públicos y casos en Perú.
+- El 23 de diciembre se sumaron los casos del informe de ONUDI sobre IA en cemento y concreto (se leyó la primera parte) y dos centros integrados de operación en el Perú.
 - Entró lo que tenía fuente localizable y un dato concreto. Quedaron fuera las páginas de proveedores que solo prometen porcentajes.
 - Cada caso lleva su tipo de evidencia: revisión académica, artículo técnico, preprint, dato de la empresa o nota de prensa.
 
