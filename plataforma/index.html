@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data Science Experto</title>
-<meta name="claude:search" content="Plataforma personal para estudiar ciencia de datos tema a tema en 14 ámbitos, desde matemáticas hasta agentes de IA. En cada tema se cargan el informe, la teoría interactiva y la infografía de NotebookLM, Claude completa sus vacíos, escribe la lección, el artículo y la infografía, y revisa la coherencia y las citas de todo antes de publicar. Diseño limpio con modo claro y oscuro, un color por ámbito y una barra lateral con la malla de temas. Es tablero de estudio, plan de aprendizaje y gestor de contenido para LinkedIn y GitHub.">
+<meta name="claude:search" content="Plataforma personal para estudiar ciencia de datos tema a tema en 14 ámbitos, desde matemáticas hasta agentes de IA. En cada tema se cargan el informe, la teoría interactiva y la infografía de NotebookLM, Claude completa sus vacíos, escribe la lección, el artículo y la infografía, y revisa la coherencia y las citas de todo antes de publicar. Diseño limpio con modo claro y oscuro, un color por ámbito y una barra lateral con la malla de temas. Es tablero de estudio, plan de aprendizaje y gestor de contenido para LinkedIn (carruseles, plan de publicación y resultados) y GitHub.">
 <style>
 /* Plan: lenguaje visual tipo Apple. Lienzo gris muy claro, tarjetas blancas de esquinas amplias sin bordes,
    tipografía del sistema con titulares grandes y apretados, un solo azul, controles en píldora, barra superior translúcida. */
@@ -383,6 +383,32 @@ pre code{padding:0;background:none;border-radius:0;font:inherit}
 .plk{background:none;border:0;padding:4px 0;min-height:32px;font:inherit;font-size:14.5px;line-height:1.4;text-align:left;color:var(--accent);cursor:pointer}.plk:hover{text-decoration:underline}
 .avs{padding:2px 20px 20px 64px}.avs h3{font-size:15px;margin:14px 0 8px}.avs h3:first-child{margin-top:0}.ind .et .avs ul{padding:0;display:grid;gap:12px}.avs li{display:grid;gap:1px}.avs a{font-size:15px;line-height:1.4;padding:3px 0;overflow-wrap:anywhere}.avs span,.avs p{font-size:13.5px;line-height:1.45;color:color-mix(in srgb,var(--ink) 72%,transparent)}.avs p{margin:16px 0 0}
 @media(max-width:700px){.ind .et ul.pide{padding:2px 16px 18px}.avs{padding:2px 16px 18px}.plk{min-height:40px}}
+/* v56: carrusel y página «Publicar» */
+.carb{border:1.5px solid var(--accent);gap:14px}.carb .post{white-space:pre-wrap;background:var(--surface);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.carr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:4px 20px 12px;scroll-padding:0 20px;overscroll-behavior-x:contain;border-radius:0}.lam{flex:0 0 auto;width:min(66vw,300px);border:0;padding:0;background:none;cursor:zoom-in;scroll-snap-align:start;border-radius:14px}
+.lam canvas,.cvb canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:14px;box-shadow:0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent),0 2px 8px rgba(0,0,0,.1)}
+.pasos3{display:grid;gap:10px}.pasos3 .btn{min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;padding:10px 18px}
+@media(min-width:760px){.pasos3{display:flex;flex-wrap:wrap}}
+.dcar{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding-top:3px}.dcar+.dcar{margin-top:-11px}.dcar[open]{padding-bottom:12px}.box .dcar>summary{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}.box .dcar>summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);flex:0 0 auto;margin:0 4px 0 2px}.box .dcar[open]>summary::before{transform:rotate(45deg)}.dcar>summary::-webkit-details-marker{display:none}.dcar>*+*{margin-top:10px}.dcar>*+.row,.dcar>.seg{margin-top:10px}.dcar .post+.post{margin-top:8px}
+.red{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);padding:12px 0 4px}.red+.red{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.red .row{justify-content:space-between}
+.pubv{max-width:920px}.pubv>h1{margin:0}.pubv>.msg:empty{display:none}.pubv>.msg{margin:-8px 0 -4px;font-size:14px}.pubv h2{margin:0}.pubv .btn{min-height:44px;padding:10px 19px;display:inline-flex;align-items:center;text-align:center}.pubv .btn.s{min-height:38px;padding:7px 15px;font-size:13.5px}
+.pubya{padding:22px 24px;display:grid;gap:6px}.pubya p{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.pubh{padding:24px;display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(120deg,color-mix(in srgb,var(--amb) 24%,var(--surface)),var(--surface) 78%)}.pubh.sin{grid-template-columns:minmax(0,1fr)}
+.cvb{border:0;padding:0;background:none;cursor:pointer;border-radius:14px}.pubi{display:grid;gap:12px;justify-items:start;min-width:0}.pubi h2{font-size:clamp(22px,3.4vw,30px);line-height:1.14;letter-spacing:-.025em}.pubi p{margin:0;font-size:15.5px;line-height:1.5;color:color-mix(in srgb,var(--ink) 82%,transparent)}.pubi .hint{font-size:14px;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.pilp{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink)}.pilp::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--amb);flex:0 0 auto}
+.pubv .indh{padding:22px 24px 10px}.plan{list-style:none;margin:0;padding:0 10px 10px}.plan li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.plan li+li{border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.plb{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:14px 8px 14px 14px;border-radius:12px;cursor:pointer;width:100%}.plb:hover{background:var(--sunken)}
+.fch{display:grid;font-size:13px;color:var(--muted);line-height:1.3}.fch b{font-size:15.5px;color:var(--ink);font-weight:600;white-space:nowrap}.plb .tx{display:grid;gap:4px;min-width:0}.plb .tx>b{font-size:15.5px;line-height:1.3;font-weight:600}.plb .q,.resl .q{font-size:14px;line-height:1.4;color:var(--muted)}.est{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:2px}.lst{font-size:13px;font-weight:600;color:var(--ok)}
+.mv{display:flex;gap:2px;padding-right:6px}.icb{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--muted)}.icb:hover{background:var(--sunken);color:var(--ink)}.icb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pubr{padding:22px 24px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.resk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.resk div{display:grid;gap:2px}.resk b{font:700 30px/1.05 var(--f);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.resk span{font-size:13.5px;line-height:1.35;color:var(--muted)}
+.resc{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px;line-height:1.45}.resl{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}.resl li+li{border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}.resl summary{display:grid;grid-template-columns:minmax(0,1fr) auto 32px;gap:10px;align-items:center;min-height:56px;padding:10px 0;cursor:pointer;list-style:none}.resl summary::-webkit-details-marker,.pubd>summary::-webkit-details-marker{display:none}.resl .tx{display:grid;gap:2px}.resl b{font-size:15px;font-weight:600;line-height:1.3}.resl .v{font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}.resl .chev{background:none}.resl details[open]{padding-bottom:16px}.resl details>.row{margin-top:12px}
+.resf{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.resf h3{margin:0}.resg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.resg.dos2{grid-template-columns:repeat(2,minmax(0,1fr))}.resg .l{align-content:end}
+.pubd>summary{display:flex;align-items:center;gap:16px;padding:18px 24px;cursor:pointer;list-style:none;border-radius:20px}.pubd>summary p{margin:3px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}.pubx{padding:2px 24px 24px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.pubx h3{margin:12px 0 0;font-size:16.5px}
+.perl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.perl li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--sunken);border-radius:14px;padding:12px 12px 12px 16px;font-size:15px;line-height:1.4}.perl .btn{flex:0 0 auto;background:var(--surface)}
+.banv{display:block;width:100%;height:auto;aspect-ratio:4/1;border-radius:12px}.perk{list-style:none;margin:0;padding:0;display:grid}.perk label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15px;line-height:1.35;cursor:pointer}.perk input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--fill)}
+.evid{list-style:none;margin:0;padding:0;display:grid;gap:18px}.evid li{display:grid;gap:3px;max-width:68ch}.evid b{font-size:16px;font-weight:600}.evid p{margin:0;font-size:15px;line-height:1.5}.evid .ref{font-size:13.5px;line-height:1.5}
+.pubm{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+@media(max-width:700px){.resl summary{grid-template-columns:minmax(0,1fr) 32px;gap:4px 10px}.resl .v{grid-column:1;grid-row:2;text-align:left}.resl .chev{grid-row:1/3;grid-column:2}.liseg .seg button{padding:5px 10px}.carb{padding:16px}.carr{margin:0 -16px;padding:4px 16px 12px;scroll-padding:0 16px}.pubh{grid-template-columns:minmax(0,1fr);padding:20px;gap:18px}.pubh .cvb{width:min(100%,230px);justify-self:center}.pubi>.row .btn{flex:1 1 auto;justify-content:center}.pubv .indh{padding:20px 20px 8px}.plan{padding:0 4px 8px}.plb{grid-template-columns:54px minmax(0,1fr);gap:10px;padding:14px 4px 14px 16px}.plan li{grid-template-columns:minmax(0,1fr) 44px}.mv{flex-direction:column;padding-right:4px}.pubr{padding:20px}.resg{grid-template-columns:repeat(2,minmax(0,1fr))}.resg.dos2{grid-template-columns:minmax(0,1fr)}.resk b{font-size:25px}.pubd>summary{padding:16px 20px}.pubx{padding:2px 20px 20px}.perl li{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -391,6 +417,7 @@ pre code{padding:0;background:none;border-radius:0;font:inherit}
   <nav class="nav" aria-label="Secciones">
     <a href="#inicio" data-nav="inicio">Inicio</a>
     <a href="#estudio" data-nav="estudio">Estudio</a>
+    <a href="#publicar" data-nav="publicar">Publicar</a>
     <a href="#laboratorio" data-nav="laboratorio">Laboratorio</a>
     <a href="#guia" data-nav="guia">Guía</a>
     <a href="#panel" data-nav="panel">Panel</a>
@@ -476,7 +503,7 @@ function md(src){src=String(src||"").split(/(```[\s\S]*?(?:```|$))/).map((s,i)=>
 
 
 /* ---------- estado ---------- */
-const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:"",nbDraft:"",nbProjGh:"",nbProjGhReq:"",postRevOf:"",liKit:"",liSaved:"",artRev:"",artRevOf:"",artMeta:"",artKit:"",artSaved:"",docSaved:"",docTxt:"",docDraft:"",docRev:"",docRevOf:"",docNota:"",docNotaOf:"",docDiag:"",docDiagOf:"",docFmt:"",docAt:0,docSlidesOf:"",slides:"",slidesTxt:"",slidesOf:"",slidesDraft:"",slidesPlan:"",docsGh:"",docsGhReq:"",nuevo:"",rxMeta:"",lecRx:"",leccionPrev:"",rxLecUp:"",srs:"",qans:"",ev:"",exp:"",expRev:""});
+const DEF=Object.freeze({st:0,fuente:"",notas:"",nb:"",chat:[],charts:[],resumen:"",post:"",guion:"",pub:"",pubUrl:"",files:{},readyAt:0,cards:[],quiz:[],known:[],best:null,leccion:"",curios:"",html:"",htmlRev:"",ruta:{},info:"",infoData:"",postRev:"",infoClaude:"",infoRev:"",infoClaudeImg:"",infoClaudeImgOf:"",infoNbFix:"",infoNbFixRev:"",infoNbFixAdd:"",infoNbFixFrom:"",infoNbFixImg:"",infoNbFixImgOf:"",infoNbUse:"",audit:"",auditAt:"",auditOf:"",auditFix:"",nbProj:"",nbProjSrc:"",nbProjAt:"",nbProjInfo:"",nbDraft:"",nbProjGh:"",nbProjGhReq:"",postRevOf:"",liKit:"",liSaved:"",artRev:"",artRevOf:"",artMeta:"",artKit:"",artSaved:"",docSaved:"",docTxt:"",docDraft:"",docRev:"",docRevOf:"",docNota:"",docNotaOf:"",docDiag:"",docDiagOf:"",docFmt:"",docAt:0,docSlidesOf:"",slides:"",slidesTxt:"",slidesOf:"",slidesDraft:"",slidesPlan:"",docsGh:"",docsGhReq:"",nuevo:"",rxMeta:"",car:"",carTxt:"",carCom:"",carNo:"",carSaved:"",toque:"",redes:"",pubs:"",lecRx:"",leccionPrev:"",rxLecUp:"",srs:"",qans:"",ev:"",exp:"",expRev:""});
 let S={cfg:{repo:"https://github.com/CarlosFabrishioVenegas/data-science-experto",branch:"main",nb:"",sel:"m01-t01",tab:"leer",custom:{},hideBase:{},open:{m01:true},liFmt:"art"},t:{},ul:{}};
 const vget=k=>k==="cfg"?S.cfg:k.startsWith("ul-")?S.ul[k]:S.t[k];
 const peek=id=>S.t[id]||DEF;
@@ -488,7 +515,7 @@ function topicsOf(a){
 }
 const allTopics=()=>AMB.flatMap(topicsOf);
 const current=()=>{const all=allTopics();return all.find(t=>t.id===S.cfg.sel)||all[0]};
-const stage=id=>{const p=peek(id);return p.pub?3:p.st};
+const stage=id=>{const p=peek(id);return p.pub&&p.st>=2?3:p.st};
 const htmlName=t=>pad(t.an)+"-"+pad(t.k)+"-"+slug(t.name)+".html";
 const ttl=t=>t.an+"."+t.k+" "+t.name;
 function withTitle(h,t){const T_="<title>"+esc(ttl(t))+"</title>";if(/<title[^>]*>[\s\S]*?<\/title>/i.test(h))h=h.replace(/<title[^>]*>[\s\S]*?<\/title>/i,T_);else if(/<head[^>]*>/i.test(h))h=h.replace(/<head[^>]*>/i,m=>m+T_);else h=T_+h;
@@ -1591,7 +1618,7 @@ function viewEstudio(){
 function cumple(t,p){const r=p.ruta||{},raw=!!(p.fuente.trim()||NBLEC[t.id]),as=auditState(t,p);
   const it=[[raw,"Informe de NotebookLM cargado","estudiar","NotebookLM"],[!!nbHtml(p),"Teoría interactiva HTML cargada","estudiar","NotebookLM"],[!!infoSrc(p),"Infografía de NotebookLM subida","estudiar","NotebookLM"],[!!r.audio,"Resumen en audio escuchado","estudiar","NotebookLM"],
     [!!p.leccion.trim(),"Lección revisada por Claude","leer","Leer"],[!!p.htmlRev.trim(),"Lógica del HTML revisada por Claude","leer","Leer"],[nbFixFresh(p),"Vacíos de la infografía de NotebookLM completados por Claude","estudiar","NotebookLM"],[p.best!=null,"Práctica hecha (tarjetas y quiz)","practicar","Practicar"],
-    [!!p.infoClaude,"Infografía de Claude generada","graficos","Gráficos"],[!!p.resumen.trim(),"Resumen de Claude","resumen","Resumen"],[!!p.post.trim(),"Post de LinkedIn redactado","linkedin","LinkedIn"],
+    [!!p.infoClaude,"Infografía de Claude generada","graficos","Gráficos"],[!!p.resumen.trim(),"Resumen de Claude","resumen","Resumen"],[!!(p.post.trim()||carGet(p)||p.docTxt.trim()),"Publicación de LinkedIn preparada","linkedin","LinkedIn"],
     [as==="ok","Coherencia, claridad y citas revisadas"+(as==="fix"?": hay piezas por corregir":as==="old"?": revisión desactualizada":""),"audit","Revisar"],
     [!!p.pub,"Post publicado","linkedin","LinkedIn"],[(nbInfo(p)||{}).st==="ok","Proyecto en notebook creado y verificado","repo","Repositorio"],[FILES.every(f=>p.files[f[0]]),"Archivos subidos a GitHub","repo","Repositorio"]];
   const n=it.filter(x=>x[0]).length;
@@ -1636,17 +1663,15 @@ function paneResumen(t,p){
     '<div class="doc" id="doc">'+(p.resumen.trim()?md(p.resumen):'<p class="hint">Vista previa del documento.</p>')+'</div></div>';
 }
 const PUBDAYS=[1,3,5];
-function slots(n){const out=[],d=new Date();d.setHours(12,0,0,0);while(out.length<n){if(PUBDAYS.includes(d.getDay()))out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
 const fdate=d=>d.toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long"});
 const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-function queue(){return allTopics().filter(t=>{const p=peek(t.id);return (p.post.trim()||(liFormat()==="art"&&p.resumen.trim())||(liFormat()==="doc"&&p.docTxt.trim()))&&!p.pub}).sort((a,b)=>peek(a.id).readyAt-peek(b.id).readyAt)}
 function shrink(f,max,qq){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",qq))};im.onerror=()=>rej({message:"no se pudo leer la imagen"});im.src=u})}
 async function postRevInput(t){const p=peek(t.id),list=postImgs(t,p),nl=liNbLine(t);let imgs=[];
   try{for(const x of list){const v=await visionSet(x[0],1);imgs.push(...v.imgs)}const cap=await imgCaps();if(cap&&imgs.length>cap.maxCount)imgs=imgs.slice(0,cap.maxCount)}catch(e){imgs=[]}
   return {imgs,prompt:REGLAS+"\n\n"+(p.leccion.trim()?"LECCIÓN VERIFICADA POR CLAUDE:\n"+p.leccion.slice(0,12000)+"\n":ctx(t).slice(0,20000))+CITAS+"\nTÍTULOS DE LAS FUENTES DEL CUADERNO DE ESTE ÁMBITO: "+srcTitles(t)+"\nPOST DE LINKEDIN A REVISAR:\n\"\"\"\n"+p.post+"\n\"\"\"\n"+
    (imgs.length?"IMÁGENES ADJUNTAS: "+(imgs.length>1?"la 1 es la infografía del cuaderno de NotebookLM y la 2 la infografía de Claude; las dos van adjuntas al post.":"la infografía que va adjunta al post.")+"\n":list.length?"El post lleva "+list.length+" infografía(s) adjunta(s), pero en esta revisión no las puedes ver.\n":"Todavía no tiene infografías adjuntas.\n")+
    "TAREA: revisa el post como editor exigente de contenido técnico en LinkedIn. El post debe explicar el tema con detalle, como una clase escrita que se entiende sin abrir nada más; el protagonista es el tema, sin opiniones, vivencias ni marcas para completar. Formato Markdown:\n## Veredicto (una línea: listo para publicar o necesita cambios)\n## Exactitud técnica (cada afirmación, fórmula o número incorrecto o impreciso frente a la lección, con la corrección)\n## Detalle de los conceptos (¿explica cada concepto clave con definición, cómo funciona, fórmula y ejemplo?, ¿falta algún concepto esencial de la lección?, ¿qué se entendería mal?)\n## Coherencia con las infografías (si las ves: ¿dicen lo mismo que el post?, ¿qué debe decir el post para que se entiendan?)\n## Citas (¿la línea «Fuentes:» es correcta y verificable?, ¿algo atribuido a una fuente que no lo respalda?, ¿datos sin respaldo?)\n## Gancho, estructura y tono (las dos primeras líneas antes de «ver más», ritmo, frases a cortar, vocabulario que suena a texto generado)\n## Versión corregida\n"+
-   "Cierra con la versión corregida completa dentro de un bloque ```text```: texto plano, entre 2 300 y 2 850 caracteres en total contando espacios (nunca más de 2 900), sin emojis, "+(nl?"con esta línea exactamente igual: «"+nl+"», ":"")+"la pregunta abierta, la línea «Fuentes:» y de 3 a 5 hashtags al final. Si el post tiene marcas como [tu observación aquí] o [verificar], resuélvelas con contenido del tema o quítalas; no agregues opiniones ni vivencias."}}
+   "Cierra con la versión corregida completa dentro de un bloque ```text```: texto plano, entre 2 300 y 2 850 caracteres en total contando espacios (nunca más de 2 900), sin emojis, "+(nl?"con esta línea exactamente igual: «"+nl+"», ":"")+"la pregunta abierta, la línea «Fuentes:» y 2 o 3 hashtags al final. Si el post tiene marcas como [tu observación aquí] o [verificar], resuélvelas con contenido del tema o quítalas; no agregues opiniones ni vivencias."}}
 async function genPostRev(){if(busy)return;const t=current(),a=await postRevInput(t);stream("postRev",a.prompt,"default",a.imgs)}
 async function toData(u){if(!u||u.startsWith("data:"))return u;const bl=await (await fetch(u)).blob();return await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(bl)})}
 async function liDoc(t,fname,ret){const p=peek(t.id),P=pal(t.an),parts=[];
@@ -1730,7 +1755,7 @@ function postChecks(p,t){const s=p.post.trim(),tags=(s.match(/(^|\s)#[\wáéíó
   const c=[[s.length>0&&s.length<=3000,"Largo dentro del límite de LinkedIn ("+s.length+" de 3 000 caracteres)"],
     [s.length>=1800,"Explica los conceptos con detalle (al menos 1 800 caracteres)"],
     [first.length>0&&first.length<=150,"Gancho corto: la primera línea se lee completa antes de «ver más»"],
-    [tags>=3&&tags<=5,"De 3 a 5 hashtags ("+tags+")"],
+    [tags>0&&tags<=3,"Hasta 3 hashtags ("+tags+")"],
     [/\?$/.test(body.replace(/\n\s*fuentes?:[^\n]*$/i,"").trim()),"Cierra con una pregunta abierta (antes de «Fuentes:»)"],
     [s.length>0&&!MILESTONE.test(s),"Habla del tema, no de un hito personal («estudié», «terminé»…)"],
     [!cu||s.includes(cu),"Incluye el enlace del notebook de práctica (Google Colab)"],
@@ -1740,7 +1765,8 @@ function postChecks(p,t){const s=p.post.trim(),tags=(s.match(/(^|\s)#[\wáéíó
   return '<ul class="chk2">'+c.map(x=>'<li class="'+(x[0]?"ok":"no")+'">'+(x[0]?"✓ ":"• ")+esc(x[1])+'</li>').join("")+'</ul>'}
 function paneLinkedin(t,p){ensurePngs(t.id);
   const qi=queue().findIndex(x=>x.id===t.id),sl=slots(Math.max(qi+1,1)),img=infoSrc(p);
-  return '<div><h2>Publicación en LinkedIn</h2><p class="hint">Explica el tema en detalle a tu red y a tu equipo, con las infografías y el notebook de práctica. Publicas lunes, miércoles y viernes. '+(p.pub?"Este tema ya está publicado.":qi>=0?"Según tu cola, a este tema le toca el "+fdate(sl[qi])+".":"Cuando el texto esté listo, este tema entra a la cola de publicación.")+'</p></div>'+liFmtBar()+(liFormat()==="post"?liCard(t,p,sl,qi):liFormat()==="art"?artCard(t,p,sl,qi)+nlBox():docCard(t,p,sl,qi))+
+  const cr=liFormat()==="car";
+  return '<div><h2>Publicación en LinkedIn</h2><p class="hint">'+(cr?"Una idea del tema, contada en láminas. Publicas lunes, miércoles y viernes. ":"Explica el tema en detalle a tu red y a tu equipo, con las infografías y el notebook de práctica. Publicas lunes, miércoles y viernes. ")+(p.pub?"Este tema ya está publicado.":qi>=0?"Según tu plan, a este tema le toca el "+fdate(sl[qi])+".":"Este tema todavía no está en tu plan de las próximas semanas.")+' <a href="#publicar">Ver mi plan</a></p></div>'+liFmtBar()+(cr?carCard(t,p):(liFormat()==="post"?liCard(t,p,sl,qi):liFormat()==="art"?artCard(t,p,sl,qi)+nlBox():docCard(t,p,sl,qi))+
     '<div class="grid2"><div class="box"><h3>1. Texto del post</h3><div class="row"><button class="btn p" data-act="genpost">'+(p.post.trim()?"Volver a generar":"Redactar post con Claude")+'</button><button class="btn" data-act="revpost"'+(p.post.trim()?"":" disabled")+'>Revisar el post con Claude</button><button class="btn" data-act="copy" data-from="f-post">Copiar</button></div>'+
     '<textarea id="f-post" data-f="post" rows="14" placeholder="Relato para LinkedIn">'+esc(p.post)+'</textarea><div class="msg" id="cnt-post">'+p.post.length+' de 3 000 caracteres</div>'+
     '<h3>2. Infografías del post</h3><p class="hint">Se cargan solas desde las pestañas NotebookLM y Gráficos. LinkedIn las muestra lado a lado.</p>'+
@@ -1755,7 +1781,7 @@ function paneLinkedin(t,p){ensurePngs(t.id);
     '<label class="l" for="f-pubUrl">Enlace al post publicado<input class="in" id="f-pubUrl" data-f="pubUrl" type="url" placeholder="https://www.linkedin.com/posts/…" value="'+esc(p.pubUrl)+'"></label>'+
     '<div class="row"><button class="btn" data-act="pubtoday">Marcar como publicado hoy</button>'+(p.pubUrl?'<a class="btn" href="'+esc(p.pubUrl)+'" rel="noopener">Ver post</a>':"")+'</div>'+
     '<details><summary>Guion de infografía para tu plantilla de 13 láminas</summary><div class="row"><button class="btn" data-act="genguion">'+(p.guion.trim()?"Volver a generar":"Generar guion con Claude")+'</button><button class="btn" data-act="copy" data-from="f-guion">Copiar</button></div>'+
-    '<textarea id="f-guion" data-f="guion" rows="9" placeholder="Título y puntos de cada lámina">'+esc(p.guion)+'</textarea></details></div></div>';
+    '<textarea id="f-guion" data-f="guion" rows="9" placeholder="Título y puntos de cada lámina">'+esc(p.guion)+'</textarea></details></div></div>');
 }
 const FILES=[["nb","Proyecto en notebook","practica.ipynb"],["inf","Informe de NotebookLM","informe-notebooklm.md"],["htm","Teoría HTML de NotebookLM","teoria.html"],["ig1","Infografía de NotebookLM","infografia-notebooklm.png"],["lec","Lección de Claude","leccion-claude.md"],["ig2","Infografía de Claude","infografia-claude.png"],["res","Resumen de Claude","resumen-claude.md"],["doc","Documento para LinkedIn","linkedin.html"],["apa","Documento en formato APA (PDF)","documento-apa.pdf"],["apamd","Texto del documento en APA","documento-apa.md"],["sld","Diapositivas de Claude (PDF)","diapositivas.pdf"],["sldmd","Diapositivas con su explicación","diapositivas.md"]];
 function paneRepo(t,p){ensurePngs(t.id);
@@ -1782,19 +1808,16 @@ function paneRepo(t,p){ensurePngs(t.id);
 }
 function viewPanel(){
   const all=allTopics(),c=[0,0,0,0];all.forEach(t=>c[stage(t.id)]++);
-  const q=queue(),sl=slots(Math.max(q.length,6));
+  const q=queue(),sl=slots(1);
   const pubs=all.filter(t=>peek(t.id).pub).sort((a,b)=>peek(b.id).pub.localeCompare(peek(a.id).pub));
   return '<div class="shell"><section class="tiles">'+
-    [[streak(),"días de racha","#ff9f0a"],[all.length,"temas en la malla","#0a84ff"],[c[1],"en estudio","#bf5af2"],[c[2]+c[3],"estudiados","#30d158"],[c[3],"publicados en LinkedIn","#ff375f"],[q.length,"listos para publicar","#40c8e0"]].map(x=>'<div class="card tile" style="--tc:'+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</section>'+
+    [[streak(),"días de racha","#ff9f0a"],[all.length,"temas en la malla","#0a84ff"],[c[1],"en estudio","#bf5af2"],[c[2]+c[3],"estudiados","#30d158"],[pubs.length,"publicados en LinkedIn","#ff375f"],[all.filter(t=>!peek(t.id).pub&&carGet(peek(t.id))).length,"carruseles listos","#40c8e0"]].map(x=>'<div class="card tile" style="--tc:'+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</section>'+
     '<section class="card pane"><h2>Tu actividad en las últimas 12 semanas</h2>'+heat()+'<p class="hint">Cada cuadro es un día. El color sube con la cantidad de temas en los que trabajaste.</p></section>'+
-    '<div class="grid2"><section class="card pane"><h2>Calendario de publicación: lunes, miércoles y viernes</h2><div class="scroll"><table><thead><tr><th>Fecha</th><th>Tema en cola</th></tr></thead><tbody>'+
-    sl.slice(0,Math.max(6,q.length)).map((d,i)=>'<tr><td class="num">'+fdate(d)+'</td><td>'+(q[i]?'<button class="btn s" data-act="go" data-id="'+q[i].id+'">'+esc(q[i].an+"."+q[i].k+" "+q[i].name)+'</button>':'<span class="hint">Sin tema asignado</span>')+'</td></tr>').join("")+'</tbody></table></div>'+
-    '<p class="hint">Un tema entra a la cola cuando tiene texto de post y todavía no está publicado. El orden es el de preparación.</p>'+
-    (pubs.length?'<h3>Publicados</h3><div class="scroll"><table><tbody>'+pubs.map(t=>'<tr><td class="num">'+esc(peek(t.id).pub)+'</td><td>'+esc(t.name)+'</td><td>'+(peek(t.id).pubUrl?'<a href="'+esc(peek(t.id).pubUrl)+'" rel="noopener">Ver post</a>':"")+'</td></tr>').join("")+'</tbody></table></div>':"")+'</section>'+
+    '<section class="card pane"><div class="pubm"><div><h2>Publicaciones</h2><p class="hint">'+(q[0]?"Sigue «"+esc(pubTit(q[0]))+"», "+esc(fdate(sl[0]))+". ":"")+(pubs.length?pubs.length+(pubs.length===1?" tema publicado":" temas publicados")+" hasta hoy.":"Todavía no publicas ninguno.")+'</p></div><a class="btn p" href="#publicar">Ver mi plan</a></div></section>'+
     '<section class="card pane"><h2>Avance por ámbito</h2><div class="scroll"><table><thead><tr><th>Ámbito</th><th>Avance</th><th>Estudiados</th></tr></thead><tbody>'+
     AMB.map(a=>{const ts=topicsOf(a),n=ts.length||1,k=[0,0,0,0];ts.forEach(t=>k[stage(t.id)]++);
       return '<tr><td>'+pad(a.n)+" "+esc(a.name)+'</td><td style="min-width:120px"><div class="bar" title="'+k[3]+' publicados, '+k[2]+' estudiados, '+k[1]+' en estudio"><i class="b3" style="width:'+k[3]/n*100+'%"></i><i class="b2" style="width:'+k[2]/n*100+'%"></i><i class="b1" style="width:'+k[1]/n*100+'%"></i></div></td><td class="num">'+(k[2]+k[3])+" / "+ts.length+'</td></tr>'}).join("")+
-    '</tbody></table></div></section></div></div>';
+    '</tbody></table></div></section></div>';
 }
 function viewAjustes(){
   return '<div class="shell">'+rxCard()+'<div class="grid2"><section class="card pane"><h2>Repositorio de GitHub</h2><p class="hint">Aquí viven los notebooks de práctica, los informes de NotebookLM, los resúmenes y las infografías. Cada tema tiene su carpeta y la plataforma enlaza directo a ella.</p>'+
@@ -1921,7 +1944,7 @@ function bkRead(s){let d;try{d=JSON.parse(s)}catch(e){return null}const ob=x=>x&
   const tipo=(a,b)=>b===null?a===null||typeof a==="number":Array.isArray(b)?Array.isArray(a):ob(b)?ob(a):typeof a===typeof b,t={},ul={};
   for(const k of Object.keys(d.t))if(/^m\d\d-[a-z0-9]+$/.test(k)&&ob(d.t[k])){t[k]={};for(const f of Object.keys(DEF))if(f in d.t[k]&&tipo(d.t[k][f],DEF[f]))t[k][f]=d.t[k][f]}
   for(const k of Object.keys(ob(d.ul)?d.ul:{}))if(/^ul-[a-z0-9]+$/.test(k)&&ob(d.ul[k]))ul[k]=d.ul[k];
-  const cfg={};for(const k of ["custom","hideBase","days","srcAdd","reidx","open"])if(ob(d.cfg[k]))cfg[k]=d.cfg[k];if(Array.isArray(d.cfg.mia))cfg.mia=d.cfg.mia.map(String);
+  const cfg={};for(const k of ["custom","hideBase","days","srcAdd","reidx","open","ideas","perfil"])if(ob(d.cfg[k]))cfg[k]=d.cfg[k];for(const k of ["plan","planNo","ideasO"])if(Array.isArray(d.cfg[k]))cfg[k]=d.cfg[k].map(String);if(Array.isArray(d.cfg.mia))cfg.mia=d.cfg.mia.map(String);
   return {at:String(d.at||""),t,ul,cfg}}
 function bkApply(rep){const B=clone(BK),vac=(v,f)=>v==null||v===""||(typeof v==="object"&&!Object.keys(v).length)||(f==="st"&&v===0)||(f==="readyAt"&&!v)||(f==="docAt"&&!v);let n=0;
   for(const k of Object.keys(B.t)){const p=T(k);let ch=false;for(const f of Object.keys(B.t[k]))if(J(p[f])!==J(B.t[k][f])&&(rep||(vac(p[f],f)&&!vac(B.t[k][f],f)))){p[f]=B.t[k][f];ch=true}if(ch){touch(k);n++}}
@@ -1929,7 +1952,7 @@ function bkApply(rep){const B=clone(BK),vac=(v,f)=>v==null||v===""||(typeof v===
   const c=B.cfg;
   if(rep){const dd=S.cfg.days||{};S.cfg={...S.cfg,...c,days:{...dd,...(c.days||{})}}}
   else{const cu={...S.cfg.custom};for(const a of Object.keys(c.custom||{}))if(Array.isArray(c.custom[a])){const L=cu[a]||[];cu[a]=L.concat(c.custom[a].filter(x=>x&&x.id&&!L.some(y=>y.id===x.id)))}S.cfg.custom=cu;S.cfg.days={...(c.days||{}),...(S.cfg.days||{})};
-    const sa={...(S.cfg.srcAdd||{})};for(const a of Object.keys(c.srcAdd||{}))if(Array.isArray(c.srcAdd[a])){const L=sa[a]||[];sa[a]=L.concat(c.srcAdd[a].filter(x=>x&&x.t&&!L.some(y=>y.t===x.t)))}S.cfg.srcAdd=sa}
+    const sa={...(S.cfg.srcAdd||{})};for(const a of Object.keys(c.srcAdd||{}))if(Array.isArray(c.srcAdd[a])){const L=sa[a]||[];sa[a]=L.concat(c.srcAdd[a].filter(x=>x&&x.t&&!L.some(y=>y.t===x.t)))}S.cfg.srcAdd=sa;for(const k of ["ideas","ideasO","perfil","plan","planNo"])if(c[k]&&!S.cfg[k])S.cfg[k]=c[k]}
   touch("cfg");BK=null;render();note("Copia restaurada: "+n+(n===1?" tema cambió.":" temas cambiaron."))}
 function act47(act,b,t){
   if(act==="espon"){S.cfg.esp=b.dataset.k;S.espO=false;touch("cfg");if(route()==="especializacion")render();else location.hash="especializacion";window.scrollTo(0,0)}
@@ -1946,7 +1969,7 @@ function viewInicio(){
   return '<div class="shell"><section class="card home" style="--amb:'+t.col+'"><div class="hero"><div><span class="eyebrow">Continúa donde quedaste</span><h1>'+esc(t.name)+'</h1><p class="hint">Ámbito '+pad(t.an)+" · "+esc(t.aName)+" · tema "+t.an+"."+t.k+'</p></div>'+
     '<div class="ring" title="'+nd+" de "+TABS.length+' pasos completados"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rb" cx="24" cy="24" r="20"/><circle class="rf" cx="24" cy="24" r="20" stroke-dasharray="'+(125.66*nd/TABS.length)+' 125.66"/></svg><b>'+nd+"/"+TABS.length+'</b></div></div>'+
     '<div class="row"><button class="btn p" data-act="go2" data-id="'+t.id+'">Seguir estudiando</button>'+(espAct()?'<button class="btn" data-act="espver">Mi lista de '+ESPS[espAct()].n+'</button>':"")+'<span class="pill">'+est+" de "+all.length+' temas estudiados</span><span class="pill">'+streak()+' días de racha</span></div></section>'+
-    '<section class="flow">'+[["1","Leer","La lección o tu informe de NotebookLM, dentro de la plataforma."],["2","Preguntar","Chat con Claude y experimentos del Laboratorio."],["3","Practicar","Tarjetas, quiz y el notebook de práctica en GitHub."],["4","Publicar","Resumen de 4 a 5 páginas y post para LinkedIn."]].map(x=>'<div class="card fstep"><b>'+x[0]+'</b><h3>'+x[1]+'</h3><p class="hint">'+x[2]+'</p></div>').join("")+'</section>'+
+    '<section class="flow">'+[["1","Leer","La lección o tu informe de NotebookLM, dentro de la plataforma."],["2","Preguntar","Chat con Claude y experimentos del Laboratorio."],["3","Practicar","Tarjetas, quiz y el notebook de práctica en GitHub."],["4","Publicar","Un carrusel para LinkedIn con la idea del tema y sus números."]].map(x=>'<div class="card fstep"><b>'+x[0]+'</b><h3>'+x[1]+'</h3><p class="hint">'+x[2]+'</p></div>').join("")+'</section>'+
     espFila()+'<h2 class="sect">Los 14 ámbitos</h2><section class="acards">'+AMB.map(a=>{const ts=topicsOf(a),d=ts.filter(x=>stage(x.id)>=2).length;
       return '<article class="card acard" style="--amb:'+a.col+'"><div class="row"><span class="abadge">'+pad(a.n)+'</span><span class="c">'+d+" de "+ts.length+" temas · "+ambSrc(a).length+' fuentes</span>'+(ts.some(esBanca)||ts.some(esMina)?'<span class="nbs">'+(ts.some(esBanca)?'<span class="nban" title="Temas de banca">'+IBAN+ts.filter(esBanca).length+'</span>':"")+(ts.some(esMina)?'<span class="nban" title="Temas de minería y cemento">'+IMINA+ts.filter(esMina).length+'</span>':"")+'</span>':"")+'</div><h3>'+esc(a.name)+'</h3><div class="bar"><i style="width:'+(ts.length?d/ts.length*100:0)+'%;background:var(--amb)"></i></div><div class="row"><button class="btn s p" data-act="goamb" data-a="'+a.id+'">Estudiar</button><button class="btn s" data-act="labamb" data-n="'+a.n+'">Laboratorio ('+labsOf(a.n).length+')</button><a class="btn s" href="'+esc(a.nb)+'" rel="noopener">Cuaderno</a></div></article>'}).join("")+'</section></div>';
 }
@@ -3109,12 +3132,13 @@ function setTheme(v){document.documentElement.setAttribute("data-theme",v);try{l
 const themeNow=()=>document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
 
 /* ---------- render ---------- */
-function route(){const h=location.hash.slice(1);return ["inicio","especializacion","estudio","laboratorio","guia","panel","ajustes"].includes(h)?h:"inicio"}
+function route(){const h=location.hash.slice(1);return ["inicio","especializacion","estudio","publicar","laboratorio","guia","panel","ajustes"].includes(h)?h:"inicio"}
 function render(){
-  const r=route();rxMigrate();credMigrate();mallaMigrate();malla2Migrate();malla3Migrate();malla4Migrate();ren52();
+  const r=route();rxMigrate();credMigrate();mallaMigrate();malla2Migrate();malla3Migrate();malla4Migrate();ren52();pub56Migrate();const c0=document.querySelector(".carr"),cx=c0?[c0.dataset.id,c0.scrollLeft]:null;
   document.querySelectorAll("[data-nav]").forEach(a=>a.setAttribute("aria-current",a.dataset.nav===(r==="especializacion"?"inicio":r)?"page":"false"));
   if(r!=="estudio"){SHEET="";LIGHT=""}document.body.classList.toggle("noscroll",!!SHEET);setTimeout(()=>{const f=document.getElementById("nbframe");if(f&&NBVIEW&&f.srcdoc!==NBVIEW)f.srcdoc=NBVIEW},0);
-  $("#app").innerHTML=r==="panel"?viewPanel():r==="ajustes"?viewAjustes():r==="inicio"?viewInicio():r==="especializacion"?viewEspecializacion():r==="laboratorio"?viewLab():r==="guia"?viewGuia():viewEstudio();
+  $("#app").innerHTML=r==="panel"?viewPanel():r==="publicar"?viewPublicar():r==="ajustes"?viewAjustes():r==="inicio"?viewInicio():r==="especializacion"?viewEspecializacion():r==="laboratorio"?viewLab():r==="guia"?viewGuia():viewEstudio();
+  carPaint();if(cx){const c1=document.querySelector(".carr");if(c1&&c1.dataset.id===cx[0])c1.scrollLeft=cx[1]}
   if(r==="ajustes")runDiag();
   if(r==="laboratorio")drawLab();
   if(r==="estudio"){
@@ -3504,7 +3528,7 @@ async function runAudit(){const t=current();
     note(r.truncated?"La revisión se cortó antes de terminar. Vuelve a revisar.":keys.length?"Revisión lista: hay "+keys.length+" pieza(s) por corregir.":"Revisión lista: todo coherente y bien citado.",!!r.truncated)})}
 async function fixTextCore(t,k){const p=peek(t.id),cur=String(p[k]||"");if(!cur.trim())return false;const [name,tier]=FIXTXT[k];
   note("Claude está corrigiendo "+name+"…");
-  const r=await ask(REGLAS+"\n\n"+ctx(t).slice(0,50000)+CITAS+"\nTÍTULOS DE LAS FUENTES DEL CUADERNO: "+srcTitles(t)+"\nREVISIÓN DE COHERENCIA Y CITAS DE TODO EL TEMA:\n"+p.audit.slice(0,20000)+"\n\n"+name.toUpperCase()+" ACTUAL:\n\"\"\"\n"+cur+"\n\"\"\"\n\nTAREA: corrige "+name+" aplicando las observaciones de la revisión que le corresponden: contradicciones con las otras piezas (usa la versión correcta), errores técnicos, frases que no se entienden y citas o atribuciones mal hechas. Conserva la estructura, la extensión, el formato y el estilo; no cambies lo que está bien; no agregues marcas de corrección ni comentarios. "+(k==="post"?"Mantén el enfoque de contenido para la red y el equipo (no un hito personal), la pregunta abierta, la línea «Fuentes:» y de 3 a 5 hashtags; texto plano. ":"")+"Devuelve solo "+name+" corregido, completo.",{tier});
+  const r=await ask(REGLAS+"\n\n"+ctx(t).slice(0,50000)+CITAS+"\nTÍTULOS DE LAS FUENTES DEL CUADERNO: "+srcTitles(t)+"\nREVISIÓN DE COHERENCIA Y CITAS DE TODO EL TEMA:\n"+p.audit.slice(0,20000)+"\n\n"+name.toUpperCase()+" ACTUAL:\n\"\"\"\n"+cur+"\n\"\"\"\n\nTAREA: corrige "+name+" aplicando las observaciones de la revisión que le corresponden: contradicciones con las otras piezas (usa la versión correcta), errores técnicos, frases que no se entienden y citas o atribuciones mal hechas. Conserva la estructura, la extensión, el formato y el estilo; no cambies lo que está bien; no agregues marcas de corrección ni comentarios. "+(k==="post"?"Mantén el enfoque de contenido para la red y el equipo (no un hito personal), la pregunta abierta, la línea «Fuentes:» y 2 o 3 hashtags; texto plano. ":"")+"Devuelve solo "+name+" corregido, completo.",{tier});
   let txt=r.text.trim();if(k==="post")txt=txt.replace(/^```[a-z]*\n?/i,"").replace(/\n?```$/,"").trim();if(!txt)throw {message:"Claude no devolvió "+name};
   if(r.truncated)throw {message:"la corrección de "+name+" se cortó; no la apliqué"};
   UNDO[t.id+":"+k]=snap(p,[k]);const q=T(t.id);q[k]=txt;touch(t.id);return true}
@@ -3534,7 +3558,7 @@ function auditSheet(t,p){const st=auditState(t,p),fix=(p.auditFix||"").split(","
     (undo.length?'<div class="row">'+undo.map(k=>'<button class="btn s" data-act="undo" data-v="'+esc(k)+'">Deshacer '+esc(UNDOLBL[k]||k)+'</button>').join("")+'</div>':"")+
     '<div class="msg" id="msg2" role="status"></div>'+
     '<div class="reader" style="font-size:15px" id="live-audit">'+(p.audit?md(p.audit):"")+'</div></div></div>'}
-function lightbox(){return '<div class="sheet light" data-act="sheetbg"><div class="sheet-in" role="dialog" aria-modal="true" aria-label="Infografía ampliada"><div class="row" style="justify-content:flex-end"><button class="btn s" data-act="sheetclose">Cerrar</button></div><img src="'+esc(LIGHT)+'" alt="Infografía ampliada" style="width:100%;height:auto;border-radius:12px;background:#fff"></div></div>'}
+function lightbox(){return '<div class="sheet light" data-act="sheetbg"><div class="sheet-in" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><div class="row" style="justify-content:flex-end"><button class="btn s" data-act="sheetclose">Cerrar</button></div><img src="'+esc(LIGHT)+'" alt="Imagen ampliada" style="width:100%;height:auto;border-radius:12px;background:#fff"></div></div>'}
 async function makeFig(text){
   const t=current(),p=T(t.id);text=text.trim();if(!text)return;
   await guarded(async()=>{
@@ -3562,6 +3586,330 @@ async function streamCore(t,field,prompt,tier,images){
 async function stream(field,prompt,tier,images){const t=current();await guarded(()=>streamCore(t,field,prompt,tier,images))}
 function genResumen(){stream("resumen",resPrompt(current()),"complex")}
 function liUrl(s){return "https://www.linkedin.com/feed/?shareActive=true"+(s&&s.trim()?"&text="+encodeURIComponent(s.trim().slice(0,3000)):"")}
+/* ---------- v56: carrusel vertical para LinkedIn y otras redes. Claude escribe el contenido; la plataforma lo dibuja con un diseño fijo ---------- */
+const CRW=1080,CRH=1350,CRM=84,CARV=1,CRNAVY="#0e1a3c";
+const PILS={credit:["Riesgo de crédito","#2bb8a8"],mineria:["Minería y cemento","#e8a04a"],agentes:["Agentes de IA","#8f8cff"],datos:["Ciencia de datos","#4aa3ff"]};
+const ESPIDS=Object.fromEntries(Object.entries(ESPS).map(([k,e])=>[k,new Set(e.et.flatMap(x=>x[1].map(y=>y[0])))]));
+function carGet(p){const c=PJ(p&&p.car,null);return c&&c.v===CARV&&Array.isArray(c.laminas)&&c.laminas.length>3?c:null}
+/* el tema es de un sector solo si trata de ese sector; lo general (AUC, SQL, tableros) es ciencia de datos */
+function pilar(t){const c=carGet(peek(t.id));if(c&&PILS[c.pil])return c.pil;const i=t.id,cr=ESPIDS.credit.has(i)||ESPIDS.valida.has(i),mi=ESPIDS.mineria.has(i);
+  if(t.an===14||(ESPIDS.agentes.has(i)&&!cr&&!mi))return "agentes";const k=cr&&(t.an===10||t.an===12||/-(ccr|z|yrep|yliq|yftp)/.test(i)),m=mi&&(t.an===12||/-[wy]/.test(i));
+  return k&&!m?"credit":m&&!k?"mineria":"datos"}
+const crPal=k=>{const x=PILS[k]||PILS.datos;return {n:x[0],acc:x[1],ink:mixHex(x[1],"#000000",0.44),soft:mixHex(x[1],"#ffffff",0.84)}};
+const crName=()=>S.cfg.liName||"Fabrishio Venegas",crHead=()=>S.cfg.liHead||"Ciencia de datos en banca, minería y cemento";
+/* texto: **énfasis**, cifra y unidad siempre juntas, títulos con líneas parejas */
+const crNb=s=>String(s||"").replace(/\s+/g," ").replace(/(\d) (?=%|\d{3}(?!\d)|(?:t|h|kt|Mt|MM|kWh|kW|MW|US|ppm|mm|cm|km|kg|días?|meses|horas?)(?![\wáéíóúñ]))/g,"$1\u00a0").replace(/(S\/|US\$|N\.°) (?=\d)/g,"$1\u00a0");
+const crRuns=(s,b)=>crNb(s).split(/(\*\*[^*]+\*\*)/).filter(Boolean).map(x=>/^\*\*[^*]+\*\*$/.test(x)?{t:x.slice(2,-2),st:{...b,b:1,h:1}}:{t:x,st:{...b}});
+function crWrap(ctx,R,z,w){const L=[];let l=[],a=0,sp=false;for(const r of R){ctx.font=docFont(r.st,z);const sw=ctx.measureText(" ").width;r.t.split(/( )/).forEach(x=>{if(!x)return;if(x===" "){sp=true;return}const ww=ctx.measureText(x).width;
+    if(l.length&&a+(sp?sw:0)+ww>w){L.push(l);l=[];a=0;sp=false}if(sp&&l.length){l.push({t:" ",st:r.st,w:sw});a+=sw}sp=false;l.push({t:x,st:r.st,w:ww});a+=ww})}if(l.length)L.push(l);return L}
+const crW=l=>l.reduce((s,x)=>s+x.w,0);
+function crSet(ctx,txt,base,z,w,k,bal){const R=crRuns(txt,base);let L=crWrap(ctx,R,z,w);const n=L.length;
+  if(n>1&&(bal||crW(L[n-1])<w*0.26)){let lo=w*0.5,hi=w;for(let i=0;i<8;i++){const m=(lo+hi)/2;crWrap(ctx,R,z,m).length<=n&&Math.max(...crWrap(ctx,R,z,m).map(crW))<=m+1?hi=m:lo=m}L=crWrap(ctx,R,z,bal?hi:Math.max(hi,w*0.8))}
+  const lh=Math.round(z*(k||1.3));return {z,L,lh,h:L.length*lh}}
+function crFit(ctx,txt,base,w,h,sizes,k,bal){let F;for(const z of sizes){F=crSet(ctx,txt,base,z,w,k,bal);if(F.h<=h)break}return F}
+function crTxt(ctx,F,x,y,col,colB){F.L.forEach((ln,i)=>{let xx=x;for(const s of ln){ctx.fillStyle=s.st.h&&colB?colB:col;ctx.font=docFont(s.st,F.z);ctx.fillText(s.t,xx,y+Math.round(F.z*0.82)+i*F.lh);xx+=s.w}});return y+F.h}
+const crR=(ctx,x,y,w,h,r,col)=>{ctx.fillStyle=col;docRRect(ctx,x,y,w,h,Math.min(r,w/2,h/2));ctx.fill()};
+/* cifra grande: se achica hasta entrar; y es la línea base */
+function crNum(ctx,s,x,y,w,z,col,al){s=crNb(s).replace(/\*\*/g,"");ctx.font=docFont({s:1,b:1},z);while(ctx.measureText(s).width>w&&z>28){z-=2;ctx.font=docFont({s:1,b:1},z)}ctx.fillStyle=col;ctx.textAlign=al||"left";ctx.fillText(s,x,y);ctx.textAlign="left"}
+function crFrame(ctx,P,k,N){ctx.fillStyle="#f5f7fb";ctx.fillRect(0,0,CRW,CRH);crR(ctx,CRM,78,24,24,7,P.acc);
+  ctx.font=docFont({s:1,b:1},30);ctx.fillStyle="#5a6480";ctx.fillText(P.n,CRM+40,101);ctx.textAlign="right";ctx.fillText((k+1)+" / "+N,CRW-CRM,101);ctx.textAlign="left";
+  ctx.font=docFont({s:1},28);ctx.fillStyle="#6b7690";ctx.fillText(crName(),CRM,CRH-54);
+  ctx.fillStyle="#dde3ee";ctx.fillRect(0,CRH-14,CRW,14);ctx.fillStyle=P.acc;ctx.fillRect(0,CRH-14,Math.round(CRW*(k+1)/N),14)}
+function crCover(ctx,P,s){ctx.fillStyle=CRNAVY;ctx.fillRect(0,0,CRW,CRH);const W=CRW-2*CRM;
+  ctx.fillStyle="rgba(255,255,255,.06)";for(let i=0;i<4;i++)for(let j=0;j<9;j++){ctx.beginPath();ctx.arc(CRW-62-j*44,56+i*44,5,0,7);ctx.fill()}
+  ctx.font=docFont({s:1,b:1},32);const pw=ctx.measureText(P.n).width+56;crR(ctx,CRM,84,pw,64,32,P.acc);ctx.fillStyle=CRNAVY;ctx.fillText(P.n,CRM+28,127);
+  const T=crFit(ctx,s.titulo,{s:1,b:1},W,s.dato?430:660,s.dato?[92,84,76,68,60]:[118,108,98,88,80,72],1.1,true),sub=s.sub?crFit(ctx,s.sub,{s:1},W,170,[46,42,38],1.32,true):null;
+  let z=0,pie=null;const da=crNb(s.dato);if(s.dato){z=300;ctx.font=docFont({s:1,b:1},z);while(ctx.measureText(da).width>W&&z>130){z-=6;ctx.font=docFont({s:1,b:1},z)}if(s.pie)pie=crFit(ctx,s.pie,{s:1},W,130,[46,42,38],1.28,true)}
+  const gp=/[,;gjpqy]/.test(da)?58:34,hd=s.dato?Math.round(z*0.78)+(pie?gp+pie.h:0)+56:0,H=hd+T.h+(sub?36+sub.h:0);let y=Math.max(196,Math.round(196+(1140-196-H)*0.5));
+  if(s.dato){ctx.font=docFont({s:1,b:1},z);ctx.fillStyle=P.acc;ctx.fillText(da,CRM-Math.round(z*0.035),y+Math.round(z*0.74));y+=Math.round(z*0.78);if(pie){y+=gp;y=crTxt(ctx,pie,CRM,y,"#dbe2f2")}y+=56}
+  y=crTxt(ctx,T,CRM,y,"#ffffff",P.acc);if(sub){y+=36;crTxt(ctx,sub,CRM,y,"#c3cde2","#ffffff")}
+  ctx.fillStyle="rgba(255,255,255,.16)";ctx.fillRect(CRM,1190,W,2);ctx.fillStyle="#24345f";ctx.beginPath();ctx.arc(CRM+40,1262,40,0,7);ctx.fill();
+  const ini=crName().split(/\s+/).map(x=>x[0]).slice(0,2).join("");ctx.font=docFont({s:1,b:1},32);ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.fillText(ini,CRM+40,1274);ctx.textAlign="left";
+  ctx.font=docFont({s:1,b:1},34);ctx.fillText(crName(),CRM+104,1256);ctx.font=docFont({s:1},27);ctx.fillStyle="#a9b5d0";ctx.fillText(docClip(ctx,crHead(),610),CRM+104,1294);
+  const ax=CRW-CRM;ctx.strokeStyle=P.acc;ctx.lineWidth=7;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();ctx.moveTo(ax-92,1262);ctx.lineTo(ax-4,1262);ctx.moveTo(ax-36,1230);ctx.lineTo(ax-4,1262);ctx.lineTo(ax-36,1294);ctx.stroke()}
+/* cuerpos de lámina: devuelven la altura que ocupan con el tamaño g; con go=false solo miden */
+const crV=(v,u)=>{const n=Math.abs(v),s=n>=1000?String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g," "):String(Math.round(v*100)/100).replace(".",",");return s.replace("-","−")+(u?" "+u:"")};
+const CRB={
+texto(ctx,s,P,x,y,w,h,go,g){let yy=y;const C=s.cuerpo||[],q=v=>Math.round(v*g),F=C.map(c=>crSet(ctx,c,{s:1},q(47),w,1.38)),bx=s.caja?crSet(ctx,s.caja,{s:1,b:1},q(47),w-92,1.26,true):null;
+  F.forEach((f,i)=>{if(i)yy+=q(30);if(go)crTxt(ctx,f,x,yy,"#2b3550",CRNAVY);yy+=f.h});
+  if(bx){const hb=bx.h+q(76);yy+=F.length?q(48):0;if(go){crR(ctx,x,yy,w,hb,30,P.soft);crR(ctx,x,yy,12,hb,6,P.acc);crTxt(ctx,bx,x+48,yy+q(40),CRNAVY,P.ink)}yy+=hb}return yy-y},
+cuenta(ctx,s,P,x,y,w,h,go,g){let yy=y;const q=v=>Math.round(v*g),rows=s.pasos||[],vw=Math.min(400,w*0.43);
+  for(const [a,b] of rows){const f=crSet(ctx,a,{s:1},q(43),b?w-vw-20:w,1.28),rh=Math.max(f.h,q(60))+q(46);if(go){crTxt(ctx,f,x,yy+(rh-f.h)/2+q(3),"#2b3550",CRNAVY);if(b)crNum(ctx,b,x+w,yy+rh/2+q(21),vw,q(60),CRNAVY,"right");ctx.fillStyle="#dde3ee";ctx.fillRect(x,yy+rh-2,w,2)}yy+=rh}
+  if(s.total){const [a,b]=s.total,f=crSet(ctx,a,{s:1,b:1},q(44),w-92,1.24,true),hb=f.h+(b?q(122):0)+q(68);yy+=q(36);if(go){crR(ctx,x,yy,w,hb,30,CRNAVY);crTxt(ctx,f,x+46,yy+q(35),"#ffffff",P.acc);if(b)crNum(ctx,b,x+46,yy+q(35)+f.h+q(98),w-92,q(108),P.acc)}yy+=hb}
+  return yy-y},
+compara(ctx,s,P,x,y,w,h,go,g){let yy=y;const q=v=>Math.round(v*g);for(const [k,c] of [[0,s.a],[1,s.b]]){if(!c)continue;const f=crSet(ctx,c[0],{s:1,b:1},q(43),w-96,1.22,true),n=c[2]?crSet(ctx,c[2],{s:1},q(40),w-96,1.32):null,hb=q(42)+f.h+q(130)+(n?q(20)+n.h:0)+q(42);if(k)yy+=q(28);
+    if(go){crR(ctx,x,yy,w,hb,32,k?P.soft:"#ffffff");if(!k){ctx.strokeStyle="#dde3ee";ctx.lineWidth=3;docRRect(ctx,x,yy,w,hb,32);ctx.stroke()}else crR(ctx,x,yy,12,hb,6,P.acc);
+      crTxt(ctx,f,x+48,yy+q(42),k?CRNAVY:"#5a6480");crNum(ctx,c[1],x+46,yy+q(42)+f.h+q(116),w-96,q(130),k?P.ink:"#8a94ab");if(n)crTxt(ctx,n,x+48,yy+q(42)+f.h+q(150),"#2b3550",CRNAVY)}yy+=hb}return yy-y},
+grafico(ctx,s,P,x,y,w,h,go,g){return (s.forma==="linea"?crLinea:crBarras)(ctx,s,P,x,y,w,h,go,g)},
+tabla(ctx,s,P,x,y,w,h,go,g){const q=v=>Math.round(v*g),n=(s.cabecera||[]).length,c1=n>3?0.36:n===3?0.45:0.62,cw=n>1?w*(1-c1)/(n-1):0,R=s.filas||[];let zv=q(n>3?40:46),yy=y;ctx.font=docFont({s:1,b:1},zv+q(4));const mw=Math.max(1,...R.flatMap(r=>r.slice(1).map(v=>ctx.measureText(crNb(v)).width)));if(mw>cw-38)zv=Math.floor(zv*(cw-38)/mw);
+  if(go){ctx.font=docFont({s:1,b:1},q(34));ctx.fillStyle="#5a6480";(s.cabecera||[]).forEach((t,i)=>{ctx.textAlign=i?"right":"left";ctx.fillText(docClip(ctx,crNb(t),(i?cw:w*c1)-14),i?x+w*c1+cw*i:x,yy+q(34))});ctx.textAlign="left";ctx.fillStyle="#b9c2d4";ctx.fillRect(x,yy+q(54),w,3)}yy+=q(54)+3;
+  for(const r of R){const f=crSet(ctx,r[0],{s:1},q(42),w*c1-18,1.24),rh=Math.max(f.h,q(52))+q(R.length>4?42:56);
+    if(go){crTxt(ctx,f,x,yy+(rh-f.h)/2+q(3),"#2b3550",CRNAVY);r.slice(1).forEach((v,i)=>{const u=i===r.length-2;crNum(ctx,v,x+w*c1+cw*(i+1),yy+rh/2+zv*0.35,cw-16,u?zv+q(4):zv,u?P.ink:"#4a5570","right")});ctx.fillStyle="#dde3ee";ctx.fillRect(x,yy+rh-2,w,2)}yy+=rh}
+  return yy-y},
+lista(ctx,s,P,x,y,w,h,go,g){let yy=y;const q=v=>Math.round(v*g),L=s.items||[],r=q(31);L.forEach((t,i)=>{const f=crSet(ctx,t,{s:1},q(44),w-q(96),1.32);if(i)yy+=q(36);
+    if(go){ctx.fillStyle=P.acc;ctx.beginPath();ctx.arc(x+r,yy+r-q(2),r,0,7);ctx.fill();ctx.font=docFont({s:1,b:1},q(34));ctx.fillStyle=CRNAVY;ctx.textAlign="center";ctx.fillText(String(i+1),x+r,yy+r+q(10));ctx.textAlign="left";crTxt(ctx,f,x+q(92),yy,"#2b3550",CRNAVY)}yy+=Math.max(f.h,q(60))});return yy-y},
+codigo(ctx,s,P,x,y,w,h,go,g){const L=String(s.codigo||"").split("\n");let z=Math.round(40*g);ctx.font=docFont({m:1},z);while(z>25&&Math.max(...L.map(l=>ctx.measureText(l).width))>w-84){z-=1;ctx.font=docFont({m:1},z)}
+  const lh=Math.round(z*1.55),hb=L.length*lh+76;if(go){crR(ctx,x,y,w,hb,28,CRNAVY);L.forEach((l,i)=>{ctx.font=docFont({m:1},z);const j=l.search(/(^|\s)(#|--)/),a=j<0?l:l.slice(0,j),b=j<0?"":l.slice(j),yy=y+38+i*lh+Math.round(z*0.95);ctx.fillStyle="#e8edf8";ctx.fillText(a,x+42,yy);if(b){ctx.fillStyle="#9fb0d6";ctx.fillText(b,x+42+ctx.measureText(a).width,yy)}})}return hb},
+cierre(ctx,s,P,x,y,w,h,go,g){let yy=y;const q=v=>Math.round(v*g);(s.puntos||[]).forEach((t,i)=>{const f=crSet(ctx,t,{s:1},q(44),w-q(80),1.3);if(i)yy+=q(28);if(go){ctx.strokeStyle=P.acc;ctx.lineWidth=8;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();ctx.moveTo(x+4,yy+q(26));ctx.lineTo(x+q(18),yy+q(40));ctx.lineTo(x+q(46),yy+q(8));ctx.stroke();crTxt(ctx,f,x+q(76),yy,"#2b3550",CRNAVY)}yy+=Math.max(f.h,q(54))});
+  if(s.pregunta){const f=crSet(ctx,s.pregunta,{s:1,b:1},q(50),w-92,1.2,true),hb=f.h+q(84);yy+=q(46);if(go){crR(ctx,x,yy,w,hb,30,CRNAVY);crTxt(ctx,f,x+46,yy+q(43),"#ffffff",P.acc)}yy+=hb}return yy-y}};
+function crBarras(ctx,s,P,x,y,w,h,go,g){const q=v=>Math.round(v*g),D=(s.datos||[]).slice(0,7),vs=D.map(d=>d[1]),mx=Math.max(0,...vs),mn=Math.min(0,...vs),R=mx-mn||1,neg=mn<0,bh=q(D.length>5?48:60),gap=q(D.length>5?24:34),fz=q(44);
+  ctx.font=docFont({s:1,b:1},fz);const vw=Math.max(...vs.map(v=>ctx.measureText(crV(v,s.unidad)).width))+28,bw=w-vw-(neg?vw:0),x0=x+(neg?vw:0)+bw*(-mn)/R;let yy=y;
+  for(const [e,v,d] of D){const f=crSet(ctx,e,{s:1},q(39),w,1.25);if(go){crTxt(ctx,f,x,yy,"#2b3550",CRNAVY);const by=yy+f.h+q(10),L=Math.max(6,Math.abs(v)/R*bw),bx=v<0?x0-L:x0;crR(ctx,bx,by,L,bh,10,d?P.acc:"#c3cbdb");
+      ctx.font=docFont({s:1,b:1},fz);ctx.fillStyle=d?P.ink:"#4a5570";ctx.textAlign=v<0?"right":"left";ctx.fillText(crV(v,s.unidad),v<0?bx-16:bx+L+16,by+bh/2+fz*0.35);ctx.textAlign="left";if(neg){ctx.fillStyle="#7d879d";ctx.fillRect(x0-1.5,by-8,3,bh+16)}}
+    yy+=f.h+q(10)+bh+gap}return yy-gap-y}
+function crLinea(ctx,s,P,x,y,w,h,go,g){const D=s.datos||[],k=Math.max(1,...D.map(d=>d.length-1)),ser=[...Array(Math.min(2,k))].map((_,j)=>D.map(d=>d[j+1])),all=ser.flat().filter(v=>typeof v==="number"),few=D.length<=6,H=Math.min(660,h),top=(s.series||[]).length?64:10;
+  if(!go||!all.length)return H*Math.min(1,g);let mx=Math.max(...all),mn=Math.min(...all);const pd=(mx-mn||1)*(few?0.24:0.14);mx+=pd;mn=mn>=0&&mn-pd<0?0:mn-pd;const Y0=y+H-58,YT=y+top,yv=v=>Y0-(v-mn)/(mx-mn)*(Y0-YT);
+  ctx.font=docFont({s:1},30);const lw=few?56:Math.max(...[0,.5,1].map(t=>ctx.measureText(crV(mn+(mx-mn)*t,"")).width))+18,X0=x+lw,X1=x+w-(few?56:14),xv=i=>X0+(X1-X0)*(D.length>1?i/(D.length-1):0.5);
+  if(few){ctx.fillStyle="#b9c2d4";ctx.fillRect(x,Y0-1,w,3)}else for(const t of [0,.5,1]){const v=mn+(mx-mn)*t,yy=yv(v);ctx.fillStyle="#dde3ee";ctx.fillRect(X0,yy-1,X1-X0,2);ctx.fillStyle="#6b758c";ctx.textAlign="right";ctx.fillText(crV(v,""),X0-14,yy+10);ctx.textAlign="left"}
+  const col=ser.length>1?["#8a94ab",P.acc]:[P.acc],st=Math.max(1,Math.ceil(D.length/6));
+  D.forEach((d,i)=>{const u=i===D.length-1;if(!few&&!u&&(i%st||D.length-1-i<st*0.6))return;ctx.font=docFont({s:1},32);ctx.fillStyle="#5a6480";ctx.textAlign=few?"center":i===0?"left":u?"right":"center";ctx.fillText(d[0],few?xv(i):i===0?X0:u?X1:xv(i),Y0+48);ctx.textAlign="left"});
+  ser.forEach((L,j)=>{const u=j===ser.length-1;ctx.strokeStyle=col[j];ctx.lineWidth=u?9:7;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();let on=false;L.forEach((v,i)=>{if(typeof v!=="number"){on=false;return}on?ctx.lineTo(xv(i),yv(v)):ctx.moveTo(xv(i),yv(v));on=true});ctx.stroke()});
+  if(D.length<=12)ser.forEach((L,j)=>{const u=j===ser.length-1;L.forEach((v,i)=>{if(typeof v!=="number")return;ctx.fillStyle="#f5f7fb";ctx.beginPath();ctx.arc(xv(i),yv(v),12,0,7);ctx.fill();ctx.fillStyle=col[j];ctx.beginPath();ctx.arc(xv(i),yv(v),8,0,7);ctx.fill();
+      if(few){const o=ser.length>1?ser[1-j][i]:null,up=typeof o!=="number"||v>=o;ctx.font=docFont({s:1,b:1},38);ctx.fillStyle=u?P.ink:"#5a6480";ctx.textAlign="center";ctx.fillText(crV(v,""),xv(i),yv(v)+(up?-30:58));ctx.textAlign="left"}})});
+  let lx=x;(s.series||[]).slice(0,ser.length).forEach((n,j)=>{crR(ctx,lx,y+10,40,12,6,col[j]);ctx.font=docFont({s:1,b:1},32);ctx.fillStyle=j===ser.length-1?CRNAVY:"#5a6480";ctx.fillText(n,lx+52,y+28);lx+=52+ctx.measureText(n).width+44});return H}
+function carDraw(ctx,t,c,k){const s=c.laminas[k],N=c.laminas.length,P=crPal(c.pil||pilar(t));ctx.textBaseline="alphabetic";ctx.textAlign="left";
+  if(s.tipo==="portada"){crCover(ctx,P,s);return 0}
+  crFrame(ctx,P,k,N);const x=CRM,w=CRW-2*CRM,last=s.tipo==="cierre",Y1=last?1078:1222;let y=176;
+  if(s.rotulo){ctx.font=docFont({s:1,b:1},36);ctx.fillStyle=P.ink;ctx.fillText(docClip(ctx,s.rotulo,w),x,y+30);y+=62}
+  const T=crFit(ctx,s.titulo,{s:1,b:1},w,270,[78,72,66,60,54],1.12,true);crTxt(ctx,T,x,y,CRNAVY,P.ink);y+=T.h+50;
+  const nt=s.nota?crFit(ctx,s.nota,{s:1},w,150,[37,35,33],1.36):null,hn=nt?nt.h+38:0,h=Y1-y-hn,B=CRB[s.tipo]||CRB.texto;let g=1.24,hh=0;
+  for(const v of [1.24,1.16,1.08,1,0.93,0.86,0.8,0.74]){g=v;hh=B(ctx,s,P,x,y,w,h,false,g);if(hh<=h*(v>1?0.9:1))break}
+  const off=Math.max(0,(h-hh)*0.32);B(ctx,s,P,x,y+off,w,h,true,g);if(nt)crTxt(ctx,nt,x,y+off+hh+38,"#5a6480",CRNAVY);
+  if(last){ctx.fillStyle="#dde3ee";ctx.fillRect(x,1112,w,2);ctx.font=docFont({s:1,b:1},32);ctx.fillStyle=CRNAVY;ctx.fillText("Código y lección completa",x,1160);ctx.font=docFont({s:1},30);ctx.fillStyle=P.ink;ctx.fillText(docClip(ctx,S.cfg.repo.replace(/^https?:\/\/(www\.)?/,""),w),x,1202);
+    ctx.font=docFont({s:1},26);ctx.fillStyle="#6b7690";ctx.fillText("Tema "+t.an+"."+t.k+(c.sim===false?"":" · Números de una simulación")+" · Hecho con ayuda de IA",x,1244)}
+  return hh/h}
+async function carBlobs(t,c,scale,q,type){const cv=document.createElement("canvas");cv.width=Math.round(CRW*scale);cv.height=Math.round(CRH*scale);const ctx=cv.getContext("2d"),out=[];
+  for(let k=0;k<c.laminas.length;k++){ctx.setTransform(scale,0,0,scale,0,0);carDraw(ctx,t,c,k);const b=await new Promise((r,j)=>cv.toBlob(x=>x?r(x):j({message:"no pude dibujar la lámina "+(k+1)}),type||"image/jpeg",q||0.92));out.push(b)}
+  return out}
+
+/* ---------- v56: contenido del carrusel. Un pedido a Claude, con la lección como única fuente de números ---------- */
+const GHLEC=new Set(["m01-xlin","m02-t04","m02-t07","m02-t08","m03-t03","m03-t04","m03-t05","m03-t06","m03-t07","m03-cmx84o9jb","m03-ccrsup","m03-xpot","m04-t03","m04-t05","m04-ccrrej","m04-yonf","m05-t08","m05-t09","m06-t02","m06-t07","m06-t08","m06-t09","m06-ccrdef","m06-ccrwoe","m06-xobj","m06-xsql","m06-xspk","m06-yhis","m06-zalt","m07-t01","m07-t03","m07-t06","m07-t09","m07-t10","m07-t12","m07-ccrsco","m07-ccrlgd","m07-xfai","m07-zbeh","m07-zemp","m08-t05","m08-t07","m08-t09","m08-xvis","m08-xpre","m08-yhib","m09-t01","m09-t05","m09-t06","m09-t10","m09-ccrmac","m09-xspe","m10-t08","m10-ccrnii","m10-ccrvas","m10-xalm","m10-zeta","m10-zsbs","m10-zcal","m10-zrwa","m10-zest","m10-zcon","m11-t07","m11-xpbi","m11-xdax","m12-t01","m12-t02","m12-t03","m12-t04","m12-t05","m12-t06","m12-t07","m12-t08","m12-xrel","m12-xsim","m12-xinv","m12-xfra","m12-xcob","m12-xrar","m12-yexp","m12-ymue","m12-ypla","m12-yvol","m12-ysor","m12-ybal","m12-yflo","m12-ylix","m12-ycru","m12-yhor","m12-ymez","m12-ympc","m12-ygeo","m12-yseg","m12-yco2","m12-yflt","m12-zcap","m12-zadm","m12-zlin","m12-zseg","m12-wley","m12-wgeo","m12-wsub","m12-wcio","m12-wala","m12-wsim","m12-wrec","m12-wani","m12-wrul","m12-wcau","m12-wpar","m12-wneg","m13-t02","m13-t04","m13-t05","m13-t08","m13-t09","m13-ccrval","m13-yrep","m13-zsas","m13-wopc","m13-wesc","m14-t01","m14-t03","m14-t04","m14-t05","m14-t06","m14-t07","m14-t08","m14-cmxux622i0","m14-cmxux622i1","m14-cmxux622i2","m14-cmxux622i3","m14-cmxux622i4","m14-cmxux622i5","m14-xmcp","m14-xlor","m14-xgra"]);
+const CRTIPOS=["portada","texto","cuenta","compara","grafico","tabla","lista","codigo","cierre"];
+const CRMULETILLA=/(en el mundo actual|en la era de|hoy en d[ií]a|sum[eé]rg|desbloque|potencia tu|revolucion|game.?changer|no es solo|no se trata (solo )?de|la clave (del|para|est[aá])|sab[ií]as que|descubre c[oó]mo|imprescindible|transforma tu|al siguiente nivel|[!¡]|—)/i;
+function carLink(t){const r=S.cfg.repo.replace(/\/+$/,""),b=S.cfg.branch||"main";return GHLEC.has(t.id)||(docsGhInfo(peek(t.id))&&peek(t.id).leccion.trim())?r+"/blob/"+b+"/"+folder(t)+"/leccion-claude.md":r+"/tree/"+b+"/"+folder(t)}
+function carNb(t,p){const i=nbInfo(p),g=ghState(p,i);return i&&(g==="ok"||g==="old")?colabUrl(t):""}
+/* el texto final: gancho, tu línea si la escribiste, el resto y, si así lo elegiste, el enlace antes de los hashtags */
+function carText(t,p){let s=String(p.carTxt||"").trim();const l=String(p.toque||"").trim();if(!s)return "";
+  if(l){const i=s.indexOf("\n\n");s=i<0?s+"\n\n"+l:s.slice(0,i)+"\n\n"+l+s.slice(i)}
+  if(S.cfg.liLink==="texto"){const nb=carNb(t,p),u="Código y lección: "+(nb||carLink(t)),m=s.match(/\n+(#[^\s#]+\s*)+$/);s=m?s.slice(0,m.index)+"\n\n"+u+"\n\n"+m[0].trim():s+"\n\n"+u}
+  return s}
+function carComent(t,p){const nb=carNb(t,p);return (String(p.carCom||"").trim()||"La lección completa, con su código:")+"\n"+carLink(t)+(nb?"\nPara ejecutarlo en Google Colab:\n"+nb:"")}
+function carTitulo(t,p){const c=carGet(p);return String(c&&c.titulo||t.name).slice(0,58)}
+const recorta58=s=>{s=String(s||"").trim();return s.length<=58?s:s.slice(0,58).replace(/\s+\S*$/,"").replace(/[,:;.\s]+$/,"")};
+function carClean(j){const A=x=>Array.isArray(x)?x:[],X=(x,n)=>String(x==null?"":x).replace(/\s+/g," ").trim().slice(0,n),N=x=>{const v=typeof x==="number"?x:parseFloat(String(x==null?"":x).replace(/[^\d,.\-−]/g,"").replace("−","-").replace(",","."));return Number.isFinite(v)?v:null},out=[];
+  for(const s of A(j&&j.laminas)){if(!s||typeof s!=="object")continue;const tp=CRTIPOS.includes(s.tipo)?s.tipo:"texto",o={tipo:tp,titulo:X(s.titulo,tp==="portada"?110:90)};if(!o.titulo)continue;if(s.rotulo&&tp!=="portada")o.rotulo=X(s.rotulo,40);if(s.nota)o.nota=X(s.nota,190);
+    if(tp==="portada"){if(s.dato&&String(s.dato).length<=10){o.dato=X(s.dato,10);o.pie=X(s.pie,70)}if(s.sub)o.sub=X(s.sub,110)}
+    if(tp==="texto"){o.cuerpo=A(s.cuerpo).map(x=>X(x,190)).filter(Boolean).slice(0,3);if(s.caja)o.caja=X(s.caja,150);if(!o.cuerpo.length&&!o.caja)continue}
+    if(tp==="cuenta"){o.pasos=A(s.pasos).map(x=>[X(x&&x[0],100),X(x&&x[1],16)]).filter(x=>x[0]).slice(0,5);if(A(s.total)[0])o.total=[X(s.total[0],80),X(s.total[1],16)];if(!o.pasos.length)continue}
+    if(tp==="compara"){for(const k of ["a","b"]){const c=A(s[k]);if(c[0]&&c[1])o[k]=[X(c[0],70),X(c[1],14),X(c[2],110)].filter(Boolean)}if(!o.a||!o.b)continue}
+    if(tp==="grafico"){o.forma=s.forma==="linea"?"linea":"barras";o.unidad=X(s.unidad,6);const m=o.forma==="linea"?40:7;o.datos=A(s.datos).slice(0,m).map(d=>{const v=N(d&&d[1]);if(o.forma==="linea"){const w=d&&d.length>2?N(d[2]):null;return [X(d&&d[0],12),v].concat(w===null?[]:[w])}return [X(d&&d[0],60),v].concat(d&&d[2]===true?[true]:[])}).filter(d=>d[0]&&d[1]!==null);if(A(s.series).length)o.series=A(s.series).map(x=>X(x,26)).slice(0,2);if(o.datos.length<2)continue}
+    if(tp==="tabla"){o.cabecera=A(s.cabecera).map(x=>X(x,24)).slice(0,4);o.filas=A(s.filas).map(f=>A(f).map((x,i)=>X(x,i?14:44)).slice(0,o.cabecera.length)).filter(f=>f.length===o.cabecera.length&&f[0]).slice(0,6);if(o.cabecera.length<2||!o.filas.length)continue}
+    if(tp==="lista"){o.items=A(s.items).map(x=>X(x,140)).filter(Boolean).slice(0,5);if(o.items.length<2)continue}
+    if(tp==="codigo"){o.codigo=String(s.codigo||"").replace(/\r/g,"").replace(/\t/g,"    ").replace(/^\n+|\n+$/g,"").split("\n").slice(0,11).map(l=>l.slice(0,46)).join("\n");if(!o.codigo)continue}
+    if(tp==="cierre"){o.puntos=A(s.puntos).map(x=>X(x,120)).filter(Boolean).slice(0,4);o.pregunta=X(s.pregunta,120)}
+    out.push(o)}
+  return out.slice(0,11)}
+/* números que no aparecen en la lección: se corrigen o se marcan antes de publicar */
+function carNums(s){s=String(s||"").replace(/[\u00a0\u202f]/g," ").replace(/−/g,"-").replace(/(\d) (?=\d{3}(?!\d))/g,"$1");return (s.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>x.replace(",","."))}
+const carPlano=c=>c.laminas.map(s=>[s.dato,s.pie,s.titulo,s.sub,s.nota,s.caja,s.pregunta].concat(s.cuerpo||[],s.items||[],s.puntos||[],(s.pasos||[]).flat(),s.total||[],s.a||[],s.b||[],(s.filas||[]).flat(),(s.datos||[]).flat().map(v=>typeof v==="number"?String(v):v===true?"":v)).filter(Boolean).join(" · ")).join("\n");
+/* vale el mismo número o su redondeo correcto, también en miles o millones (16 073 445 t → 16,1 Mt) */
+function carFuera(t,p,c,txt){const L=[...new Set(carNums(p.leccion+" "+(p.fuente||"")))].map(parseFloat),r=v=>{const n=parseFloat(v),d=(v.split(".")[1]||"").length,e=Math.pow(10,d);return L.some(m=>m===n||[1,1e3,1e6].some(k=>{const q=m/k;return (q>=10||(d>0&&q>=0.1))&&Math.round(q*e)/e===n}))};
+  return [...new Set(carNums(carPlano(c)+"\n"+(txt||"")))].filter(v=>!(Number.isInteger(+v)&&+v<=12)&&!/^(19|20)\d\d$/.test(v)&&!r(v))}
+/* un texto ya publicado sirve de muestra de tono; va el de otro tema para que no copie sus números */
+const CREJ=[["m06-t09", "Un AUC de 0,98 suele ser una mala noticia.\n\nLa variable estrella era «número de llamadas de cobranza». Predice la mora casi perfecto, porque a nadie lo llaman antes de atrasarse. Sin esa columna el mismo modelo baja a 0,70, que es lo que tendrás el día de la decisión.\n\nHay fugas más discretas. Con 200 filas y 5 000 columnas de puro ruido se llega a 0,83, solo por elegir las variables mirando también los datos de prueba.\n\nEn una planta pasa con los datos por minuto: el vecino del dato de prueba está en el entrenamiento.\n\n¿Qué variable te delató una fuga?\n\n#MachineLearning #RiesgoDeCrédito #CienciaDeDatos"], ["m12-zseg", "La mora puede quedarse quieta mientras los créditos nuevos salen 16 % peores.\n\nEl ratio divide entre todo el saldo. Si cada mes colocas más, entra dinero que todavía no tuvo tiempo de atrasarse, y ese saldo nuevo tapa a los créditos que salieron peores.\n\nEn una cartera simulada que crece 40 % al año, la mora pasó de 1,06 % a 1,08 % en seis meses. En ese mismo tiempo, la pérdida a 9 meses de cada cosecha subió de 1,17 % a 1,36 %.\n\nLo incómodo viene después: el año en que se corta el crecimiento, la mora sube sola, con los mismos clientes.\n\n¿Qué ve primero tu comité: el ratio o las cosechas?\n\n#RiesgoDeCrédito #Banca #CienciaDeDatos"]];
+function carPrompt(t,ang){const p=peek(t.id),pi=pilar(t),id=S.cfg.ideas&&S.cfg.ideas[t.id];
+  return REGLAS+"\n\nLECCIÓN DEL TEMA «"+ttl(t)+"», ya verificada (única fuente de números):\n\"\"\"\n"+p.leccion.slice(0,26000)+"\n\"\"\"\n"+
+  "TAREA: convierte la lección en un carrusel de LinkedIn de 7 a 9 láminas verticales y en el texto que lo acompaña. Lo lee en el celular gente que trabaja con datos en banca, minería o cemento, y decide en dos segundos si sigue.\n"+
+  "UNA SOLA IDEA: elige el resultado más sorprendente o el error más caro de la lección y arma todo alrededor. No resumas la lección entera."+(ang?" ENFOQUE PEDIDO: «"+ang+"».":id?" Punto de partida: «"+id+"».":"")+"\n"+
+  "TONO: un ingeniero que le explica algo a un colega. Frases cortas y concretas, con una postura clara: qué harías y qué no. Usa «tú». Sin emojis, sin exclamaciones, sin guiones largos, sin frases de plantilla («en el mundo actual», «la clave», «no es solo X, es Y», «descubre») y sin pedir que comenten una palabra. No hables de Fabrishio, de su estudio ni de la lección.\n"+
+  "NÚMEROS: solo los que están en la lección, tal cual y con su unidad, con coma decimal y espacio en los miles. Si salen de una simulación, dilo. Un caso real solo si la lección lo trae con su enlace: nómbralo y di quién da el dato. No uses nada que la lección marque con [verificar]. No inventes nada.\n"+
+  "ORDEN DE LAS LÁMINAS: portada; una con la situación concreta; de 3 a 5 con la demostración (por lo menos una con números comparados: compara, grafico, tabla o cuenta); una con qué hacer; una con el mismo error en el otro sector ("+(pi==="mineria"?"banca":pi==="credit"?"minería o cemento":"el que no usaste en el ejemplo principal")+"); y el cierre.\n"+
+  "Devuelve SOLO un JSON válido, sin texto antes ni después ni bloques de código: {\"titulo\": título del documento, de como mucho 58 caracteres, \"laminas\": [ … ], \"texto\": …, \"comentario\": …}. Cada lámina lleva \"tipo\" y \"titulo\" (como mucho 60 caracteres; una frase, no una etiqueta) y puede llevar \"rotulo\" (2 o 3 palabras encima del título, por ejemplo «La situación» o «En banca») y \"nota\" (como mucho 150). Puedes marcar pocas palabras con **negrita**. Campos por tipo:\n"+
+  "- portada: \"titulo\" con el gancho (como mucho 75 caracteres; marca con ** la parte fuerte) y, si hay un número que impacta solo, \"dato\" (como mucho 8 caracteres, por ejemplo «+63 %») con \"pie\" (como mucho 50); si no hay dato, \"sub\" (como mucho 80).\n"+
+  "- texto: \"cuerpo\" (1 o 2 párrafos de como mucho 130 caracteres) y \"caja\" (la frase que se queda, como mucho 110).\n"+
+  "- cuenta: \"pasos\" ([[\"qué se calcula\", \"valor\"], …], de 2 a 4) y \"total\" ([\"qué es\", \"valor\"]).\n- compara: \"a\" y \"b\", cada uno [\"etiqueta\", \"valor corto con unidad\", \"explicación de como mucho 90\"]; b es el que importa.\n"+
+  "- grafico: \"forma\" («barras» o «linea»), \"unidad\", \"datos\" (barras: [[\"etiqueta\", número, true si es la que importa], …], de 2 a 6; linea: [[\"etiqueta corta\", número, segundo número opcional], …], de 3 a 24) y \"series\" con los nombres si hay dos líneas.\n"+
+  "- tabla: \"cabecera\" (2 o 3 columnas) y \"filas\" (de 2 a 5, con la columna que importa al final).\n- lista: \"items\" (de 3 a 5, de como mucho 100 caracteres; empieza cada uno con la acción en **negrita**).\n- codigo: \"codigo\" (como mucho 9 líneas de 40 caracteres); úsalo solo si el código es la idea.\n- cierre: \"titulo\": «Para llevar», \"puntos\" (3, de como mucho 90 caracteres) y \"pregunta\" (como mucho 90).\n"+
+  "\"texto\": el post, entre 500 y 900 caracteres con saltos de línea. Primera línea de como mucho 130 caracteres, que se entienda sola y tenga un número o una contradicción; después de 2 a 4 párrafos de una o dos frases con la idea y sus números; una línea del otro sector; una pregunta concreta que alguien del oficio pueda contestar con su experiencia; y una última línea con 2 o 3 hashtags. Sin enlaces.\n"+
+  "\"comentario\": una frase que diga qué encuentra quien abra el enlace del código, terminada en dos puntos y sin el enlace.\n\nMUESTRA DEL TONO Y EL RITMO DEL «texto» (es de otro tema: no copies sus frases ni sus números):\n\"\"\"\n"+(CREJ[0][0]===t.id?CREJ[1]:CREJ[0])[1]+"\n\"\"\""}
+/* acepta saltos de línea sin escapar dentro de los textos y comas de más */
+function jsonFlex(s){s=String(s||"");const j=slidesJson(s);if(j)return j;const a=s.indexOf("{"),b=s.lastIndexOf("}");if(a<0||b<a)return null;let o="",q=false,e=false;
+  for(const ch of s.slice(a,b+1)){if(q){if(e)e=false;else if(ch==="\\")e=true;else if(ch==='"')q=false;else if(ch==="\n"){o+="\\n";continue}else if(ch==="\t"){o+="\\t";continue}else if(ch==="\r")continue}else if(ch==='"')q=true;o+=ch}
+  try{return JSON.parse(o.replace(/,(\s*[}\]])/g,"$1"))}catch(x){return null}}
+function carParse(txt){const j=jsonFlex(txt);if(!j)return null;const L=carClean(j);if(L.length<5||L[0].tipo!=="portada")return null;if(L[L.length-1].tipo!=="cierre")return null;
+  return {c:{v:CARV,titulo:recorta58(j.titulo),laminas:L},txt:String(j.texto||"").replace(/\\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim().slice(0,2900),com:String(j.comentario||"").replace(/https?:\/\/\S+/g,"").trim().slice(0,300)}}
+let CRRUN="",CRSTEP="";
+async function carBuild(t,ang){if(busy)return;const p0=peek(t.id);if(!p0.leccion.trim()){note("Este tema todavía no tiene lección. Escríbela en la pestaña Leer y vuelve.",true);return}
+  CRRUN=t.id;const step=x=>{CRSTEP=x;note(x);render()};let ok="";
+  await guarded(async()=>{step("Claude elige la idea y escribe las láminas (uno o dos minutos)…");let r=await ask(carPrompt(t,ang),{tier:"complex"}),d=r.truncated?null:carParse(r.text);
+    if(!d){step("La respuesta llegó incompleta. Claude la escribe otra vez…");r=await ask(carPrompt(t,ang),{tier:"complex"});d=r.truncated?null:carParse(r.text)}
+    if(!d)throw {message:"las láminas llegaron incompletas dos veces. Toca el botón otra vez en un momento"};
+    let mal=carFuera(t,p0,d.c,d.txt);
+    if(mal.length){step("Claude corrige "+(mal.length>1?mal.length+" números que no están":"un número que no está")+" en la lección…");
+      const q=await ask(carPrompt(t,ang)+"\n\nPRIMERA VERSIÓN:\n"+JSON.stringify({titulo:d.c.titulo,laminas:d.c.laminas,texto:d.txt,comentario:d.com})+"\n\nCORRIGE: estos números no aparecen en la lección: "+mal.map(x=>x.replace(".",",")).join("; ")+". Reemplázalos por los de la lección o quita la frase; no cambies lo demás. Devuelve el JSON completo.",{tier:"complex"}),e=q.truncated?null:carParse(q.text);
+      if(e){const m2=carFuera(t,p0,e.c,e.txt);if(m2.length<=mal.length){d=e;mal=m2}}}
+    const q=T(t.id);d.c.pil=pilar(t);d.c.at=hoyIso();if(ang)d.c.ang=ang;q.car=JSON.stringify(d.c);q.carTxt=d.txt;q.carCom=d.com;q.carNo=mal.join("|");q.carSaved="";q.redes="";if(!q.readyAt)q.readyAt=Date.now();touch(t.id);
+    ok="Carrusel listo: "+d.c.laminas.length+" láminas."+(mal.length?" Revisa los números marcados antes de publicar.":"")});
+  CRRUN="";CRSTEP="";renderKeep();if(ok)note(ok)}
+/* guardar: PDF para LinkedIn e imágenes para las demás redes */
+const carKey=(t,p)=>hashStr([p.car,crName(),crHead(),S.cfg.repo].join("|"));
+const carFile=(t,p)=>carTitulo(t,p).normalize("NFC").replace(/[^\p{L}\p{N} ,.()%-]/gu," ").replace(/%/g,"por ciento").replace(/\s+/g," ").trim()||slug(t.name);
+async function carSave(t,kind){const p=peek(t.id),c=carGet(p);if(!c)return;if(!dl){note("Esta vista no permite guardar archivos. Abre la plataforma desde la app de Claude o claude.ai.",true);return}
+  await guarded(async()=>{note("Armando "+(kind==="img"?"las imágenes…":"el PDF…"));
+    try{if(kind==="img"){const B=await carBlobs(t,c,1,0.93);await dl.save({filename:slug(carFile(t,p))+"-imagenes.zip",data:await zipBlob(B.map((b,i)=>({name:"lamina-"+pad(i+1)+".jpg",data:b})))});note("Guardé "+B.length+" imágenes en un .zip. Ábrelo en tus archivos y súbelas en orden.")}
+      else{const B=await carBlobs(t,c,1.5,0.92),L=[];for(const b of B)L.push({bytes:new Uint8Array(await b.arrayBuffer()),w:Math.round(CRW*1.5),h:Math.round(CRH*1.5)});
+        await dl.save({filename:carFile(t,p)+".pdf",data:pdfFromJpegs(L,648,810,carTitulo(t,p),docAuthor())});T(t.id).carSaved=carKey(t,p);touch(t.id);render();note("PDF guardado en tu dispositivo. Ahora toca «Abrir LinkedIn con el texto copiado».")}}
+    catch(e){if(e&&e.code==="declined"){note("Guardado cancelado.");return}if(e&&e.code==="host_unavailable"){note("Esta versión de la app no puede guardar archivos. Abre la plataforma en el navegador.",true);return}throw e}})}
+/* dibuja las láminas que están en pantalla */
+function carPaint(){for(const cv of document.querySelectorAll("canvas[data-car]")){const t=topicById(cv.dataset.car),c=t&&carGet(peek(t.id)),k=+cv.dataset.k;if(!c||!c.laminas[k])continue;const key=carKey(t,peek(t.id))+k;if(cv.dataset.ok===key)continue;const x=cv.getContext("2d"),z=cv.width/CRW;x.setTransform(z,0,0,z,0,0);try{carDraw(x,t,c,k);cv.dataset.ok=key}catch(e){}}
+  for(const cv of document.querySelectorAll("canvas[data-banner]"))bannerDraw(cv.getContext("2d"),cv.width/1584)}
+const crAlt=s=>[s.dato,s.pie,s.titulo,s.sub,s.caja].filter(Boolean).join(". ").replace(/\*\*/g,"");
+function carStrip(t,c,W){return '<div class="carr" data-id="'+t.id+'" tabindex="0" role="group" aria-label="Láminas del carrusel. Desliza para verlas y toca una para ampliarla">'+c.laminas.map((s,k)=>'<button class="lam" data-act="carbig" aria-label="Ampliar la lámina '+(k+1)+" de "+c.laminas.length+": "+esc(crAlt(s))+'"><canvas data-car="'+t.id+'" data-k="'+k+'" width="'+W+'" height="'+Math.round(W*1.25)+'"></canvas></button>').join("")+'</div>'}
+function carChecks(t,p){const c=carGet(p),s=carText(t,p),f=s.split("\n").filter(Boolean)[0]||"",tags=(s.match(/(^|\s)#[^\s#]+/g)||[]).length,body=s.replace(/(\s*#[^\s#]+)+\s*$/,"").replace(/\n*Código y lección:[^\n]*$/,"").trim(),mal=String(p.carNo||"").split("|").filter(Boolean),all=carPlano(c)+"\n"+s,mu=all.match(CRMULETILLA);
+  return [[f.length>0&&f.length<=140,"La primera línea se lee entera antes de «ver más» ("+f.length+" caracteres)"],[s.length>=350&&s.length<=1500,"Texto corto: "+s.length+" caracteres"],[!mal.length,mal.length?"Números que no están en la lección: "+mal.map(x=>x.replace(".",",")).join("; ")+". Compruébalos o quítalos":"Todos los números están en la lección"],
+    [!/\[verificar/i.test(all),"Sin datos por comprobar ([verificar])"],[!mu,mu?"Suena a plantilla: «"+mu[0]+"»":"Sin frases de plantilla"],[tags>0&&tags<=3,"Hasta 3 hashtags ("+tags+")"],[/\?$/.test(body),"Termina con una pregunta"],[!/https?:\/\//.test(s),S.cfg.liLink==="texto"?"El enlace va en el texto porque así lo elegiste. En los estudios, eso baja el alcance":"Sin enlaces en el texto"],
+    [!!String(p.toque||"").trim(),"Tiene una línea tuya (opcional; LinkedIn muestra menos lo que no tiene un punto de vista)"],[p.st>=2,"Marcaste el tema como estudiado. Si no, lee la lección antes: te van a preguntar"]]}
+const RED={ig:["Instagram o Facebook","Sube las imágenes del .zip en orden y pega este texto."],x:["X","Un mensaje por bloque, en hilo. Adjunta la lámina 1 en el primero."],video:["Video corto (TikTok, Reels, Shorts)","Guion de menos de un minuto. Puedes mostrar las láminas mientras hablas."]};
+async function redesBuild(t){if(busy)return;const p=peek(t.id),c=carGet(p);if(!c)return;await guarded(async()=>{note("Claude adapta el texto a cada red…");
+    const r=await ask(REGLAS+"\n\nCARRUSEL YA APROBADO (láminas y texto):\n\"\"\"\n"+carPlano(c)+"\n\nTEXTO:\n"+carText(t,p)+"\n\"\"\"\nTAREA: adapta la misma idea a otras redes, con los mismos números y sin agregar datos. Tono directo, de ingeniero a colega, con «tú»; sin emojis, exclamaciones, guiones largos ni frases de plantilla. Devuelve SOLO un JSON válido: {\"ig\": texto para Instagram o Facebook de 250 a 500 caracteres, con la primera frase fuerte, una pregunta y de 3 a 5 hashtags, \"x\": lista de 4 a 6 mensajes de como mucho 260 caracteres cada uno, que se entiendan solos y en orden, sin numerarlos, \"video\": guion hablado de 110 a 140 palabras con esta forma: primera línea «Gancho:», luego «Desarrollo:» y al final «Cierre:», en frases que se digan sin tropezar}.",{});
+    const j=jsonFlex(r.text);if(!j||!j.ig||!Array.isArray(j.x))throw {message:"la adaptación llegó incompleta. Toca el botón otra vez"};T(t.id).redes=JSON.stringify({ig:String(j.ig).trim(),x:j.x.map(x=>String(x).trim().slice(0,280)).filter(Boolean).slice(0,7),video:String(j.video||"").trim()});touch(t.id);render();note("Listo: un texto para cada red.")})}
+function redesHtml(t,p){const r=PJ(p.redes,null);if(!r)return '<div class="row">'+(ai?'<button class="btn" data-act="redes">Adaptar el texto con Claude</button>':"")+'</div>';
+  const b=(k,h)=>'<div class="red"><div class="row"><b>'+RED[k][0]+'</b><button class="btn s" data-act="redcopy" data-v="'+k+'">Copiar</button></div><p class="hint">'+RED[k][1]+'</p>'+h+'</div>';
+  return b("ig",'<div class="post">'+esc(r.ig)+'</div>')+b("x",(r.x||[]).map(x=>'<div class="post">'+esc(x)+'</div>').join(""))+(r.video?b("video",'<div class="post">'+esc(r.video)+'</div>'):"")+(ai?'<div class="row"><button class="btn s" data-act="redes">Adaptar de nuevo</button></div>':"")}
+/* cada sección recuerda si estaba abierta cuando la tarjeta se vuelve a dibujar */
+const carDet=(k,h)=>'<details class="dcar" data-etapa="'+k+'"'+(ESPO[k]?" open":"")+'><summary>'+h+'</summary>';
+const carMal=n=>n+(n===1?" aviso":" avisos"),carLis=K=>K.map(x=>'<li class="'+(x[0]?"ok":"no")+'">'+(x[0]?"✓ ":"• ")+esc(x[1])+'</li>').join("");
+function carLive(t){const p=peek(t.id),s=carText(t,p),K=carChecks(t,p),n=K.slice(0,8).filter(x=>!x[0]).length,a=$("#carprev"),c=$("#carchk"),m=$("#carmal");if(a)a.textContent=s;if(c)c.innerHTML=carLis(K);if(m){m.textContent=carMal(n);m.hidden=!n}
+  for(const l of document.querySelectorAll('[data-act=copyopen][data-v=car]'))l.href=liUrl(s)}
+/* tarjeta del carrusel en la pestaña LinkedIn */
+function carCard(t,p){const c=carGet(p),run=busy&&CRRUN===t.id,hay=!!p.leccion.trim();
+  if(run)return '<div class="box carb"><h3>Armando el carrusel</h3><div class="ghline"><span class="pill"><span class="spin"></span>'+esc(CRSTEP||"Trabajando…")+'</span></div><p class="hint">Deja la pantalla encendida.</p></div>';
+  if(!c)return '<div class="box carb">'+pubBanner(p)+'<h3>Este tema todavía no tiene carrusel</h3><p>Claude toma la lección, elige una sola idea y la convierte en 7 a 9 láminas verticales con sus números, el texto del post y el primer comentario. Tarda uno o dos minutos.</p>'+
+    (hay?'<label class="l" for="c-ang">Enfoque (opcional)<textarea class="in" id="c-ang" rows="2" maxlength="200" placeholder="Por ejemplo: el error que más dinero cuesta">'+esc(S.cfg.ideas&&S.cfg.ideas[t.id]||"")+'</textarea></label><div class="row">'+(ai?'<button class="btn p" data-act="carmake">Armar el carrusel</button>':'<p class="hint">Abre la plataforma donde Claude esté disponible para armarlo.</p>')+'</div>':'<p class="hint warn">Primero hace falta la lección: es de donde salen los números.</p><div class="row"><button class="btn p" data-act="tab" data-v="leer">Ir a la lección</button></div>')+'</div>';
+  const saved=p.carSaved===carKey(t,p),txt=carText(t,p),K=carChecks(t,p),mal=K.slice(0,8).filter(x=>!x[0]).length,enT=S.cfg.liLink==="texto",M=pubsGet(p)[0];
+  return '<div class="box carb">'+pubBanner(p)+carStrip(t,c,648)+
+    '<label class="l" for="f-toque">Tu línea (opcional)<textarea id="f-toque" data-f="toque" rows="2" maxlength="280" placeholder="Por ejemplo: esto lo vi en un tablero que nadie había cuadrado.">'+esc(p.toque)+'</textarea></label><p class="hint">Va después de la primera línea. LinkedIn muestra menos lo que parece escrito por IA sin un punto de vista; una frase tuya, cierta, cambia eso.</p>'+
+    '<div class="pasos3"><button class="btn'+(saved?"":" p")+'" data-act="carsave">'+(saved?"Guardar el PDF de nuevo":"1 · Guardar el PDF")+'</button><a class="btn'+(saved?" p":"")+'" data-act="copyopen" data-v="car" href="'+esc(liUrl(txt))+'" rel="noopener">2 · Abrir LinkedIn con el texto copiado</a><button class="btn" data-act="carcom">3 · Copiar el primer comentario</button>'+(p.pub?"":'<button class="btn" data-act="pubtoday">Ya lo publiqué</button>')+'</div>'+
+    (p.pub&&M?resForm(t,p,0):"")+
+    '<details class="dcar" data-etapa="cartx"'+(ESPO.cartx?" open":"")+'><summary>Texto del post <span class="pill pi" id="carmal"'+(mal?"":" hidden")+'>'+carMal(mal)+'</span></summary><div class="post" id="carprev">'+esc(txt)+'</div><details><summary>Editar el texto</summary><textarea id="f-carTxt" data-f="carTxt" rows="12" aria-label="Texto del post">'+esc(p.carTxt)+'</textarea></details><ul class="chk2" id="carchk">'+carLis(K)+'</ul></details>'+
+    carDet("carcom","Primer comentario y enlace")+'<div class="post">'+esc(carComent(t,p))+'</div><div class="seg" role="group" aria-label="Dónde va el enlace"><button data-act="lilink" data-v="com" aria-pressed="'+!enT+'">Enlace en el comentario</button><button data-act="lilink" data-v="texto" aria-pressed="'+enT+'">Enlace en el texto</button></div></details>'+
+    carDet("carcomo","Cómo publicarlo desde el celular")+'<ol class="listeps"><li>En LinkedIn toca «Publicar» y pega el texto: mantén presionado el cuadro y elige «Pegar».</li><li>Toca «Más» (…) → «Documento» y elige el PDF que guardaste.</li><li>LinkedIn pide un título: <b>'+esc(carTitulo(t,p))+'</b> <button class="btn s" data-act="cartit">Copiar título</button></li><li>Publica, abre tu post y pega el primer comentario.</li><li>Vuelve aquí y toca «Ya lo publiqué». Responde los comentarios ese mismo día.</li></ol></details>'+
+    carDet("carred","Llevarlo a otras redes")+'<p class="hint">Las láminas miden 1080 × 1350, el tamaño que también usa Instagram.</p><div class="row"><button class="btn" data-act="carimg">Guardar las láminas como imágenes (.zip)</button></div>'+redesHtml(t,p)+'</details>'+
+    (ai?carDet("carotra","Armarlo de otra forma")+'<label class="l" for="c-ang">Enfoque<textarea class="in" id="c-ang" rows="2" maxlength="200" placeholder="Por ejemplo: cuéntalo desde el comité de riesgos">'+esc(c.ang||"")+'</textarea></label><div class="row"><button class="btn" data-act="carmake">Armar de nuevo</button></div><p class="hint">Reemplaza las láminas y el texto. Tu línea se queda.</p></details>':"")+'</div>'}
+
+/* ---------- v56: página «Publicar»: plan, resultados, perfil y qué funciona ---------- */
+const FMT={car:"Carrusel",post:"Post",doc:"Documento",art:"Artículo"},DIAC=["dom","lun","mar","mié","jue","vie","sáb"],MESC=["ene","feb","mar","abr","may","jun","jul","ago","set","oct","nov","dic"];
+/* días de publicación: salta feriados del Perú, Nochebuena y fin de año, y el día en que ya publicaste */
+const FERIA=new Set(["01-01","05-01","06-07","06-29","07-23","07-28","07-29","08-06","08-30","10-08","11-01","12-08","12-09","12-24","12-25","12-31"]);
+function feriado(d){if(FERIA.has(pad(d.getMonth()+1)+"-"+pad(d.getDate())))return true;const y=d.getFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,e=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,f=(32+2*(b%4)+2*Math.floor(c/4)-e-c%4)%7,g=Math.floor((a+11*e+22*f)/451),m=Math.floor((e+f-7*g+114)/31),q=(e+f-7*g+114)%31+1,p=new Date(y,m-1,q,12),k=Math.round((p-new Date(y,d.getMonth(),d.getDate(),12))/864e5);return k===2||k===3}
+const pubRec=r=>{const o={d:String(r.d),f:FMT[r.f]?r.f:"post",u:String(r.u||"")};if(Number.isInteger(r.h)&&r.h>=0&&r.h<24)o.h=r.h;if(r.t)o.t=String(r.t).slice(0,90);if(r.m&&typeof r.m==="object"){o.m={};for(const [k] of RCAMP)if(Number.isFinite(r.m[k]))o.m[k]=r.m[k];if(r.m.at)o.m.at=String(r.m.at).slice(0,10)}return o};
+function pubsGet(p){const a=PJ(p.pubs,null),L=Array.isArray(a)?a.filter(r=>r&&/^\d{4}-\d\d-\d\d$/.test(r.d)).map(pubRec):[];if(L.length)return L;return /^\d{4}-\d\d-\d\d$/.test(p.pub)?[pubRec({d:p.pub,f:p.docSaved?"doc":p.artSaved?"art":"post",u:p.pubUrl})]:[]}
+function pubHoy(t){const f=liFormat(),p=peek(t.id),a=pubsGet(p),d=hoyIso(),r={d,f,h:new Date().getHours(),t:f==="car"&&carGet(p)?carTitulo(t,p):""},i=a.findIndex(x=>x.d===d);if(i<0)a.push(r);else a[i]={...a[i],f:r.f,t:r.t||a[i].t};pubsPut(t.id,a)}
+/* la fecha y el enlace también se pueden escribir a mano en los otros formatos */
+function pubEdit(id,f,v){const a=pubsGet(peek(id));if(f==="pub"){if(!v){a.shift()}else if(a[0])a[0].d=v;else a.push({d:v,f:liFormat(),u:""})}else if(a[0])a[0].u=v;else return false;pubsPut(id,a);return true}
+function pubsPut(id,a){const p=T(id);a.sort((x,y)=>y.d.localeCompare(x.d));p.pubs=a.length?JSON.stringify(a):"";p.pub=a[0]?a[0].d:"";p.pubUrl=a[0]?a[0].u||"":"";touch(id)}
+const allPubs=()=>allTopics().flatMap(t=>pubsGet(peek(t.id)).map((r,i)=>({t,r,i}))).sort((a,b)=>b.r.d.localeCompare(a.r.d));
+function slots(n){const out=[],now=new Date(),d=new Date(),ya=new Set(allPubs().map(x=>x.r.d));d.setHours(12,0,0,0);if(now.getHours()>=20)d.setDate(d.getDate()+1);
+  while(out.length<n){if(PUBDAYS.includes(d.getDay())&&!feriado(d)&&!ya.has(iso(d)))out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
+/* plan: primero lo que tú ordenaste, luego lo que ya está escrito y después ideas que alternan datos, crédito y minería */
+const pil3=t=>{const x=pilar(t);return x==="agentes"?"datos":x};
+function planTopics(n){const all=allTopics(),by=new Map(all.map(t=>[t.id,t])),out=[],vis=new Set(),no=new Set(S.cfg.planNo||[]),ok=t=>t&&!vis.has(t.id)&&!peek(t.id).pub,add=t=>{vis.add(t.id);out.push(t)};
+  for(const id of S.cfg.plan||[]){const t=by.get(id);if(ok(t))add(t)}
+  all.filter(t=>{const p=peek(t.id);return ok(t)&&!no.has(t.id)&&(carGet(p)||p.post.trim()||p.docTxt.trim())}).sort((a,b)=>peek(a.id).readyAt-peek(b.id).readyAt).forEach(add);
+  if(out.length<n){const id=S.cfg.ideas||{},pos=new Map((Array.isArray(S.cfg.ideasO)?S.cfg.ideasO:Object.keys(id)).map((k,i)=>[k,i])),w=t=>pos.has(t.id)?pos.get(t.id):999,G={datos:[],credit:[],mineria:[]},c={datos:0,credit:0,mineria:0};
+    all.filter(t=>ok(t)&&!no.has(t.id)&&peek(t.id).leccion.trim()).sort((a,b)=>w(a)-w(b)).forEach(t=>G[pil3(t)].push(t));out.forEach(t=>c[pil3(t)]++);
+    while(out.length<n){const u=out.length?pil3(out[out.length-1]):"",v=k=>c[k]+(k===u?0.5:0),k=Object.keys(G).filter(k=>G[k].length).sort((a,b)=>v(a)-v(b))[0];if(!k)break;add(G[k].shift());c[k]++}}
+  return out.slice(0,n)}
+function queue(){return planTopics(12)}
+function planCambia(id){const L=planTopics(7).map(t=>t.id),i=L.indexOf(id);if(i<0)return;const pk=pil3(topicById(id));S.cfg.planNo=[...(S.cfg.planNo||[]).filter(x=>x!==id),id].slice(-80);S.cfg.plan=L.filter(x=>x!==id);
+  const C=planTopics(60).filter(t=>!L.includes(t.id)),nu=C.find(t=>pil3(t)===pk)||C[0];if(nu)L[i]=nu.id;else L.splice(i,1);S.cfg.plan=L;touch("cfg");render()}
+function planSube(id){const L=planTopics(7).map(t=>t.id),i=L.indexOf(id);if(i<1)return;[L[i-1],L[i]]=[L[i],L[i-1]];S.cfg.plan=L;touch("cfg");render()}
+const pubTit=t=>{const c=carGet(peek(t.id));return c?c.titulo:t.name},pubIdea=t=>S.cfg.ideas&&S.cfg.ideas[t.id]||"";
+const pubListo=t=>{const p=peek(t.id);return carGet(p)?"Carrusel listo":p.docTxt.trim()?"Documento escrito":p.post.trim()?"Post escrito":""};
+/* resultados */
+const RCAMP=[["imp","Impresiones"],["rea","Reacciones"],["com","Comentarios"],["rep","Compartidos"],["gua","Guardados"],["seg","Seguidores nuevos"]];
+const resTasa=m=>m&&m.imp>0?((m.rea||0)+(m.com||0)+(m.rep||0))/m.imp*100:null,pct1=v=>String(Math.round(v*10)/10).replace(".",",")+"\u00a0%",mil=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
+function resForm(t,p,i){const r=pubsGet(p)[i];if(!r)return "";const m=r.m||{},k=t.id+"|"+i;
+  return '<div class="resf"><h3>Cómo le fue</h3><p class="hint">Anótalo a las 48 horas y otra vez a la semana. En LinkedIn, toca el número de impresiones que aparece debajo de tu post.</p><div class="resg">'+RCAMP.map(([c,n])=>'<label class="l">'+n+'<input class="in" type="number" inputmode="numeric" min="0" data-res="'+k+"|"+c+'" value="'+(m[c]??"")+'"></label>').join("")+'</div>'+
+    '<label class="l">Enlace a la publicación<input class="in" type="url" data-res="'+k+'|u" placeholder="https://www.linkedin.com/posts/…" value="'+esc(r.u||"")+'"></label><div class="row">'+(ai?'<label class="btn s">Leer los números de una captura<input type="file" class="vh" accept="image/*" data-resimg="'+k+'"></label>':"")+'<span class="hint" data-tasa="'+k+'">'+(resTasa(m)===null?"":"Interacción: "+pct1(resTasa(m)))+'</span></div></div>'}
+function resPut(el){const [id,i,c]=el.dataset.res.split("|"),a=pubsGet(peek(id)),r=a[+i];if(!r)return;
+  if(c==="u")r.u=el.value.trim();else{r.m=r.m||{};if(el.value==="")delete r.m[c];else r.m[c]=Math.max(0,Math.round(+el.value||0));r.m.at=hoyIso()}
+  pubsPut(id,a);const s=document.querySelector('[data-tasa="'+id+"|"+i+'"]'),v=resTasa(r.m);if(s)s.textContent=v===null?"":"Interacción: "+pct1(v)}
+async function resCaptura(k,f){const [id,i]=k.split("|"),cap=await imgCaps();if(!cap){note("Esta vista no puede enviar imágenes a Claude. Escribe los números a mano.",true);return}
+  const src=await new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>j({message:"no pude leer la captura"});fr.readAsDataURL(f)});
+  await guarded(async()=>{note("Claude lee la captura…");const v=await visionSet(src,1),r=await ask("La imagen es una captura de las estadísticas de una publicación en LinkedIn. Lee los números tal como aparecen; no calcules ni estimes. Devuelve SOLO un JSON: {\"imp\": impresiones o vistas, \"rea\": reacciones, \"com\": comentarios, \"rep\": veces compartido, \"gua\": veces guardado, \"seg\": seguidores nuevos}. Usa null en lo que no se vea. «1,2 mil» es 1200.",{images:v.imgs}),j=jsonFlex(r.text);
+    if(!j)throw {message:"no se pudieron leer los números. Escríbelos a mano"};const a=pubsGet(peek(id)),q=a[+i];if(!q)return;q.m={...(q.m||{})};let n=0;for(const [c] of RCAMP)if(typeof j[c]==="number"&&j[c]>=0){q.m[c]=Math.round(j[c]);n++}
+    if(!n)throw {message:"la captura no muestra números de la publicación. Escríbelos a mano"};q.m.at=hoyIso();pubsPut(id,a);render();note("Leí "+n+(n===1?" número":" números")+". Compruébalos.")})}
+function resGrupos(P,f){const G={};for(const x of P){const k=f(x);if(k)(G[k]=G[k]||[]).push(resTasa(x.r.m))}return Object.entries(G).filter(([,v])=>v.length>1).map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length,v.length]).sort((a,b)=>b[1]-a[1])}
+function resHtml(){const P=allPubs(),M=P.filter(x=>resTasa(x.r.m)!==null);
+  if(!P.length)return '<p class="hint">Todavía no registras publicaciones. Cuando publiques, toca «Ya lo publiqué» y anota aquí cómo le fue.</p>';
+  let h="";if(M.length){const av=M.reduce((a,x)=>a+resTasa(x.r.m),0)/M.length,iv=M.reduce((a,x)=>a+x.r.m.imp,0)/M.length;h+='<div class="resk"><div><b>'+mil(iv)+'</b><span>impresiones por publicación</span></div><div><b>'+pct1(av)+'</b><span>de interacción</span></div><div><b>'+M.length+'</b><span>'+(M.length===1?"publicación con datos":"publicaciones con datos")+'</span></div></div>';
+    const c=[["Por formato",resGrupos(M,x=>FMT[x.r.f])],["Por tema",resGrupos(M,x=>PILS[pilar(x.t)][0])],["Por día",resGrupos(M,x=>DIAC[new Date(x.r.d+"T12:00:00").getDay()])],["Por hora",resGrupos(M,x=>x.r.h?(+x.r.h<13?"mañana":"tarde"):"")]].filter(x=>x[1].length>1);
+    h+=c.length?'<ul class="resc">'+c.map(([n,g])=>'<li><b>'+n+'</b> '+g.map(z=>esc(z[0])+" "+pct1(z[1])+"\u00a0("+z[2]+")").join(" · ")+'</li>').join("")+'</ul>':'<p class="hint">Con al menos dos publicaciones de cada tipo verás aquí qué formato, tema, día y hora te funcionan mejor.</p>'}
+  return h+'<ul class="resl">'+P.slice(0,30).map(({t,r,i})=>{const v=resTasa(r.m),k=t.id+"|"+i;return '<li><details data-etapa="res'+k+'"'+(ESPO["res"+k]?" open":"")+'><summary><span class="tx"><b>'+esc(r.t||pubTit(t))+'</b><span class="q">'+esc(fdate(new Date(r.d+"T12:00:00")))+" · "+FMT[r.f||"post"]+'</span></span><span class="v">'+(v===null?"Anotar":mil(r.m.imp)+" impresiones · "+pct1(v))+'</span>'+CHEV+'</summary>'+resForm(t,peek(t.id),i)+'<div class="row">'+(r.u?'<a class="btn s" href="'+esc(/^https:\/\//.test(r.u)?r.u:"#publicar")+'" rel="noopener">Ver la publicación</a>':"")+'<button class="btn s" data-act="pubdel" data-k="'+k+'">Quitar este registro</button></div></details></li>'}).join("")+'</ul>'}
+/* perfil: el texto es privado y vive en la cuenta; aquí solo está la forma de verlo y generarlo */
+const PERCK=[["titular","El titular dice qué haces y en qué sectores"],["acerca","«Acerca de» empieza por el problema que resuelves"],["banner","El banner repite tus tres temas"],["destacado","En «Destacado» están tu repositorio y tu mejor carrusel"],["aptitudes","Las tres primeras aptitudes son las de tus temas"],["url","La dirección de tu perfil lleva tu nombre, sin números"]];
+function perfilGet(){const v=S.cfg.perfil;return v&&typeof v==="object"?v:null}
+/* la foto de perfil tapa la parte de abajo a la izquierda, así que ese tercio queda libre */
+function bannerDraw(ctx,z){ctx.setTransform(z,0,0,z,0,0);ctx.textAlign="left";ctx.textBaseline="alphabetic";ctx.fillStyle=CRNAVY;ctx.fillRect(0,0,1584,396);
+  ctx.fillStyle="rgba(255,255,255,.055)";for(let i=0;i<10;i++)for(let j=0;j<4;j++){ctx.beginPath();ctx.arc(52+i*44,46+j*44,5,0,7);ctx.fill()}
+  const V=[58,86,74,122,110,168,214],C=["#4aa3ff","#4aa3ff","#4aa3ff","#2bb8a8","#2bb8a8","#e8a04a","#e8a04a"];V.forEach((v,i)=>crR(ctx,1236+i*42,306-v,28,v,6,C[i]));
+  const pf=perfilGet()||{},x=560,W=630;ctx.fillStyle="#ffffff";ctx.font=docFont({s:1,b:1},62);ctx.fillText("Ciencia de datos",x,142);const f=crFit(ctx,pf.bajada||"para riesgo de crédito y plantas de minería y cemento",{s:1},W,110,[38,35,32],1.28,true);crTxt(ctx,f,x,172,"#dbe2f2");
+  ctx.fillStyle="#e8a04a";let q=28;const l=pf.linea||"Lunes, miércoles y viernes: un error de datos y su cuenta";ctx.font=docFont({s:1,b:1},q);while(q>20&&ctx.measureText(l).width>W+20){q--;ctx.font=docFont({s:1,b:1},q)}ctx.fillText(docClip(ctx,l,W+20),x,306)}
+function perfilHtml(){const f=perfilGet();
+  if(!f)return '<p class="hint">Cuéntale a Claude qué haces hoy, qué hiciste antes y qué quieres que la gente recuerde de ti. Con eso escribe tres titulares y tu «Acerca de», sin inventar nada.</p><textarea id="pf-in" rows="5" placeholder="Hoy trabajo en… Antes… Me gustaría que me busquen para…" aria-label="Datos para tu perfil"></textarea><div class="row">'+(ai?'<button class="btn p" data-act="perfmake">Escribir mi perfil</button>':"")+'</div>';
+  const h=f.hecho||{};return '<h3>Titular</h3><ul class="perl">'+(f.tit||[]).map((t,i)=>'<li><span>'+esc(t)+'</span><button class="btn s" data-act="perfcopy" data-v="'+i+'">Copiar</button></li>').join("")+'</ul>'+
+    '<h3>Acerca de</h3><textarea rows="12" data-perf="acerca" aria-label="Acerca de">'+esc(f.acerca||"")+'</textarea><div class="row"><button class="btn" data-act="perfcopy" data-v="acerca">Copiar</button><span class="hint" id="perfn">'+(f.acerca||"").length+' de 2 600 caracteres</span></div>'+
+    '<h3>Banner</h3><canvas class="banv" data-banner="1" width="1188" height="297" role="img" aria-label="Banner para tu perfil: Ciencia de datos para riesgo de crédito y plantas de minería y cemento"></canvas><div class="row"><button class="btn" data-act="bannersave">Guardar el banner (PNG)</button><span class="hint">1584 × 396. El lado izquierdo queda libre para tu foto.</span></div>'+
+    '<h3>Tu firma en las láminas</h3><div class="resg dos2"><label class="l">Nombre<input class="in" data-c="liName" maxlength="40" value="'+esc(crName())+'"></label><label class="l">Línea debajo del nombre<input class="in" data-c="liHead" maxlength="60" value="'+esc(crHead())+'"></label></div>'+
+    '<h3>Revisión</h3><ul class="perk">'+PERCK.map(([k,n])=>'<li><label><input type="checkbox" data-perfck="'+k+'"'+(h[k]?" checked":"")+'> '+n+'</label></li>').join("")+'</ul>'+(ai?'<div class="row"><button class="btn s" data-act="perfnew">Escribirlo de nuevo con otros datos</button></div>':"")}
+async function perfilMake(tx){tx=String(tx||"").trim();if(tx.length<40){note("Cuéntale un poco más: qué haces hoy y qué hiciste antes.",true);return}
+  await guarded(async()=>{note("Claude escribe tu perfil…");const r=await ask("Escribe el perfil de LinkedIn de esta persona, en español de Perú, con estos datos y nada más:\n\"\"\"\n"+tx.slice(0,4000)+"\n\"\"\"\nPublica sobre tres temas: riesgo de crédito, minería y cemento, y errores de datos que se repiten en los dos.\nTono directo y llano, sin emojis, sin exclamaciones, sin guiones largos y sin adjetivos de venta. No inventes cargos, cifras, empresas ni logros. Devuelve SOLO un JSON: {\"tit\": tres titulares distintos de como mucho 200 caracteres, \"acerca\": texto de 700 a 1 300 caracteres en primera persona, cuyas dos primeras líneas se entiendan solas, con una lista corta de lo que hace y el enlace "+S.cfg.repo+" al final}.",{tier:"complex"}),j=jsonFlex(r.text);
+    if(!j||!Array.isArray(j.tit)||!j.acerca)throw {message:"el perfil llegó incompleto. Toca el botón otra vez"};S.cfg.perfil={...(perfilGet()||{}),tit:j.tit.map(x=>String(x).trim().slice(0,220)).slice(0,3),acerca:String(j.acerca).replace(/\\n/g,"\n").trim().slice(0,2600),datos:tx.slice(0,4000),nuevo:false};touch("cfg");render();note("Listo. Léelo y corrige lo que no sea exacto.")})}
+/* lo que dicen los estudios, con su fuente */
+const EVID=[["Publica en carrusel","Los documentos en PDF son lo que más interacción tiene: 6,4 % de las impresiones en el tercer trimestre de 2026. El texto solo tuvo 3,5 % y los posts con enlace, 2,5 %.",[["Socialinsider, páginas de empresa","https://www.socialinsider.io/social-media-benchmarks/linkedin"]]],
+["Pon una línea tuya","Desde mayo de 2026 LinkedIn reparte menos lo que parece escrito por IA y no tiene un punto de vista. En julio sumó un botón para que la gente lo marque. Escribir con ayuda de IA está permitido.",[["Cronología con los comunicados de LinkedIn","https://depost.ai/blog/linkedin-ai-slop"],["TechCrunch, 30 de julio de 2026","https://techcrunch.com/2026/07/30/linkedin-adds-a-button-to-report-ai-generated-slop/"]]],
+["Quédate en tus temas","El feed empareja cada post con la gente por su significado y toma en cuenta la experiencia y las habilidades de tu perfil.",[["LinkedIn Engineering, resumido por RecurPost","https://blog.recurpost.com/linkedin-feed-engineering-explained/"]]],
+["Deja el enlace en el primer comentario","Un estudio de 1,3 millones de posts asocia un enlace en el texto con 18,8 % menos alcance. Otro, de casi 400 000, encontró que los posts con varios enlaces rinden mejor. LinkedIn no ha confirmado un castigo. Por eso aquí puedes elegir.",[["Van der Blom y Saywhat, comparados por Melanie Goodman","https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-algorithm-2026-reach-topic-authority"]]],
+["Responde el mismo día","La mitad de las impresiones llega en las primeras 48 horas y casi 40 % de las interacciones de un perfil personal, el primer día.",[["Metricool 2026, 673 658 publicaciones","https://tomilli.com/5-datos-de-linkedin-en-2026-que-no-te-esperas/"]]],
+["Cierra con una pregunta de verdad","Los posts que preguntan algo reciben 77 % más comentarios. Pedir «comenta SÍ» es otra cosa: LinkedIn dijo en marzo que reduce esos posts.",[["Metricool 2026","https://tomilli.com/5-datos-de-linkedin-en-2026-que-no-te-esperas/"],["LinkedIn, 12 de marzo de 2026","https://news.linkedin.com/2026/ImprovingTheFeed"]]],
+["Tres por semana alcanza","Se recomiendan de dos a cuatro por semana. A diario, el alcance de cada publicación baja 26 % en promedio.",[["Melanie Goodman, con informes de 2026","https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-algorithm-2026-reach-topic-authority"]]],
+["Busca tu hora","Los estudios no coinciden: unos dicen de 10 a 12 y otros de 15 a 20. Prueba dos horarios y compáralos arriba, en tus resultados.",[["Comparación de varios estudios","https://www.upload-post.com/best-time-to-post/linkedin/"]]]];
+const ICUP='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg>',ICSW='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h11M12 3.5 15.5 7 12 10.5M16 13H5M8 9.5 4.5 13 8 16.5"/></svg>';
+const pubPill=t=>{const P=PILS[pilar(t)];return '<span class="pilp" style="--amb:'+P[1]+'">'+P[0]+'</span>'};
+function viewPublicar(){const L=planTopics(7),sl=slots(7),t=L[0],hoy=hoyIso(),es=!!sl[0]&&iso(sl[0])===hoy,ya=allPubs().find(x=>x.r.d===hoy);
+  const det=(k,h,q,x)=>'<details class="card pubd" data-etapa="'+k+'"'+(ESPO[k]?" open":"")+'><summary><div><h2>'+h+'</h2><p>'+q+'</p></div>'+CHEV+'</summary><div class="pubx">'+x+'</div></details>';
+  const c=t&&carGet(peek(t.id)),li=t&&pubListo(t);
+  return '<div class="shell pubv"><h1>Publicar</h1><div class="msg" id="msg" role="status"></div>'+(ya?'<section class="card pubya"><h2>Hoy ya publicaste</h2><p>«'+esc(ya.r.t||pubTit(ya.t))+'». Responde hoy los comentarios: es cuando más gente lo ve.</p></section>':"")+
+    (t?'<section class="card pubh" style="--amb:'+PILS[pilar(t)][1]+'">'+(c?'<button class="cvb" data-act="pubgo" data-id="'+t.id+'" aria-label="Abrir el carrusel"><canvas data-car="'+t.id+'" data-k="0" width="648" height="810"></canvas></button>':"")+'<div class="pubi"><span class="eyebrow">'+(es?"Hoy, ":"Siguiente: ")+esc(fdate(sl[0]))+'</span><h2>'+esc(pubTit(t))+'</h2>'+(pubIdea(t)?'<p>'+esc(pubIdea(t))+'</p>':"")+'<div class="row">'+pubPill(t)+'<span class="pill '+(li?"pl":"pi")+'">'+(li||"Por armar")+'</span></div>'+
+      '<div class="row"><button class="btn p" data-act="pubgo" data-id="'+t.id+'">'+(li?"Revisar y publicar":"Armar el carrusel")+'</button><button class="btn" data-act="plancambia" data-id="'+t.id+'">Cambiar tema</button></div><p class="hint">Hora para probar: de 10 a 12 o de 15 a 16.</p></div></section>':'<section class="card pubya"><h2>No quedan temas con lección por publicar</h2><p>Escribe lecciones nuevas en Estudio y aparecerán aquí.</p></section>')+
+    (L.length>1?'<section class="card" aria-label="Próximas publicaciones"><div class="indh"><h2>Lo que sigue</h2><p>Lunes, miércoles y viernes, sin feriados. Cada semana alterna datos, riesgo de crédito y minería.</p></div><ul class="plan">'+L.slice(1).map((x,i)=>{const d=sl[i+1],l2=pubListo(x);return '<li><button class="plb" data-act="pubgo" data-id="'+x.id+'"><span class="fch"><b>'+DIAC[d.getDay()]+" "+d.getDate()+'</b>'+MESC[d.getMonth()]+'</span><span class="tx"><b>'+esc(pubTit(x))+'</b>'+(pubIdea(x)?'<span class="q">'+esc(pubIdea(x))+'</span>':"")+'<span class="est">'+pubPill(x)+(l2?'<span class="lst">'+l2+'</span>':"")+'</span></span></button><span class="mv"><button class="icb" data-act="plansube" data-id="'+x.id+'" aria-label="Adelantar: '+esc(pubTit(x))+'" title="Adelantar">'+ICUP+'</button><button class="icb" data-act="plancambia" data-id="'+x.id+'" aria-label="Cambiar por otro tema: '+esc(pubTit(x))+'" title="Cambiar">'+ICSW+'</button></span></li>'}).join("")+'</ul></section>':"")+
+    '<section class="card pubr" aria-label="Resultados"><h2>Tus resultados</h2>'+resHtml()+'</section>'+
+    det("pubperf","Tu perfil","Quien ve tu post entra a tu perfil. Conviene que diga lo mismo que publicas.",perfilHtml())+
+    det("pubevid","Qué funciona hoy en LinkedIn","Ocho hallazgos con su fuente, revisados el 23 de diciembre de 2026.",'<ul class="evid">'+EVID.map(e=>'<li><b>'+e[0]+'</b><p>'+e[1]+'</p><span class="ref">'+e[2].map(r=>'<a href="'+r[1]+'" rel="noopener">'+r[0]+'</a>').join(" · ")+'</span></li>').join("")+'</ul><p class="hint">Casi todos los estudios son de herramientas de terceros y miran cuentas distintas a la tuya. Tus propios resultados pesan más.</p>')+'</div>'}
+function pub56Migrate(){if(!ready||S.cfg.v56)return;S.cfg.liFormat="car";S.cfg.v56=true;touch("cfg")}
+/* clics propios de esta versión; devuelve true si se encargó */
+function act56(act,b,t){const id=b.dataset.id;
+  if(act==="carmake"){const i=$("#c-ang");carBuild(t,i?i.value.trim().slice(0,200):"");return true}
+  if(act==="carsave"){carSave(t);return true}
+  if(act==="carbig"){const cv=b.querySelector("canvas");if(cv){LIGHT=cv.toDataURL("image/jpeg",0.92);SHEET="img";render();const c=document.querySelector(".sheet [data-act=sheetclose]");if(c)c.focus()}return true}
+  if(act==="carimg"){carSave(t,"img");return true}
+  if(act==="carcom"){copyText(carComent(t,peek(t.id))).then(ok=>ok&&note("Comentario copiado. Pégalo en tu post apenas lo publiques."));return true}
+  if(act==="cartit"){copyText(carTitulo(t,peek(t.id)));return true}
+  if(act==="redes"){redesBuild(t);return true}
+  if(act==="redcopy"){const r=PJ(peek(t.id).redes,{}),v=r[b.dataset.v];copyText(Array.isArray(v)?v.join("\n\n"):String(v||""));return true}
+  if(act==="lilink"){S.cfg.liLink=b.dataset.v==="texto"?"texto":"com";touch("cfg");render();return true}
+  if(act==="pubgo"){S.sideOpen=false;S.cfg.sel=id;S.cfg.tab="linkedin";const p=peek(id);S.cfg.liFormat=carGet(p)||!(p.docTxt.trim()||p.post.trim())?"car":p.docTxt.trim()?"doc":"post";touch("cfg");location.hash="estudio";render();setTimeout(()=>{const e=document.querySelector(".liseg");window.scrollTo(0,e?Math.max(0,e.getBoundingClientRect().top+window.scrollY-(innerWidth>640?84:14)):0)},100);return true}
+  if(act==="plancambia"){planCambia(id);return true}
+  if(act==="plansube"){planSube(id);return true}
+  if(act==="pubdel"){if(!b.dataset.armed){b.dataset.armed="1";const o=b.textContent;b.textContent="Toca otra vez para quitarlo";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=o}},4000);return true}
+    const [k,i]=b.dataset.k.split("|"),a=pubsGet(peek(k)).filter((_,j)=>j!==+i);pubsPut(k,a);render();return true}
+  if(act==="perfmake"){const i=$("#pf-in");perfilMake(i?i.value:"");return true}
+  if(act==="perfnew"){const f=perfilGet();if(f){S.cfg.perfil=null;render();const i=$("#pf-in");if(i)i.value=f.datos||"";S.cfg.perfil=f}return true}
+  if(act==="perfcopy"){const f=perfilGet()||{},v=b.dataset.v;copyText(v==="acerca"?f.acerca||"":(f.tit||[])[+v]||"");return true}
+  if(act==="bannersave"){guarded(async()=>{const cv=document.createElement("canvas");cv.width=1584;cv.height=396;bannerDraw(cv.getContext("2d"),1);const bl=await new Promise(r=>cv.toBlob(r,"image/png"));await save("banner-linkedin.png",bl)});return true}
+  return false}
+
 /* ---------- LinkedIn en un toque ---------- */
 let LIRUN="",LISTEP="";const LIREV="2";
 function revFix(rev){const m=String(rev||"").match(/```(?:text)?\s*([\s\S]*?)```/);return m?m[1].trim():""}
@@ -3622,7 +3970,7 @@ async function liBuild(force){const t=current();if(busy)return;
   LIRUN="";LISTEP="";renderKeep();
   if(ok){const p=peek(t.id);if(p.liSaved!==liSaveKey(t,p)&&document.visibilityState==="visible")await liSaveAll(t,ok+" ")}}
 function liCard(t,p,sl,qi){const run=busy&&LIRUN===t.id,imgs=postImgs(t,p),post=p.post.trim(),k=liKit(p),nbI=nbInfo(p),gs=ghState(p,nbI),rq=ghReq(p);
-  const when=qi>=0&&sl[qi]?"Según tu cola, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
+  const when=qi>=0&&sl[qi]?"Según tu plan, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
   if(!liReady(t,p))return '<div class="box likit"><h3>Publicar en LinkedIn con un toque</h3>'+pubBanner(p)+'<p class="hint">Toca el botón y Claude hace esto, en orden:</p><ol class="listeps">'+liTodo(t,p).map(x=>"<li>"+x+"</li>").join("")+'</ol><p class="hint">Al terminar te queda un botón que copia el texto y abre LinkedIn.'+(when?" "+when:"")+'</p>'+
     (run?'<div class="ghline"><span class="pill"><span class="spin"></span>'+esc(LISTEP||"Armando…")+'</span></div><p class="hint">Deja la pantalla encendida mientras trabaja. Cada paso se guarda al terminar: si se corta, toca el botón otra vez y sigue desde ahí.</p>'
       :'<div class="row"><button class="btn p" data-act="likit">'+(post?"Revisar y dejar listo para LinkedIn":"Armar todo para LinkedIn")+'</button></div>')+
@@ -3658,7 +4006,7 @@ function postPrompt(t){const p=peek(t.id),two=!!nbPostSrc(p),nl=liNbLine(t);
   if(nl)parts.push("esta línea exactamente igual, con el enlace completo: «"+nl+"»");
   parts.push("una pregunta abierta breve",
     "una línea «Fuentes: …» que diga de dónde sale el contenido sin inventar nada: el cuaderno de NotebookLM del ámbito ("+t.nsrc+" fuentes) y la investigación con Claude; si nombras una obra, que sea un título exacto de la lista de arriba que por su título trate este tema o una referencia clásica de la que estés seguro, con autor y año",
-    "de 3 a 5 hashtags");
+    "2 o 3 hashtags del tema exacto");
   return REGLAS+"\n\n"+ctx(t)+(p.leccion.trim()?"\nLECCIÓN VERIFICADA POR CLAUDE (base técnica del post):\n"+p.leccion.slice(0,14000)+"\n":"")+(p.resumen.trim()?"\nARTÍCULO YA REDACTADO:\n"+p.resumen.slice(0,10000)+"\n":"")+(nbUsesFix(p)&&p.infoNbFixRev?"\nLO QUE CLAUDE COMPLETÓ EN LA INFOGRAFÍA DE NOTEBOOKLM:\n"+p.infoNbFixRev.slice(0,3000)+"\n":"")+CITAS+"\nTÍTULOS DE LAS FUENTES DEL CUADERNO DE ESTE ÁMBITO: "+srcTitles(t)+"\n"+
   "\nTAREA: escribe un post de LinkedIn que explique el tema «"+ttl(t)+"» con detalle, como una clase escrita: quien lo lea debe entender los conceptos sin abrir nada más. El protagonista es el tema. No hables de Fabrishio, de su estudio ni de su avance; no incluyas opiniones, vivencias ni anécdotas personales, y no dejes marcas para completar (nada de [tu observación aquí]): el post sale completo, solo con contenido del tema. No inventes experimentos ni resultados. Voz didáctica: impersonal o primera persona del plural al explicar («veamos», «si escalamos la matriz…»).\n"+
   "Estructura: "+parts.map((x,i)=>(i+1)+") "+x).join("; ")+".\n"+
@@ -3744,7 +4092,7 @@ async function artRevInput(t){const p=peek(t.id),list=postImgs(t,p),nl=liNbLine(
    "TAREA: revisa el artículo como editor exigente de divulgación técnica antes de publicarlo en LinkedIn. Debe explicar cada concepto con detalle y exactitud; el protagonista es el tema, sin opiniones, vivencias ni marcas para completar. Formato Markdown:\n## Veredicto (una línea: listo para publicar o necesita cambios)\n## Exactitud técnica (cada afirmación, fórmula o número incorrecto o impreciso frente a la lección, con la corrección)\n## Detalle de los conceptos (¿cada concepto tiene definición, cómo funciona, fórmula, ejemplo y cuándo falla?, ¿falta alguno esencial de la lección?)\n## Coherencia con las infografías (si las ves: ¿dicen lo mismo que el artículo?)\n## Citas y referencias (¿son verificables?, ¿algo inventado o mal atribuido?)\n## Formato para LinkedIn (título de como mucho 70 caracteres, párrafos cortos, sin tablas, sin bloques de código y sin LaTeX)\n## Versión corregida\n"+
    "Cierra con el artículo corregido completo dentro de un bloque ```markdown```, con la misma estructura y entre 2 200 y 2 800 palabras, "+(nl?"con esta línea exactamente igual en «Cómo practicarlo»: «"+nl+"», ":"")+"sin tablas, sin bloques de código dentro y sin marcas para completar; no agregues opiniones ni vivencias."}}
 function artMetaPrompt(t){const p=peek(t.id);
-  return REGLAS+"\n\nARTÍCULO DE LINKEDIN:\n\"\"\"\n"+p.resumen.slice(0,9000)+"\n\"\"\"\nTAREA: prepara lo que LinkedIn pide al publicar este artículo. Devuelve SOLO un objeto JSON válido, sin texto antes ni después y sin bloques de código, con esta forma exacta: {\"nota\": string, \"seo_titulo\": string, \"seo_descripcion\": string}. «nota» es el texto que acompaña al artículo en el feed: entre 400 y 900 caracteres, una o dos líneas de gancho con la idea central, tres líneas que empiecen con «→ » con lo que explica el artículo, una pregunta abierta breve y de 3 a 5 hashtags; texto plano con saltos de línea (\\n), sin emojis, sin opiniones ni vivencias personales y sin marcas para completar. «seo_titulo»: como mucho 60 caracteres (Google corta lo que pase). «seo_descripcion»: entre 120 y 155 caracteres."}
+  return REGLAS+"\n\nARTÍCULO DE LINKEDIN:\n\"\"\"\n"+p.resumen.slice(0,9000)+"\n\"\"\"\nTAREA: prepara lo que LinkedIn pide al publicar este artículo. Devuelve SOLO un objeto JSON válido, sin texto antes ni después y sin bloques de código, con esta forma exacta: {\"nota\": string, \"seo_titulo\": string, \"seo_descripcion\": string}. «nota» es el texto que acompaña al artículo en el feed: entre 400 y 900 caracteres, una o dos líneas de gancho con la idea central, tres líneas que empiecen con «→ » con lo que explica el artículo, una pregunta abierta breve y 2 o 3 hashtags; texto plano con saltos de línea (\\n), sin emojis, sin opiniones ni vivencias personales y sin marcas para completar. «seo_titulo»: como mucho 60 caracteres (Google corta lo que pase). «seo_descripcion»: entre 120 y 155 caracteres."}
 function artMetaFallback(t,p){const ti=artTitle(p)||ttl(t),b=(artBody(p).split(/\n\s*\n/).map(x=>x.trim()).find(x=>x&&!/^#/.test(x))||"").replace(/\s+/g," ");
   return {nota:(ti+"\n\n"+b.slice(0,600)+"\n\n#CienciaDeDatos #DataScience #MachineLearning").trim(),seoT:ti.slice(0,60),seoD:b.slice(0,155)}}
 async function artSaveAll(t,pre){pre=pre||"";const p=peek(t.id),key=artSaveKey(t,p),F=artFiles(t,p),all=F.length+1;
@@ -3789,7 +4137,7 @@ async function artBuild(force,mode){const t=current();if(busy)return;
   if(ok&&document.visibilityState==="visible"){const p=peek(t.id);if(mode==="doc"){if(docSavedInfo(p).k!==docSaveKey(t,p))await docSave(t,ok+" ")}else if(p.artSaved!==artSaveKey(t,p))await artSaveAll(t,ok+" ")}}
 function pubCardHtml(p){return '<div class="box likit"><h3>Publicado en LinkedIn</h3><p class="hint">Lo marcaste como publicado el '+esc(fdate(new Date(p.pub+"T12:00:00")))+'.</p>'+(p.pubUrl?'<div class="row"><a class="btn" href="'+esc(p.pubUrl)+'" rel="noopener">Ver la publicación</a></div>':"")+'</div>'}
 function artCard(t,p,sl,qi){const run=busy&&ARTRUN===t.id,F=artFiles(t,p),k=artKit(p),mt=artMeta(p),nbI=nbInfo(p),gs=ghState(p,nbI),rq=ghReq(p),body=p.resumen.trim();
-  const when=qi>=0&&sl[qi]?"Según tu cola, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
+  const when=qi>=0&&sl[qi]?"Según tu plan, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
   if(!artReady(t,p))return '<div class="box likit"><h3>Artículo o boletín de LinkedIn con un toque</h3>'+pubBanner(p)+'<p class="hint">Toca el botón y Claude hace esto, en orden:</p><ol class="listeps">'+artTodo(t,p).map(x=>"<li>"+x+"</li>").join("")+'</ol><p class="hint">Al terminar te quedan la portada, el título, el artículo con formato y la nota para el feed, listos para pegar en el editor de artículos de LinkedIn.'+(when?" "+when:"")+'</p>'+
     (run?'<div class="ghline"><span class="pill"><span class="spin"></span>'+esc(ARTSTEP||"Armando…")+'</span></div><p class="hint">Deja la pantalla encendida mientras trabaja. Cada paso se guarda al terminar: si se corta, toca el botón otra vez y sigue desde ahí.</p><details><summary>Ver la revisión mientras se escribe</summary><div class="reader" id="live-artRev"></div></details>'
       :'<div class="row"><button class="btn p" data-act="artkit">'+(body?"Revisar y dejar listo el artículo":"Armar el artículo")+'</button></div>')+
@@ -3827,9 +4175,9 @@ function nlBox(){const n=S.cfg.nlName||NLDEF.name,d=S.cfg.nlDesc||NLDEF.desc;
   '<div class="row"><button class="btn" data-act="nlcopy">Copiar nombre y descripción</button><button class="btn" data-act="nllogo">Guardar el logo (PNG)</button></div>'+
   '<ol class="listeps"><li>Créalo una sola vez desde la computadora: en LinkedIn, «Escribir artículo» → «Gestionar» → «Crear boletín».</li><li>Pega el nombre y la descripción, elige la frecuencia (por ejemplo, semanal) y sube el logo.</li><li>Desde entonces, en cada artículo eliges tu boletín junto a tu nombre y se publica como edición.</li><li>Al publicar la primera edición, LinkedIn invita a tus contactos y seguidores a suscribirse.</li></ol></details>'}
 function renderKeep(){const el=$("#msg"),tx=el?el.textContent:"",er=!!(el&&el.classList.contains("err"));render();if(tx)note(tx,er)}
-function liFormat(){const f=S.cfg.liFormat;return f==="art"||f==="post"?f:"doc"}
-function liFmtBar(){const f=liFormat(),H={doc:"Documento PDF en formato APA, con portada, índice, todo el tema explicado en detalle, las infografías y las diapositivas; se publica desde el celular.",art:"Artículo con portada, títulos e infografías dentro, en tu perfil o tu boletín; se escribe desde la computadora.",post:"Hasta 3 000 caracteres con las infografías adjuntas; se publica desde el celular."};
-  return '<div class="liseg"><div class="seg" role="group" aria-label="Formato de la publicación">'+[["doc","Documento PDF"],["art","Artículo o boletín"],["post","Post"]].map(x=>'<button data-act="lifmt" data-v="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>').join("")+'</div><span class="hint">'+H[f]+'</span></div>'}
+function liFormat(){const f=S.cfg.liFormat;return f==="art"||f==="post"||f==="doc"?f:"car"}
+function liFmtBar(){const f=liFormat(),H={car:"De 7 a 9 láminas con una sola idea y sus números. Listo en un par de minutos y se publica desde el celular.",doc:"Documento PDF en formato APA, con portada, índice, todo el tema explicado en detalle, las infografías y las diapositivas; se publica desde el celular.",art:"Artículo con portada, títulos e infografías dentro, en tu perfil o tu boletín; se escribe desde la computadora.",post:"Hasta 3 000 caracteres con las infografías adjuntas; se publica desde el celular."};
+  return '<div class="liseg"><div class="seg" role="group" aria-label="Formato de la publicación">'+[["car","Carrusel"],["post","Post"],["doc","Documento"],["art","Artículo"]].map(x=>'<button data-act="lifmt" data-v="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>').join("")+'</div><span class="hint">'+H[f]+'</span></div>'}
 function pubBanner(p){return p.pub?'<div class="pubban"><span class="pill pl">Publicado el '+esc(fdate(new Date(p.pub+"T12:00:00")))+'</span>'+(p.pubUrl?'<a class="btn s" href="'+esc(p.pubUrl)+'" rel="noopener">Ver la publicación</a>':"")+'<button class="btn s" data-act="unpub">Marcar como no publicado</button></div>':""}
 /* ---------- Documento PDF en formato APA para LinkedIn ---------- */
 let DOCRUN="",DOCSTEP="";const DOCBLOB={};
@@ -3920,7 +4268,7 @@ function docApplyRev(t,text){const q=T(t.id);let txt=q.docTxt,j=null;try{const a
     (no.length?"\n\n## No se pudieron aplicar ("+no.length+")\n\n"+no.map(c=>"- "+String(c.motivo||"Corrección")+": «"+String(c.buscar||"").slice(0,140)+"»").join("\n"):"");
   touch(t.id);return "revisé el documento y apliqué "+ok.length+(ok.length===1?" corrección":" correcciones")}
 function docNotaPrompt(t){const p=peek(t.id),secs=p.docTxt.split("\n").filter(l=>/^##\s/.test(l)).map(l=>l.replace(/^##\s+/,"")).join("; ");
-  return REGLAS+"\n\nDOCUMENTO PDF QUE ACOMPAÑA AL POST (inicio):\n\"\"\"\n"+p.docTxt.slice(0,9000)+"\n\"\"\"\nSECCIONES DEL DOCUMENTO: "+secs+"\nTAREA: escribe el texto del post de LinkedIn que acompaña a este documento PDF. Entre 500 y 1 200 caracteres: un gancho de una o dos líneas con la idea central; una línea que diga qué trae el documento; de 3 a 5 líneas que empiecen con «→ » con lo que aprende quien lo lea; una pregunta abierta breve; y de 3 a 5 hashtags al final. Texto plano sin Markdown, sin emojis, sin opiniones ni vivencias personales, sin hablar de Fabrishio y sin marcas para completar. Devuelve solo el texto."}
+  return REGLAS+"\n\nDOCUMENTO PDF QUE ACOMPAÑA AL POST (inicio):\n\"\"\"\n"+p.docTxt.slice(0,9000)+"\n\"\"\"\nSECCIONES DEL DOCUMENTO: "+secs+"\nTAREA: escribe el texto del post de LinkedIn que acompaña a este documento PDF. Entre 500 y 1 200 caracteres: un gancho de una o dos líneas con la idea central; una línea que diga qué trae el documento; de 3 a 5 líneas que empiecen con «→ » con lo que aprende quien lo lea; una pregunta abierta breve; y 2 o 3 hashtags al final. Texto plano sin Markdown, sin emojis, sin opiniones ni vivencias personales, sin hablar de Fabrishio y sin marcas para completar. Devuelve solo el texto."}
 /* figuras: las infografías van como Figura 1 y 2, con su mención en el texto */
 function docFigs(t,p){const a=[],n=nbPostSrc(p),c=infoClSrc(p),fx=nbUsesFix(p);
   if(n)a.push({src:n,title:fx?"Infografía del tema elaborada con NotebookLM y completada por Claude":"Infografía del tema elaborada con NotebookLM",note:"Infografía generada por NotebookLM a partir de las fuentes del cuaderno del ámbito "+t.an+" ("+t.aName+")."+(fx?" Claude completó lo que faltaba y corrigió sus errores.":""),call:"presenta una síntesis visual del tema elaborada con NotebookLM"});
@@ -4203,7 +4551,7 @@ function docGhLine(t,p){if(!ghTrig())return "";if(!S.cfg.ghDocs)return '<p class
   if(st==="slow"){if(!DST[t.id])docsSchedule(t.id,8000);return '<p class="hint warn">La subida a GitHub lleva más de 45 minutos sin respuesta.</p><div class="row"><button class="btn" data-act="docsgh">Subir de nuevo</button></div>'}
   return '<div class="row"><button class="btn" data-act="docsgh">'+(st==="old"?"Actualizar en GitHub":"Subir todo a GitHub")+'</button><span class="hint">'+(st==="old"?"GitHub tiene una versión anterior de los archivos.":"El PDF, su texto"+(slidesGet(p)?", las diapositivas":"")+" y los demás archivos del tema.")+'</span></div>'}
 function docCard(t,p,sl,qi){const run=busy&&DOCRUN===t.id,nbI=nbInfo(p),gs=ghState(p,nbI),rq=ghReq(p),body=p.docTxt.trim(),d=docDraftGet(p),sld=slidesGet(p),old=!!(body&&p.docFmt!==DOCFMT);
-  const when=!p.pub&&qi>=0&&sl[qi]?"Según tu cola, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
+  const when=!p.pub&&qi>=0&&sl[qi]?"Según tu plan, te toca publicarlo el "+fdate(sl[qi])+".":"",warn=x=>'<p class="hint warn">'+x+'</p>';
   if(!docReady(t,p))return '<div class="box likit"><h3>Documento PDF en formato APA para LinkedIn</h3>'+pubBanner(p)+(old?'<p class="hint">El documento de este tema tiene el formato anterior. Claude lo escribe de nuevo en APA, con letra más grande y todo el material del tema.</p>':"")+'<p class="hint">Toca el botón y Claude hace esto, en orden:</p><ol class="listeps">'+docTodo(t,p).map(x=>"<li>"+x+"</li>").join("")+'</ol><p class="hint">Al terminar te quedan el PDF y el texto del post, listos para publicar desde el celular.'+(when?" "+when:"")+'</p>'+
     (run?'<div class="ghline"><span class="pill"><span class="spin"></span>'+esc(DOCSTEP||"Armando…")+'</span></div><p class="hint">Deja la pantalla encendida mientras trabaja. Cada parte se guarda al terminar: si se corta, toca el botón otra vez y sigue desde ahí.</p><details><summary>Ver el documento mientras se escribe</summary><div class="reader" id="live-doc"></div></details>'
       :'<div class="row"><button class="btn p" data-act="dockit">'+(old?"Escribirlo en APA":body?"Revisar y armar el PDF":d.parts.length?"Seguir con el documento ("+d.parts.length+" de "+DOCPARTS.length+" partes listas)":"Armar el documento")+'</button></div>')+
@@ -4225,7 +4573,7 @@ function docCard(t,p,sl,qi){const run=busy&&DOCRUN===t.id,nbI=nbInfo(p),gs=ghSta
     '<div class="row"><button class="btn'+(saved?"":" p")+'" data-act="docsave">'+(saved?"Guardar el PDF de nuevo":"1 · Guardar el PDF")+'</button>'+
     '<a class="btn'+(saved?" p":"")+'" data-act="copyopen" data-v="doc" href="'+esc(liUrl(txt))+'" rel="noopener">'+(saved?"":"2 · ")+'Abrir LinkedIn con el texto copiado</a>'+
     '<button class="btn" data-act="doccopy">Copiar título del documento</button></div>'+
-    '<p class="hint">Título del documento: <b>'+esc(ti)+'</b></p>'+docGhLine(t,p)+
+    '<p class="hint">Título del documento: <b>'+esc(recorta58(ti))+'</b></p>'+docGhLine(t,p)+
     '<ol class="listeps"><li>En la app de LinkedIn toca «Publicar» (+). El texto no llega solo: mantén presionado el cuadro y elige «Pegar». Ya trae el enlace del notebook, porque dentro del PDF los enlaces no siempre se pueden tocar en el celular.</li><li>Toca «Más» (…) → «Documento» y elige el PDF que guardaste.</li><li>LinkedIn te pide un título: pega el que copias con «Copiar título del documento» o escríbelo, y toca «Siguiente».</li><li>Toca «Publicar».'+(p.pub?"":" Luego vuelve aquí y toca «Ya lo publiqué».")+'</li></ol>'+
     '<details><summary>Ver el índice ('+secs.length+' secciones)</summary><ol class="listeps">'+secs.map(s=>"<li>"+esc(s.replace(/^\d+\.\s*/,""))+"</li>").join("")+'</ol></details>'+
     '<details><summary>Leer el documento</summary><div class="reader">'+md(body)+'</div></details>'+
@@ -4619,13 +4967,14 @@ function printable(t,p){
 document.addEventListener("click",async e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const act=b.dataset.act,t=current();
-  if(act==="copyopen"){copyText(b.dataset.v==="doc"?docPostText(t,peek(t.id)):peek(t.id).post);return}
+  if(act==="copyopen"){copyText(b.dataset.v==="doc"?docPostText(t,peek(t.id)):b.dataset.v==="car"?carText(t,peek(t.id)):peek(t.id).post);return}
   if(act==="sheetbg"){if(!e.target.closest(".sheet-in")){SHEET="";LIGHT="";render()}return}
   if(act==="ruta"){const p=T(t.id);p.ruta=Object.assign({},p.ruta||{},{[b.dataset.v]:b.checked});touch(t.id);const n=RUTA.filter(x=>p.ruta[x[0]]).length;const box=b.closest(".ruta"),pl=box&&box.querySelector(".pill");if(pl)pl.textContent=n+" de "+RUTA.length;else render();if(n===RUTA.length)confetti();return}
   e.preventDefault();
+  if(act56(act,b,t))return;
   if(act==="geninfo"){makeInfoClaude();return}
   if(act==="likit"){liBuild(b.dataset.v==="re");return}
-  if(act==="lifmt"){S.cfg.liFormat=["doc","art","post"].includes(b.dataset.v)?b.dataset.v:"doc";touch("cfg");render();return}
+  if(act==="lifmt"){S.cfg.liFormat=["car","doc","art","post"].includes(b.dataset.v)?b.dataset.v:"car";touch("cfg");render();return}
   if(act==="artkit"){artBuild(b.dataset.v==="re","art");return}
   if(act==="dockit"){docBuild(b.dataset.v||"");return}
   if(act==="slidesmake"){slidesMake(t,b.dataset.v||"");return}
@@ -4635,9 +4984,9 @@ document.addEventListener("click",async e=>{
     if(old)use("assets").then(as=>{if(as)for(const id of [old.pdf,...old.imgs.map(x=>x.id)].filter(Boolean))as.delete(id).catch(()=>{})}).catch(()=>{});return}
   if(act==="docsgh"){docsSync(t,true);return}
   if(act==="docpt"){S.cfg.docPt=+b.dataset.v;touch("cfg");render();note("Letra del PDF: "+b.dataset.v+" pt. Toca «Guardar el PDF de nuevo».");return}
-  if(act==="unpub"){T(t.id).pub="";touch(t.id);render();note("Lo marqué como no publicado.");return}
+  if(act==="unpub"){pubsPut(t.id,pubsGet(peek(t.id)).slice(1));render();note("Lo marqué como no publicado.");return}
   if(act==="docsave"){docSave(t);return}
-  if(act==="doccopy"){copyText(artTitle(peek(t.id))||ttl(t));return}
+  if(act==="doccopy"){copyText(recorta58(docTitle(t,peek(t.id))));return}
   if(act==="artsave"){artSaveAll(t);return}
   if(act==="artcopy"){const q=peek(t.id),v=b.dataset.v;if(v==="body"){const h=artHtml(t,q,"copy");copyRich(h,artPlain(h),"Artículo")}else if(v==="title")copyText(artTitle(q)||ttl(t));else{const m=artMeta(q);copyText(!m?"":v==="seo"?"Título SEO: "+m.seoT+"\nDescripción SEO: "+m.seoD:m.nota)}return}
   if(act==="nlcopy"){copyText((S.cfg.nlName||NLDEF.name)+"\n\n"+(S.cfg.nlDesc||NLDEF.desc));return}
@@ -4752,7 +5101,7 @@ document.addEventListener("click",async e=>{
   else if(act==="dlnbhtml"){const s=nbHtml(peek(t.id));s?save(htmlName(t),withTema(withTitle(s,t),t)):note("Todavía no pegaste la teoría en HTML en la pestaña NotebookLM.",true)}
   else if(act==="dlinf"){const p=peek(t.id);p.fuente.trim()?save("informe-notebooklm.md","# "+t.name+"\n\n"+p.fuente):note("Todavía no pegaste el informe de NotebookLM en el paso Estudiar.",true)}
   else if(act==="dlhtml"){const p=peek(t.id);p.resumen.trim()?save(slug(t.name)+"-resumen.html",printable(t,p)):note("Todavía no hay resumen que descargar.",true)}
-  else if(act==="pubtoday"){const p=T(t.id);p.pub=iso(new Date());p.st=2;touch(t.id);render();confetti()}
+  else if(act==="pubtoday"){pubHoy(t);render();confetti();note("Anotado. Responde hoy los comentarios y vuelve en dos días para anotar cómo le fue.")}
   else if(act==="deltopic"){const a=b.dataset.a;S.cfg.custom[a]=(S.cfg.custom[a]||[]).filter(x=>x.id!==b.dataset.id);touch("cfg");render()}
   else if(act==="import"){
     const a=$("#imp-a").value,lines=$("#imp-t").value.split("\n").map(s=>s.replace(/^\s*[-*•\d.)]+\s*/,"").trim()).filter(Boolean);
@@ -4781,12 +5130,15 @@ document.addEventListener("submit",e=>{
 });
 document.addEventListener("input",e=>{
   const el=e.target;
+  if(el.dataset.res){resPut(el);return}
+  if(el.dataset.perf){const f=perfilGet();if(f){S.cfg.perfil={...f,[el.dataset.perf]:el.value};touch("cfg");const c=$("#perfn");if(c)c.textContent=el.value.length+" de 2 600 caracteres"}return}
   if(el.dataset.rx){rxStore(el.dataset.rx,el.value);const n=rxReady().length,bt=$("#rx-run");if(bt){bt.textContent=rxBtn(n);bt.disabled=!n||busy}return}
   if(el.id==="nl-a"){nlA=+el.value;const q=$("#nl-q").value;render();$("#nl-q").value=q;return}
   if(el.dataset.lab){const k=el.dataset.lab,s=LSt(LAB[L.lab]?L.lab:"log");s[k]=el.type==="checkbox"?+el.checked:el.tagName==="SELECT"?el.value:+el.value;drawLab();return}
   if(el.id==="q"){S.q=el.value;const pos=el.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(pos,pos);return}
-  if(el.dataset.f){const t=current(),p=T(t.id),f=el.dataset.f;if(f==="html"&&el.value.length>150000){const c=$("#cnt-html");if(c){c.textContent="Supera 150 KB y no se guardará. Pide a NotebookLM una versión más corta.";c.classList.add("err")}return}p[f]=el.value;
-    if(f==="post"){if(el.value.trim()&&!p.readyAt)p.readyAt=Date.now();for(const a of document.querySelectorAll("[data-act=copyopen]:not([data-v=doc])"))a.href=liUrl(el.value)}
+  if(el.dataset.f){const t=current(),p=T(t.id),f=el.dataset.f;if(f==="html"&&el.value.length>150000){const c=$("#cnt-html");if(c){c.textContent="Supera 150 KB y no se guardará. Pide a NotebookLM una versión más corta.";c.classList.add("err")}return}if((f==="pub"||f==="pubUrl")&&pubEdit(t.id,f,el.value.trim()))return;p[f]=el.value;
+    if(f==="toque"||f==="carTxt")setTimeout(()=>carLive(t),0);
+    if(f==="post"){if(el.value.trim()&&!p.readyAt)p.readyAt=Date.now();for(const a of document.querySelectorAll("[data-act=copyopen]:not([data-v])"))a.href=liUrl(el.value)}
     if(f==="fuente"&&p.st===0&&el.value.trim())p.st=1;
     touch(t.id);
     const c=$("#cnt-"+f);if(c)c.textContent=f==="html"?(c.classList.remove("err"),Math.round(el.value.length/1024)+" KB"):f==="post"?el.value.length+" de 3 000 caracteres":f==="resumen"?words(el.value)+" palabras · unas "+Math.round(words(el.value)/480*10)/10+" páginas":words(el.value)+" palabras";
@@ -4795,6 +5147,8 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("change",e=>{
   const el=e.target;
+  if(el.dataset.resimg&&el.files&&el.files[0]){const f=el.files[0],k=el.dataset.resimg;el.value="";resCaptura(k,f);return}
+  if(el.dataset.perfck){const f=perfilGet();if(f){S.cfg.perfil={...f,hecho:{...(f.hecho||{}),[el.dataset.perfck]:el.checked}};touch("cfg")}return}
   if(el.id==="f-bk"&&el.files&&el.files[0]){el.files[0].text().then(x=>{BK=bkRead(x);render();if(!BK)note("Ese archivo no es una copia de esta plataforma.",true)})}
   else if(el.dataset.file){const t=current();T(t.id).files[el.dataset.file]=el.checked;touch(t.id);render()}
   else if(el.dataset.f==="pub"){render()}
@@ -4811,7 +5165,7 @@ document.addEventListener("change",e=>{
 document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.espd){if(d.open&&!S.espO)d.classList.add("go");S.espO=d.open;return}if(d.dataset&&d.dataset.etapa){ESPO[d.dataset.etapa]=d.open;return}if(d.dataset&&d.dataset.fic){FICO[d.dataset.fic]=d.open;return}if(d.dataset&&d.dataset.amb&&!S.q){S.cfg.open[d.dataset.amb]=d.open;local("cfg")}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&SHEET){SHEET="";LIGHT="";render()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)&&/^(chat-in|fig-in)$/.test(e.target.id)){e.target.form.requestSubmit()}});
-window.addEventListener("hashchange",render);
+let RUTAV=route();window.addEventListener("hashchange",()=>{const r=route(),c=r!==RUTAV;RUTAV=r;render();if(c)window.scrollTo(0,0)});
 
 /* ---------- inicio ---------- */
 loadLocal();regAllUL();try{const th=localStorage.getItem("dse-theme");if(th)document.documentElement.setAttribute("data-theme",th)}catch(e){}
