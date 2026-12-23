@@ -159,7 +159,7 @@ print("cuantil 99,9 % con 20 000 simulaciones: 9 de cada 10 veces, entre", np.qu
 | Integración numérica | hasta 3 o 4 dimensiones |
 | **Monte Carlo** | muchas dimensiones, reglas complicadas |
 | Bootstrap (3.7) | incertidumbre de una métrica con datos |
-| MCMC (3.8) | cuando no se puede sortear directo |
+| MCMC (5.3) | cuando no se puede sortear directo |
 
 ## En minería y cemento
 
