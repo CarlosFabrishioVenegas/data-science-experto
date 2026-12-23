@@ -10,7 +10,7 @@ Alcance: Tokenización por subpalabras; objetivo enmascarado, causal y de texto 
 | `informe-notebooklm.md` | Por subir |
 | `08-13-preentrenamiento-de-lenguaje-bert-gpt-y-t5.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |
-| `leccion-claude.md` | Por subir: lección revisada por Claude |
+| [`leccion-claude.md`](leccion-claude.md) | Lección revisada por Claude · subido el 2026-12-22 |
 | `infografia-claude.png` | Por subir |
 | `resumen-claude.md` | Por subir |
 | `linkedin.html` | Por subir: documento completo del post de LinkedIn |

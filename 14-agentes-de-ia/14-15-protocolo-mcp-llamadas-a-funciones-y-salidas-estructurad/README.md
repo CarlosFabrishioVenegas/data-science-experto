@@ -10,7 +10,7 @@ Alcance: Contrato de una herramienta: nombre, descripción, esquema y errores; l
 | `informe-notebooklm.md` | Por subir |
 | `14-15-protocolo-mcp-llamadas-a-funciones-y-salidas-estructurad.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |
-| `leccion-claude.md` | Por subir: lección revisada por Claude |
+| [`leccion-claude.md`](leccion-claude.md) | Lección revisada por Claude · subido el 2026-12-22 |
 | `infografia-claude.png` | Por subir |
 | `resumen-claude.md` | Por subir |
 | `linkedin.html` | Por subir: documento completo del post de LinkedIn |
