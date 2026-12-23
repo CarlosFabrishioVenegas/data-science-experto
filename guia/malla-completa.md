@@ -3729,9 +3729,9 @@
 2. Evaluar un aviso por evento, con su anticipación y sus falsas alarmas por semana.
 3. Fijar el umbral con el costo de parar y el de limpiar.
 
-**Práctica:** Avisar atascos de ciclón con 180 días simulados y 14 eventos, y elegir el umbral que cuesta menos.
+**Práctica:** Avisar atascos de ciclón con un año simulado y 28 eventos, y elegir el umbral que cuesta menos.
 
-**Error típico:** Presumir 99,8 % de exactitud por minuto cuando casi nunca hay atasco.
+**Error típico:** Presumir 99,7 % de exactitud por minuto cuando casi nunca hay atasco.
 
 **Antes conviene:** 12.25 Horno de clínker: cal libre, calor y combustibles alternos; 6.8 Desbalance de clases; 9.10 Detección de anomalías en series.
 

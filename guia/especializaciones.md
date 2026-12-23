@@ -1,6 +1,6 @@
 # Las cuatro especializaciones
 
-Cuatro listas de estudio armadas con temas de los 14 ámbitos. Son 137 temas distintos, porque varios sirven en más de una lista. 134 tienen lección: teoría, ejemplo resuelto a mano, código que se ejecutó, práctica y preguntas de entrevista. La de RAG (14.2) está en la plataforma; en su carpeta va el notebook resuelto. Los números de los ejemplos son simulados, salvo cuando se cita una fuente.
+Cuatro listas de estudio armadas con temas de los 14 ámbitos. Son 137 temas distintos, porque varios sirven en más de una lista. Todos tienen lección: teoría, ejemplo resuelto a mano, código que se ejecutó, práctica y preguntas de entrevista. La de RAG (14.2) está en la plataforma; en su carpeta va el notebook resuelto. Los números de los ejemplos son simulados, salvo cuando se cita una fuente.
 
 ## Índice
 
@@ -163,8 +163,8 @@ Qué se ha hecho en la industria está en [minería y cemento](mineria-y-cemento
 
 **Etapa 2. Tableros y centro de control**
 
-- [11.10 Power BI: modelo estrella, relaciones y Power Query](../11-visualizacion-de-datos-y-storytelling/11-10-power-bi-modelo-estrella-relaciones-y-power-query/). Un modelo de datos que responde por equipo, turno y material.
-- [11.11 DAX: contexto de fila, de filtro y medidas](../11-visualizacion-de-datos-y-storytelling/11-11-dax-contexto-de-fila-de-filtro-y-medidas/). Medidas de disponibilidad, ley ponderada y acumulado del mes.
+- [11.10 Power BI: modelo estrella, relaciones y Power Query](../11-visualizacion-de-datos-y-storytelling/11-10-power-bi-modelo-estrella-relaciones-y-power-query/leccion-claude.md). Un modelo de datos que responde por equipo, turno y material.
+- [11.11 DAX: contexto de fila, de filtro y medidas](../11-visualizacion-de-datos-y-storytelling/11-11-dax-contexto-de-fila-de-filtro-y-medidas/leccion-claude.md). Medidas de disponibilidad, ley ponderada y acumulado del mes.
 - [12.39 Centro integrado: tiempos, OEE y control por intervalos](../12-aplicaciones-especializadas/12-39-centro-integrado-tiempos-oee-y-control-por-intervalos/leccion-claude.md). Decidir a mitad del turno, cuando todavía se puede recuperar.
 - [12.40 Gestión de alarmas: avalanchas, ruido y secuencias](../12-aplicaciones-especializadas/12-40-gestion-de-alarmas-avalanchas-ruido-y-secuencias/leccion-claude.md). Que suene lo que exige una acción y calle lo demás.
 
@@ -244,7 +244,7 @@ Qué se ha hecho en la industria está en [minería y cemento](mineria-y-cemento
 
 - [13.2 Código limpio, pruebas y empaquetado](../13-ingenieria-de-software-y-mlops/13-02-codigo-limpio-pruebas-y-empaquetado/leccion-claude.md). Código que otra persona pueda revisar, probar y mantener.
 - [6.15 Datos masivos con Spark y Delta Lake](../06-ciencia-de-datos-y-preprocesamiento/06-15-datos-masivos-con-spark-y-delta-lake/leccion-claude.md). Años de señales que no entran en una computadora.
-- [13.4 Seguimiento de experimentos](../13-ingenieria-de-software-y-mlops/13-04-seguimiento-de-experimentos/). Saber qué datos y qué parámetros dieron cada modelo.
+- [13.4 Seguimiento de experimentos](../13-ingenieria-de-software-y-mlops/13-04-seguimiento-de-experimentos/leccion-claude.md). Saber qué datos y qué parámetros dieron cada modelo.
 - [13.5 Despliegue de modelos: API y batch](../13-ingenieria-de-software-y-mlops/13-05-despliegue-de-modelos-api-y-batch/leccion-claude.md). Poner el modelo al servicio del operador.
 - [13.8 Monitoreo, drift y reentrenamiento](../13-ingenieria-de-software-y-mlops/13-08-monitoreo-drift-y-reentrenamiento/leccion-claude.md). Notar cuándo cambió el mineral o el sensor.
 - [13.20 Escalar un modelo a muchas plantas y equipos](../13-ingenieria-de-software-y-mlops/13-20-escalar-un-modelo-a-muchas-plantas-y-equipos/leccion-claude.md). Llevar el modelo de una planta a trece sin empezar de cero.

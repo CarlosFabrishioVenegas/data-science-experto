@@ -10,7 +10,7 @@ Alcance: Columnas calculadas frente a medidas; contexto de fila y de filtro; CAL
 | `informe-notebooklm.md` | Por subir |
 | `11-11-dax-contexto-de-fila-de-filtro-y-medidas.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |
-| `leccion-claude.md` | Por subir: lección revisada por Claude |
+| [`leccion-claude.md`](leccion-claude.md) | Lección revisada por Claude · subido el 2026-12-23 |
 | `infografia-claude.png` | Por subir |
 | `resumen-claude.md` | Por subir |
 | `linkedin.html` | Por subir: documento completo del post de LinkedIn |
