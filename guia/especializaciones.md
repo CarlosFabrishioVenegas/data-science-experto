@@ -1,6 +1,6 @@
 # Las cuatro especializaciones
 
-Cuatro listas de estudio armadas con temas de los 14 ámbitos. Son 137 temas distintos, porque varios sirven en más de una lista. 130 tienen lección: teoría, ejemplo resuelto a mano, código que se ejecutó, práctica y preguntas de entrevista. La de RAG (14.2) está en la plataforma; en su carpeta va el notebook resuelto. Los números de los ejemplos son simulados, salvo cuando se cita una fuente.
+Cuatro listas de estudio armadas con temas de los 14 ámbitos. Son 137 temas distintos, porque varios sirven en más de una lista. 134 tienen lección: teoría, ejemplo resuelto a mano, código que se ejecutó, práctica y preguntas de entrevista. La de RAG (14.2) está en la plataforma; en su carpeta va el notebook resuelto. Los números de los ejemplos son simulados, salvo cuando se cita una fuente.
 
 ## Índice
 
@@ -173,7 +173,7 @@ Qué se ha hecho en la industria está en [minería y cemento](mineria-y-cemento
 - [12.16 Exploración mineral: mapas de prospectividad](../12-aplicaciones-especializadas/12-16-exploracion-mineral-mapas-de-prospectividad/leccion-claude.md). Dónde perforar primero y con cuánta certeza.
 - [12.6 Geometalurgia y modelo de bloques](../12-aplicaciones-especializadas/12-06-geometalurgia-y-modelo-de-bloques/leccion-claude.md). Del sondaje al modelo de bloques: ley, dureza y recuperación.
 - [5.8 Procesos gaussianos](../05-metodos-bayesianos/05-08-procesos-gaussianos/leccion-claude.md). La base del kriging: estimar entre puntos con su incertidumbre.
-- [12.37 Simulación geoestadística y clasificación de recursos](../12-aplicaciones-especializadas/12-37-simulacion-geoestadistica-y-clasificacion-de-recursos/). Cien versiones del yacimiento para saber cuánto riesgo hay.
+- [12.37 Simulación geoestadística y clasificación de recursos](../12-aplicaciones-especializadas/12-37-simulacion-geoestadistica-y-clasificacion-de-recursos/leccion-claude.md). Cien versiones del yacimiento para saber cuánto riesgo hay.
 - [12.36 Control de leyes y reconciliación de la mina a la planta](../12-aplicaciones-especializadas/12-36-control-de-leyes-y-reconciliacion-de-la-mina-a-la-planta/leccion-claude.md). Mineral o desmonte: cuánto cuesta equivocarse y dónde nace el error.
 - [1.15 Programación lineal y entera](../01-matematicas-y-analisis/01-15-programacion-lineal-y-entera/leccion-claude.md). Escribir mezclas, turnos y secuencias como un problema con restricciones.
 - [12.18 Planeamiento de mina: tajo final, fases y secuencia](../12-aplicaciones-especializadas/12-18-planeamiento-de-mina-tajo-final-fases-y-secuencia/leccion-claude.md). Qué extraer, en qué orden y con cuánto riesgo.
@@ -185,7 +185,7 @@ Qué se ha hecho en la industria está en [minería y cemento](mineria-y-cemento
 - [12.7 Optimización de despacho y flota](../12-aplicaciones-especializadas/12-07-optimizacion-de-despacho-y-flota/leccion-claude.md). Asignar camiones a palas sin crear colas.
 - [12.31 Telemetría de flota: combustible, neumáticos y autonomía](../12-aplicaciones-especializadas/12-31-telemetria-de-flota-combustible-neumaticos-y-autonomia/leccion-claude.md). Explicar combustible y neumáticos descontando la ruta.
 - [12.10 Simulación de eventos discretos y gemelos digitales](../12-aplicaciones-especializadas/12-10-simulacion-de-eventos-discretos-y-gemelos-digitales/leccion-claude.md). Probar cambios en una mina o un despacho simulados.
-- [12.38 Minería subterránea: ventilación, ciclos y reingreso](../12-aplicaciones-especializadas/12-38-mineria-subterranea-ventilacion-ciclos-y-reingreso/). Aire suficiente, ciclos cortos y volver a entrar sin riesgo.
+- [12.38 Minería subterránea: ventilación, ciclos y reingreso](../12-aplicaciones-especializadas/12-38-mineria-subterranea-ventilacion-ciclos-y-reingreso/leccion-claude.md). Aire suficiente, ciclos cortos y volver a entrar sin riesgo.
 
 **Etapa 5. Planta concentradora**
 
@@ -199,7 +199,7 @@ Qué se ha hecho en la industria está en [minería y cemento](mineria-y-cemento
 
 - [12.24 Crudo de cemento: LSF, módulos y dosificación](../12-aplicaciones-especializadas/12-24-crudo-de-cemento-lsf-modulos-y-dosificacion/leccion-claude.md). Dosificar caliza, arcilla, arena y hierro para un LSF estable.
 - [12.25 Horno de clínker: cal libre, calor y combustibles alternos](../12-aplicaciones-especializadas/12-25-horno-de-clinker-cal-libre-calor-y-combustibles-alternos/leccion-claude.md). Cal libre, calor y combustibles alternos en el horno.
-- [12.43 Horno de cemento: anillos, costras y atascos de ciclones](../12-aplicaciones-especializadas/12-43-horno-de-cemento-anillos-costras-y-atascos-de-ciclones/). Avisar una costra o un atasco antes de parar el horno.
+- [12.43 Horno de cemento: anillos, costras y atascos de ciclones](../12-aplicaciones-especializadas/12-43-horno-de-cemento-anillos-costras-y-atascos-de-ciclones/leccion-claude.md). Avisar una costra o un atasco antes de parar el horno.
 - [12.5 Predicción de calidad de clínker y cemento](../12-aplicaciones-especializadas/12-05-prediccion-de-calidad-de-clinker-y-cemento/leccion-claude.md). Predecir clínker, finura y resistencia a 28 días.
 - [5.9 Optimización bayesiana](../05-metodos-bayesianos/05-09-optimizacion-bayesiana/leccion-claude.md). Elegir el siguiente ensayo cuando cada uno tarda 28 días.
 - [12.26 Cementos con menos clínker y mezclas de concreto](../12-aplicaciones-especializadas/12-26-cementos-con-menos-clinker-y-mezclas-de-concreto/leccion-claude.md). Bajar el clínker sin perder resistencia.
@@ -228,7 +228,7 @@ Qué se ha hecho en la industria está en [minería y cemento](mineria-y-cemento
 - [12.44 Vida útil restante: degradación y cuándo intervenir](../12-aplicaciones-especializadas/12-44-vida-util-restante-degradacion-y-cuando-intervenir/leccion-claude.md). Cuánto le queda a la pieza y en qué parada cambiarla.
 - [12.9 Confiabilidad: Weibull, MTBF y análisis RAM](../12-aplicaciones-especializadas/12-09-confiabilidad-weibull-mtbf-y-analisis-ram/leccion-claude.md). Weibull, disponibilidad y cuándo reemplazar.
 - [12.45 Causa raíz con datos: eventos y modos de falla](../12-aplicaciones-especializadas/12-45-causa-raiz-con-datos-eventos-y-modos-de-falla/leccion-claude.md). Encontrar la causa y demostrar que la corrección funcionó.
-- [12.46 Paradas de planta: ruta crítica, recursos y riesgo](../12-aplicaciones-especializadas/12-46-paradas-de-planta-ruta-critica-recursos-y-riesgo/). Prometer una fecha de término que se cumpla.
+- [12.46 Paradas de planta: ruta crítica, recursos y riesgo](../12-aplicaciones-especializadas/12-46-paradas-de-planta-ruta-critica-recursos-y-riesgo/leccion-claude.md). Prometer una fecha de término que se cumpla.
 - [12.11 Inventarios, repuestos y demanda intermitente](../12-aplicaciones-especializadas/12-11-inventarios-repuestos-y-demanda-intermitente/leccion-claude.md). Qué repuestos tener y cuántos.
 
 **Etapa 10. Energía, relaves y seguridad**

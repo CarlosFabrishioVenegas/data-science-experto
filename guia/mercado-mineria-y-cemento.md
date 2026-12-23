@@ -37,13 +37,13 @@ Dos rasgos llaman la atención. En los puestos de proceso, el modelo va dentro d
 | **Mina y geología** | | |
 | Voladura, de la mina al molino | 5 de 37 | [12.19 Perforación, voladura y de la mina al molino](../12-aplicaciones-especializadas/12-19-perforacion-voladura-y-de-la-mina-al-molino/leccion-claude.md) |
 | Flota y planes de corto plazo | 5 de 37 | [12.7 Optimización de despacho y flota](../12-aplicaciones-especializadas/12-07-optimizacion-de-despacho-y-flota/leccion-claude.md); [12.18 Planeamiento de mina: tajo final, fases y secuencia](../12-aplicaciones-especializadas/12-18-planeamiento-de-mina-tajo-final-fases-y-secuencia/leccion-claude.md) |
-| Minería subterránea | 3 de 37 | [12.38 Minería subterránea: ventilación, ciclos y reingreso](../12-aplicaciones-especializadas/12-38-mineria-subterranea-ventilacion-ciclos-y-reingreso/) (nuevo) |
+| Minería subterránea | 3 de 37 | [12.38 Minería subterránea: ventilación, ciclos y reingreso](../12-aplicaciones-especializadas/12-38-mineria-subterranea-ventilacion-ciclos-y-reingreso/leccion-claude.md) (nuevo) |
 | Control de leyes y reconciliación | 2 de 37 | [12.36 Control de leyes y reconciliación de la mina a la planta](../12-aplicaciones-especializadas/12-36-control-de-leyes-y-reconciliacion-de-la-mina-a-la-planta/leccion-claude.md) (nuevo) |
-| Recursos y geoestadística | 2 de 37 | [12.6 Geometalurgia y modelo de bloques](../12-aplicaciones-especializadas/12-06-geometalurgia-y-modelo-de-bloques/leccion-claude.md); [12.37 Simulación geoestadística y clasificación de recursos](../12-aplicaciones-especializadas/12-37-simulacion-geoestadistica-y-clasificacion-de-recursos/) (nuevo) |
+| Recursos y geoestadística | 2 de 37 | [12.6 Geometalurgia y modelo de bloques](../12-aplicaciones-especializadas/12-06-geometalurgia-y-modelo-de-bloques/leccion-claude.md); [12.37 Simulación geoestadística y clasificación de recursos](../12-aplicaciones-especializadas/12-37-simulacion-geoestadistica-y-clasificacion-de-recursos/leccion-claude.md) (nuevo) |
 | **Planta y horno** | | |
 | Molienda, flotación y lixiviación | 11 de 37 | [12.4 Optimización de molienda y consumo energético](../12-aplicaciones-especializadas/12-04-optimizacion-de-molienda-y-consumo-energetico/leccion-claude.md); [12.22 Flotación: espuma, leyes y recuperación](../12-aplicaciones-especializadas/12-22-flotacion-espuma-leyes-y-recuperacion/leccion-claude.md); [12.23 Lixiviación, espesadores y agua](../12-aplicaciones-especializadas/12-23-lixiviacion-espesadores-y-agua/leccion-claude.md) |
 | Control avanzado y sistemas expertos | 9 de 37 | [12.27 Control avanzado: del PID al control predictivo](../12-aplicaciones-especializadas/12-27-control-avanzado-del-pid-al-control-predictivo/leccion-claude.md) |
-| Horno y calidad del cemento | 6 de 37 | [12.25 Horno de clínker: cal libre, calor y combustibles alternos](../12-aplicaciones-especializadas/12-25-horno-de-clinker-cal-libre-calor-y-combustibles-alternos/leccion-claude.md); [12.5 Predicción de calidad de clínker y cemento](../12-aplicaciones-especializadas/12-05-prediccion-de-calidad-de-clinker-y-cemento/leccion-claude.md); [12.43 Horno de cemento: anillos, costras y atascos de ciclones](../12-aplicaciones-especializadas/12-43-horno-de-cemento-anillos-costras-y-atascos-de-ciclones/) (nuevo) |
+| Horno y calidad del cemento | 6 de 37 | [12.25 Horno de clínker: cal libre, calor y combustibles alternos](../12-aplicaciones-especializadas/12-25-horno-de-clinker-cal-libre-calor-y-combustibles-alternos/leccion-claude.md); [12.5 Predicción de calidad de clínker y cemento](../12-aplicaciones-especializadas/12-05-prediccion-de-calidad-de-clinker-y-cemento/leccion-claude.md); [12.43 Horno de cemento: anillos, costras y atascos de ciclones](../12-aplicaciones-especializadas/12-43-horno-de-cemento-anillos-costras-y-atascos-de-ciclones/leccion-claude.md) (nuevo) |
 | Simuladores del circuito | 5 de 37 | [12.41 Simular el circuito: molienda, ciclones y flotación](../12-aplicaciones-especializadas/12-41-simular-el-circuito-molienda-ciclones-y-flotacion/leccion-claude.md) (nuevo) |
 | Recomendadores de consignas | 4 de 37 | [12.42 Recomendador de consignas: del modelo al operador](../12-aplicaciones-especializadas/12-42-recomendador-de-consignas-del-modelo-al-operador/leccion-claude.md) (nuevo) |
 | Energía, CO₂ y combustibles alternos | 4 de 37 | [12.30 Energía y CO2 en planta: medir, pronosticar y reducir](../12-aplicaciones-especializadas/12-30-energia-y-co2-en-planta-medir-pronosticar-y-reducir/leccion-claude.md) |
@@ -54,7 +54,7 @@ Dos rasgos llaman la atención. En los puestos de proceso, el modelo va dentro d
 | Causa raíz y modos de falla | 7 de 37 | [12.45 Causa raíz con datos: eventos y modos de falla](../12-aplicaciones-especializadas/12-45-causa-raiz-con-datos-eventos-y-modos-de-falla/leccion-claude.md) (nuevo) |
 | Disponibilidad y confiabilidad | 5 de 37 | [12.9 Confiabilidad: Weibull, MTBF y análisis RAM](../12-aplicaciones-especializadas/12-09-confiabilidad-weibull-mtbf-y-analisis-ram/leccion-claude.md) |
 | Alarmas y alertas | 5 de 37 | [12.40 Gestión de alarmas: avalanchas, ruido y secuencias](../12-aplicaciones-especializadas/12-40-gestion-de-alarmas-avalanchas-ruido-y-secuencias/leccion-claude.md) (nuevo) |
-| Paradas de planta | 2 de 37 | [12.46 Paradas de planta: ruta crítica, recursos y riesgo](../12-aplicaciones-especializadas/12-46-paradas-de-planta-ruta-critica-recursos-y-riesgo/) (nuevo) |
+| Paradas de planta | 2 de 37 | [12.46 Paradas de planta: ruta crítica, recursos y riesgo](../12-aplicaciones-especializadas/12-46-paradas-de-planta-ruta-critica-recursos-y-riesgo/leccion-claude.md) (nuevo) |
 | **Demostrar el valor y sostenerlo** | | |
 | Presentar resultados y capacitar | 17 de 37 | [11.7 Comunicación para audiencias ejecutivas](../11-visualizacion-de-datos-y-storytelling/11-07-comunicacion-para-audiencias-ejecutivas/leccion-claude.md) |
 | Caso de negocio y costos | 10 de 37 | [12.47 Caso de negocio en planta: valor, costo y riesgo](../12-aplicaciones-especializadas/12-47-caso-de-negocio-en-planta-valor-costo-y-riesgo/leccion-claude.md) (nuevo) |
@@ -66,7 +66,7 @@ Dos rasgos llaman la atención. En los puestos de proceso, el modelo va dentro d
 
 ## Qué faltaba y se agregó
 
-14 temas nuevos:
+14 temas nuevos, cada uno con su lección:
 
 - **13.19 Datos industriales en tiempo real: OPC UA, MQTT y borde.** OPC UA, MQTT, cómputo en el borde y ciberseguridad industrial.
 - **12.39 Centro integrado: tiempos, OEE y control por intervalos.** Indicadores, desviaciones y operación a distancia: diez anuncios. Ninguna lección hablaba de modelos de tiempo ni de OEE.
