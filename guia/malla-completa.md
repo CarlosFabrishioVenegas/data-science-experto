@@ -1,6 +1,6 @@
 # Malla completa
 
-233 temas en 14 ámbitos. De cada uno: qué cubre, qué se debe poder hacer al terminar, la práctica propuesta y el error más común de quien empieza. Es la misma ficha que usa la plataforma para escribir las lecciones y las preguntas. Los temas de minería y cemento traen además casos reales con su fuente.
+247 temas en 14 ámbitos. De cada uno: qué cubre, qué se debe poder hacer al terminar, la práctica propuesta y el error más común de quien empieza. Es la misma ficha que usa la plataforma para escribir las lecciones y las preguntas. Los temas de minería y cemento, y algunos de crédito, traen además casos o normas con su fuente.
 
 ## Índice
 
@@ -9,14 +9,14 @@
 - [03 Estadística e Inferencia](#03-estadística-e-inferencia) · 14 temas
 - [04 Inferencia Causal](#04-inferencia-causal) · 15 temas
 - [05 Métodos Bayesianos](#05-métodos-bayesianos) · 14 temas
-- [06 Ciencia de Datos y Preprocesamiento](#06-ciencia-de-datos-y-preprocesamiento) · 17 temas
-- [07 Aprendizaje Automático](#07-aprendizaje-automático) · 22 temas
+- [06 Ciencia de Datos y Preprocesamiento](#06-ciencia-de-datos-y-preprocesamiento) · 18 temas
+- [07 Aprendizaje Automático](#07-aprendizaje-automático) · 24 temas
 - [08 Aprendizaje Profundo](#08-aprendizaje-profundo) · 16 temas
 - [09 Series de Tiempo y Forecasting](#09-series-de-tiempo-y-forecasting) · 15 temas
-- [10 Cálculo Estocástico y Procesos](#10-cálculo-estocástico-y-procesos) · 17 temas
+- [10 Cálculo Estocástico y Procesos](#10-cálculo-estocástico-y-procesos) · 23 temas
 - [11 Visualización de Datos y Storytelling](#11-visualización-de-datos-y-storytelling) · 11 temas
-- [12 Aplicaciones Especializadas](#12-aplicaciones-especializadas) · 31 temas
-- [13 Ingeniería de Software y MLOps](#13-ingeniería-de-software-y-mlops) · 17 temas
+- [12 Aplicaciones Especializadas](#12-aplicaciones-especializadas) · 35 temas
+- [13 Ingeniería de Software y MLOps](#13-ingeniería-de-software-y-mlops) · 18 temas
 - [14 Agentes de IA](#14-agentes-de-ia) · 17 temas
 
 ## 01 Matemáticas y Análisis
@@ -1387,6 +1387,24 @@
 
 **Lecturas:** Reis y Housley, Fundamentals of Data Engineering; Norma ISA-95 (IEC 62264), integración de planta y empresa; Seborg et al., Process Dynamics and Control.
 
+### [6.18 Crédito sin historial: flujo de caja y datos alternativos](../06-ciencia-de-datos-y-preprocesamiento/06-18-credito-sin-historial-flujo-de-caja-y-datos-alternativos/)
+
+**Cubre:** Qué es un cliente sin historial; fuentes: movimientos de cuenta, servicios, telefonía, ventas con tarjeta y huella digital; de la transacción a la variable: ingreso, estabilidad, saldo mínimo y días en rojo; cobertura y sesgo de quién tiene el dato; qué agrega sobre el buró; consentimiento, privacidad y discriminación indirecta; costo y caída del proveedor.
+
+**Al terminar:**
+
+1. Convertir movimientos de cuenta en variables de ingreso, estabilidad y holgura.
+2. Medir cuánto agrega una fuente nueva sobre el buró.
+3. Decidir si una fuente se puede usar: permiso, cobertura y sesgo.
+
+**Práctica:** Construir con movimientos simulados las variables de flujo de caja de 6 000 microempresarios y medir cuánto suben el Gini y la aprobación.
+
+**Error típico:** Medir la mejora solo en los clientes que tienen el dato y prometerla para todos.
+
+**Antes conviene:** 6.11 Binning, WoE e Information Value; 7.3 Regresión logística; 13.16 Privacidad y seguridad de datos en ML.
+
+**Lecturas:** FinRegLab, The Use of Cash-Flow Data in Underwriting Credit (2019); Siddiqi, Intelligent Credit Scoring; Ley N.° 29733, Ley de Protección de Datos Personales, y su reglamento.
+
 ## 07 Aprendizaje Automático
 
 ### [7.1 Sesgo-varianza y validación cruzada](../07-aprendizaje-automatico/07-01-sesgo-varianza-y-validacion-cruzada/)
@@ -1736,6 +1754,42 @@
 **Antes conviene:** 7.12 Interpretabilidad con SHAP; 13.9 Gobierno y riesgo de modelos.
 
 **Lecturas:** Barocas, Hardt y Narayanan, Fairness and Machine Learning; O'Neil, Weapons of Math Destruction (en tu cuaderno 13).
+
+### [7.23 Score de comportamiento con variables de uso y pago](../07-aprendizaje-automatico/07-23-score-de-comportamiento-con-variables-de-uso-y-pago/)
+
+**Cubre:** Qué cambia frente al score de admisión: cliente vigente, observación mensual y varios meses por cliente; variables de uso, pago, atraso, antigüedad y buró en ventanas de 3, 6 y 12 meses; nivel, tendencia y recencia; solapamiento de ventanas y errores por cliente; segmentos por producto y atraso; usos: líneas, renovación, preaprobados, cobranza y provisión.
+
+**Al terminar:**
+
+1. Armar una base panel con fecha de observación y ventanas sin fuga.
+2. Resumir el comportamiento en nivel, tendencia y recencia.
+3. Validar por cliente y por fecha a la vez.
+
+**Práctica:** Armar un score de comportamiento con 24 meses simulados y comparar su Gini con el del score de admisión según la antigüedad del cliente.
+
+**Error típico:** Tratar los 12 meses de un mismo cliente como 12 casos independientes.
+
+**Antes conviene:** 7.13 Scorecard de crédito: de la logística al puntaje; 6.9 Fuga de datos y partición train/valid/test; 3.7 Bootstrap y remuestreo.
+
+**Lecturas:** Thomas, Crook y Edelman, Credit Scoring and Its Applications; Siddiqi, Intelligent Credit Scoring.
+
+### [7.24 Rating de empresas y carteras con pocos defaults](../07-aprendizaje-automatico/07-24-rating-de-empresas-y-carteras-con-pocos-defaults/)
+
+**Cubre:** Qué cambia frente a personas: estados financieros, grupo económico, sector y criterio del analista; razones financieras y Z de Altman; modelo estructural de Merton; cuestionario cualitativo y ajustes con reglas; escala maestra; financiamiento especializado y categorías de supervisión; pocos defaults: Pluto y Tasche, enfoque bayesiano y datos externos; migraciones.
+
+**Al terminar:**
+
+1. Calcular la distancia al default de una empresa con el modelo de Merton.
+2. Estimar una PD prudente para un grado sin defaults.
+3. Construir y probar una escala maestra.
+
+**Práctica:** Dar una PD a siete grados de una cartera de 800 empresas con nueve defaults, y explicar la del grado que no tuvo ninguno.
+
+**Error típico:** Poner PD cero a un grado porque nunca tuvo un default.
+
+**Antes conviene:** 5.2 Priors conjugados; 3.5 Modelos lineales generalizados; 2.7 Cadenas de Markov.
+
+**Lecturas:** Pluto y Tasche, Estimating Probabilities of Default for Low Default Portfolios (2005); Altman, Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy (1968); Löffler y Posch, Credit Risk Modeling Using Excel and VBA.
 
 ## 08 Aprendizaje Profundo
 
@@ -2503,6 +2557,123 @@
 **Antes conviene:** 10.13 Modelos de tasas de interés: Vasicek, CIR y Hull-White; 10.15 Riesgo de tasa del balance (ALM): ΔEVE, ΔNII y depósitos; 12.15 Precio por riesgo, RAROC y estrategia de corte.
 
 **Lecturas:** Choudhry, The Principles of Banking; Comité de Basilea, Principles for Sound Liquidity Risk Management (2008).
+
+### [10.18 Etapas NIIF 9: aumento del riesgo, curvas y ajustes](../10-calculo-estocastico-y-procesos/10-18-etapas-niif-9-aumento-del-riesgo-curvas-y-ajustes/)
+
+**Cubre:** Aumento significativo del riesgo: PD de por vida de hoy frente a la del origen, umbral relativo y absoluto, respaldo de 30 días; regreso de etapa y periodo de prueba; curvas de por vida con prepago; vida esperada de una línea; escenarios y no linealidad; ajustes posteriores con sustento y fecha de salida; cuadro de movimiento de la provisión y sensibilidad.
+
+**Al terminar:**
+
+1. Definir y probar un umbral de aumento significativo del riesgo.
+2. Calcular la provisión con tres escenarios y explicar por qué no basta el promedio.
+3. Sustentar un ajuste posterior y su condición de retiro.
+
+**Práctica:** Clasificar en etapas una cartera de 10 000 créditos con tres umbrales y explicar cuánto cambia la provisión y por qué.
+
+**Error típico:** Clasificar por el nivel de la PD y no por cuánto empeoró desde el origen.
+
+**Antes conviene:** 10.9 Pérdida esperada según NIIF 9; 3.10 Supervivencia en crédito: Cox y riesgos competitivos; 9.11 PD point-in-time, through-the-cycle y escenarios macro.
+
+**Lecturas:** NIIF 9 Instrumentos Financieros, sección 5.5 y apéndice B; Bellini, IFRS 9 and CECL Credit Risk Modelling and Validation.
+
+### [10.19 Clasificación del deudor y provisiones en el Perú](../10-calculo-estocastico-y-procesos/10-19-clasificacion-del-deudor-y-provisiones-en-el-peru/)
+
+**Cubre:** Tipos de crédito y categorías: Normal, CPP, Deficiente, Dudoso y Pérdida; días de atraso por tipo; alineamiento entre entidades; provisión genérica, específica y procíclica; garantías preferidas; refinanciados y reprogramados; castigo; diferencia con la pérdida esperada; proyecto de reglamento en consulta desde 2026 [verificar norma vigente].
+
+**Al terminar:**
+
+1. Clasificar a un deudor con deudas en varias entidades y aplicar el alineamiento.
+2. Calcular la provisión de una cartera con la tabla regulatoria.
+3. Explicar la diferencia entre la provisión regulatoria y la pérdida esperada.
+
+**Práctica:** Calcular la provisión de una cartera con la tabla vigente y con la del proyecto, y explicar en qué producto sube más.
+
+**Error típico:** Usar la categoría de tu propio banco sin revisar la de las demás entidades.
+
+**Casos y normas:**
+
+- La SBS puso en consulta un nuevo reglamento de clasificación del deudor y provisiones, que reemplazaría al de 2008. Propone regir desde enero de 2027, con tasas que suben cada año hasta 2030, sin componente procíclico y con la categoría CPP dividida en A y B. A julio de 2026 era un proyecto: confirma si ya se aprobó y con qué cambios. [Microfinanzas, julio de 2026](https://microfinanzas.pe/las-entidades-financieras-tendran-que-provisionar-mas-por-tarjetas-de-credito-bajo-el-nuevo-reglamento-de-la-sbs/), nota de prensa.
+- Texto del proyecto: categorías por días de atraso, tablas de tasas, alineamiento, refinanciados, reprogramados y castigo. [SBS, proyecto normativo](https://intranet2.sbs.gob.pe/preproyectosApp/download.asp?f=9232US4SNPTG6CEECRXIHVRG42LKTYSOX6A.PDF), norma o proyecto de norma.
+
+**Antes conviene:** 10.9 Pérdida esperada según NIIF 9; 6.10 Definición de default, ventanas y cosechas; 12.14 Cobranza y mora temprana.
+
+**Lecturas:** Reglamento para la Evaluación y Clasificación del Deudor y la Exigencia de Provisiones, Resolución SBS N.° 11356-2008; Proyecto de reglamento en consulta, Resolución SBS N.° 01250-2026; Reglamento de Gestión de Riesgo de Crédito, Resolución SBS N.° 3780-2011.
+
+### [10.20 Calibración regulatoria: promedio largo, margen y pruebas](../10-calculo-estocastico-y-procesos/10-20-calibracion-regulatoria-promedio-largo-margen-y-pruebas/)
+
+**Cubre:** Del puntaje a la PD regulatoria: tasa de default a un año, promedio de largo plazo y años representativos del ciclo; calibrar por grado; corregir el sesgo aparte del margen de conservadurismo: datos, cambios y error de estimación; LGD de desaceleración y factor de conversión; pisos de entrada; prueba binomial y de Jeffreys; recalibrar sin cambiar el orden.
+
+**Al terminar:**
+
+1. Calcular la tasa central de una cartera con ocho años de datos.
+2. Estimar un margen de conservadurismo y justificarlo.
+3. Decidir con la prueba de Jeffreys si un grado está mal calibrado.
+
+**Práctica:** Calibrar siete grados con ocho años de tasas de default, sumar el margen y probar los dos años siguientes.
+
+**Error típico:** Meter la prudencia dentro del modelo, sin separar la mejor estimación del margen.
+
+**Antes conviene:** 7.10 Calibración de probabilidades; 13.10 Validación de modelos de crédito: Gini, KS, PSI y backtesting; 9.11 PD point-in-time, through-the-cycle y escenarios macro.
+
+**Lecturas:** EBA, Guidelines on PD estimation, LGD estimation and the treatment of defaulted exposures (EBA/GL/2017/16); Löffler y Posch, Credit Risk Modeling Using Excel and VBA.
+
+### [10.21 Activos ponderados por riesgo: estándar, IRB y pisos](../10-calculo-estocastico-y-procesos/10-21-activos-ponderados-por-riesgo-estandar-irb-y-pisos/)
+
+**Cubre:** Del saldo al activo ponderado: exposición, factor de conversión y ponderador; método estándar por tipo de deudor, calificación y relación préstamo-garantía; IRB básico y avanzado; mitigantes: garantías, avales y colateral con descuento; pisos de entrada y piso de salida de 72,5 %; ratio de capital; efecto en precio y mezcla de cartera [verificar norma vigente].
+
+**Al terminar:**
+
+1. Calcular el activo ponderado de una exposición con colateral y línea no usada.
+2. Comparar el método estándar con IRB y aplicar el piso de salida.
+3. Distinguir una palanca que baja el riesgo de una que solo baja el capital.
+
+**Práctica:** Calcular el capital de ocho exposiciones con los dos métodos, aplicar el piso de salida y decir cuál decide.
+
+**Error típico:** Aplicar el ponderador al saldo y olvidar la parte no usada de la línea.
+
+**Antes conviene:** 10.10 Capital por riesgo de crédito: Vasicek y Basilea; 7.14 Modelos de LGD y EAD; 12.15 Precio por riesgo, RAROC y estrategia de corte.
+
+**Lecturas:** Comité de Basilea, Basel III: Finalising post-crisis reforms (2017); Reglamento para el Requerimiento de Patrimonio Efectivo por Riesgo de Crédito, Resolución SBS N.° 14354-2009.
+
+### [10.22 Pruebas de estrés y autoevaluación de capital](../10-calculo-estocastico-y-procesos/10-22-pruebas-de-estres-y-autoevaluacion-de-capital/)
+
+**Cubre:** Qué decisión cambia una prueba de estrés; escenarios base, de estrés y severo a tres años; de la macro a la mora, la PD, la LGD y las etapas; balance estático o dinámico; margen, provisiones, activos ponderados y capital por año; estrés por sector y por clima; prueba inversa; nivel objetivo de capital, medidas e informe al directorio [verificar norma vigente].
+
+**Al terminar:**
+
+1. Traducir un escenario macro en mora, provisiones y capital a tres años.
+2. Hallar con una prueba inversa qué pérdida agota la holgura de capital.
+3. Presentar al directorio el resultado y las medidas.
+
+**Práctica:** Proyectar tres años el ratio de capital de un banco pequeño en tres escenarios y hallar la mora que lo lleva al mínimo.
+
+**Error típico:** Mover solo la mora y dejar igual la LGD, el margen y el crecimiento.
+
+**Casos y normas:**
+
+- Desde diciembre de 2026, bancos, financieras y cajas deben evaluar cada año si su capital alcanza para los tres años siguientes en un escenario base, uno de estrés y uno de estrés severo. El primer informe se presenta en abril de 2027. Resolución SBS N.° 02387-2026. Lee el texto oficial antes de aplicarla. [Infobae, 30 de setiembre de 2026](https://www.infobae.com/peru/2026/09/30/sbs-exigira-a-bancos-cajas-y-financieras-demostrar-desde-2027-si-tienen-capital-suficiente-para-resistir-tres-anos-de-crisis/), nota de prensa.
+
+**Antes conviene:** 9.11 PD point-in-time, through-the-cycle y escenarios macro; 10.10 Capital por riesgo de crédito: Vasicek y Basilea; 9.5 Modelos con variables exógenas.
+
+**Lecturas:** Comité de Basilea, Stress testing principles (2018); Resolución SBS N.° 02387-2026, autoevaluación de suficiencia de patrimonio efectivo; Siddique y Hasan (eds.), Stress Testing: Approaches, Methods and Applications.
+
+### [10.23 Concentración, capital económico y límites de cartera](../10-calculo-estocastico-y-procesos/10-23-concentracion-capital-economico-y-limites-de-cartera/)
+
+**Cubre:** Por qué dos carteras con igual pérdida esperada tienen colas distintas; concentración por nombre, grupo económico, sector y región; índice de Herfindahl y número efectivo de deudores; varios factores y correlación entre sectores; ajuste por granularidad; capital económico y su reparto por contribución a la cola; límites y apetito de riesgo; venta, garantía y cobertura.
+
+**Al terminar:**
+
+1. Medir la concentración con Herfindahl y número efectivo de deudores.
+2. Repartir el capital por contribución a la pérdida extrema.
+3. Fijar un límite por deudor y por sector con un criterio de pérdida.
+
+**Práctica:** Simular una cartera con tres sectores, medir cuánto aporta cada deudor a la cola y proponer un límite.
+
+**Error típico:** Repartir el capital por pérdida esperada y dejar barato al deudor más grande.
+
+**Antes conviene:** 10.10 Capital por riesgo de crédito: Vasicek y Basilea; 10.8 Medidas de riesgo: VaR y CVaR; 2.8 Simulación Monte Carlo.
+
+**Lecturas:** Bluhm, Overbeck y Wagner, Introduction to Credit Risk Modeling; McNeil, Frey y Embrechts, Quantitative Risk Management; Gordy, A Risk-Factor Model Foundation for Ratings-Based Bank Capital Rules (2003).
 
 ## 11 Visualización de Datos y Storytelling
 
@@ -3316,6 +3487,78 @@
 
 **Lecturas:** Darling (ed.), SME Mining Engineering Handbook; Hustrulid, Kuchta y Martin, Open Pit Mine Planning and Design.
 
+### [12.32 Capacidad de pago y sobreendeudamiento](../12-aplicaciones-especializadas/12-32-capacidad-de-pago-y-sobreendeudamiento/)
+
+**Cubre:** Voluntad frente a capacidad de pago; ingreso formal, informal e inferido, y su error; cuota sobre ingreso, deuda sobre ingreso y excedente; cuota potencial de líneas no usadas; microempresa: flujo del negocio y del hogar, y estacionalidad; empresa: cobertura del servicio de deuda; caída de ingreso y alza de tasa; límites y excepciones [verificar norma vigente].
+
+**Al terminar:**
+
+1. Calcular la cuota máxima con ingreso incierto y deudas en otras entidades.
+2. Usar un ingreso estimado con un valor prudente y no con el promedio.
+3. Definir un límite de endeudamiento con datos y no por costumbre.
+
+**Práctica:** Estimar con 12 000 clientes simulados desde qué carga financiera sube el default dentro de cada tramo de puntaje y proponer un límite.
+
+**Error típico:** Evaluar solo la cuota nueva y olvidar las deudas y líneas en otras entidades.
+
+**Antes conviene:** 7.13 Scorecard de crédito: de la logística al puntaje; 6.10 Definición de default, ventanas y cosechas; 7.3 Regresión logística.
+
+**Lecturas:** Reglamento para la Administración del Riesgo de Sobreendeudamiento de Deudores Minoristas, Resolución SBS N.° 6941-2008; EBA, Guidelines on loan origination and monitoring (EBA/GL/2020/06); Thomas, Consumer Credit Models.
+
+### [12.33 Estrategia de admisión: reglas, campeón y retador](../12-aplicaciones-especializadas/12-33-estrategia-de-admision-reglas-campeon-y-retador/)
+
+**Cubre:** Del modelo a la decisión: reglas duras, política, puntaje y capacidad de pago; orden de las reglas y motivo principal de rechazo; matriz de dos puntajes; qué aporta cada regla; excepciones y su seguimiento; campeón y retador: asignación, tamaño, duración y pérdida máxima; simulación histórica y clientes que nunca se aprobaron; despliegue y reversión.
+
+**Al terminar:**
+
+1. Medir qué aporta cada regla que no aporte ya el puntaje.
+2. Diseñar una prueba de campeón y retador con pérdida máxima definida.
+3. Explicar a un cliente el motivo principal de su rechazo.
+
+**Práctica:** Evaluar en 20 000 solicitudes simuladas seis reglas y un puntaje, quitar las que sobran y diseñar la prueba que lo confirme.
+
+**Error típico:** Cambiar la política para todos a la vez y no poder decir qué funcionó.
+
+**Antes conviene:** 4.3 Experimentos aleatorizados y pruebas A/B; 7.13 Scorecard de crédito: de la logística al puntaje; 12.15 Precio por riesgo, RAROC y estrategia de corte.
+
+**Lecturas:** Siddiqi, Intelligent Credit Scoring; Thomas, Crook y Edelman, Credit Scoring and Its Applications.
+
+### [12.34 Gestión de líneas: aumentos, reducciones y preaprobados](../12-aplicaciones-especializadas/12-34-gestion-de-lineas-aumentos-reducciones-y-preaprobados/)
+
+**Cubre:** Una línea es una opción del cliente: saldo de hoy y exposición al caer; uso y factor de conversión según el riesgo; línea inicial por puntaje e ingreso; aumento, reducción y bloqueo; efecto del aumento en saldo, margen y default; selección adversa y prueba al azar; valor por cliente; reparto con topes de pérdida y capital; preaprobados; provisión de lo no usado.
+
+**Al terminar:**
+
+1. Calcular el valor de aumentar una línea con su pérdida y su capital.
+2. Separar el efecto del aumento de la selección del cliente.
+3. Repartir un presupuesto de línea entre segmentos con restricciones.
+
+**Práctica:** Repartir 10 millones de línea entre cinco segmentos con una prueba al azar simulada y un tope de pérdida.
+
+**Error típico:** Subir la línea a quien más la usa, que suele ser quien más la necesita.
+
+**Antes conviene:** 7.14 Modelos de LGD y EAD; 12.15 Precio por riesgo, RAROC y estrategia de corte; 4.3 Experimentos aleatorizados y pruebas A/B.
+
+**Lecturas:** Thomas, Consumer Credit Models: Pricing, Profit and Portfolios; Baesens, Roesch y Scheule, Credit Risk Analytics.
+
+### [12.35 Seguimiento de cartera, alertas y pronóstico de pérdidas](../12-aplicaciones-especializadas/12-35-seguimiento-de-cartera-alertas-y-pronostico-de-perdidas/)
+
+**Cubre:** Tablero de cartera: mora por tramo, cosechas, tasas de paso y primer pago incumplido; separar edad, cosecha y momento económico; mora tapada por el crecimiento; alertas tempranas: variables, umbral, anticipo y capacidad del equipo; empresas: señales contables, de pago y de mercado; pronóstico con cosechas y con tasas de paso; contraste con lo real e informe.
+
+**Al terminar:**
+
+1. Leer una tabla de cosechas y separar edad, cosecha y periodo.
+2. Diseñar una alerta con su anticipo y su carga de trabajo.
+3. Pronosticar las pérdidas de 12 meses con dos métodos y explicar la diferencia.
+
+**Práctica:** Proyectar con tasas de paso y con cosechas las pérdidas de 12 meses de una cartera que crece 40 % al año.
+
+**Error típico:** Decir que la cartera mejora porque el ratio de mora baja, cuando solo creció el saldo.
+
+**Antes conviene:** 6.10 Definición de default, ventanas y cosechas; 2.7 Cadenas de Markov; 13.8 Monitoreo, drift y reentrenamiento.
+
+**Lecturas:** Breeden, Reinventing Retail Lending Analytics; Siddiqi, Intelligent Credit Scoring.
+
 ## 13 Ingeniería de Software y MLOps
 
 ### [13.1 Git y control de versiones](../13-ingenieria-de-software-y-mlops/13-01-git-y-control-de-versiones/)
@@ -3587,6 +3830,24 @@
 **Antes conviene:** 13.10 Validación de modelos de crédito: Gini, KS, PSI y backtesting; 13.9 Gobierno y riesgo de modelos; 13.2 Código limpio, pruebas y empaquetado.
 
 **Lecturas:** Reglamento de Gestión de Riesgos de Modelo, Resolución SBS N.° 00053-2023; SR 26-2 de la Reserva Federal (2026), que reemplazó a SR 11-7; Siddiqi, Intelligent Credit Scoring.
+
+### [13.18 De SAS a Python: leer y migrar código de riesgo](../13-ingenieria-de-software-y-mlops/13-18-de-sas-a-python-leer-y-migrar-codigo-de-riesgo/)
+
+**Cubre:** Por qué queda código SAS en riesgos; paso DATA con BY, RETAIN, FIRST. y LAST.; PROC SQL, MEANS, LOGISTIC y macros, con su par en pandas y statsmodels; lo que cambia el resultado sin avisar: faltantes, fechas, redondeo, percentiles, uniones y evento modelado; inventario y corrida en paralelo; conciliación por registro y criterio de cierre.
+
+**Al terminar:**
+
+1. Leer un programa SAS de riesgo y explicar qué calcula.
+2. Reproducir en Python un paso DATA con RETAIN y un PROC LOGISTIC.
+3. Cerrar una migración con conciliación por registro y tolerancias.
+
+**Práctica:** Migrar un cálculo de mora máxima y una PD logística, y explicar cada diferencia entre el original y la copia.
+
+**Error típico:** Comparar solo el total de la cartera, donde dos errores opuestos se cancelan.
+
+**Antes conviene:** 13.17 Réplica independiente y modelo retador; 6.13 SQL para análisis: ventanas, CTE y rendimiento; 13.2 Código limpio, pruebas y empaquetado.
+
+**Lecturas:** Baesens, Roesch y Scheule, Credit Risk Analytics: Measurement Techniques, Applications, and Examples in SAS; Documentación oficial de pandas: Comparison with SAS.
 
 ## 14 Agentes de IA
 

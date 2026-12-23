@@ -10,7 +10,7 @@ Alcance: Por qué queda código SAS en riesgos; paso DATA con BY, RETAIN, FIRST.
 | `informe-notebooklm.md` | Por subir |
 | `13-18-de-sas-a-python-leer-y-migrar-codigo-de-riesgo.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |
-| `leccion-claude.md` | Por subir: lección revisada por Claude |
+| [`leccion-claude.md`](leccion-claude.md) | Lección revisada por Claude · subido el 2026-12-23 |
 | `infografia-claude.png` | Por subir |
 | `resumen-claude.md` | Por subir |
 | `linkedin.html` | Por subir: documento completo del post de LinkedIn |

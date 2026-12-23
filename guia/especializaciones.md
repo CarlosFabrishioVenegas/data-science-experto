@@ -1,11 +1,11 @@
 # Las cuatro especializaciones
 
-Cuatro listas de estudio armadas con temas de los 14 ámbitos. Son 101 temas distintos, porque varios sirven en más de una lista, y todos tienen lección: teoría, ejemplo resuelto a mano, código que se ejecutó, práctica y preguntas de entrevista. La de RAG (14.2) está en la plataforma; en su carpeta va el notebook resuelto. Los números de los ejemplos son simulados, salvo cuando se cita una fuente.
+Cuatro listas de estudio armadas con temas de los 14 ámbitos. Son 120 temas distintos, porque varios sirven en más de una lista, y todos tienen lección: teoría, ejemplo resuelto a mano, código que se ejecutó, práctica y preguntas de entrevista. La de RAG (14.2) está en la plataforma; en su carpeta va el notebook resuelto. Los números de los ejemplos son simulados, salvo cuando se cita una fuente.
 
 ## Índice
 
 - [Agentes](#agentes) · 23 temas
-- [Risk Analytics](#risk-analytics) · 34 temas
+- [Risk Analytics](#risk-analytics) · 56 temas
 - [Minería y cemento](#minería-y-cemento) · 41 temas
 - [Validación de modelos de riesgo](#validación-de-modelos-de-riesgo) · 27 temas
 
@@ -53,15 +53,20 @@ De entender el modelo a tener un agente con herramientas, evaluado y en producci
 
 ## Risk Analytics
 
-Riesgo de crédito de punta a punta: de los datos de una solicitud a la PD, la provisión, el capital y el seguimiento.
+Riesgo de crédito de punta a punta: datos, PD, LGD y EAD, provisión, capital, decisión de crédito y seguimiento de la cartera.
+
+Qué pide el mercado y qué tema cubre cada pedido está en [qué pide el mercado en riesgo de crédito](risk-analytics.md).
 
 **Etapa 1. Datos y default**
 
 - [6.12 Del problema de negocio a la variable objetivo](../06-ciencia-de-datos-y-preprocesamiento/06-12-del-problema-de-negocio-a-la-variable-objetivo/leccion-claude.md). Qué decisión apoya el modelo y qué vas a predecir.
 - [6.13 SQL para análisis: ventanas, CTE y rendimiento](../06-ciencia-de-datos-y-preprocesamiento/06-13-sql-para-analisis-ventanas-cte-y-rendimiento/leccion-claude.md). Armar en SQL la base a fecha de corte, sin duplicados.
+- [6.15 Datos masivos con Spark y Delta Lake](../06-ciencia-de-datos-y-preprocesamiento/06-15-datos-masivos-con-spark-y-delta-lake/leccion-claude.md). Lo mismo con millones de filas al mes, en PySpark.
+- [13.18 De SAS a Python: leer y migrar código de riesgo](../13-ingenieria-de-software-y-mlops/13-18-de-sas-a-python-leer-y-migrar-codigo-de-riesgo/leccion-claude.md). Entender el código SAS que ya existe y pasarlo a Python sin cambiar el resultado.
 - [6.2 Calidad de datos y valores faltantes](../06-ciencia-de-datos-y-preprocesamiento/06-02-calidad-de-datos-y-valores-faltantes/leccion-claude.md). Faltantes, duplicados y datos de buró antes de armar la base.
 - [6.10 Definición de default, ventanas y cosechas](../06-ciencia-de-datos-y-preprocesamiento/06-10-definicion-de-default-ventanas-y-cosechas/leccion-claude.md). Qué cuenta como malo, qué ventana usar y cuándo madura una cosecha.
 - [6.9 Fuga de datos y partición train/valid/test](../06-ciencia-de-datos-y-preprocesamiento/06-09-fuga-de-datos-y-particion-train-valid-test/leccion-claude.md). Que ninguna variable use información posterior a la solicitud.
+- [6.18 Crédito sin historial: flujo de caja y datos alternativos](../06-ciencia-de-datos-y-preprocesamiento/06-18-credito-sin-historial-flujo-de-caja-y-datos-alternativos/leccion-claude.md). Evaluar con movimientos de cuenta a quien no tiene historial.
 
 **Etapa 2. Variables**
 
@@ -69,7 +74,7 @@ Riesgo de crédito de punta a punta: de los datos de una solicitud a la PD, la p
 - [6.11 Binning, WoE e Information Value](../06-ciencia-de-datos-y-preprocesamiento/06-11-binning-woe-e-information-value/leccion-claude.md). Agrupar, calcular WoE e IV y revisar que el orden tenga sentido.
 - [6.7 Selección de variables](../06-ciencia-de-datos-y-preprocesamiento/06-07-seleccion-de-variables/leccion-claude.md). Quedarte con pocas variables, estables y fáciles de explicar.
 
-**Etapa 3. Scorecard**
+**Etapa 3. Scorecard de admisión**
 
 - [3.5 Modelos lineales generalizados](../03-estadistica-e-inferencia/03-05-modelos-lineales-generalizados/leccion-claude.md). Por qué la logística es el modelo natural para la PD.
 - [7.3 Regresión logística](../07-aprendizaje-automatico/07-03-regresion-logistica/leccion-claude.md). Coeficientes, signos y odds: el modelo base de la PD.
@@ -86,32 +91,60 @@ Riesgo de crédito de punta a punta: de los datos de una solicitud a la PD, la p
 - [7.12 Interpretabilidad con SHAP](../07-aprendizaje-automatico/07-12-interpretabilidad-con-shap/leccion-claude.md). Explicar cada decisión a negocio, auditoría y cliente.
 - [7.22 Equidad algorítmica y sesgo en modelos](../07-aprendizaje-automatico/07-22-equidad-algoritmica-y-sesgo-en-modelos/leccion-claude.md). Revisar que el modelo no perjudique a un grupo sin motivo.
 
-**Etapa 5. PD en el tiempo, LGD y EAD**
+**Etapa 5. Clientes vigentes y empresas**
+
+- [7.23 Score de comportamiento con variables de uso y pago](../07-aprendizaje-automatico/07-23-score-de-comportamiento-con-variables-de-uso-y-pago/leccion-claude.md). Puntuar cada mes a quien ya es cliente, según cómo usa y paga.
+- [7.24 Rating de empresas y carteras con pocos defaults](../07-aprendizaje-automatico/07-24-rating-de-empresas-y-carteras-con-pocos-defaults/leccion-claude.md). Calificar empresas cuando casi no hay defaults de dónde aprender.
+
+**Etapa 6. PD en el tiempo, LGD y EAD**
 
 - [3.9 Kaplan-Meier: supervivencia con datos censurados](../03-estadistica-e-inferencia/03-09-kaplan-meier-supervivencia-con-datos-censurados/leccion-claude.md). La curva de supervivencia: cuándo caen los créditos.
 - [3.10 Supervivencia en crédito: Cox y riesgos competitivos](../03-estadistica-e-inferencia/03-10-supervivencia-en-credito-cox-y-riesgos-competitivos/leccion-claude.md). Del momento del default a la PD de por vida, con prepago incluido.
 - [7.14 Modelos de LGD y EAD](../07-aprendizaje-automatico/07-14-modelos-de-lgd-y-ead/leccion-claude.md). Cuánto se debe y cuánto se pierde cuando un crédito cae.
+- [10.20 Calibración regulatoria: promedio largo, margen y pruebas](../10-calculo-estocastico-y-procesos/10-20-calibracion-regulatoria-promedio-largo-margen-y-pruebas/leccion-claude.md). Del puntaje a una PD que un supervisor acepte.
 
-**Etapa 6. Ciclo y pérdida esperada**
+**Etapa 7. Ciclo y pérdida esperada**
 
 - [9.1 Componentes, estacionariedad y raíz unitaria](../09-series-de-tiempo-y-forecasting/09-01-componentes-estacionariedad-y-raiz-unitaria/leccion-claude.md). Reconocer tendencias antes de relacionar la mora con la economía.
 - [9.5 Modelos con variables exógenas](../09-series-de-tiempo-y-forecasting/09-05-modelos-con-variables-exogenas/leccion-claude.md). Usar desempleo, PBI o tasas en el pronóstico.
 - [9.11 PD point-in-time, through-the-cycle y escenarios macro](../09-series-de-tiempo-y-forecasting/09-11-pd-point-in-time-through-the-cycle-y-escenarios-macro/leccion-claude.md). Ajustar la PD a cada escenario económico.
 - [2.7 Cadenas de Markov](../02-probabilidad/02-07-cadenas-de-markov/leccion-claude.md). Matrices de transición entre tramos de atraso.
 - [10.9 Pérdida esperada según NIIF 9](../10-calculo-estocastico-y-procesos/10-09-perdida-esperada-segun-niif-9/leccion-claude.md). Unir PD, LGD y EAD en la provisión por etapas.
+- [10.18 Etapas NIIF 9: aumento del riesgo, curvas y ajustes](../10-calculo-estocastico-y-procesos/10-18-etapas-niif-9-aumento-del-riesgo-curvas-y-ajustes/leccion-claude.md). Cuándo un crédito pasa a la etapa 2 y cómo se sustenta un ajuste.
+- [10.19 Clasificación del deudor y provisiones en el Perú](../10-calculo-estocastico-y-procesos/10-19-clasificacion-del-deudor-y-provisiones-en-el-peru/leccion-claude.md). Cómo provisiona la norma peruana y qué quiere cambiar.
 
-**Etapa 7. Capital y validación**
+**Etapa 8. Capital y estrés**
 
 - [10.8 Medidas de riesgo: VaR y CVaR](../10-calculo-estocastico-y-procesos/10-08-medidas-de-riesgo-var-y-cvar/leccion-claude.md). Medir la cola: las pérdidas que la provisión no cubre.
 - [10.10 Capital por riesgo de crédito: Vasicek y Basilea](../10-calculo-estocastico-y-procesos/10-10-capital-por-riesgo-de-credito-vasicek-y-basilea/leccion-claude.md). De dónde sale el capital que pide Basilea.
+- [10.21 Activos ponderados por riesgo: estándar, IRB y pisos](../10-calculo-estocastico-y-procesos/10-21-activos-ponderados-por-riesgo-estandar-irb-y-pisos/leccion-claude.md). Cuánto capital consume cada exposición, con el método estándar y con IRB.
+- [10.23 Concentración, capital económico y límites de cartera](../10-calculo-estocastico-y-procesos/10-23-concentracion-capital-economico-y-limites-de-cartera/leccion-claude.md). Qué pasa cuando pocos deudores o un sector pesan demasiado.
+- [10.22 Pruebas de estrés y autoevaluación de capital](../10-calculo-estocastico-y-procesos/10-22-pruebas-de-estres-y-autoevaluacion-de-capital/leccion-claude.md). Si el capital aguanta tres años malos.
+
+**Etapa 9. Decisión de crédito**
+
+- [12.32 Capacidad de pago y sobreendeudamiento](../12-aplicaciones-especializadas/12-32-capacidad-de-pago-y-sobreendeudamiento/leccion-claude.md). Cuánto puede pagar el cliente, contando lo que ya debe.
+- [4.3 Experimentos aleatorizados y pruebas A/B](../04-inferencia-causal/04-03-experimentos-aleatorizados-y-pruebas-a-b/leccion-claude.md). Probar una idea al azar antes de aplicarla a todos.
+- [12.33 Estrategia de admisión: reglas, campeón y retador](../12-aplicaciones-especializadas/12-33-estrategia-de-admision-reglas-campeon-y-retador/leccion-claude.md). Ordenar reglas, puntaje y excepciones, y mejorarlas con pruebas.
+- [12.15 Precio por riesgo, RAROC y estrategia de corte](../12-aplicaciones-especializadas/12-15-precio-por-riesgo-raroc-y-estrategia-de-corte/leccion-claude.md). Poner precio según el riesgo y elegir el corte por valor.
+- [12.34 Gestión de líneas: aumentos, reducciones y preaprobados](../12-aplicaciones-especializadas/12-34-gestion-de-lineas-aumentos-reducciones-y-preaprobados/leccion-claude.md). A quién subirle la línea, a quién bajarla y cuánto vale cada cambio.
+
+**Etapa 10. Cartera en marcha**
+
+- [12.35 Seguimiento de cartera, alertas y pronóstico de pérdidas](../12-aplicaciones-especializadas/12-35-seguimiento-de-cartera-alertas-y-pronostico-de-perdidas/leccion-claude.md). Cosechas, tasas de paso, alertas y pérdidas de los próximos 12 meses.
+- [12.14 Cobranza y mora temprana](../12-aplicaciones-especializadas/12-14-cobranza-y-mora-temprana/leccion-claude.md). Qué hacer con cada cliente en los primeros días de atraso.
+- [4.5 Diferencias en diferencias](../04-inferencia-causal/04-05-diferencias-en-diferencias/leccion-claude.md). Medir un cambio de política cuando no hubo prueba al azar.
+- [12.12 Detección de fraude y lavado de activos](../12-aplicaciones-especializadas/12-12-deteccion-de-fraude-y-lavado-de-activos/leccion-claude.md). Separar a quien no puede pagar de quien nunca pensó pagar.
+
+**Etapa 11. Validación, producción y comité**
+
 - [13.8 Monitoreo, drift y reentrenamiento](../13-ingenieria-de-software-y-mlops/13-08-monitoreo-drift-y-reentrenamiento/leccion-claude.md). Detectar cuándo la cartera ya no se parece a la del modelo.
 - [13.10 Validación de modelos de crédito: Gini, KS, PSI y backtesting](../13-ingenieria-de-software-y-mlops/13-10-validacion-de-modelos-de-credito-gini-ks-psi-y-backtesti/leccion-claude.md). Discriminación, calibración y estabilidad: las pruebas de un validador.
 - [13.9 Gobierno y riesgo de modelos](../13-ingenieria-de-software-y-mlops/13-09-gobierno-y-riesgo-de-modelos/leccion-claude.md). Inventario, documentación y aprobación del modelo.
-
-**Etapa 8. Decisión y cartera**
-
-- [12.15 Precio por riesgo, RAROC y estrategia de corte](../12-aplicaciones-especializadas/12-15-precio-por-riesgo-raroc-y-estrategia-de-corte/leccion-claude.md). Poner precio según el riesgo y elegir el corte por valor.
-- [12.14 Cobranza y mora temprana](../12-aplicaciones-especializadas/12-14-cobranza-y-mora-temprana/leccion-claude.md). Qué hacer con cada cliente en los primeros días de atraso.
+- [13.5 Despliegue de modelos: API y batch](../13-ingenieria-de-software-y-mlops/13-05-despliegue-de-modelos-api-y-batch/leccion-claude.md). Llevar el modelo a producción, en línea o por lotes.
+- [14.11 Agentes de ciencia de datos, generación de código y uso de computadora](../14-agentes-de-ia/14-11-agentes-de-ciencia-de-datos-generacion-de-codigo-y-uso-d/leccion-claude.md). Usar un agente que programa y analiza datos sin creerle todo.
+- [14.8 Agentes en banca y en operaciones industriales](../14-agentes-de-ia/14-08-agentes-en-banca-y-en-operaciones-industriales/leccion-claude.md). Dónde sirve un agente en crédito y qué decide una persona.
+- [11.7 Comunicación para audiencias ejecutivas](../11-visualizacion-de-datos-y-storytelling/11-07-comunicacion-para-audiencias-ejecutivas/leccion-claude.md). Presentar un resultado a un comité en una página.
 
 ## Minería y cemento
 

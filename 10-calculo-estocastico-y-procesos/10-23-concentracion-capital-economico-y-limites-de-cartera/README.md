@@ -10,7 +10,7 @@ Alcance: Por qué dos carteras con igual pérdida esperada tienen colas distinta
 | `informe-notebooklm.md` | Por subir |
 | `10-23-concentracion-capital-economico-y-limites-de-cartera.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |
-| `leccion-claude.md` | Por subir: lección revisada por Claude |
+| [`leccion-claude.md`](leccion-claude.md) | Lección revisada por Claude · subido el 2026-12-23 |
 | `infografia-claude.png` | Por subir |
 | `resumen-claude.md` | Por subir |
 | `linkedin.html` | Por subir: documento completo del post de LinkedIn |
