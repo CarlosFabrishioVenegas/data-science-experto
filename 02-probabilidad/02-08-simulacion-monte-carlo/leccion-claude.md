@@ -206,7 +206,7 @@ Quedó bien si puedes decir cuántas simulaciones necesitas **antes** de correrl
 
 ## Dónde profundizar en tu cuaderno
 
-- Busca en tu cuaderno 02 los libros de probabilidad que traten simulación o métodos numéricos.
+- *67- Probability Theory in Finance (2013) - Sean Dineen*, en tu cuaderno 02: por su título, para la probabilidad que hay detrás de la valoración.
 - Conviene agregar: Glasserman, *Monte Carlo Methods in Financial Engineering*; Owen, *Monte Carlo theory, methods and examples* (disponible en la web del autor).
 
 ## Comprueba que lo entendiste

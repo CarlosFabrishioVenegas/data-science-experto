@@ -10,7 +10,7 @@ Alcance: Criterios para pasar de un agente único a varios agentes, cinco estrat
 | `informe-notebooklm.md` | Por subir |
 | `14-12-sistemas-multi-agente-y-patrones-de-coordinacion.html` | Por subir: teoría interactiva con el título del tema |
 | `infografia-notebooklm.png` | Por subir |
-| `leccion-claude.md` | Por subir: lección revisada por Claude |
+| [`leccion-claude.md`](leccion-claude.md) | Lección revisada por Claude · subido el 2026-12-22 |
 | `infografia-claude.png` | Por subir |
 | `resumen-claude.md` | Por subir |
 | `linkedin.html` | Por subir: documento completo del post de LinkedIn |
